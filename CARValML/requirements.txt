@@ -1,5 +1,15 @@
-pandas
-numpy
-scikit-learn
-xgboost
-joblib
+# One venv (CARValML/.venv) serves both training and the API.
+# Pinned to the versions verified to load and serve model_eu_v1.pkl
+# (2026-10-07) — a pickled sklearn/xgboost pipeline may break on upgrades.
+
+# ML
+pandas==2.3.3
+numpy==2.3.5
+scikit-learn==1.7.2
+xgboost==3.1.1
+joblib==1.5.2
+
+# API
+fastapi==0.139.0
+uvicorn==0.51.0
+pydantic==2.13.4

@@ -9,6 +9,9 @@ Car price valuation app: one XGBoost model (EU / AutoScout24) + FastAPI backend 
 - `CARValML/` — training pipeline, dataset, trained models
 - `CARValAPI/` — FastAPI service; `app/services/predictor.py` loads `CARValML/models/model_eu_v1.pkl` (imports `CARValML/src` via sys.path), reconstructs the full EU feature row at request time (NaN for unknowns → pipeline imputers), and serves `/predict` in EUR
 - `carvalfrontend/` — Next.js app; `components/CarForm.tsx` builds its dropdowns from `lib/valuation_lookup_ui.json` (generated from EU data) and calls the API via `NEXT_PUBLIC_API_URL` (`.env.local`)
+- `CARValCNN/` — make/model photo classifier (not yet wired into the API). `src/` holds the original training scripts (still hardcoded to the old `Desktop/nn` / Docker `/workspace` paths). `models/best_model_b3_local.keras` is the best checkpoint as a full model (73 softmax outputs, best val acc 69.6% at epoch 29 of 37; `outputs/training_history.json`); `model_b3_local_weights.weights.h5` holds the last-epoch weights. `models/classes.json` is the output-index → class-name list, reconstructed as the sorted training folder names (Keras `flow_from_directory` order). Model files are gitignored; the originals are in `~/Downloads/nn.zip`. Training images (73 classes, 7,276 imgs) live in WSL `~/nn_data/train`.
+
+**Git:** the repo is on GitHub (private): https://github.com/ediandrei2004/carval, branch `main`. The user is new to git, so Claude runs the git commands: commit + push after each finished piece of work, with clear messages. `.gitignore` excludes `.venv`, `*.pkl`/`*.h5`/`*.keras`, `CARValML/data/raw/`, and `_trash/`.
 
 `_trash/` at the root holds files quarantined during the July 2026 debloat and the US-pipeline cut (old models, VIN experiment, the whole US pipeline incl. cars_raw.csv), structure preserved. Restore by moving back; the user deletes the folder once confident. Don't add to the codebase from there.
 
@@ -29,13 +32,13 @@ CARVal is the user's **bachelor's thesis**: app finished by ~February 2027, pape
 
 **Pieces outside this repo:**
 - **NN comparison baseline**: `../CARValUni/` (scripts/train_keras.py, compare_models.py, predict.py; models/carval_keras.keras, preprocessor.json). Old **US/Kaggle data ($)**; there the Keras NN slightly *beat* XGBoost v4 (MAE $3,039 vs $3,176). **Decision: redo the comparison on EU data** (same split, same preprocessor). The old 13,231-vs-616 feature bug looks fixed (preprocessor.json now yields 616, matching the model input), but `predict.py` pairs a `.keras` file from an earlier run with a newer `preprocessor.json`.
-- **CNN make/model classifier**: EfficientNetB3, transfer learning, 300px, 73 classes (Stanford Cars ≤2012 merged, plus a few newer classes from another source), ~69% top-1. Scripts in `~/Downloads/src/` (setup_dataset, train_local, evaluate_local, predict); training data in WSL `~/nn_data/train`; trained in the WSL2 Docker NGC TF container. The trained B3 weights aren't on disk yet (the user is locating them; `~/Downloads/model_weights.weights.h5` is an older, smaller file). Script flaws to fix on the next retrain: val split is augmented, last-epoch (not best) weights are saved, no held-out test set, and no `classes.json` export.
+- **CNN make/model classifier**: now in `CARValCNN/` (see Project). EfficientNetB3, transfer learning, 300px, 73 classes (Stanford Cars ≤2012 merged, plus newer classes such as Audi Q8, BMW i3, and Porsche Macan from a source still to be documented). Trained in the WSL2 Docker container `nvcr.io/nvidia/tensorflow:25.02-tf2-py3` (mounts `Desktop/nn:/workspace` and `~/nn_data:/nn_data`). Script flaws to fix on the next retrain: val split is augmented, `save_weights` stores the last epoch rather than the best, no held-out test set, and no `classes.json` export.
 - **CNN ↔ price data mapping is deferred** (both datasets are still changing). Current overlap: ~27 classes map well, ~11 are thin, and 35 have no listings. Build the integration class-agnostic: a `classes.json` plus a `cnn_class_map.json` data file, never hard-coded.
 
 **Audit findings that shape the work:**
 - **Train/serve skew:** the API sends NaN (→ median/most-frequent) for 16 of 22 numeric features plus body_type/country_code, while validation MAE is measured on fully populated rows. Real app accuracy needs its own "as-served" evaluation.
 - Dataset: only 25 makes, premium-heavy (BMW, Porsche, Mercedes, Audi, Alfa, Suzuki ≈ 94%). The user plans to extend it.
-- `CARValAPI/req.txt` is UTF-16 and missing the ML deps; the venv is Python 3.13.7 (check TensorFlow support before adding CNN inference).
+- Dependencies: one pinned `CARValML/requirements.txt` for both ML and API (the broken UTF-16 `CARValAPI/req.txt` was removed). The venv is Python 3.13.7 with no TensorFlow; check TF support before adding CNN inference.
 
 **Plan (approved 2026-10-07; full version in `~/.claude/plans/sparkling-hatching-twilight.md`):**
 - Phase 0, Oct 7–18: git init, clean requirements, fixed train/val/test split + eval protocol (MAE/RMSE/R²/MAPE + segments), as-served eval.
