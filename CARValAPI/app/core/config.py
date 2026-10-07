@@ -1,0 +1,2 @@
+APP_NAME = "CarVal API"
+APP_VERSION = "1.0.0"

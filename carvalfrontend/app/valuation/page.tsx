@@ -1,0 +1,146 @@
+"use client"
+
+import { useRouter } from "next/navigation"
+import { useState } from "react"
+import CarForm from "../../components/CarForm"
+import Topbar from "../../components/Topbar"
+import { predictCar, PredictionRequest } from "../../lib/api"
+
+type FormData = {
+  manufacturer: string
+  model: string
+  year: string
+  mileage: string
+  engine: string
+  transmission: string
+  drivetrain: string
+  fuel_type: string
+  exterior_color: string
+  interior_color: string
+}
+
+export default function ValuationPage() {
+  const router = useRouter()
+
+  const [formData, setFormData] = useState<FormData>({
+    manufacturer: "",
+    model: "",
+    year: "",
+    mileage: "",
+    engine: "",
+    transmission: "",
+    drivetrain: "",
+    fuel_type: "",
+    exterior_color: "",
+    interior_color: "",
+  })
+
+  const [loading, setLoading] = useState(false)
+  const [error, setError] = useState("")
+
+  function handleCustomChange(name: string, value: string) {
+    setFormData((prev) => {
+      if (name === "manufacturer") {
+        return {
+          ...prev,
+          manufacturer: value,
+          model: "",
+          year: "",
+          engine: "",
+          transmission: "",
+          drivetrain: "",
+          exterior_color: "",
+          interior_color: "",
+        }
+      }
+
+      if (name === "model") {
+        return {
+          ...prev,
+          model: value,
+          year: "",
+          engine: "",
+          transmission: "",
+          drivetrain: "",
+          exterior_color: "",
+          interior_color: "",
+        }
+      }
+
+      return {
+        ...prev,
+        [name]: value,
+      }
+    })
+  }
+
+  async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setLoading(true)
+    setError("")
+
+    try {
+      const payload: PredictionRequest = {
+        ...formData,
+        year: Number(formData.year),
+        mileage: Number(formData.mileage),
+      }
+
+      const prediction = await predictCar(payload)
+
+      sessionStorage.setItem(
+        "carval:last-valuation",
+        JSON.stringify({
+          formData: payload,
+          result: prediction,
+        })
+      )
+
+      router.push("/valuation/result")
+    } catch {
+      setError("Could not reach the model. Is the backend running?")
+      setLoading(false)
+    }
+  }
+
+  return (
+    <main className="min-h-screen text-ink">
+      <Topbar />
+
+      <section className="px-5 lg:px-12">
+        <div className="hud border border-t-0 border-line bg-panel">
+          <span className="hud-tick tl" />
+          <span className="hud-tick br" />
+
+          <div className="px-6 py-12 md:px-14 lg:px-20">
+            <p className="eyebrow">Vehicle intake</p>
+            <h1 className="font-display mt-5 max-w-[18ch] text-[clamp(36px,5vw,72px)] font-bold leading-[0.98]">
+              TELL US ABOUT <span className="text-accent">THE CAR.</span>
+            </h1>
+            <p className="mt-5 max-w-[52ch] leading-8 text-ink2">
+              Make, model, year, mileage — that&apos;s enough for a number. Everything
+              in the spec section makes it sharper.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-10 lg:px-12">
+        <div className="mx-auto max-w-3xl">
+          <CarForm
+            formData={formData}
+            onCustomChange={handleCustomChange}
+            onSubmit={handleSubmit}
+            loading={loading}
+          />
+
+          {error ? (
+            <div className="mt-6 border border-accent/40 bg-accent/10 p-4 text-center text-sm text-ink">
+              {error}
+            </div>
+          ) : null}
+        </div>
+      </section>
+    </main>
+  )
+}

@@ -1,0 +1,66 @@
+{
+  "v1": {
+    "version": "v1",
+    "config_name": "basic",
+    "timestamp": "2025-11-20T19:51:54.700431",
+    "metrics": {
+      "mae": 4139.87255859375,
+      "rmse": 6838.590205590623
+    },
+    "path": "models\\model_v1.pkl"
+  },
+  "v2_mech": {
+    "version": "v2_mech",
+    "config_name": "basic",
+    "timestamp": "2025-11-20T20:39:53.304080",
+    "metrics": {
+      "mae": 4120.723855088925,
+      "rmse": 11122.090647854026
+    },
+    "path": "models\\model_v2_mech.pkl"
+  },
+  "v3_features": {
+    "version": "v3_features",
+    "config_name": "v3",
+    "timestamp": "2025-11-20T21:25:15.871747",
+    "metrics": {
+      "mae": 3337.984548061013,
+      "rmse": 5554.219557276312
+    },
+    "path": "models\\model_v3_features.pkl"
+  },
+  "v3_clean": {
+    "version": "v3_clean",
+    "config_name": "v3_clean",
+    "timestamp": "2025-11-21T23:06:43.598404",
+    "metrics": {
+      "mae": 3584.2903425312616,
+      "rmse": 5987.298598744544
+    },
+    "path": "models\\model_v3_clean.pkl"
+  },
+  "v4_generations": {
+    "version": "v4_generations",
+    "config_name": "v4",
+    "timestamp": "2026-04-17T16:27:25.752749",
+    "metrics": {
+      "mae": 3144.6320808513324,
+      "rmse": 5122.313243607216
+    },
+    "path": "models\\model_v4_generations.pkl"
+  },
+  "eu_v1": {
+    "version": "eu_v1",
+    "config_name": "eu_v1",
+    "dataset": "autoscout24",
+    "currency": "EUR",
+    "n_rows": 107951,
+    "timestamp": "2026-06-30T21:41:03.325779",
+    "metrics": {
+      "mae": 5036.79729596194,
+      "rmse": 11427.85796910651,
+      "r2": 0.9500214938774644
+    },
+    "path": "models\\model_eu_v1.pkl"
+  }
+}

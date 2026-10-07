@@ -1,0 +1,96 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Project
+
+Car price valuation app: one XGBoost model (EU / AutoScout24) + FastAPI backend + Next.js frontend. Three top-level folders:
+
+- `CARValML/` — training pipeline, dataset, trained models
+- `CARValAPI/` — FastAPI service; `app/services/predictor.py` loads `CARValML/models/model_eu_v1.pkl` (imports `CARValML/src` via sys.path), reconstructs the full EU feature row at request time (NaN for unknowns → pipeline imputers), and serves `/predict` in EUR
+- `carvalfrontend/` — Next.js app; `components/CarForm.tsx` builds its dropdowns from `lib/valuation_lookup_ui.json` (generated from EU data) and calls the API via `NEXT_PUBLIC_API_URL` (`.env.local`)
+
+`_trash/` at the root holds files quarantined during the July 2026 debloat and the US-pipeline cut (old models, VIN experiment, the whole US pipeline incl. cars_raw.csv), structure preserved. Restore by moving back; the user deletes the folder once confident. Don't add to the codebase from there.
+
+## Thesis (drives priorities as of 2026-10-07)
+
+CARVal is the user's **bachelor's thesis**: app finished by ~February 2027, paper written after, due mid-June 2027. The supervisor wants the method choices justified:
+
+- **Price estimation → classic ML (XGBoost).** Tabular data, where trees match or beat NNs and are easier to explain. A fully connected NN stays only as a comparison baseline (MAE/RMSE/R²).
+- **Image recognition → CNN**, because classic ML does poorly on fine-grained images.
+
+**Core features (build first):**
+1. Price estimate with a range, not a single number (quantile regression; replaces the hardcoded ±7% and fake 0.82 confidence)
+2. Photo upload → CNN top-3 make/model → user confirms → form auto-fills
+3. SHAP explanation of what drove the price
+4. Deal check: user enters an asking price → under / fair / overpriced
+
+**Extras (later):** 5. Depreciation curve (already built, see Status) · 6. Similar cars from the dataset · 7. Romanian market data (Autovit/OLX) · 8. Retraining pipeline + model registry + Docker deployment · 9. Maybe: damage detection, multi-photo identification, LLM summary.
+
+**Pieces outside this repo:**
+- **NN comparison baseline**: `../CARValUni/` (scripts/train_keras.py, compare_models.py, predict.py; models/carval_keras.keras, preprocessor.json). Old **US/Kaggle data ($)**; there the Keras NN slightly *beat* XGBoost v4 (MAE $3,039 vs $3,176). **Decision: redo the comparison on EU data** (same split, same preprocessor). The old 13,231-vs-616 feature bug looks fixed (preprocessor.json now yields 616, matching the model input), but `predict.py` pairs a `.keras` file from an earlier run with a newer `preprocessor.json`.
+- **CNN make/model classifier**: EfficientNetB3, transfer learning, 300px, 73 classes (Stanford Cars ≤2012 merged, plus a few newer classes from another source), ~69% top-1. Scripts in `~/Downloads/src/` (setup_dataset, train_local, evaluate_local, predict); training data in WSL `~/nn_data/train`; trained in the WSL2 Docker NGC TF container. The trained B3 weights aren't on disk yet (the user is locating them; `~/Downloads/model_weights.weights.h5` is an older, smaller file). Script flaws to fix on the next retrain: val split is augmented, last-epoch (not best) weights are saved, no held-out test set, and no `classes.json` export.
+- **CNN ↔ price data mapping is deferred** (both datasets are still changing). Current overlap: ~27 classes map well, ~11 are thin, and 35 have no listings. Build the integration class-agnostic: a `classes.json` plus a `cnn_class_map.json` data file, never hard-coded.
+
+**Audit findings that shape the work:**
+- **Train/serve skew:** the API sends NaN (→ median/most-frequent) for 16 of 22 numeric features plus body_type/country_code, while validation MAE is measured on fully populated rows. Real app accuracy needs its own "as-served" evaluation.
+- Dataset: only 25 makes, premium-heavy (BMW, Porsche, Mercedes, Audi, Alfa, Suzuki ≈ 94%). The user plans to extend it.
+- `CARValAPI/req.txt` is UTF-16 and missing the ML deps; the venv is Python 3.13.7 (check TensorFlow support before adding CNN inference).
+
+**Plan (approved 2026-10-07; full version in `~/.claude/plans/sparkling-hatching-twilight.md`):**
+- Phase 0, Oct 7–18: git init, clean requirements, fixed train/val/test split + eval protocol (MAE/RMSE/R²/MAPE + segments), as-served eval.
+- Phase 1, Oct 19–Nov 8: quantile XGBoost (q10/q50/q90) → real range + deal check.
+- Phase 2, Nov 9–29: SHAP via XGBoost `pred_contribs`, aggregated to source features.
+- Phase 3, Nov 30–Dec 20: `POST /identify` photo → top-3 → confirm → prefill.
+- Phase 4, Jan 4–24: EU NN baseline + Ridge vs. XGBoost comparison table.
+- Phase 5, Jan 25–Feb 28: similar cars, Docker, retraining pipeline. Romanian data needs a source decision by December.
+
+## Product vision (pre-thesis; thesis features take priority)
+
+An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a live-auction marketplace (no Cars & Bids clone), so no features that are empty without outside users. Three "rooms":
+
+1. **The Cockpit** (built): valuation as a configurator-style experience. Full-bleed dark "ops room" design (3 colors: #0b0c0e / #ecebe7 / #ff4a1f accent, DIN-style type, sharp corners, odometer price roll) with live what-if sliders that re-query the model. Approved design prototype: https://claude.ai/code/artifact/faf46b39-b473-4c64-9ddb-53f3b9882f2e
+2. **The Showroom**: browse the 108k AutoScout24 listings with the model's fair-price verdict on each, plus editorial cuts ("depreciation disasters", "best €/hp"). Framed as market records (Nov 2025 snapshot). Overlaps with thesis features 4 (deal check) and 6 (similar cars).
+3. **Listing Studio**: a vision LLM writes a listing from photos, and our model stamps the price. Overlaps with extra 9 (LLM summary). Build last, if ever.
+
+**Status:** EU migration completed 2026-07-09. Cockpit frontend rebuild completed same day — all pages use the ops-room design system (tokens + widget classes in `globals.css`, Barlow/Barlow Condensed via next/font, shared `Topbar`), the result page is a live cockpit (`Odometer`, `DepreciationCurve` canvas, debounced what-if slider with curve interpolation for instant feedback), and the API gained `POST /predict/curve` (batch mileage sweep, one model call). `/find-car` was replaced by a `/showroom` placeholder (Showroom now deprioritized in favor of the thesis plan above). Known data issue: generation numbering can be wrong (a 2019 A4 reported as "gen 2") — audit `data/processed/generation_lookup.json`.
+
+## Commands
+
+**Run ML commands from `CARValML/`, using the project venv** (it also has fastapi/uvicorn for the API).
+
+```powershell
+cd CARValML
+.venv\Scripts\python.exe -m src.train_eu                      # train the EU model (eu_v1)
+.venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> data/processed/eu_valuation_lookup_ui.json
+#   then copy that file to carvalfrontend/lib/valuation_lookup_ui.json
+
+# API (from CARValAPI/, same venv):
+cd ..\CARValAPI
+..\CARValML\.venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+
+# Frontend: npm run dev in carvalfrontend/ (expects API on 127.0.0.1:8000, see .env.local)
+```
+
+There are no tests and no linter configured.
+
+## Architecture
+
+**Config-driven training.** `src/config.py` holds the `TrainingConfig` dataclass and `EU_CONFIG` (registered in `CONFIGS` as `eu_v1`): feature lists, XGBoost hyperparameters, `version_tag`. The loader `src/data_loading_eu.py` produces every engineered column (year from registration_date, engine_liters from cc, equipment-list counts, car_age, km_per_year), so the model pipeline is just `ColumnTransformer (impute+scale numeric, impute+one-hot categorical) → XGBRegressor`, wrapped in `TransformedTargetRegressor` with `log1p`/`expm1` (models predict log-price internally). Prices are EUR; price cap 500k because the dataset is premium-heavy.
+
+**Model registry.** Training writes `models/model_<version_tag>.pkl` and updates `models/model_registry.json`. Entries for deleted old versions (US v1–v4) were kept as metrics history; their .pkl files are in `_trash/`.
+
+**Prediction path (API).** The predictor builds a one-row DataFrame with all `EU_CONFIG` feature columns: engineered values computed at request time (car_age, km_per_year, generation), hp/liters regex-parsed from the engine text the form sends ("2.0L 190HP" strings, synthesized by the lookup builder), and NaN for everything the user can't know — numeric imputers fill medians, categorical imputers fill most-frequent.
+
+**Car-generation detection** (`src/generation_detection.py`): normalizes make/model into `model_family` (per-make heuristics for Audi/BMW/Mercedes naming), then assigns `generation_id` by year via `data/processed/generation_lookup.json`. Used by the EU loader at training time and by the API at request time.
+
+## Working style
+
+- The user is newer to Python/ML tooling: state assumptions explicitly before nontrivial changes, and if a request has multiple reasonable interpretations, present them instead of picking one silently. Suggest the simpler approach when one exists.
+- There is no test suite. Verification means actually running the affected piece — train script metrics, an API request via Invoke-RestMethod, the frontend page compiling — not just that the code imports.
+
+## Gotchas
+
+- `car_age` and `km_per_year` are computed from `datetime.now().year` (in the EU loader at training time, in the API predictor at request time), so predictions from an old pickled model shift as calendar years pass.
+- The frontend's fuel options must match the dataset's `fuel_category` values exactly (`Gasoline`, `Diesel`, `Electric/Gasoline`, `Electric`, `Electric/Diesel`, `LPG`) — "Hybrid" or "Petrol" would one-hot to all-zeros and silently degrade the estimate.
+- Trained `.pkl` files in `models/` and the raw CSV in `data/raw/` are large generated artifacts — regenerate rather than edit, and exclude them if git is ever set up.

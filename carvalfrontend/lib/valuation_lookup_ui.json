@@ -1,0 +1,9340 @@
+{
+ "Alfa Romeo": {
+  "147": {
+   "years": [
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.6L 105HP",
+    "1.9L 120HP",
+    "1.6L 120HP",
+    "1.9L 150HP",
+    "1.9L 116HP",
+    "2.0L 150HP",
+    "1.9L 140HP",
+    "3.2L 252HP",
+    "3.2L 250HP",
+    "1.9L 170HP",
+    "1.9L 122HP",
+    "1.6L 116HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Semi-automatic",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Blue",
+    "Silver",
+    "White",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Red",
+    "Blue",
+    "Orange",
+    "Brown"
+   ]
+  },
+  "156": {
+   "years": [
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.7L 140HP",
+    "1.9L 116HP",
+    "3.2L 250HP",
+    "1.9L 150HP",
+    "2.0L 166HP",
+    "1.9L 140HP",
+    "2.0L 155HP",
+    "1.6L 120HP",
+    "2.0L 165HP",
+    "2.0L 150HP",
+    "1.7L 144HP",
+    "1.9L 105HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Blue",
+    "Black",
+    "Grey",
+    "Silver",
+    "Red",
+    "White",
+    "Green",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Red",
+    "Blue"
+   ]
+  },
+  "159": {
+   "years": [
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005
+   ],
+   "engines": [
+    "1.9L 150HP",
+    "2.2L 185HP",
+    "1.7L 200HP",
+    "2.0L 170HP",
+    "1.9L 160HP",
+    "2.4L 209HP",
+    "1.9L 120HP",
+    "2.4L 200HP",
+    "3.2L 260HP",
+    "2.0L 136HP",
+    "1.8L 140HP",
+    "1.9L 116HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey",
+    "Brown",
+    "Red",
+    "Blue",
+    "White"
+   ]
+  },
+  "166": {
+   "years": [
+    2007,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.4L 175HP",
+    "3.0L 220HP",
+    "2.5L 190HP",
+    "2.0L 150HP",
+    "3.0L 226HP",
+    "2.4L 179HP",
+    "3.2L 241HP",
+    "2.0L 155HP",
+    "2.0L 205HP",
+    "2.4L 150HP",
+    "2.4L 185HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Silver",
+    "Blue",
+    "Black",
+    "Grey",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Beige"
+   ]
+  },
+  "Brera": {
+   "years": [
+    2012,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006
+   ],
+   "engines": [
+    "2.2L 185HP",
+    "3.2L 260HP",
+    "2.4L 200HP",
+    "2.4L 209HP",
+    "2.0L 170HP",
+    "1.7L 200HP",
+    "2.2L 175HP",
+    "3.4L 340HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Red",
+    "Blue",
+    "Grey",
+    "White",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Red",
+    "Blue",
+    "Grey"
+   ]
+  },
+  "GT": {
+   "years": [
+    2025,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003
+   ],
+   "engines": [
+    "1.9L 150HP",
+    "2.0L 166HP",
+    "1.7L 140HP",
+    "3.2L 241HP",
+    "2.0L 165HP",
+    "1.6L 150HP",
+    "3.2L 204HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Red",
+    "Blue",
+    "Silver",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Red",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "Giulia": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016
+   ],
+   "engines": [
+    "2.0L 280HP",
+    "2.1L 150HP",
+    "2.1L 179HP",
+    "2.1L 211HP",
+    "2.1L 160HP",
+    "2.0L 200HP",
+    "2.1L 209HP",
+    "2.9L 510HP",
+    "2.1L 190HP",
+    "2.9L 519HP",
+    "2.1L 136HP",
+    "2.0L 201HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Blue",
+    "White",
+    "Silver",
+    "Green",
+    "Gold",
+    "Bronze",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Red",
+    "Beige",
+    "Orange",
+    "White"
+   ]
+  },
+  "Giulietta": {
+   "years": [
+    2026,
+    2025,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2006,
+    2000
+   ],
+   "engines": [
+    "1.6L 120HP",
+    "1.4L 120HP",
+    "1.6L 105HP",
+    "1.4L 170HP",
+    "2.0L 150HP",
+    "1.7L 241HP",
+    "2.0L 170HP",
+    "1.4L 150HP",
+    "2.0L 175HP",
+    "2.0L 140HP",
+    "1.4L 105HP",
+    "1.7L 235HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Red",
+    "Silver",
+    "Blue",
+    "Brown",
+    "Green",
+    "Beige",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Brown",
+    "Beige"
+   ]
+  },
+  "Junior": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2010
+   ],
+   "engines": [
+    "1.2L 136HP",
+    "1.2L 145HP",
+    "1.2L 137HP",
+    "1.2L 144HP",
+    "1.2L 131HP",
+    "1.2L 147HP",
+    "1.2L 135HP",
+    "1.4L 95HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Blue",
+    "Red",
+    "Beige",
+    "Silver",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Red"
+   ]
+  },
+  "MiTo": {
+   "years": [
+    2023,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007
+   ],
+   "engines": [
+    "1.4L 79HP",
+    "1.2L 84HP",
+    "1.2L 95HP",
+    "1.4L 77HP",
+    "1.4L 120HP",
+    "1.6L 120HP",
+    "1.4L 105HP",
+    "1.4L 69HP",
+    "1.4L 170HP",
+    "0.9L 105HP",
+    "1.4L 155HP",
+    "1.2L 90HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Red",
+    "Grey",
+    "Blue",
+    "Beige",
+    "Brown",
+    "Silver",
+    "Gold",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Brown",
+    "White",
+    "Beige"
+   ]
+  },
+  "Spider": {
+   "years": [
+    2016,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.4L 200HP",
+    "2.2L 185HP",
+    "2.0L 150HP",
+    "2.0L 165HP",
+    "2.0L 166HP",
+    "2.0L 155HP",
+    "1.7L 200HP",
+    "1.7L 144HP",
+    "1.8L 241HP",
+    "3.0L 218HP",
+    "2.4L 209HP",
+    "3.2L 260HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Red",
+    "Silver",
+    "White",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Red",
+    "Brown",
+    "Grey"
+   ]
+  },
+  "Stelvio": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017
+   ],
+   "engines": [
+    "2.1L 209HP",
+    "2.1L 190HP",
+    "2.1L 160HP",
+    "2.0L 280HP",
+    "2.9L 510HP",
+    "2.1L 179HP",
+    "2.9L 519HP",
+    "2.0L 201HP",
+    "2.0L 200HP",
+    "2.1L 150HP",
+    "2.1L 162HP",
+    "2.0L 281HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Red",
+    "Silver",
+    "Green",
+    "Brown",
+    "Gold",
+    "Bronze",
+    "Beige",
+    "Violet",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Brown",
+    "Beige",
+    "White"
+   ]
+  },
+  "Tonale": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022
+   ],
+   "engines": [
+    "1.6L 131HP",
+    "1.5L 160HP",
+    "1.5L 131HP",
+    "1.3L 280HP",
+    "1.3L 179HP",
+    "1.3L 279HP",
+    "1.5L 159HP",
+    "1.3L 182HP",
+    "1.5L 162HP",
+    "1.3L 131HP",
+    "1.5L 156HP",
+    "1.5L 133HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Red",
+    "Green",
+    "Violet",
+    "Silver",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Blue",
+    "White"
+   ]
+  }
+ },
+ "Aston Martin": {
+  "DB9": {
+   "years": [
+    2015,
+    2014,
+    2012,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004
+   ],
+   "engines": [
+    "5.9L 450HP",
+    "5.9L 457HP",
+    "5.9L 476HP",
+    "5.9L 455HP",
+    "5.9L 518HP",
+    "5.9L 519HP",
+    "5.9L 470HP",
+    "5.9L 477HP",
+    "5.8L 450HP",
+    "5.9L 454HP",
+    "5.9L 451HP",
+    "5.9L 517HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "Silver",
+    "Green",
+    "Brown",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "Blue",
+    "Red"
+   ]
+  },
+  "DBS": {
+   "years": [
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "engines": [
+    "5.9L 517HP",
+    "5.2L 725HP",
+    "5.2L 770HP",
+    "5.2L 517HP",
+    "5.9L 518HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Silver",
+    "Green",
+    "Brown",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "White",
+    "Beige"
+   ]
+  },
+  "DBX": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020
+   ],
+   "engines": [
+    "4.0L 707HP",
+    "4.0L 551HP",
+    "4.0L 718HP",
+    "4.0L 559HP",
+    "3.9L 551HP",
+    "4.0L 708HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Silver",
+    "Green",
+    "Blue",
+    "Violet",
+    "White",
+    "Brown",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey",
+    "Brown"
+   ]
+  },
+  "V8": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    1984
+   ],
+   "engines": [
+    "4.7L 426HP",
+    "4.7L 436HP",
+    "4.0L 510HP",
+    "4.3L 385HP",
+    "4.0L 665HP",
+    "5.3L 390HP",
+    "5.3L 385HP",
+    "4.0L 534HP",
+    "4.7L 500HP",
+    "4.0L 536HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "Green",
+    "White",
+    "Silver",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "White",
+    "Red"
+   ]
+  },
+  "Vantage": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    1999
+   ],
+   "engines": [
+    "4.3L 385HP",
+    "4.0L 510HP",
+    "4.7L 426HP",
+    "4.7L 436HP",
+    "5.9L 572HP",
+    "5.9L 517HP",
+    "5.2L 700HP",
+    "4.0L 665HP",
+    "4.0L 518HP",
+    "4.3L 426HP",
+    "4.3L 400HP",
+    "4.0L 536HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Silver",
+    "Green",
+    "Blue",
+    "White",
+    "Brown",
+    "Red",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Red",
+    "Beige",
+    "Blue",
+    "Green"
+   ]
+  }
+ },
+ "Audi": {
+  "A1": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2014,
+    2013,
+    2012,
+    2011
+   ],
+   "engines": [
+    "1.0L 116HP",
+    "1.5L 150HP",
+    "1.0L 95HP",
+    "2.0L 200HP",
+    "1.0L 110HP",
+    "1.2L 86HP",
+    "1.0L 97HP",
+    "1.4L 122HP",
+    "1.0L 118HP",
+    "1.5L 200HP",
+    "2.0L 136HP",
+    "1.0L 111HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Blue",
+    "Red",
+    "Green",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "A3": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2022,
+    2021,
+    2020,
+    2019,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2007,
+    2004,
+    1999
+   ],
+   "engines": [
+    "1.5L 150HP",
+    "2.0L 150HP",
+    "1.4L 204HP",
+    "1.4L 150HP",
+    "2.0L 116HP",
+    "1.0L 110HP",
+    "1.6L 116HP",
+    "2.0L 190HP",
+    "1.0L 116HP",
+    "2.0L 184HP",
+    "1.5L 204HP",
+    "1.9L 150HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Red",
+    "Silver",
+    "Green",
+    "Yellow",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Blue",
+    "Beige",
+    "White"
+   ]
+  },
+  "A4": {
+   "years": [
+    2025,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2010,
+    2009,
+    2008,
+    2005,
+    2004
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 163HP",
+    "2.0L 150HP",
+    "2.0L 136HP",
+    "2.0L 204HP",
+    "2.0L 245HP",
+    "3.0L 231HP",
+    "3.0L 286HP",
+    "2.0L 265HP",
+    "2.0L 170HP",
+    "2.0L 122HP",
+    "2.0L 165HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Beige",
+    "Gold",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige",
+    "Red",
+    "White"
+   ]
+  },
+  "A5": {
+   "years": [
+    2025,
+    2023,
+    2022,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2011,
+    2008
+   ],
+   "engines": [
+    "2.0L 204HP",
+    "2.0L 190HP",
+    "2.0L 299HP",
+    "2.0L 367HP",
+    "2.0L 252HP",
+    "2.0L 163HP",
+    "2.0L 150HP",
+    "2.0L 245HP",
+    "3.0L 286HP",
+    "3.0L 231HP",
+    "2.0L 170HP",
+    "2.0L 265HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Red",
+    "Silver",
+    "Green",
+    "Beige",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "White",
+    "Blue",
+    "Green"
+   ]
+  },
+  "A6": {
+   "years": [
+    2026,
+    2025,
+    2020,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2012,
+    2010,
+    2008
+   ],
+   "engines": [
+    "2.0L 204HP",
+    "2.0L 367HP",
+    "3.0L 286HP",
+    "2.0L 299HP",
+    "3.0L 231HP",
+    "2.0L 252HP",
+    "2.0L 163HP",
+    "3.0L 367HP",
+    "2.0L 265HP",
+    "2.0L 245HP",
+    "3.0L 245HP",
+    "3.0L 349HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Green",
+    "Beige",
+    "Brown",
+    "Red",
+    "Gold",
+    "Bronze",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige",
+    "White",
+    "Red",
+    "Green",
+    "Blue"
+   ]
+  },
+  "A7": {
+   "years": [
+    2025,
+    2021,
+    2020,
+    2018,
+    2017,
+    2016,
+    2014,
+    2011
+   ],
+   "engines": [
+    "3.0L 286HP",
+    "2.0L 367HP",
+    "2.0L 204HP",
+    "2.0L 252HP",
+    "2.0L 299HP",
+    "3.0L 245HP",
+    "2.0L 265HP",
+    "2.0L 245HP",
+    "3.0L 231HP",
+    "2.0L 394HP",
+    "3.0L 272HP",
+    "3.0L 326HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Violet",
+    "Beige",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige"
+   ]
+  },
+  "A8": {
+   "years": [
+    2025,
+    2020,
+    2016,
+    2011
+   ],
+   "engines": [
+    "3.0L 286HP",
+    "3.0L 462HP",
+    "3.0L 340HP",
+    "3.0L 449HP",
+    "4.0L 435HP",
+    "3.0L 476HP",
+    "4.0L 460HP",
+    "4.0L 571HP",
+    "2.8L 174HP",
+    "3.0L 461HP",
+    "4.1L 385HP",
+    "6.3L 500HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Blue",
+    "Grey",
+    "Silver",
+    "White",
+    "Red",
+    "Green",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey"
+   ]
+  },
+  "Q2": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2022,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016
+   ],
+   "engines": [
+    "1.5L 150HP",
+    "1.6L 116HP",
+    "2.0L 150HP",
+    "1.0L 116HP",
+    "2.0L 190HP",
+    "2.0L 116HP",
+    "1.6L 117HP",
+    "1.0L 110HP",
+    "1.5L 151HP",
+    "1.5L 152HP",
+    "2.0L 152HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "White",
+    "Grey",
+    "Black",
+    "Silver",
+    "Blue",
+    "Red",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Brown",
+    "Beige",
+    "Orange"
+   ]
+  },
+  "Q3": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2021,
+    2020,
+    2018,
+    2017,
+    2016,
+    2015,
+    2013,
+    2012
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "1.5L 150HP",
+    "2.0L 190HP",
+    "1.5L 272HP",
+    "2.0L 230HP",
+    "2.0L 265HP",
+    "2.0L 200HP",
+    "1.5L 177HP",
+    "2.0L 193HP",
+    "2.0L 204HP",
+    "2.0L 245HP",
+    "2.0L 151HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Silver",
+    "Green",
+    "Red",
+    "Orange",
+    "Brown",
+    "Violet",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige",
+    "Red",
+    "White",
+    "Blue"
+   ]
+  },
+  "Q4": {
+   "years": [
+    2026,
+    2025,
+    2023,
+    2022,
+    2020
+   ],
+   "engines": [
+    "2.0L 340HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Violet",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige"
+   ]
+  },
+  "Q5": {
+   "years": [
+    2026,
+    2025,
+    2022,
+    2021,
+    2020,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2011,
+    2009
+   ],
+   "engines": [
+    "2.0L 204HP",
+    "2.0L 367HP",
+    "2.0L 299HP",
+    "2.0L 252HP",
+    "2.0L 190HP",
+    "2.0L 163HP",
+    "2.0L 265HP",
+    "3.0L 286HP",
+    "2.0L 136HP",
+    "3.0L 231HP",
+    "2.0L 245HP",
+    "2.0L 366HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Silver",
+    "Red",
+    "Gold",
+    "Beige",
+    "Brown",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Red"
+   ]
+  },
+  "Q6": {
+   "years": [
+    2026,
+    2025
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "Q7": {
+   "years": [
+    2026,
+    2025,
+    2020,
+    2016,
+    2008
+   ],
+   "engines": [
+    "3.0L 286HP",
+    "3.0L 231HP",
+    "3.0L 340HP",
+    "3.0L 394HP",
+    "3.0L 489HP",
+    "3.0L 381HP",
+    "3.0L 455HP",
+    "3.0L 462HP",
+    "3.0L 330HP",
+    "3.0L 374HP",
+    "3.0L 341HP",
+    "3.0L 457HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Green",
+    "Gold",
+    "Beige",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige",
+    "Red",
+    "Blue"
+   ]
+  },
+  "Q8": {
+   "years": [
+    2026,
+    2025,
+    2020
+   ],
+   "engines": [
+    "3.0L 286HP",
+    "3.0L 489HP",
+    "3.0L 340HP",
+    "3.0L 231HP",
+    "3.0L 394HP",
+    "3.0L 330HP",
+    "3.0L 408HP",
+    "3.0L 517HP",
+    "3.0L 557HP",
+    "3.0L 462HP",
+    "4.0L 600HP",
+    "4.0L 760HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Red",
+    "Gold",
+    "Green",
+    "Beige",
+    "Violet",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige",
+    "White",
+    "Red"
+   ]
+  },
+  "RS": {
+   "years": [
+    2026,
+    2025,
+    2020,
+    2014
+   ],
+   "engines": [
+    "4.0L 600HP",
+    "2.5L 400HP",
+    "4.0L 640HP",
+    "2.9L 450HP",
+    "4.0L 639HP",
+    "4.0L 740HP",
+    "2.5L 401HP",
+    "2.5L 310HP",
+    "4.0L 799HP",
+    "4.0L 749HP",
+    "2.5L 500HP",
+    "4.0L 760HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Green",
+    "White",
+    "Blue",
+    "Red",
+    "Silver",
+    "Violet",
+    "Gold",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Red",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "RS3": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "2.5L 400HP",
+    "2.5L 510HP",
+    "2.5L 401HP",
+    "2.8L 400HP",
+    "2.5L 460HP",
+    "2.5L 407HP",
+    "2.5L 500HP",
+    "2.5L 470HP",
+    "2.5L 485HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Green",
+    "Red",
+    "White",
+    "Blue",
+    "Yellow",
+    "Silver",
+    "Violet",
+    "Brown",
+    "Orange",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Green",
+    "Blue"
+   ]
+  },
+  "RS4": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "2.9L 450HP",
+    "2.9L 470HP",
+    "2.9L 457HP",
+    "2.9L 500HP",
+    "2.9L 530HP",
+    "2.9L 451HP",
+    "2.9L 593HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Red",
+    "Blue",
+    "Yellow",
+    "Green",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "RS5": {
+   "years": [
+    2025,
+    2021,
+    2020
+   ],
+   "engines": [
+    "2.9L 450HP",
+    "2.9L 470HP",
+    "2.9L 451HP",
+    "2.9L 530HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Blue",
+    "Black",
+    "Red",
+    "Green",
+    "Beige",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "RS6": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "4.0L 600HP",
+    "4.0L 630HP",
+    "4.0L 605HP",
+    "4.0L 628HP",
+    "4.0L 740HP",
+    "4.0L 700HP",
+    "4.0L 639HP",
+    "4.0L 760HP",
+    "4.0L 820HP",
+    "4.0L 961HP",
+    "4.0L 799HP",
+    "4.0L 980HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Green",
+    "Red",
+    "Yellow",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Red",
+    "White",
+    "Beige",
+    "Blue"
+   ]
+  },
+  "RS7": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "4.0L 600HP",
+    "4.0L 630HP",
+    "4.0L 982HP",
+    "4.0L 999HP",
+    "4.0L 801HP",
+    "4.0L 770HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Silver",
+    "Blue",
+    "Red",
+    "White"
+   ],
+   "interior_colors": [
+    "Black"
+   ]
+  },
+  "S3": {
+   "years": [
+    2025,
+    2022,
+    2020
+   ],
+   "engines": [
+    "2.0L 310HP",
+    "2.0L 333HP",
+    "2.0L 300HP",
+    "2.0L 370HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Red",
+    "Green",
+    "Yellow",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red"
+   ]
+  },
+  "S4": {
+   "years": [
+    2025,
+    2020,
+    2004
+   ],
+   "engines": [
+    "3.0L 347HP",
+    "4.2L 344HP",
+    "3.0L 341HP",
+    "3.0L 352HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red"
+   ]
+  },
+  "S5": {
+   "years": [
+    2025,
+    2020,
+    2014
+   ],
+   "engines": [
+    "3.0L 367HP",
+    "3.0L 354HP",
+    "3.0L 347HP",
+    "3.0L 341HP",
+    "3.0L 368HP",
+    "3.0L 441HP",
+    "2.5L 367HP",
+    "3.0L 439HP",
+    "3.0L 352HP",
+    "3.0L 333HP",
+    "2.2L 367HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Red",
+    "Green",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red"
+   ]
+  },
+  "S6": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "3.0L 349HP",
+    "3.0L 344HP",
+    "3.0L 503HP",
+    "3.0L 385HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Beige",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Red",
+    "Beige"
+   ]
+  },
+  "S8": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "4.0L 571HP",
+    "4.0L 787HP",
+    "3.0L 286HP",
+    "4.0L 572HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Silver",
+    "Blue",
+    "Brown",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "White"
+   ]
+  },
+  "SQ5": {
+   "years": [
+    2025,
+    2020,
+    2017,
+    2016,
+    2015,
+    2013
+   ],
+   "engines": [
+    "3.0L 367HP",
+    "3.0L 347HP",
+    "3.0L 341HP",
+    "3.0L 354HP",
+    "3.0L 313HP",
+    "3.0L 326HP",
+    "2.0L 204HP",
+    "2.1L 367HP",
+    "2.0L 367HP",
+    "3.0L 340HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Gold",
+    "Green",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Beige",
+    "Brown"
+   ]
+  },
+  "SQ6": {
+   "years": [
+    2025
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Red"
+   ]
+  },
+  "SQ7": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "4.0L 435HP",
+    "4.0L 507HP",
+    "4.0L 650HP",
+    "3.0L 290HP",
+    "3.0L 507HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Brown"
+   ]
+  },
+  "SQ8": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "4.0L 435HP",
+    "4.0L 507HP",
+    "3.0L 507HP",
+    "4.0L 525HP",
+    "4.0L 508HP",
+    "4.0L 510HP",
+    "4.0L 650HP",
+    "4.0L 436HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Brown",
+    "Gold",
+    "Red",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Brown"
+   ]
+  },
+  "TT": {
+   "years": [
+    2020,
+    2016,
+    2011,
+    2003
+   ],
+   "engines": [
+    "2.0L 197HP",
+    "2.0L 245HP",
+    "2.5L 400HP",
+    "2.0L 230HP",
+    "1.8L 179HP",
+    "2.5L 340HP",
+    "2.0L 200HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Grey",
+    "Black",
+    "Red",
+    "Blue",
+    "Silver",
+    "Yellow",
+    "Orange",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "e-tron": {
+   "years": [
+    2025,
+    2020
+   ],
+   "engines": [
+    "2.0L 408HP",
+    "1.0L 408HP",
+    "3.0L 313HP",
+    "1.4L 152HP",
+    "2.0L 313HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Red",
+    "Silver",
+    "Beige",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Blue"
+   ]
+  }
+ },
+ "BMW": {
+  "1 Series": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003
+   ],
+   "engines": [
+    "1.5L 136HP",
+    "1.5L 116HP",
+    "2.0L 150HP",
+    "1.5L 140HP",
+    "1.5L 109HP",
+    "2.0L 190HP",
+    "3.0L 340HP",
+    "2.0L 184HP",
+    "2.0L 306HP",
+    "1.6L 116HP",
+    "1.6L 136HP",
+    "1.5L 170HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Orange",
+    "Brown",
+    "Violet",
+    "Green",
+    "Yellow",
+    "Gold",
+    "Beige",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Brown",
+    "Beige",
+    "White",
+    "Red",
+    "Orange",
+    "Yellow"
+   ]
+  },
+  "2 Series": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2004
+   ],
+   "engines": [
+    "1.5L 136HP",
+    "2.0L 150HP",
+    "1.5L 116HP",
+    "2.0L 190HP",
+    "1.5L 140HP",
+    "2.0L 184HP",
+    "3.0L 326HP",
+    "1.5L 109HP",
+    "3.0L 340HP",
+    "2.0L 178HP",
+    "2.0L 192HP",
+    "2.0L 306HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Orange",
+    "Brown",
+    "Green",
+    "Beige",
+    "Violet",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Blue",
+    "Red",
+    "White",
+    "Orange"
+   ]
+  },
+  "3 Series": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000,
+    1999
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 150HP",
+    "2.0L 184HP",
+    "2.0L 292HP",
+    "2.0L 143HP",
+    "2.0L 163HP",
+    "2.0L 258HP",
+    "2.0L 156HP",
+    "2.0L 116HP",
+    "2.0L 252HP",
+    "3.0L 374HP",
+    "2.2L 170HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Green",
+    "Orange",
+    "Beige",
+    "Gold",
+    "Bronze",
+    "Yellow",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Blue",
+    "Red",
+    "White",
+    "Orange",
+    "Yellow",
+    "Green"
+   ]
+  },
+  "4 Series": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013
+   ],
+   "engines": [
+    "2.0L 184HP",
+    "2.0L 190HP",
+    "2.0L 245HP",
+    "3.0L 374HP",
+    "3.0L 326HP",
+    "3.0L 258HP",
+    "2.0L 252HP",
+    "3.0L 306HP",
+    "3.0L 313HP",
+    "2.0L 150HP",
+    "1.5L 136HP",
+    "3.0L 286HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Silver",
+    "Brown",
+    "Red",
+    "Orange",
+    "Violet",
+    "Bronze",
+    "Beige",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Red",
+    "Grey",
+    "Blue",
+    "White",
+    "Orange"
+   ]
+  },
+  "5 Series": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 184HP",
+    "2.0L 252HP",
+    "3.0L 265HP",
+    "3.0L 340HP",
+    "2.0L 292HP",
+    "3.0L 286HP",
+    "3.0L 258HP",
+    "3.0L 320HP",
+    "2.0L 218HP",
+    "3.0L 313HP",
+    "3.0L 400HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Brown",
+    "Green",
+    "Red",
+    "Bronze",
+    "Beige",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "White",
+    "Blue",
+    "Orange",
+    "Red"
+   ]
+  },
+  "6 Series": {
+   "years": [
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004
+   ],
+   "engines": [
+    "3.0L 313HP",
+    "3.0L 320HP",
+    "4.4L 449HP",
+    "3.0L 265HP",
+    "3.0L 340HP",
+    "2.0L 258HP",
+    "2.0L 190HP",
+    "3.0L 286HP",
+    "4.4L 333HP",
+    "3.0L 258HP",
+    "4.8L 367HP",
+    "3.0L 333HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Red",
+    "Bronze",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "White",
+    "Grey",
+    "Red"
+   ]
+  },
+  "7 Series": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2012,
+    2011,
+    2010,
+    2009,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "3.0L 265HP",
+    "3.0L 286HP",
+    "3.0L 320HP",
+    "3.0L 394HP",
+    "4.4L 449HP",
+    "3.0L 400HP",
+    "3.0L 258HP",
+    "2.0L 258HP",
+    "3.0L 571HP",
+    "3.0L 340HP",
+    "2.0L 326HP",
+    "4.4L 530HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Brown",
+    "Green",
+    "Red",
+    "Beige",
+    "Yellow",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "White",
+    "Grey",
+    "Red",
+    "Green",
+    "Blue"
+   ]
+  },
+  "8 Series": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018
+   ],
+   "engines": [
+    "4.4L 530HP",
+    "3.0L 340HP",
+    "3.0L 320HP",
+    "3.0L 333HP",
+    "4.4L 532HP",
+    "3.0L 334HP",
+    "4.4L 538HP",
+    "3.0L 325HP",
+    "4.4L 650HP",
+    "4.4L 676HP",
+    "3.0L 318HP",
+    "4.4L 700HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Green",
+    "Red",
+    "Orange",
+    "Brown",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "White",
+    "Red",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "M2": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "3.0L 370HP",
+    "3.0L 411HP",
+    "3.0L 450HP",
+    "3.0L 460HP",
+    "3.0L 480HP",
+    "3.0L 340HP",
+    "3.0L 532HP",
+    "3.0L 449HP",
+    "3.0L 326HP",
+    "3.0L 374HP",
+    "3.0L 451HP",
+    "3.0L 375HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Orange",
+    "Red",
+    "Green",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Blue",
+    "Grey",
+    "Brown",
+    "White",
+    "Orange",
+    "Green"
+   ]
+  },
+  "M3": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001
+   ],
+   "engines": [
+    "3.0L 510HP",
+    "3.0L 530HP",
+    "3.0L 431HP",
+    "3.0L 450HP",
+    "3.2L 343HP",
+    "3.0L 551HP",
+    "3.0L 532HP",
+    "3.0L 460HP",
+    "4.0L 420HP",
+    "3.0L 480HP",
+    "3.0L 432HP",
+    "3.0L 374HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Green",
+    "Blue",
+    "White",
+    "Silver",
+    "Yellow",
+    "Red",
+    "Violet",
+    "Orange",
+    "Gold",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Red",
+    "Blue",
+    "Orange",
+    "Beige",
+    "Grey"
+   ]
+  },
+  "M4": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "3.0L 510HP",
+    "3.0L 431HP",
+    "3.0L 450HP",
+    "3.0L 551HP",
+    "3.0L 530HP",
+    "3.0L 460HP",
+    "3.0L 500HP",
+    "3.0L 432HP",
+    "3.0L 518HP",
+    "3.0L 374HP",
+    "3.0L 451HP",
+    "3.0L 457HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Yellow",
+    "Green",
+    "Red",
+    "Orange",
+    "Silver",
+    "Brown",
+    "Gold",
+    "Beige",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Red",
+    "White",
+    "Grey",
+    "Beige",
+    "Orange",
+    "Blue",
+    "Green"
+   ]
+  },
+  "M5": {
+   "years": [
+    2025,
+    2024,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2006,
+    2005,
+    2000
+   ],
+   "engines": [
+    "4.4L 625HP",
+    "4.4L 727HP",
+    "4.4L 600HP",
+    "4.4L 585HP",
+    "4.4L 575HP",
+    "4.4L 560HP",
+    "4.4L 594HP",
+    "4.4L 635HP",
+    "4.4L 576HP",
+    "5.0L 507HP",
+    "4.4L 726HP",
+    "4.4L 562HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Green",
+    "White",
+    "Red",
+    "Silver",
+    "Violet",
+    "Brown",
+    "Yellow",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Grey",
+    "Orange",
+    "Red",
+    "Beige"
+   ]
+  },
+  "M6": {
+   "years": [
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2010,
+    2006
+   ],
+   "engines": [
+    "4.4L 560HP",
+    "4.4L 600HP",
+    "4.4L 575HP",
+    "5.0L 507HP",
+    "4.4L 576HP",
+    "5.0L 508HP",
+    "4.4L 568HP",
+    "4.4L 601HP",
+    "4.4L 1065HP",
+    "4.4L 700HP",
+    "4.4L 562HP",
+    "4.4L 553HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Orange",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Beige",
+    "Grey",
+    "Red",
+    "Orange"
+   ]
+  },
+  "M8": {
+   "years": [
+    2025,
+    2024,
+    2022,
+    2021,
+    2020,
+    2019
+   ],
+   "engines": [
+    "4.4L 625HP",
+    "4.4L 600HP",
+    "4.4L 634HP",
+    "4.4L 624HP",
+    "4.4L 827HP",
+    "4.4L 530HP",
+    "4.4L 789HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "Green",
+    "White",
+    "Red",
+    "Silver",
+    "Brown",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "White",
+    "Grey",
+    "Red",
+    "Orange",
+    "Blue"
+   ]
+  },
+  "X1": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2000
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "1.5L 136HP",
+    "1.5L 220HP",
+    "2.0L 190HP",
+    "1.5L 116HP",
+    "1.5L 140HP",
+    "2.0L 192HP",
+    "1.5L 125HP",
+    "2.0L 231HP",
+    "2.0L 143HP",
+    "2.0L 178HP",
+    "2.0L 136HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Orange",
+    "Green",
+    "Bronze",
+    "Beige",
+    "Red",
+    "Violet",
+    "Yellow",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "White",
+    "Blue",
+    "Red",
+    "Orange"
+   ]
+  },
+  "X2": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "1.5L 140HP",
+    "2.0L 190HP",
+    "1.5L 136HP",
+    "2.0L 192HP",
+    "1.5L 220HP",
+    "1.5L 116HP",
+    "2.0L 178HP",
+    "2.0L 306HP",
+    "1.5L 125HP",
+    "2.0L 163HP",
+    "2.0L 231HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Blue",
+    "Gold",
+    "Silver",
+    "Orange",
+    "Green",
+    "Yellow",
+    "Brown",
+    "Red",
+    "Bronze",
+    "Beige",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Red",
+    "Blue",
+    "White",
+    "Orange",
+    "Yellow"
+   ]
+  },
+  "X3": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 184HP",
+    "2.0L 292HP",
+    "3.0L 265HP",
+    "2.0L 150HP",
+    "3.0L 360HP",
+    "3.0L 286HP",
+    "2.0L 252HP",
+    "3.0L 340HP",
+    "3.0L 510HP",
+    "2.0L 197HP",
+    "3.0L 258HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Beige",
+    "Red",
+    "Gold",
+    "Green",
+    "Bronze",
+    "Yellow",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "Red",
+    "Blue",
+    "White",
+    "Orange"
+   ]
+  },
+  "X4": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 184HP",
+    "3.0L 258HP",
+    "3.0L 360HP",
+    "3.0L 510HP",
+    "3.0L 313HP",
+    "3.0L 326HP",
+    "3.0L 265HP",
+    "3.0L 340HP",
+    "2.0L 252HP",
+    "3.0L 354HP",
+    "3.0L 286HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Red",
+    "Silver",
+    "Yellow",
+    "Beige",
+    "Violet",
+    "Brown",
+    "Gold",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "Red",
+    "White",
+    "Blue",
+    "Orange"
+   ]
+  },
+  "X5": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "3.0L 286HP",
+    "3.0L 394HP",
+    "3.0L 258HP",
+    "3.0L 265HP",
+    "3.0L 340HP",
+    "3.0L 313HP",
+    "3.0L 381HP",
+    "2.0L 231HP",
+    "3.0L 400HP",
+    "4.4L 625HP",
+    "4.4L 530HP",
+    "3.0L 489HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Green",
+    "Brown",
+    "Violet",
+    "Red",
+    "Gold",
+    "Bronze",
+    "Beige",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "White",
+    "Grey",
+    "Red",
+    "Orange",
+    "Blue",
+    "Green"
+   ]
+  },
+  "X6": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "engines": [
+    "3.0L 258HP",
+    "3.0L 381HP",
+    "3.0L 286HP",
+    "4.4L 625HP",
+    "3.0L 313HP",
+    "3.0L 340HP",
+    "4.4L 575HP",
+    "4.4L 530HP",
+    "3.0L 265HP",
+    "3.0L 400HP",
+    "3.0L 306HP",
+    "3.0L 249HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Brown",
+    "Red",
+    "Silver",
+    "Violet",
+    "Bronze",
+    "Beige",
+    "Gold",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Red",
+    "White",
+    "Grey",
+    "Green",
+    "Orange"
+   ]
+  },
+  "X7": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019
+   ],
+   "engines": [
+    "3.0L 340HP",
+    "3.0L 265HP",
+    "3.0L 381HP",
+    "4.4L 530HP",
+    "3.0L 400HP",
+    "3.0L 352HP",
+    "3.0L 333HP",
+    "4.4L 532HP",
+    "3.0L 345HP",
+    "4.4L 621HP",
+    "3.0L 334HP",
+    "4.4L 462HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Brown",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Beige",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "XM": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "engines": [
+    "3.0L 476HP",
+    "4.4L 653HP",
+    "4.4L 748HP",
+    "3.0L 313HP",
+    "4.4L 585HP",
+    "4.4L 489HP",
+    "3.0L 488HP",
+    "4.4L 687HP",
+    "3.0L 480HP",
+    "3.0L 500HP",
+    "4.4L 661HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Green",
+    "White",
+    "Blue",
+    "Violet",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Red",
+    "White",
+    "Beige",
+    "Green",
+    "Orange",
+    "Grey"
+   ]
+  },
+  "Z3": {
+   "years": [
+    2021,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.9L 118HP",
+    "2.2L 170HP",
+    "3.0L 231HP",
+    "2.0L 150HP",
+    "1.9L 116HP",
+    "3.0L 230HP",
+    "2.8L 193HP",
+    "3.2L 320HP",
+    "1.8L 116HP",
+    "3.2L 325HP",
+    "1.9L 140HP",
+    "2.2L 163HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Blue",
+    "Silver",
+    "Grey",
+    "Green",
+    "Red",
+    "Gold",
+    "Yellow",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Red",
+    "Beige",
+    "Blue",
+    "Brown"
+   ]
+  },
+  "Z4": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003
+   ],
+   "engines": [
+    "3.0L 340HP",
+    "2.0L 197HP",
+    "2.0L 258HP",
+    "2.0L 184HP",
+    "2.0L 245HP",
+    "2.0L 156HP",
+    "2.5L 192HP",
+    "2.2L 170HP",
+    "2.5L 204HP",
+    "3.0L 231HP",
+    "2.0L 163HP",
+    "3.0L 306HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Red",
+    "Silver",
+    "Green",
+    "Orange",
+    "Beige",
+    "Gold",
+    "Brown",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "White",
+    "Red",
+    "Blue",
+    "Grey",
+    "Orange"
+   ]
+  },
+  "i3": {
+   "years": [
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "0.6L 170HP",
+    "0.6L 184HP",
+    "0.6L 102HP",
+    "0.6L 38HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Blue",
+    "Grey",
+    "Silver",
+    "Gold",
+    "Red",
+    "Brown",
+    "Bronze",
+    "Yellow",
+    "Green"
+   ],
+   "interior_colors": [
+    "Grey",
+    "Brown",
+    "Black",
+    "Beige",
+    "White",
+    "Blue"
+   ]
+  },
+  "i4": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Green",
+    "Orange",
+    "Red",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Blue",
+    "Brown",
+    "Red",
+    "Grey",
+    "White",
+    "Beige"
+   ]
+  },
+  "i5": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Green",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "i7": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2020
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Red",
+    "Violet",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Beige"
+   ]
+  },
+  "i8": {
+   "years": [
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "1.5L 231HP",
+    "1.5L 362HP",
+    "1.5L 374HP",
+    "1.5L 234HP",
+    "1.5L 334HP",
+    "1.5L 368HP",
+    "1.6L 231HP",
+    "1.5L 367HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Silver",
+    "Blue",
+    "Orange",
+    "Bronze",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "White",
+    "Orange",
+    "Beige",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "iX": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Red",
+    "Silver",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige",
+    "White",
+    "Blue",
+    "Red"
+   ]
+  },
+  "iX1": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2018
+   ],
+   "engines": [
+    "1.5L 136HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Green",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Blue",
+    "Grey"
+   ]
+  },
+  "iX3": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Gold",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige",
+    "Blue",
+    "White"
+   ]
+  }
+ },
+ "BYD": {
+  "Atto": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Blue",
+    "Red",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Blue",
+    "White",
+    "Grey"
+   ]
+  },
+  "Dolphin": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Yellow",
+    "Grey",
+    "Blue",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Seal": {
+   "years": [
+    2025,
+    2024,
+    2023
+   ],
+   "engines": [
+    "1.5L 218HP",
+    "1.5L 98HP",
+    "1.5L 324HP",
+    "1.5L 131HP",
+    "1.5L 220HP",
+    "1.5L 231HP",
+    "1.5L 212HP",
+    "1.5L 194HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Beige",
+    "Brown"
+   ]
+  }
+ },
+ "Ford": {
+  "Fiesta": {
+   "years": [
+    2023,
+    2022,
+    2021,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006
+   ],
+   "engines": [
+    "1.2L 82HP",
+    "1.2L 60HP",
+    "1.0L 101HP",
+    "1.1L 75HP",
+    "1.3L 69HP",
+    "1.0L 125HP",
+    "1.1L 71HP",
+    "1.0L 94HP",
+    "1.0L 99HP",
+    "1.0L 80HP",
+    "1.3L 60HP",
+    "1.0L 124HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Blue",
+    "Black",
+    "Grey",
+    "Silver",
+    "Red",
+    "Green",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "Focus": {
+   "years": [
+    2025,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2004
+   ],
+   "engines": [
+    "1.0L 125HP",
+    "1.5L 120HP",
+    "1.6L 101HP",
+    "1.0L 101HP",
+    "1.6L 90HP",
+    "1.6L 150HP",
+    "2.0L 150HP",
+    "2.0L 250HP",
+    "1.5L 150HP",
+    "1.8L 126HP",
+    "1.5L 105HP",
+    "2.0L 141HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "Silver",
+    "White",
+    "Brown",
+    "Red",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  }
+ },
+ "Honda": {
+  "Accord": {
+   "years": [
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "engines": [
+    "2.0L 156HP",
+    "2.4L 201HP",
+    "2.2L 150HP",
+    "2.2L 179HP",
+    "2.2L 200HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Beige",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "CR-V": {
+   "years": [
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "engines": [
+    "2.2L 150HP",
+    "1.6L 120HP",
+    "2.0L 155HP",
+    "1.6L 160HP",
+    "2.0L 150HP",
+    "2.2L 140HP",
+    "2.4L 166HP",
+    "1.6L 162HP",
+    "2.4L 188HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Brown",
+    "Silver",
+    "Red",
+    "Blue",
+    "Bronze",
+    "Beige",
+    "Gold",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Blue",
+    "Red"
+   ]
+  },
+  "Civic": {
+   "years": [
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "engines": [
+    "1.3L 99HP",
+    "1.8L 141HP",
+    "1.6L 120HP",
+    "1.8L 140HP",
+    "2.0L 310HP",
+    "1.0L 129HP",
+    "1.5L 182HP",
+    "1.3L 95HP",
+    "2.2L 150HP",
+    "2.2L 140HP",
+    "2.0L 320HP",
+    "2.0L 201HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Red",
+    "Black",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Orange",
+    "Beige",
+    "Green",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Beige",
+    "Blue"
+   ]
+  },
+  "HR-V": {
+   "years": [
+    2017,
+    2016,
+    2015
+   ],
+   "engines": [
+    "1.5L 131HP",
+    "1.6L 120HP",
+    "1.6L 125HP",
+    "1.6L 105HP",
+    "1.5L 132HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Blue",
+    "White",
+    "Black",
+    "Grey",
+    "Red",
+    "Silver",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Insight": {
+   "years": [
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "engines": [
+    "1.3L 88HP",
+    "1.3L 98HP",
+    "1.3L 99HP",
+    "1.3L 91HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Beige"
+   ]
+  },
+  "Jazz": {
+   "years": [
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "engines": [
+    "1.3L 102HP",
+    "1.3L 99HP",
+    "1.2L 90HP",
+    "1.3L 88HP",
+    "1.3L 101HP",
+    "1.3L 103HP",
+    "1.2L 77HP",
+    "1.3L 86HP",
+    "1.4L 102HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Red",
+    "White",
+    "Silver",
+    "Black",
+    "Blue",
+    "Orange",
+    "Brown",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Red",
+    "Brown",
+    "White"
+   ]
+  }
+ },
+ "Hyundai": {
+  "IONIQ": {
+   "years": [
+    2025
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Green",
+    "Blue",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Green"
+   ]
+  },
+  "SANTA": {
+   "years": [
+    2014
+   ],
+   "engines": [
+    "2.2L 197HP",
+    "2.0L 150HP",
+    "2.2L 196HP",
+    "2.4L 192HP",
+    "2.2L 199HP",
+    "2.2L 234HP",
+    "2.2L 200HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Silver",
+    "Grey",
+    "Brown",
+    "Red",
+    "Blue"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown"
+   ]
+  },
+  "i10": {
+   "years": [
+    2026,
+    2014
+   ],
+   "engines": [
+    "1.0L 67HP",
+    "1.2L 87HP",
+    "1.0L 65HP",
+    "1.1L 65HP",
+    "1.0L 69HP",
+    "1.0L 63HP",
+    "1.0L 68HP",
+    "1.2L 77HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Grey",
+    "Black",
+    "Red",
+    "Blue",
+    "Orange",
+    "Silver",
+    "Beige",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Blue",
+    "Grey",
+    "Orange",
+    "Brown",
+    "White",
+    "Beige"
+   ]
+  },
+  "i20": {
+   "years": [
+    2014
+   ],
+   "engines": [
+    "1.2L 86HP",
+    "1.2L 84HP",
+    "1.1L 75HP",
+    "1.4L 101HP",
+    "1.2L 77HP",
+    "1.4L 90HP",
+    "1.4L 86HP",
+    "1.2L 83HP",
+    "1.2L 101HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Red",
+    "Blue",
+    "Brown",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "i30": {
+   "years": [
+    2014
+   ],
+   "engines": [
+    "1.4L 99HP",
+    "1.6L 110HP",
+    "1.6L 135HP",
+    "1.4L 90HP",
+    "1.4L 101HP",
+    "1.6L 128HP",
+    "1.6L 136HP",
+    "1.6L 186HP",
+    "1.4L 97HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Silver",
+    "Red",
+    "Blue",
+    "Brown",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "i40": {
+   "years": [
+    2014
+   ],
+   "engines": [
+    "1.6L 135HP",
+    "1.7L 136HP",
+    "1.7L 116HP",
+    "2.0L 177HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Grey",
+    "Red",
+    "Beige",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "iX20": {
+   "years": [
+    2014
+   ],
+   "engines": [
+    "1.4L 90HP",
+    "1.6L 125HP",
+    "1.6L 116HP",
+    "1.6L 124HP",
+    "1.4L 77HP",
+    "1.6L 126HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Silver",
+    "Brown",
+    "Red",
+    "Black",
+    "Blue"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "iX35": {
+   "years": [
+    2014
+   ],
+   "engines": [
+    "1.6L 135HP",
+    "1.7L 116HP",
+    "2.0L 136HP",
+    "2.0L 184HP",
+    "2.0L 166HP",
+    "1.7L 114HP",
+    "2.0L 163HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Grey",
+    "Black",
+    "Brown",
+    "Silver",
+    "Blue",
+    "Bronze",
+    "Red",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  }
+ },
+ "Maserati": {
+  "Ghibli": {
+   "years": [
+    2025,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2015,
+    2014,
+    1995
+   ],
+   "engines": [
+    "3.0L 275HP",
+    "3.0L 250HP",
+    "2.0L 330HP",
+    "3.0L 430HP",
+    "3.8L 581HP",
+    "3.0L 349HP",
+    "3.0L 409HP",
+    "2.0L 305HP",
+    "2.8L 355HP",
+    "3.0L 351HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Blue",
+    "White",
+    "Grey",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Red",
+    "Blue",
+    "White"
+   ]
+  },
+  "GranTurismo": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2020,
+    2018,
+    2017,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2003
+   ],
+   "engines": [
+    "4.7L 460HP",
+    "4.7L 439HP",
+    "4.2L 405HP",
+    "3.0L 491HP",
+    "3.0L 549HP",
+    "3.0L 489HP",
+    "4.7L 446HP",
+    "4.7L 450HP",
+    "4.7L 441HP",
+    "4.2L 411HP",
+    "3.0L 551HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Red",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Red",
+    "Blue",
+    "Beige"
+   ]
+  },
+  "Grecale": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022
+   ],
+   "engines": [
+    "2.0L 300HP",
+    "2.0L 330HP",
+    "3.0L 530HP",
+    "2.0L 250HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Silver",
+    "White",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Red",
+    "Beige"
+   ]
+  },
+  "Levante": {
+   "years": [
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016
+   ],
+   "engines": [
+    "3.0L 275HP",
+    "3.0L 250HP",
+    "3.0L 349HP",
+    "2.0L 330HP",
+    "3.0L 430HP",
+    "3.0L 279HP",
+    "3.8L 581HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Brown",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Red",
+    "Beige",
+    "White"
+   ]
+  }
+ },
+ "Mercedes-Benz": {
+  "A-Class": {
+   "years": [
+    2026,
+    2025,
+    2024
+   ],
+   "engines": [
+    "1.3L 163HP",
+    "1.3L 136HP",
+    "2.0L 150HP",
+    "2.0L 116HP",
+    "1.3L 218HP",
+    "2.0L 306HP",
+    "2.0L 190HP",
+    "2.0L 224HP",
+    "2.0L 421HP",
+    "1.3L 150HP",
+    "2.0L 152HP",
+    "2.0L 118HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Yellow",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige",
+    "Red"
+   ]
+  },
+  "B-Class": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "1.3L 163HP",
+    "1.3L 136HP",
+    "2.0L 150HP",
+    "2.0L 116HP",
+    "1.3L 218HP",
+    "2.0L 190HP",
+    "1.3L 166HP",
+    "1.3L 272HP",
+    "1.8L 109HP",
+    "1.3L 220HP",
+    "2.0L 163HP",
+    "1.6L 122HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Red"
+   ]
+  },
+  "C-Class": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "1.5L 170HP",
+    "1.5L 204HP",
+    "2.0L 197HP",
+    "2.0L 200HP",
+    "2.0L 204HP",
+    "2.0L 313HP",
+    "2.0L 163HP",
+    "2.0L 265HP",
+    "2.0L 680HP",
+    "2.0L 476HP",
+    "2.0L 258HP",
+    "2.0L 408HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Silver",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige",
+    "Red"
+   ]
+  },
+  "CLA": {
+   "years": [
+    2026,
+    2025,
+    2024
+   ],
+   "engines": [
+    "1.3L 163HP",
+    "1.3L 136HP",
+    "2.0L 150HP",
+    "2.0L 190HP",
+    "1.3L 218HP",
+    "2.0L 116HP",
+    "2.0L 421HP",
+    "2.0L 306HP",
+    "2.0L 224HP",
+    "1.3L 30HP",
+    "1.3L 272HP",
+    "2.0L 152HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Brown",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige",
+    "Red",
+    "White",
+    "Orange"
+   ]
+  },
+  "CLE": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "2.0L 204HP",
+    "3.0L 449HP",
+    "2.0L 197HP",
+    "2.0L 258HP",
+    "2.0L 170HP",
+    "3.0L 381HP",
+    "2.0L 313HP",
+    "2.0L 227HP",
+    "2.0L 220HP",
+    "2.0L 205HP",
+    "2.0L 163HP",
+    "2.0L 330HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Red",
+    "White"
+   ]
+  },
+  "Citan": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "1.5L 95HP",
+    "1.5L 116HP",
+    "1.5L 75HP",
+    "1.3L 131HP",
+    "1.3L 102HP",
+    "1.5L 131HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Grey",
+    "Black",
+    "Silver",
+    "Blue",
+    "Red",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "E-Class": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "2.0L 197HP",
+    "2.0L 204HP",
+    "3.0L 449HP",
+    "3.0L 367HP",
+    "2.0L 313HP",
+    "2.0L 163HP",
+    "3.0L 585HP",
+    "3.0L 381HP",
+    "3.0L 612HP",
+    "2.0L 252HP",
+    "2.0L 311HP",
+    "4.0L 612HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Brown",
+    "Green",
+    "Red",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "White",
+    "Yellow"
+   ]
+  },
+  "EQA": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "3.0L 228HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey"
+   ]
+  },
+  "EQB": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "3.0L 292HP",
+    "3.0L 228HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey",
+    "Red"
+   ]
+  },
+  "EQE": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "3.0L 292HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Green",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "White"
+   ]
+  },
+  "EQS": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "3.0L 523HP",
+    "3.0L 658HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Green",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "White"
+   ]
+  },
+  "EQV": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "3.0L 204HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Silver",
+    "Blue",
+    "White",
+    "Red",
+    "Bronze",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "G-Class": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "4.0L 585HP",
+    "3.0L 367HP",
+    "4.0L 421HP",
+    "3.0L 449HP",
+    "2.9L 330HP",
+    "4.0L 605HP",
+    "4.0L 799HP",
+    "4.0L 594HP",
+    "4.0L 420HP",
+    "4.0L 583HP",
+    "3.0L 387HP",
+    "5.5L 605HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Green",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Beige",
+    "Gold",
+    "Brown",
+    "Yellow",
+    "Bronze",
+    "Violet",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "Red",
+    "White",
+    "Blue",
+    "Orange",
+    "Green"
+   ]
+  },
+  "GLA": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "1.3L 163HP",
+    "2.0L 150HP",
+    "1.3L 136HP",
+    "2.0L 190HP",
+    "1.3L 218HP",
+    "2.0L 116HP",
+    "2.0L 224HP",
+    "2.0L 306HP",
+    "2.1L 136HP",
+    "1.3L 160HP",
+    "2.0L 152HP",
+    "2.0L 421HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Red",
+    "Beige"
+   ]
+  },
+  "GLB": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "1.3L 163HP",
+    "2.0L 190HP",
+    "1.3L 136HP",
+    "2.0L 224HP",
+    "2.0L 116HP",
+    "2.0L 306HP",
+    "2.0L 152HP",
+    "1.3L 177HP",
+    "1.3L 150HP",
+    "2.0L 151HP",
+    "1.3L 165HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "GLC": {
+   "years": [
+    2026,
+    2025,
+    2024
+   ],
+   "engines": [
+    "2.0L 197HP",
+    "2.0L 204HP",
+    "2.0L 269HP",
+    "2.0L 313HP",
+    "2.0L 163HP",
+    "3.0L 367HP",
+    "2.0L 252HP",
+    "2.0L 381HP",
+    "2.0L 258HP",
+    "2.0L 476HP",
+    "2.0L 421HP",
+    "2.0L 333HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige",
+    "White",
+    "Red"
+   ]
+  },
+  "GLE": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "3.0L 367HP",
+    "2.0L 197HP",
+    "3.0L 449HP",
+    "3.0L 435HP",
+    "2.0L 381HP",
+    "2.0L 252HP",
+    "3.0L 544HP",
+    "4.0L 612HP",
+    "2.0L 272HP",
+    "2.0L 333HP",
+    "3.0L 381HP",
+    "2.0L 269HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Red",
+    "White",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "GLS": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "3.0L 367HP",
+    "4.0L 612HP",
+    "3.0L 313HP",
+    "3.0L 381HP",
+    "4.0L 517HP",
+    "4.0L 557HP",
+    "2.9L 330HP",
+    "4.0L 634HP",
+    "4.0L 799HP",
+    "3.0L 368HP",
+    "4.0L 525HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Green",
+    "Silver",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Red",
+    "Grey"
+   ]
+  },
+  "GT": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "4.0L 585HP",
+    "4.0L 639HP",
+    "3.0L 367HP",
+    "3.0L 435HP",
+    "4.0L 843HP",
+    "2.0L 421HP",
+    "4.0L 476HP",
+    "4.0L 612HP",
+    "4.0L 730HP",
+    "4.0L 621HP",
+    "4.0L 816HP",
+    "4.0L 751HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Yellow",
+    "Red",
+    "Green",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "Red",
+    "Orange",
+    "White"
+   ]
+  },
+  "S-Class": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "3.0L 367HP",
+    "3.0L 313HP",
+    "4.0L 503HP",
+    "4.0L 802HP",
+    "4.0L 612HP",
+    "3.0L 449HP",
+    "3.0L 435HP",
+    "3.0L 510HP",
+    "3.0L 381HP",
+    "6.0L 612HP",
+    "3.0L 299HP",
+    "3.0L 408HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Green",
+    "Brown",
+    "Red",
+    "Gold",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "White",
+    "Red"
+   ]
+  },
+  "SL": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "4.0L 585HP",
+    "2.0L 381HP",
+    "4.0L 476HP",
+    "2.0L 421HP",
+    "4.0L 816HP",
+    "3.7L 245HP",
+    "4.0L 612HP",
+    "4.0L 594HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Green",
+    "Red",
+    "Orange",
+    "Yellow",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Red",
+    "Beige",
+    "Brown",
+    "White",
+    "Grey"
+   ]
+  },
+  "Sprinter": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "2.0L 170HP",
+    "2.0L 150HP",
+    "2.0L 190HP",
+    "2.0L 116HP",
+    "2.1L 114HP",
+    "2.7L 156HP",
+    "2.7L 190HP",
+    "1.9L 170HP",
+    "1.9L 190HP",
+    "2.7L 150HP",
+    "1.9L 116HP",
+    "2.1L 143HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Grey",
+    "Silver",
+    "Blue",
+    "Yellow",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige"
+   ]
+  },
+  "T-Class": {
+   "years": [
+    2025
+   ],
+   "engines": [
+    "1.5L 116HP",
+    "1.3L 131HP",
+    "1.5L 131HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Silver",
+    "Blue",
+    "White",
+    "Red",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown"
+   ]
+  },
+  "V": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "2.0L 237HP",
+    "2.0L 190HP",
+    "2.0L 163HP",
+    "2.0L 241HP",
+    "2.0L 239HP",
+    "2.0L 231HP",
+    "2.0L 300HP",
+    "2.0L 165HP",
+    "2.1L 163HP",
+    "2.0L 189HP",
+    "2.1L 190HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Gold",
+    "Bronze",
+    "Beige",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey"
+   ]
+  },
+  "Vito": {
+   "years": [
+    2025,
+    2024
+   ],
+   "engines": [
+    "2.0L 163HP",
+    "2.0L 136HP",
+    "2.0L 190HP",
+    "2.1L 136HP",
+    "2.0L 237HP",
+    "2.0L 102HP",
+    "1.9L 163HP",
+    "2.0L 137HP",
+    "2.0L 231HP",
+    "2.0L 140HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Grey",
+    "Silver",
+    "Red",
+    "Blue",
+    "Gold",
+    "Yellow",
+    "Beige",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  }
+ },
+ "Porsche": {
+  "718": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2012,
+    2009
+   ],
+   "engines": [
+    "4.0L 500HP",
+    "2.0L 299HP",
+    "4.0L 420HP",
+    "2.5L 349HP",
+    "2.0L 300HP",
+    "4.0L 400HP",
+    "2.5L 366HP",
+    "2.5L 364HP",
+    "4.0L 421HP",
+    "2.5L 351HP",
+    "2.0L 330HP",
+    "1.7L 299HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Yellow",
+    "Green",
+    "Violet",
+    "Orange",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Blue",
+    "Beige",
+    "Brown",
+    "White"
+   ]
+  },
+  "911": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000,
+    1983
+   ],
+   "engines": [
+    "3.0L 450HP",
+    "3.0L 385HP",
+    "3.6L 320HP",
+    "3.8L 355HP",
+    "3.0L 480HP",
+    "3.8L 400HP",
+    "4.0L 510HP",
+    "3.0L 420HP",
+    "3.7L 650HP",
+    "3.8L 385HP",
+    "3.4L 349HP",
+    "3.0L 370HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Green",
+    "Yellow",
+    "Orange",
+    "Brown",
+    "Violet",
+    "Beige",
+    "Gold",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Grey",
+    "Beige",
+    "Red",
+    "Blue",
+    "White",
+    "Green",
+    "Orange",
+    "Yellow"
+   ]
+  },
+  "991": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2002,
+    2001
+   ],
+   "engines": [
+    "3.8L 400HP",
+    "4.0L 500HP",
+    "3.0L 450HP",
+    "3.4L 349HP",
+    "3.0L 420HP",
+    "3.0L 370HP",
+    "3.8L 430HP",
+    "3.8L 581HP",
+    "4.0L 521HP",
+    "3.8L 476HP",
+    "3.8L 560HP",
+    "3.8L 521HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Orange",
+    "Yellow",
+    "Green",
+    "Brown",
+    "Violet",
+    "Gold",
+    "Beige",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Red",
+    "Grey",
+    "Blue",
+    "Green",
+    "Yellow",
+    "Orange",
+    "White"
+   ]
+  },
+  "992": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2002
+   ],
+   "engines": [
+    "3.0L 480HP",
+    "3.0L 450HP",
+    "4.0L 510HP",
+    "3.0L 385HP",
+    "3.7L 650HP",
+    "3.6L 541HP",
+    "3.0L 394HP",
+    "4.0L 525HP",
+    "3.7L 581HP",
+    "3.0L 451HP",
+    "3.7L 551HP",
+    "3.6L 485HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Green",
+    "Red",
+    "Yellow",
+    "Violet",
+    "Orange",
+    "Beige",
+    "Brown",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Red",
+    "Beige",
+    "Blue",
+    "White",
+    "Orange",
+    "Green"
+   ]
+  },
+  "996": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "3.6L 320HP",
+    "3.4L 300HP",
+    "3.6L 420HP",
+    "3.6L 450HP",
+    "3.6L 381HP",
+    "3.6L 345HP",
+    "3.6L 360HP",
+    "3.6L 462HP",
+    "3.6L 300HP",
+    "3.6L 325HP",
+    "3.6L 600HP",
+    "3.6L 551HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Silver",
+    "Grey",
+    "Blue",
+    "White",
+    "Yellow",
+    "Green",
+    "Red",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Blue",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Green",
+    "Red",
+    "Orange"
+   ]
+  },
+  "997": {
+   "years": [
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002
+   ],
+   "engines": [
+    "3.8L 355HP",
+    "3.6L 325HP",
+    "3.8L 385HP",
+    "3.6L 480HP",
+    "3.6L 345HP",
+    "3.8L 408HP",
+    "3.8L 530HP",
+    "3.8L 500HP",
+    "3.8L 435HP",
+    "3.6L 415HP",
+    "3.8L 381HP",
+    "3.8L 450HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Brown",
+    "Yellow",
+    "Green",
+    "Orange",
+    "Beige",
+    "Violet",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "Blue",
+    "Red",
+    "Green",
+    "White",
+    "Orange",
+    "Yellow"
+   ]
+  },
+  "Boxster": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.0L 299HP",
+    "2.7L 220HP",
+    "2.7L 265HP",
+    "3.2L 252HP",
+    "2.7L 239HP",
+    "2.7L 228HP",
+    "4.0L 400HP",
+    "2.5L 349HP",
+    "2.7L 245HP",
+    "3.2L 260HP",
+    "2.9L 256HP",
+    "4.0L 500HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Silver",
+    "Blue",
+    "Red",
+    "Yellow",
+    "Brown",
+    "Green",
+    "Orange",
+    "Beige",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Red",
+    "Blue",
+    "Brown",
+    "Green",
+    "Yellow",
+    "White",
+    "Orange"
+   ]
+  },
+  "Cayenne": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002
+   ],
+   "engines": [
+    "3.0L 340HP",
+    "3.0L 470HP",
+    "3.0L 462HP",
+    "3.0L 245HP",
+    "3.0L 262HP",
+    "2.9L 441HP",
+    "3.0L 519HP",
+    "3.0L 354HP",
+    "4.0L 549HP",
+    "3.0L 305HP",
+    "4.0L 460HP",
+    "4.0L 475HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Green",
+    "Red",
+    "Beige",
+    "Violet",
+    "Bronze",
+    "Orange",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "Red",
+    "White",
+    "Blue",
+    "Green",
+    "Orange"
+   ]
+  },
+  "Cayman": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005
+   ],
+   "engines": [
+    "2.0L 299HP",
+    "4.0L 500HP",
+    "4.0L 420HP",
+    "3.4L 295HP",
+    "2.7L 245HP",
+    "4.0L 400HP",
+    "2.7L 275HP",
+    "3.8L 385HP",
+    "2.5L 349HP",
+    "3.4L 325HP",
+    "3.4L 320HP",
+    "2.9L 265HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Yellow",
+    "Green",
+    "Brown",
+    "Gold",
+    "Violet",
+    "Orange",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Red",
+    "Blue",
+    "Brown",
+    "Yellow",
+    "White"
+   ]
+  },
+  "Macan": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "2.0L 265HP",
+    "2.0L 245HP",
+    "3.0L 250HP",
+    "3.0L 258HP",
+    "3.0L 354HP",
+    "2.9L 381HP",
+    "2.9L 441HP",
+    "2.0L 252HP",
+    "3.0L 340HP",
+    "3.0L 360HP",
+    "3.6L 400HP",
+    "3.6L 441HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Green",
+    "Silver",
+    "Red",
+    "Brown",
+    "Orange",
+    "Violet",
+    "Beige",
+    "Gold",
+    "Bronze",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "Red",
+    "White",
+    "Green",
+    "Blue",
+    "Orange"
+   ]
+  },
+  "Panamera": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009
+   ],
+   "engines": [
+    "2.9L 330HP",
+    "2.9L 462HP",
+    "2.9L 441HP",
+    "4.0L 549HP",
+    "4.8L 400HP",
+    "2.9L 470HP",
+    "4.0L 680HP",
+    "4.0L 421HP",
+    "4.0L 460HP",
+    "3.0L 250HP",
+    "2.9L 560HP",
+    "3.0L 300HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Green",
+    "Brown",
+    "Red",
+    "Violet",
+    "Beige",
+    "Gold",
+    "Orange",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "Red",
+    "White",
+    "Blue",
+    "Green"
+   ]
+  },
+  "Targa": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2009,
+    2008,
+    2007,
+    2003,
+    2002
+   ],
+   "engines": [
+    "3.0L 450HP",
+    "3.0L 385HP",
+    "3.0L 480HP",
+    "3.6L 320HP",
+    "3.0L 370HP",
+    "3.6L 541HP",
+    "3.8L 400HP",
+    "3.8L 355HP",
+    "3.8L 407HP",
+    "3.8L 385HP",
+    "3.0L 457HP",
+    "3.0L 541HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Red",
+    "Grey",
+    "Blue",
+    "Silver",
+    "Green",
+    "White",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Blue",
+    "Brown",
+    "Red"
+   ]
+  },
+  "Taycan": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020
+   ],
+   "engines": [
+    "3.0L 530HP",
+    "2.9L 489HP",
+    "2.2L 476HP",
+    "3.4L 435HP",
+    "1.0L 381HP",
+    "3.0L 381HP",
+    "0.6L 598HP",
+    "3.8L 625HP",
+    "2.9L 625HP",
+    "3.0L 476HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Green",
+    "Silver",
+    "Red",
+    "Violet",
+    "Beige",
+    "Brown",
+    "Bronze",
+    "Orange",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey",
+    "Red",
+    "Brown",
+    "White",
+    "Blue"
+   ]
+  }
+ },
+ "Rolls-Royce": {
+  "Ghost": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010
+   ],
+   "engines": [
+    "6.6L 571HP",
+    "6.7L 571HP",
+    "6.8L 571HP",
+    "6.7L 600HP",
+    "6.6L 612HP",
+    "6.6L 601HP",
+    "6.7L 699HP",
+    "6.6L 572HP",
+    "6.8L 572HP",
+    "6.6L 570HP",
+    "6.6L 600HP",
+    "6.6L 579HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Green",
+    "Violet",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "White",
+    "Beige",
+    "Grey",
+    "Blue",
+    "Orange"
+   ]
+  },
+  "Wraith": {
+   "years": [
+    2022,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013
+   ],
+   "engines": [
+    "6.6L 632HP",
+    "6.6L 600HP",
+    "6.8L 632HP",
+    "6.6L 850HP",
+    "7.0L 632HP",
+    "6.6L 634HP",
+    "6.6L 571HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Blue",
+    "Grey",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "White"
+   ]
+  }
+ },
+ "SsangYong": {
+  "Korando": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    1997
+   ],
+   "engines": [
+    "1.5L 163HP",
+    "2.2L 178HP",
+    "1.6L 136HP",
+    "2.2L 177HP",
+    "1.5L 148HP",
+    "2.0L 175HP",
+    "2.0L 151HP",
+    "3.2L 209HP",
+    "2.0L 150HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Blue",
+    "White",
+    "Grey",
+    "Black",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "White",
+    "Grey"
+   ]
+  },
+  "Rexton": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2008,
+    2006,
+    2005,
+    2004
+   ],
+   "engines": [
+    "2.2L 203HP",
+    "2.0L 155HP",
+    "2.7L 165HP",
+    "2.2L 181HP",
+    "2.2L 201HP",
+    "2.2L 155HP",
+    "2.3L 150HP",
+    "2.0L 156HP",
+    "2.2L 178HP",
+    "2.2L 224HP",
+    "2.7L 186HP",
+    "2.2L 190HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Silver",
+    "Blue",
+    "Green",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Beige"
+   ]
+  },
+  "Tivoli": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015
+   ],
+   "engines": [
+    "1.5L 163HP",
+    "1.6L 116HP",
+    "1.6L 128HP",
+    "1.2L 128HP",
+    "1.5L 135HP",
+    "1.6L 114HP",
+    "1.6L 129HP",
+    "1.6L 136HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "White",
+    "Red",
+    "Blue",
+    "Grey",
+    "Black",
+    "Violet",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Blue"
+   ]
+  }
+ },
+ "Suzuki": {
+  "Across": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020
+   ],
+   "engines": [
+    "2.5L 306HP",
+    "2.5L 185HP",
+    "2.5L 188HP",
+    "2.5L 309HP",
+    "2.5L 237HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Silver",
+    "Blue",
+    "Red"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Alto": {
+   "years": [
+    2025,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2000
+   ],
+   "engines": [
+    "1.0L 68HP",
+    "1.1L 63HP",
+    "1.0L 58HP",
+    "1.0L 63HP",
+    "1.0L 54HP",
+    "1.0L 67HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Red",
+    "Grey",
+    "Black",
+    "Blue",
+    "Silver",
+    "Brown",
+    "Yellow",
+    "Bronze",
+    "Green",
+    "Beige",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "Baleno": {
+   "years": [
+    2019,
+    2018,
+    2017,
+    2016,
+    2001
+   ],
+   "engines": [
+    "1.2L 90HP",
+    "1.0L 111HP",
+    "1.2L 88HP",
+    "1.6L 97HP",
+    "1.2L 92HP",
+    "1.3L 86HP",
+    "1.0L 113HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Celerio": {
+   "years": [
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "1.0L 68HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Blue",
+    "Grey",
+    "Black",
+    "Red",
+    "Silver",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Grand": {
+   "years": [
+    2025,
+    2024,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.9L 129HP",
+    "2.0L 140HP",
+    "1.6L 106HP",
+    "2.0L 109HP",
+    "2.0L 128HP",
+    "1.6L 94HP",
+    "2.4L 169HP",
+    "2.4L 166HP",
+    "2.5L 158HP",
+    "2.0L 87HP",
+    "2.0L 132HP",
+    "1.4L 129HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Silver",
+    "White",
+    "Green",
+    "Blue",
+    "Red",
+    "Beige",
+    "Brown",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Red"
+   ]
+  },
+  "Ignis": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.2L 83HP",
+    "1.2L 90HP",
+    "1.3L 83HP",
+    "1.3L 94HP",
+    "1.5L 99HP",
+    "1.2L 69HP",
+    "1.5L 109HP",
+    "1.2L 84HP",
+    "1.2L 82HP",
+    "1.2L 92HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Red",
+    "Orange",
+    "Blue",
+    "Green",
+    "Silver",
+    "Beige",
+    "Brown",
+    "Yellow",
+    "Gold",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue"
+   ]
+  },
+  "Jimny": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.5L 102HP",
+    "1.3L 86HP",
+    "1.3L 84HP",
+    "1.3L 82HP",
+    "1.3L 80HP",
+    "1.5L 86HP",
+    "1.5L 105HP",
+    "1.5L 65HP",
+    "1.5L 88HP",
+    "1.3L 79HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Green",
+    "Black",
+    "Silver",
+    "White",
+    "Beige",
+    "Blue",
+    "Yellow",
+    "Red",
+    "Brown",
+    "Gold",
+    "Bronze",
+    "Orange",
+    "Violet"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Orange",
+    "Blue"
+   ]
+  },
+  "S-Cross": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014
+   ],
+   "engines": [
+    "1.4L 129HP",
+    "1.5L 116HP",
+    "1.5L 102HP",
+    "1.4L 110HP",
+    "1.4L 131HP",
+    "1.6L 120HP",
+    "1.4L 140HP",
+    "1.5L 103HP",
+    "1.4L 102HP",
+    "1.5L 129HP",
+    "1.0L 111HP",
+    "1.5L 114HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Grey",
+    "Silver",
+    "Blue",
+    "Black",
+    "Red",
+    "Brown",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red"
+   ]
+  },
+  "SX4": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006
+   ],
+   "engines": [
+    "1.4L 129HP",
+    "1.6L 120HP",
+    "1.6L 107HP",
+    "1.5L 102HP",
+    "1.0L 111HP",
+    "1.9L 120HP",
+    "1.4L 131HP",
+    "2.0L 135HP",
+    "1.5L 116HP",
+    "1.4L 140HP",
+    "1.4L 120HP",
+    "1.6L 90HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Green",
+    "Orange",
+    "Bronze",
+    "Violet",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Splash": {
+   "years": [
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "engines": [
+    "1.0L 65HP",
+    "1.2L 86HP",
+    "1.0L 68HP",
+    "1.2L 94HP",
+    "1.2L 75HP",
+    "1.2L 90HP",
+    "1.2L 76HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Red",
+    "Silver",
+    "Blue",
+    "Green",
+    "Brown",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Brown",
+    "Green",
+    "Red"
+   ]
+  },
+  "Swace": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020
+   ],
+   "engines": [
+    "1.8L 98HP",
+    "1.8L 140HP",
+    "1.8L 122HP",
+    "1.5L 140HP",
+    "1.8L 99HP"
+   ],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Silver",
+    "White",
+    "Blue",
+    "Brown",
+    "Bronze",
+    "Grey",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Swift": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2003,
+    2002,
+    2000
+   ],
+   "engines": [
+    "1.2L 83HP",
+    "1.3L 92HP",
+    "1.2L 94HP",
+    "1.2L 90HP",
+    "1.4L 129HP",
+    "1.6L 136HP",
+    "1.5L 102HP",
+    "1.2L 82HP",
+    "1.6L 125HP",
+    "1.0L 111HP",
+    "1.4L 140HP",
+    "1.2L 75HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Red",
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Silver",
+    "Orange",
+    "Yellow",
+    "Beige",
+    "Green",
+    "Brown",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Red",
+    "Beige",
+    "Blue",
+    "White",
+    "Yellow"
+   ]
+  },
+  "Vitara": {
+   "years": [
+    2026,
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2006,
+    2004,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.4L 129HP",
+    "1.6L 120HP",
+    "1.5L 102HP",
+    "1.5L 116HP",
+    "1.4L 140HP",
+    "1.4L 110HP",
+    "1.4L 131HP",
+    "1.0L 111HP",
+    "1.4L 109HP",
+    "1.4L 141HP",
+    "1.6L 122HP",
+    "1.4L 111HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "White",
+    "Black",
+    "Blue",
+    "Silver",
+    "Red",
+    "Beige",
+    "Yellow",
+    "Gold",
+    "Orange",
+    "Brown",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "White"
+   ]
+  },
+  "Wagon": {
+   "years": [
+    2025,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.3L 76HP",
+    "1.3L 94HP",
+    "1.3L 77HP",
+    "1.2L 80HP",
+    "1.0L 53HP",
+    "1.0L 60HP",
+    "1.2L 82HP",
+    "1.0L 65HP",
+    "1.2L 69HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Blue",
+    "Silver",
+    "Green",
+    "Black",
+    "Red",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Blue"
+   ]
+  }
+ },
+ "Tesla": {
+  "Model": {
+   "years": [
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015
+   ],
+   "engines": [],
+   "transmissions": [
+    "Automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "White",
+    "Black",
+    "Grey",
+    "Blue",
+    "Red",
+    "Green",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "White"
+   ]
+  }
+ },
+ "Volkswagen": {
+  "Golf": {
+   "years": [
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2002,
+    2000,
+    1999,
+    1998
+   ],
+   "engines": [
+    "1.2L 105HP",
+    "1.2L 86HP",
+    "1.4L 122HP",
+    "1.6L 110HP",
+    "1.6L 102HP",
+    "2.0L 150HP",
+    "1.6L 105HP",
+    "1.6L 116HP",
+    "1.0L 110HP",
+    "2.0L 230HP",
+    "1.5L 150HP",
+    "1.4L 75HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Blue",
+    "White",
+    "Silver",
+    "Red",
+    "Brown",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  },
+  "Polo": {
+   "years": [
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2005,
+    2002
+   ],
+   "engines": [
+    "1.2L 60HP",
+    "1.0L 95HP",
+    "1.2L 69HP",
+    "1.2L 90HP",
+    "1.4L 75HP",
+    "1.0L 75HP",
+    "1.2L 105HP",
+    "1.0L 80HP",
+    "1.2L 64HP",
+    "1.2L 75HP",
+    "1.6L 95HP",
+    "1.6L 90HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey"
+   ]
+  },
+  "Tiguan": {
+   "years": [
+    2025,
+    2024,
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "2.0L 140HP",
+    "1.5L 150HP",
+    "1.4L 122HP",
+    "1.5L 131HP",
+    "1.4L 150HP",
+    "1.4L 125HP",
+    "2.0L 184HP",
+    "2.0L 170HP",
+    "2.0L 190HP",
+    "2.0L 177HP",
+    "2.0L 122HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige"
+   ]
+  }
+ },
+ "Volvo": {
+  "C30": {
+   "years": [
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007
+   ],
+   "engines": [
+    "1.6L 109HP",
+    "1.6L 101HP",
+    "1.8L 125HP",
+    "1.6L 114HP",
+    "2.0L 136HP",
+    "2.0L 145HP",
+    "2.5L 220HP",
+    "1.8L 126HP",
+    "2.4L 179HP",
+    "2.5L 230HP",
+    "1.6L 110HP",
+    "2.4L 170HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Blue",
+    "Red",
+    "Silver",
+    "Green",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Red"
+   ]
+  },
+  "C70": {
+   "years": [
+    2013,
+    2012,
+    2011,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.0L 163HP",
+    "2.4L 170HP",
+    "2.4L 179HP",
+    "2.0L 150HP",
+    "2.0L 136HP",
+    "2.4L 140HP",
+    "2.4L 193HP",
+    "2.3L 239HP",
+    "2.4L 194HP",
+    "2.5L 230HP",
+    "2.3L 245HP",
+    "2.4L 200HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Silver",
+    "White",
+    "Green",
+    "Gold",
+    "Orange"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey"
+   ]
+  },
+  "S40": {
+   "years": [
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "1.8L 125HP",
+    "2.4L 140HP",
+    "1.6L 109HP",
+    "1.6L 114HP",
+    "2.0L 145HP",
+    "1.6L 101HP",
+    "2.5L 220HP",
+    "2.0L 136HP",
+    "1.8L 122HP",
+    "2.0L 150HP",
+    "1.9L 136HP",
+    "1.9L 95HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Green",
+    "Silver",
+    "White",
+    "Red",
+    "Violet",
+    "Beige"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "White",
+    "Blue"
+   ]
+  },
+  "S60": {
+   "years": [
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001
+   ],
+   "engines": [
+    "2.4L 140HP",
+    "2.0L 190HP",
+    "2.0L 150HP",
+    "2.0L 250HP",
+    "2.0L 120HP",
+    "2.4L 163HP",
+    "1.6L 114HP",
+    "2.0L 136HP",
+    "2.4L 170HP",
+    "1.6L 150HP",
+    "2.4L 200HP",
+    "2.0L 181HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Grey",
+    "Black",
+    "Silver",
+    "Blue",
+    "White",
+    "Green",
+    "Red",
+    "Orange",
+    "Bronze",
+    "Gold",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown"
+   ]
+  },
+  "S80": {
+   "years": [
+    2016,
+    2015,
+    2014,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.4L 185HP",
+    "2.5L 209HP",
+    "2.4L 140HP",
+    "2.0L 181HP",
+    "2.5L 200HP",
+    "2.4L 170HP",
+    "2.0L 163HP",
+    "4.4L 315HP",
+    "2.4L 163HP",
+    "1.6L 179HP",
+    "2.8L 272HP",
+    "3.2L 238HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Silver",
+    "Beige",
+    "Brown",
+    "Red",
+    "Green",
+    "White"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "White",
+    "Grey",
+    "Brown"
+   ]
+  },
+  "S90": {
+   "years": [
+    2020,
+    2019,
+    2018,
+    2017,
+    2016
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 150HP",
+    "2.0L 235HP",
+    "2.0L 303HP",
+    "2.0L 408HP",
+    "2.0L 392HP",
+    "2.0L 254HP",
+    "2.0L 310HP",
+    "2.0L 241HP",
+    "2.0L 250HP",
+    "2.0L 256HP",
+    "2.0L 320HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown"
+   ]
+  },
+  "V40": {
+   "years": [
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.0L 120HP",
+    "1.6L 114HP",
+    "2.0L 150HP",
+    "2.0L 122HP",
+    "2.0L 190HP",
+    "1.5L 122HP",
+    "1.5L 152HP",
+    "1.8L 122HP",
+    "1.6L 120HP",
+    "1.6L 150HP",
+    "1.9L 116HP",
+    "2.0L 152HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Violet",
+    "Bronze",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "White",
+    "Brown"
+   ]
+  },
+  "V50": {
+   "years": [
+    2017,
+    2015,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004
+   ],
+   "engines": [
+    "2.0L 136HP",
+    "1.6L 109HP",
+    "1.8L 125HP",
+    "1.6L 114HP",
+    "2.4L 140HP",
+    "2.0L 145HP",
+    "2.4L 179HP",
+    "2.4L 170HP",
+    "1.6L 110HP",
+    "2.5L 220HP",
+    "1.8L 126HP",
+    "1.6L 101HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Silver",
+    "White",
+    "Red",
+    "Violet",
+    "Green",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "White"
+   ]
+  },
+  "V60": {
+   "years": [
+    2026,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "2.0L 190HP",
+    "2.0L 120HP",
+    "1.6L 114HP",
+    "2.0L 163HP",
+    "2.0L 250HP",
+    "1.6L 150HP",
+    "2.0L 253HP",
+    "2.0L 392HP",
+    "2.0L 181HP",
+    "2.4L 215HP",
+    "2.0L 197HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Red",
+    "Brown",
+    "Bronze",
+    "Beige",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "White",
+    "Blue"
+   ]
+  },
+  "V70": {
+   "years": [
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002,
+    2001,
+    2000
+   ],
+   "engines": [
+    "2.4L 140HP",
+    "2.0L 181HP",
+    "2.4L 170HP",
+    "2.4L 163HP",
+    "2.4L 185HP",
+    "2.5L 299HP",
+    "1.6L 179HP",
+    "2.4L 200HP",
+    "2.0L 136HP",
+    "2.0L 150HP",
+    "2.3L 250HP",
+    "2.0L 145HP"
+   ],
+   "transmissions": [
+    "Manual",
+    "Automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD",
+    "Rear Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "Silver",
+    "Green",
+    "Red",
+    "White",
+    "Beige",
+    "Brown",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey",
+    "Orange",
+    "Blue",
+    "Brown",
+    "White",
+    "Red"
+   ]
+  },
+  "V90": {
+   "years": [
+    2020,
+    2019,
+    2018,
+    2017,
+    2016
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 235HP",
+    "2.0L 150HP",
+    "2.0L 250HP",
+    "2.0L 254HP",
+    "2.0L 303HP",
+    "2.0L 320HP",
+    "2.0L 390HP",
+    "2.0L 237HP",
+    "2.0L 241HP",
+    "2.0L 392HP",
+    "2.0L 197HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Brown",
+    "Beige",
+    "Grey",
+    "Orange",
+    "White"
+   ]
+  },
+  "XC40": {
+   "years": [
+    2026,
+    2020,
+    2019,
+    2018
+   ],
+   "engines": [
+    "2.0L 150HP",
+    "1.5L 163HP",
+    "2.0L 190HP",
+    "1.5L 179HP",
+    "1.5L 156HP",
+    "1.5L 129HP",
+    "1.5L 261HP",
+    "1.5L 262HP",
+    "2.0L 247HP",
+    "1.5L 211HP",
+    "1.5L 165HP",
+    "2.0L 197HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Blue",
+    "Silver",
+    "Red",
+    "Green",
+    "Orange",
+    "Beige",
+    "Yellow",
+    "Brown"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "Beige",
+    "Brown",
+    "Red",
+    "White",
+    "Yellow",
+    "Orange"
+   ]
+  },
+  "XC60": {
+   "years": [
+    2026,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008
+   ],
+   "engines": [
+    "2.0L 190HP",
+    "2.0L 150HP",
+    "2.0L 197HP",
+    "2.0L 250HP",
+    "2.0L 235HP",
+    "2.0L 136HP",
+    "2.0L 181HP",
+    "2.4L 190HP",
+    "2.4L 181HP",
+    "2.4L 163HP",
+    "2.0L 163HP",
+    "2.0L 392HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Beige",
+    "Bronze",
+    "Yellow",
+    "Green",
+    "Gold"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Grey",
+    "Brown",
+    "White",
+    "Orange",
+    "Blue"
+   ]
+  },
+  "XC70": {
+   "years": [
+    2016,
+    2015,
+    2014,
+    2013,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2004,
+    2003,
+    2002,
+    2001
+   ],
+   "engines": [
+    "2.4L 185HP",
+    "2.0L 181HP",
+    "2.4L 181HP",
+    "2.4L 163HP",
+    "2.5L 209HP",
+    "3.2L 238HP",
+    "2.4L 220HP",
+    "2.0L 163HP",
+    "2.0L 245HP",
+    "2.4L 215HP",
+    "2.4L 200HP",
+    "2.4L 205HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Blue",
+    "Black",
+    "Brown",
+    "White",
+    "Grey",
+    "Silver",
+    "Beige",
+    "Green",
+    "Gold",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown"
+   ]
+  },
+  "XC90": {
+   "years": [
+    2026,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2012,
+    2011,
+    2010,
+    2009,
+    2008,
+    2007,
+    2006,
+    2005,
+    2004,
+    2003,
+    2002
+   ],
+   "engines": [
+    "2.0L 235HP",
+    "2.4L 185HP",
+    "2.0L 224HP",
+    "2.0L 320HP",
+    "2.5L 209HP",
+    "2.4L 163HP",
+    "2.0L 190HP",
+    "2.0L 303HP",
+    "2.0L 408HP",
+    "2.4L 200HP",
+    "2.0L 392HP",
+    "2.0L 390HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "4WD",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "Grey",
+    "Blue",
+    "White",
+    "Silver",
+    "Brown",
+    "Green",
+    "Beige",
+    "Red",
+    "Bronze"
+   ],
+   "interior_colors": [
+    "Black",
+    "Beige",
+    "Brown",
+    "Grey",
+    "White"
+   ]
+  }
+ },
+ "smart": {
+  "forFour": {
+   "years": [
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2005
+   ],
+   "engines": [
+    "1.0L 71HP",
+    "0.9L 90HP",
+    "0.9L 109HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive",
+    "4WD"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Silver",
+    "Red",
+    "Orange",
+    "Blue",
+    "Gold",
+    "Yellow"
+   ],
+   "interior_colors": [
+    "Black",
+    "Orange",
+    "Grey"
+   ]
+  },
+  "forTwo": {
+   "years": [
+    2023,
+    2022,
+    2021,
+    2020,
+    2019,
+    2018,
+    2017,
+    2016,
+    2015,
+    2014,
+    2013,
+    2011,
+    2010,
+    2008,
+    2007,
+    2002,
+    2000
+   ],
+   "engines": [
+    "1.0L 71HP",
+    "0.9L 90HP",
+    "0.9L 121HP",
+    "0.9L 109HP",
+    "1.0L 84HP",
+    "0.6L 54HP",
+    "1.0L 61HP",
+    "0.8L 54HP"
+   ],
+   "transmissions": [
+    "Automatic",
+    "Manual",
+    "Semi-automatic"
+   ],
+   "drivetrains": [
+    "Rear Wheel Drive",
+    "Front Wheel Drive"
+   ],
+   "exterior_colors": [
+    "Black",
+    "White",
+    "Grey",
+    "Blue",
+    "Silver",
+    "Red",
+    "Brown",
+    "Orange",
+    "Yellow",
+    "Gold",
+    "Green"
+   ],
+   "interior_colors": [
+    "Black",
+    "Grey",
+    "White",
+    "Brown",
+    "Orange",
+    "Blue",
+    "Red"
+   ]
+  }
+ }
+}

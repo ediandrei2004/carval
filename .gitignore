@@ -1,0 +1,26 @@
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large generated artifacts (regenerate, don't version)
+CARValML/data/raw/
+*.pkl
+*.h5
+*.keras
+
+# Quarantine folder (deleted once confident)
+_trash/
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Frontend has its own .gitignore (node_modules, .next, .env*)
+
+# Personal Claude Code settings
+.claude/settings.local.json
