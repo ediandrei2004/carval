@@ -65,6 +65,7 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 ```powershell
 cd CARValML
 .venv\Scripts\python.exe -m src.train_eu                      # train the EU model (eu_v1)
+.venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
 .venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> data/processed/eu_valuation_lookup_ui.json
 #   then copy that file to carvalfrontend/lib/valuation_lookup_ui.json
 
@@ -80,6 +81,8 @@ There are no tests and no linter configured.
 ## Architecture
 
 **Config-driven training.** `src/config.py` holds the `TrainingConfig` dataclass and `EU_CONFIG` (registered in `CONFIGS` as `eu_v1`): feature lists, XGBoost hyperparameters, `version_tag`. The loader `src/data_loading_eu.py` produces every engineered column (year from registration_date, engine_liters from cc, equipment-list counts, car_age, km_per_year), so the model pipeline is just `ColumnTransformer (impute+scale numeric, impute+one-hot categorical) → XGBRegressor`, wrapped in `TransformedTargetRegressor` with `log1p`/`expm1` (models predict log-price internally). Prices are EUR; price cap 500k because the dataset is premium-heavy.
+
+**Evaluation protocol** (`src/evaluation.py`, used by every model incl. future NN/baselines): a 70/15/15 train/val/test split assigned by md5 of the listing `id`, which stays stable when the dataset grows. Metrics are MAE/RMSE/R²/MAPE/MdAPE/within ±10%/±20%, plus segment tables (price band, make, age, generation known). **Tune on val, report on test.** `mask_to_form` reproduces what the API sends (`FORM_FEATURES` in `config.py` must mirror `_build_row`). Note: `train_eu.py` still uses its own 80/20 split; move it to `assign_split` when the model is next retrained.
 
 **Model registry.** Training writes `models/model_<version_tag>.pkl` and updates `models/model_registry.json`. Entries for deleted old versions (US v1–v4) were kept as metrics history; their .pkl files are in `_trash/`.
 

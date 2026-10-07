@@ -86,3 +86,18 @@ EU_CONFIG = TrainingConfig(
 CONFIGS = {
     "eu_v1": EU_CONFIG,
 }
+
+
+# What the web form can actually provide. Must mirror `_build_row` in
+# CARValAPI/app/services/predictor.py: every other EU_CONFIG feature is sent
+# as NaN at request time. Used by the as-served evaluation.
+FORM_REQUIRED_FEATURES = [
+    "year", "mileage", "car_age", "km_per_year", "generation_id",
+    "manufacturer", "model_family", "model_gen",
+]
+FORM_OPTIONAL_FEATURES = [
+    "engine_hp", "engine_liters",          # parsed from the engine dropdown
+    "transmission", "drivetrain", "fuel_type",
+    "exterior_color", "interior_color",
+]
+FORM_FEATURES = FORM_REQUIRED_FEATURES + FORM_OPTIONAL_FEATURES
