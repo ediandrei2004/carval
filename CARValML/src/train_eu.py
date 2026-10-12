@@ -1,31 +1,39 @@
 """
-Train the EU model on the AutoScout24 dataset.
+Train an EU model on the AutoScout24 dataset.
 
-Separate from src/train.py because the EU pipeline differs structurally:
+Separate from the old US train.py because the EU pipeline differs structurally:
 the loader (data_loading_eu) already produces every engineered column, so we
-skip the FeatureEngineer step (which exists only to parse the US data's
-engine/mpg free-text) and feed the clean frame straight to the preprocessor.
+skip the FeatureEngineer step and feed the clean frame straight to the
+preprocessor.
+
+Protocol (src/evaluation.py): fit on train → report val (this is what tuning
+decisions use) → refit on train+val → score test once for the record. Val and
+test are each scored twice: with every form field filled, and with only
+make/model/year/mileage (what the API sees when the user skips the rest).
 
 Usage:
-    python -m src.train_eu
+    python -m src.train_eu              # default: eu_v2
+    python -m src.train_eu eu_v1
 """
 from pathlib import Path
 from datetime import datetime
 import json
+import sys
 
 import numpy as np
 import joblib
-from sklearn.model_selection import train_test_split
+import pandas as pd
 from sklearn.pipeline import Pipeline
 from sklearn.compose import TransformedTargetRegressor
-from sklearn.metrics import mean_absolute_error, mean_squared_error, r2_score
 from xgboost import XGBRegressor
 
-from .config import EU_CONFIG
+from .config import CONFIGS
 from .data_loading_eu import load_eu_data
+from .evaluation import assign_split, price_metrics, mask_to_form
 from .preprocessing import build_preprocessor
 
 MODELS_DIR = Path("models")
+DEFAULT_CONFIG = "eu_v2"
 
 
 def _build_eu_model(cfg):
@@ -44,66 +52,85 @@ def _build_eu_model(cfg):
     return pipeline
 
 
-def train_eu():
-    cfg = EU_CONFIG
+def _score(model, part: pd.DataFrame, feature_cols) -> dict:
+    """Metrics for one split under both form scenarios."""
+    X = part[feature_cols]
+    return {
+        "form_all_fields": price_metrics(part["price"], model.predict(mask_to_form(X, True))),
+        "form_minimal": price_metrics(part["price"], model.predict(mask_to_form(X, False))),
+    }
 
-    print("[EU] Loading AutoScout24 data ...")
+
+def _print_scores(title: str, scores: dict):
+    print(f"\n  {title}")
+    for scenario, m in scores.items():
+        print(f"    {scenario:<16} MAE EUR {m['mae']:>8,.0f}   MAPE {m['mape']:5.1f}%   "
+              f"MdAPE {m['mdape']:5.1f}%   R2 {m['r2']:.3f}   within10 {m['within_10']:4.1f}%")
+
+
+def train_eu(config_name: str = DEFAULT_CONFIG):
+    cfg = CONFIGS[config_name]
+    version_tag = cfg.version_tag or datetime.now().strftime("eu_%Y%m%d_%H%M%S")
+
+    print(f"[{version_tag}] Loading AutoScout24 data ...")
     df = load_eu_data()
-    print(f"[EU] Clean frame: {len(df):,} rows")
+    df["split"] = assign_split(df["id"])
 
     feature_cols = cfg.numeric_features + cfg.categorical_features
     missing = [c for c in feature_cols if c not in df.columns]
     if missing:
         raise ValueError(f"Config references columns not in the EU frame: {missing}")
 
-    X = df[feature_cols]
-    y = df[cfg.target]
+    train = df[df["split"] == "train"]
+    val = df[df["split"] == "val"]
+    test = df[df["split"] == "test"]
+    print(f"[{version_tag}] {len(feature_cols)} features | "
+          f"train {len(train):,}  val {len(val):,}  test {len(test):,}")
 
-    X_train, X_val, y_train, y_val = train_test_split(
-        X, y, test_size=cfg.test_size, random_state=cfg.random_state
-    )
-    print(f"[EU] Train: {len(X_train):,}  Val: {len(X_val):,}")
+    print(f"[{version_tag}] Fitting on train ...")
+    model = _build_eu_model(cfg).fit(train[feature_cols], train["price"])
+    val_scores = _score(model, val, feature_cols)
 
-    model = _build_eu_model(cfg)
-    print("[EU] Training XGBoost ...")
-    model.fit(X_train, y_train)
+    print(f"[{version_tag}] Refitting on train+val for the final model ...")
+    train_val = pd.concat([train, val])
+    model = _build_eu_model(cfg).fit(train_val[feature_cols], train_val["price"])
+    test_scores = _score(model, test, feature_cols)
 
-    y_pred = model.predict(X_val)
-    mae  = mean_absolute_error(y_val, y_pred)
-    rmse = mean_squared_error(y_val, y_pred) ** 0.5
-    r2   = r2_score(y_val, y_pred)
-
-    print(f"\n{'='*46}")
-    print(f"  EU model ({cfg.version_tag}) - validation")
-    print(f"{'='*46}")
-    print(f"  MAE:  EUR {mae:,.2f}")
-    print(f"  RMSE: EUR {rmse:,.2f}")
-    print(f"  R2:   {r2:.4f}")
-    print(f"{'='*46}")
+    print(f"\n{'=' * 72}\n  {version_tag}  (as served by the API)")
+    _print_scores("VAL  (fit on train; use these for decisions)", val_scores)
+    _print_scores("TEST (fit on train+val; record only)", test_scores)
+    print("=" * 72)
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
-    version_tag = cfg.version_tag or datetime.now().strftime("eu_%Y%m%d_%H%M%S")
     model_path = MODELS_DIR / f"model_{version_tag}.pkl"
     joblib.dump(model, model_path)
-    print(f"[EU] Saved model to {model_path}")
+    print(f"[{version_tag}] Saved model to {model_path}")
 
     registry_path = MODELS_DIR / "model_registry.json"
     registry = json.loads(registry_path.read_text(encoding="utf-8")) if registry_path.exists() else {}
     registry[version_tag] = {
         "version": version_tag,
-        "config_name": "eu_v1",
+        "config_name": config_name,
         "dataset": "autoscout24",
         "currency": "EUR",
         "n_rows": int(len(df)),
+        "split": "md5(id) 70/15/15; final fit on train+val",
         "timestamp": datetime.now().isoformat(),
-        "metrics": {"mae": mae, "rmse": rmse, "r2": r2},
+        "metrics": {
+            # headline = test, as served with every form field filled
+            "mae": test_scores["form_all_fields"]["mae"],
+            "rmse": test_scores["form_all_fields"]["rmse"],
+            "r2": test_scores["form_all_fields"]["r2"],
+            "val": val_scores,
+            "test": test_scores,
+        },
         "path": str(model_path),
     }
     registry_path.write_text(json.dumps(registry, indent=2), encoding="utf-8")
-    print(f"[EU] Updated registry at {registry_path}")
+    print(f"[{version_tag}] Updated registry at {registry_path}")
 
     return version_tag, registry[version_tag]
 
 
 if __name__ == "__main__":
-    train_eu()
+    train_eu(sys.argv[1] if len(sys.argv) > 1 else DEFAULT_CONFIG)

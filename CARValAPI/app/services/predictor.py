@@ -11,13 +11,19 @@ _ML_DIR = Path(__file__).resolve().parents[3] / "CARValML"
 if str(_ML_DIR) not in sys.path:
     sys.path.insert(0, str(_ML_DIR))
 
-from src.config import EU_CONFIG
+from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
 
-_MODEL_PATH = _ML_DIR / "models" / "model_eu_v1.pkl"
+# Which trained model the API serves. eu_v1 (all listing features) is kept on
+# disk; switch back by changing this name.
+ACTIVE_CONFIG = "eu_v2"
+_CFG = CONFIGS[ACTIVE_CONFIG]
+
+_MODEL_PATH = _ML_DIR / "models" / f"model_{_CFG.version_tag}.pkl"
 model = joblib.load(_MODEL_PATH)
 
-_FEATURE_COLS = EU_CONFIG.numeric_features + EU_CONFIG.categorical_features
+# _build_row produces every EU column; the model only receives its own features.
+_FEATURE_COLS = _CFG.numeric_features + _CFG.categorical_features
 
 _HP_RE = re.compile(r"(\d+)\s*(?:HP|BHP|PS|CV)\b", re.IGNORECASE)
 _LITERS_RE = re.compile(r"(\d\.\d)\s*L", re.IGNORECASE)

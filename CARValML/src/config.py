@@ -1,6 +1,6 @@
 # src/config.py
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from typing import List, Dict, Optional
 
 
@@ -83,11 +83,6 @@ EU_CONFIG = TrainingConfig(
     version_tag="eu_v1",
 )
 
-CONFIGS = {
-    "eu_v1": EU_CONFIG,
-}
-
-
 # What the web form can actually provide. Must mirror `_build_row` in
 # CARValAPI/app/services/predictor.py: every other EU_CONFIG feature is sent
 # as NaN at request time. Used by the as-served evaluation.
@@ -101,3 +96,19 @@ FORM_OPTIONAL_FEATURES = [
     "exterior_color", "interior_color",
 ]
 FORM_FEATURES = FORM_REQUIRED_FEATURES + FORM_OPTIONAL_FEATURES
+
+
+# eu_v2 — same model, trained only on what the form provides, so the app no
+# longer feeds it "typical" filler for the 17 features it never gets at request
+# time (baseline as-served test MAE: eu_v1 EUR 8,384 vs form-only EUR 5,869).
+EU_V2_CONFIG = replace(
+    EU_CONFIG,
+    numeric_features=[c for c in EU_CONFIG.numeric_features if c in FORM_FEATURES],
+    categorical_features=[c for c in EU_CONFIG.categorical_features if c in FORM_FEATURES],
+    version_tag="eu_v2",
+)
+
+CONFIGS = {
+    "eu_v1": EU_CONFIG,
+    "eu_v2": EU_V2_CONFIG,
+}
