@@ -173,6 +173,10 @@ _PORSCHE_718 = {"Boxster", "Cayman", "718", "718 Spyder"}
 def _porsche(model, mv):
     m = model.strip()
     t = _norm(m, mv)
+    if m in {"Carrera GT", "918"}:
+        # Real ones are EUR 1M+ (above the loader's price cap). Every listing
+        # below the cap was a mislabeled 911 Carrera GTS/4S or Cayman GT4 RS.
+        m = "718" if _has(_norm(mv), r" cayman | boxster | 718 ") else "911"
     if m in _PORSCHE_911:
         line = "911"
     elif m in _PORSCHE_718:
