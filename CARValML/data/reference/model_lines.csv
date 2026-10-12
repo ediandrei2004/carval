@@ -1,0 +1,372 @@
+brand,model_line,segment
+Alfa Romeo,Stelvio,SUV-D
+Alfa Romeo,Tonale,SUV-C
+Alfa Romeo,Giulia,D
+Alfa Romeo,Giulietta,C
+Alfa Romeo,Junior,SUV-B
+Alfa Romeo,MiTo,B
+Alfa Romeo,159,D
+Alfa Romeo,147,C
+Alfa Romeo,156,D
+Alfa Romeo,GT,C
+Alfa Romeo,Brera,GT
+Alfa Romeo,Spider,SPORTS
+Alfa Romeo,166,E
+Alfa Romeo,4C,SPORTS
+Alfa Romeo,GTV,SPORTS
+Alfa Romeo,Crosswagon,D
+Alfa Romeo,Sportwagon,D
+Alfa Romeo,145,C
+Alfa Romeo,146,C
+Alfa Romeo,8C,SUPER
+Alfa Romeo,Alfa 6,E
+Alfa Romeo,155,D
+Alfa Romeo,Sprint,C
+Aston Martin,Vantage,SPORTS
+Aston Martin,DB9,GT
+Aston Martin,DBX,SUV-F
+Aston Martin,V8,GT
+Aston Martin,DBS,GT
+Aston Martin,DB11,GT
+Aston Martin,Vanquish,GT
+Aston Martin,DB12,GT
+Aston Martin,DB7,GT
+Aston Martin,Rapide,GT
+Aston Martin,Virage,GT
+Aston Martin,Cygnet,A
+Aston Martin,Lagonda,F
+Aston Martin,DB,GT
+Aston Martin,Volante,GT
+Audi,A6,E
+Audi,Q5,SUV-D
+Audi,A3,C
+Audi,Q3,SUV-C
+Audi,A5,D
+Audi,Q8,SUV-E
+Audi,A4,D
+Audi,Q7,SUV-E
+Audi,Q2,SUV-B
+Audi,Q8 e-tron,SUV-E
+Audi,Q6 e-tron,SUV-D
+Audi,A6 e-tron,E
+Audi,A1,B
+Audi,A7,E
+Audi,A8,F
+Audi,TT,SPORTS
+Audi,Q4 e-tron,SUV-C
+Audi,e-tron GT,GT
+Audi,R8,SUPER
+Audi,50,B
+Audi,QUATTRO,GT
+Audi,Cabriolet,D
+Audi,100,E
+Audi,A2,B
+Audi,S2,D
+BMW,3 Series,D
+BMW,5 Series,E
+BMW,1 Series,C
+BMW,X5,SUV-E
+BMW,X3,SUV-D
+BMW,4 Series,D
+BMW,2 Series,C
+BMW,X1,SUV-C
+BMW,X4,SUV-D
+BMW,X2,SUV-C
+BMW,X6,SUV-E
+BMW,7 Series,F
+BMW,6 Series,GT
+BMW,8 Series,GT
+BMW,Z4,SPORTS
+BMW,X7,SUV-F
+BMW,i3,B
+BMW,i4,D
+BMW,iX,SUV-E
+BMW,i8,SPORTS
+BMW,XM,SUV-F
+BMW,iX3,SUV-D
+BMW,Z3,SPORTS
+BMW,i7,F
+BMW,i5,E
+BMW,iX1,SUV-C
+BMW,iX2,SUV-C
+BMW,M1,SUPER
+BMW,Z8,SPORTS
+BYD,Seal U,SUV-D
+BYD,Seal,D
+BYD,Atto 3,SUV-C
+BYD,Dolphin,C
+BYD,Sealion 7,SUV-D
+BYD,Atto 2,SUV-B
+BYD,Tang,SUV-E
+BYD,Dolphin Surf,B
+BYD,Han,E
+BYD,ETP3,VAN
+Dongfeng,Box,B
+Ford,Focus,C
+Ford,Fiesta,B
+Ford,Kuga,SUV-C
+Ford,C-Max,MPV
+Ford,EcoSport,SUV-B
+Ford,Mondeo,D
+Ford,Puma,SUV-B
+Ford,Ka/Ka+,A
+Ford,S-Max,MPV
+Ford,Tourneo Connect,VAN
+Ford,Edge,SUV-D
+Ford,Transit Custom,VAN
+Ford,Galaxy,MPV
+Ford,Mustang,SPORTS
+Ford,Tourneo Courier,VAN
+Ford,B-Max,MPV
+Ford,Transit,VAN
+Ford,Transit Courier,VAN
+Ford,Ranger,PICKUP
+Ford,Explorer,SUV-E
+Ford,F-150,PICKUP
+Ford,Fusion,B
+Ford,Mustang Mach-E,SUV-D
+Ford,Transit Connect,VAN
+Ford,Grand Tourneo,VAN
+Ford,Tourneo Custom,VAN
+Honda,Civic,C
+Honda,CR-V,SUV-C
+Honda,Jazz,B
+Honda,HR-V,SUV-B
+Honda,Accord,D
+Honda,Insight,C
+Honda,CR-Z,C
+Honda,FR-V,MPV
+Honda,Concerto,C
+Honda,Legend,E
+Honda,Stream,MPV
+Hyundai,iX35,SUV-C
+Hyundai,i10,A
+Hyundai,i20,B
+Hyundai,i30,C
+Hyundai,IONIQ 9,SUV-E
+Hyundai,iX20,MPV
+Hyundai,Santa Fe,SUV-D
+Hyundai,i40,D
+Hyundai,IONIQ,C
+Hyundai,H-1,VAN
+Hyundai,Tucson,SUV-C
+Hyundai,Veloster,C
+Hyundai,Bayon,SUV-B
+Hyundai,Genesis,E
+Hyundai,IONIQ 5,SUV-D
+Kia,Sportage,SUV-C
+Kia,Ceed / cee'd,C
+Kia,EV6,SUV-D
+Kia,Niro,SUV-C
+Kia,Carens,MPV
+Kia,Ceed SW / cee'd SW,C
+Kia,Stinger,E
+Kia,Stonic,SUV-B
+Kia,e-Niro,SUV-C
+Maserati,Levante,SUV-E
+Maserati,Ghibli,E
+Maserati,Grecale,SUV-D
+Maserati,GranTurismo,GT
+Maserati,Quattroporte,F
+Maserati,MC20,SUPER
+Maserati,Coupe,GT
+Maserati,GranCabrio,GT
+Maserati,4200,GT
+Maserati,Biturbo,D
+Maserati,3200,GT
+Maserati,Spyder,SPORTS
+Maserati,GranSport,GT
+Maserati,Merak,SPORTS
+Maybach,57,F
+Maybach,62,F
+Mercedes-Benz,GLC,SUV-D
+Mercedes-Benz,A-Class,C
+Mercedes-Benz,CLA,C
+Mercedes-Benz,GLE,SUV-E
+Mercedes-Benz,E-Class,E
+Mercedes-Benz,C-Class,D
+Mercedes-Benz,GLA,SUV-C
+Mercedes-Benz,V-Class,MPV
+Mercedes-Benz,GLB,SUV-C
+Mercedes-Benz,G-Class,SUV-F
+Mercedes-Benz,CLE,D
+Mercedes-Benz,B-Class,MPV
+Mercedes-Benz,Vito,VAN
+Mercedes-Benz,S-Class,F
+Mercedes-Benz,EQB,SUV-C
+Mercedes-Benz,GLS,SUV-F
+Mercedes-Benz,EQA,SUV-C
+Mercedes-Benz,Sprinter,VAN
+Mercedes-Benz,Citan,VAN
+Mercedes-Benz,AMG GT,SPORTS
+Mercedes-Benz,EQE,E
+Mercedes-Benz,SL,GT
+Mercedes-Benz,T-Class,MPV
+Mercedes-Benz,EQE SUV,SUV-E
+Mercedes-Benz,EQV,MPV
+Mercedes-Benz,EQS,F
+Mercedes-Benz,EQS SUV,SUV-F
+Mercedes-Benz,EQT,MPV
+Mercedes-Benz,CLS,E
+Mercedes-Benz,GL,SUV-F
+Mercedes-Benz,GLK,SUV-D
+Mercedes-Benz,CLK,D
+Mercedes-Benz,SLC,SPORTS
+Mercedes-Benz,SLK,SPORTS
+Mercedes-Benz,SLR,SUPER
+Mercedes-Benz,SLS,SUPER
+Mitsubishi,Eclipse Cross,SUV-C
+Mitsubishi,Space Star,A
+Mitsubishi,ASX,SUV-C
+Mitsubishi,Outlander,SUV-D
+Mitsubishi,Colt,B
+Mitsubishi,Pajero,SUV-E
+Mitsubishi,L200,PICKUP
+Mitsubishi,Lancer,C
+Mitsubishi,3000 GT,SPORTS
+Mitsubishi,Carisma,D
+Mitsubishi,Lancer Evo,C
+Mitsubishi,Pajero Pinin,SUV-B
+Mitsubishi,Starion,SPORTS
+Opel,Astra,C
+Opel,Corsa,B
+Opel,Mokka,SUV-B
+Opel,Insignia,D
+Opel,Zafira,MPV
+Opel,Frontera,SUV-D
+Opel,Antara,SUV-C
+Opel,Crossland X,SUV-B
+Opel,Meriva,MPV
+Opel,Crossland,SUV-B
+Opel,Grandland X,SUV-C
+Opel,Karl,A
+Opel,Mokka X,SUV-B
+Opel,Rocks-e,A
+Opel,Tigra,B
+Opel,Vectra,D
+Opel,Zafira Life,VAN
+Opel,Zafira Tourer,MPV
+Porsche,911,SPORTS
+Porsche,Cayenne,SUV-E
+Porsche,Macan,SUV-D
+Porsche,718 Boxster/Cayman,SPORTS
+Porsche,Panamera,GT
+Porsche,Taycan,GT
+Porsche,Carrera GT,SUPER
+Porsche,944,SPORTS
+Porsche,356,SPORTS
+Porsche,918,SUPER
+Porsche,928,GT
+Renault,Clio,B
+Renault,Megane,C
+Renault,Captur,SUV-B
+Renault,Twingo,A
+Renault,Scenic,MPV
+Renault,Koleos,SUV-D
+Renault,Arkana,SUV-C
+Renault,Kadjar,SUV-C
+Renault,Talisman,D
+Renault,Austral,SUV-C
+Renault,Espace,MPV
+Renault,Grand Scenic,MPV
+Renault,Kangoo,VAN
+Renault,Master,VAN
+Renault,Rafale,SUV-D
+Renault,Trafic,VAN
+Renault,Wind,SPORTS
+Rolls-Royce,Ghost,F
+Rolls-Royce,Wraith,GT
+Rolls-Royce,Cullinan,SUV-F
+Rolls-Royce,Phantom,F
+Rolls-Royce,Corniche,GT
+Rolls-Royce,Dawn,GT
+Rolls-Royce,Silver Spirit,F
+Rolls-Royce,Silver Spur,F
+Rolls-Royce,Spectre,GT
+Rolls-Royce,Phantom Drophead,GT
+Rolls-Royce,Silver Seraph,F
+Rolls-Royce,Silver Shadow,F
+Rolls-Royce,Silver Wraith II,F
+SsangYong,Tivoli,SUV-B
+SsangYong,Rexton,SUV-E
+SsangYong,Korando,SUV-C
+SsangYong,Torres,SUV-D
+SsangYong,Musso,PICKUP
+SsangYong,Rodius,MPV
+SsangYong,Kyron,SUV-D
+SsangYong,XLV,SUV-B
+SsangYong,Actyon,SUV-C
+Suzuki,Swift,B
+Suzuki,Vitara,SUV-B
+Suzuki,S-Cross,SUV-C
+Suzuki,Ignis,A
+Suzuki,Jimny,SUV-B
+Suzuki,Grand Vitara,SUV-C
+Suzuki,Alto,A
+Suzuki,SX4,SUV-B
+Suzuki,Swace,C
+Suzuki,Across,SUV-D
+Suzuki,Baleno,B
+Suzuki,Splash,B
+Suzuki,Wagon R+,A
+Suzuki,Celerio,A
+Suzuki,Liana,C
+Suzuki,Kizashi,D
+Suzuki,Santana,SUV-B
+Suzuki,XL-7,SUV-D
+Suzuki,Samurai,SUV-B
+Tesla,Model 3,D
+Tesla,Model S,E
+Tesla,Model X,SUV-E
+Tesla,Model Y,SUV-D
+Volkswagen,Golf,C
+Volkswagen,Polo,B
+Volkswagen,Tiguan,SUV-C
+Volkswagen,Passat,D
+Volkswagen,Touran,MPV
+Volkswagen,T-Roc,SUV-C
+Volkswagen,T-Cross,SUV-B
+Volkswagen,Transporter,VAN
+Volkswagen,up!,A
+Volkswagen,Caddy,VAN
+Volkswagen,Taigo,SUV-B
+Volkswagen,Sharan,MPV
+Volkswagen,Arteon,D
+Volkswagen,Beetle,C
+Volkswagen,Touareg,SUV-E
+Volkswagen,ID.3,C
+Volkswagen,Passat CC,D
+Volkswagen,Scirocco,C
+Volkswagen,Bora,C
+Volkswagen,CC,D
+Volkswagen,Eos,C
+Volkswagen,Fox,A
+Volkswagen,Jetta,C
+Volkswagen,Lupo,A
+Volkswagen,Phaeton,F
+Volvo,XC60,SUV-D
+Volvo,V60,D
+Volvo,XC40,SUV-C
+Volvo,V40,C
+Volvo,XC90,SUV-E
+Volvo,V70,D
+Volvo,V50,C
+Volvo,V90,E
+Volvo,S60,D
+Volvo,S40,C
+Volvo,XC70,D
+Volvo,C30,C
+Volvo,S80,E
+Volvo,S90,E
+Volvo,C70,D
+Volvo,EX30,SUV-B
+Volvo,EX40,SUV-C
+Volvo,440,C
+Volvo,S70,D
+smart,forTwo,A
+smart,forFour,A
+smart,#1,SUV-B
+smart,#3,SUV-C
+smart,brabus,A
+smart,roadster,SPORTS
+smart,#5,SUV-D

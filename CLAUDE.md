@@ -67,6 +67,7 @@ cd CARValML
 .venv\Scripts\python.exe -m src.train_eu [eu_v3|eu_v2|eu_v1] # train (default eu_v3): val report, refit train+val, test score
 .venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
 .venv\Scripts\python.exe -m src.audit_data                    # data audit measurements (~40s) -> reports/data_audit_measured.json; findings in reports/data_audit.md
+.venv\Scripts\python.exe -m src.experiment_taxonomy           # taxonomy value test -> reports/taxonomy_experiment.md
 .venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
 .venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> data/processed/eu_valuation_lookup_ui.json
 #   then copy that file to carvalfrontend/lib/valuation_lookup_ui.json
@@ -89,6 +90,8 @@ There are no tests and no linter configured.
 **Model registry.** Training writes `models/model_<version_tag>.pkl` and updates `models/model_registry.json`. Entries for deleted old versions (US v1–v4) were kept as metrics history; their .pkl files are in `_trash/`.
 
 **Prediction path (API).** The predictor builds a one-row DataFrame with all EU columns (then selects the active config's features): engineered values computed at request time (car_age, km_per_year, generation), hp/liters regex-parsed from the engine text the form sends ("2.0L 190HP" strings, synthesized by the lookup builder), and NaN for everything the user can't know — numeric imputers fill medians, categorical imputers fill most-frequent.
+
+**Car taxonomy** (`src/taxonomy.py`, not yet used by the live model): `apply_taxonomy(df)` adds `brand_tier` (1 budget to 6 luxury-exotic, from `data/reference/brand_tiers.csv`), `model_line` (A5/S5/RS5 → "A5"; X5/X5 M → "X5"; 911/991/992… → "911"), `segment` (A–F, SUV-B…SUV-F, MPV, VAN, PICKUP, SPORTS, GT, SUPER, from `data/reference/model_lines.csv`), and `variant_tier` (0 base, 1 sport, 2 performance, 3 halo; badge rules per brand, read from model name + `model_version`). **Cosmetic packages and trim lines (S line, AMG Line, M Sport, R-Line, N Line, Veloce) are deliberately not tiers.** The user's distinction: they're options, while S5/RS5/M4/Quadrifoglio are different cars. Both CSVs are meant for the user to review and edit; `reports/taxonomy_review.csv` lists every line × tier with median hp and price. Measured on val (eu_v3 + all taxonomy): full form −7%, minimal form −24%, rare models −4%. Going live needs the form to ask for the variant (design doc pending).
 
 **Car-generation detection** (`src/generation_detection.py`): normalizes make/model into `model_family` (per-make heuristics for Audi/BMW/Mercedes naming), then assigns `generation_id` by year via `data/processed/generation_lookup.json`. Used by the EU loader at training time and by the API at request time.
 
