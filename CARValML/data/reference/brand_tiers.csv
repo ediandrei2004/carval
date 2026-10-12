@@ -1,25 +1,38 @@
 brand,tier,tier_name,note
+Aro,1,budget,"DRAFT: Romanian 4x4s, ended 2006"
 Chery,1,budget,Chinese value brand
 Dacia,1,budget,Value brand; lowest new prices in Europe
+Daewoo,1,budget,DRAFT: Budget brand of the 1990s-2000s
 Dongfeng,1,budget,Chinese value brand
 Lada,1,budget,Value brand
 MG,1,budget,Chinese-owned value brand in Europe
+Proton,1,budget,DRAFT: Malaysian budget brand
 SsangYong,1,budget,Value SUVs (now KGM)
+Borgward,2,mainstream,"DRAFT: Revived brand, mainstream SUVs"
 Chevrolet,2,mainstream,Volume brand
+Chrysler,2,mainstream,DRAFT: US volume brand
 Citroen,2,mainstream,Volume brand
+Daihatsu,2,mainstream,DRAFT: Small cars
+Dodge,2,mainstream,DRAFT: US volume brand
 Fiat,2,mainstream,Volume brand
 Ford,2,mainstream,Volume brand
 Honda,2,mainstream,Volume brand
 Hyundai,2,mainstream,Volume brand
+Isuzu,2,mainstream,DRAFT: Pickups
 Kia,2,mainstream,Volume brand
+Leapmotor,2,mainstream,DRAFT: Chinese EVs priced as mainstream
 Mazda,2,mainstream,Volume brand
 Mitsubishi,2,mainstream,Volume brand
 Nissan,2,mainstream,Volume brand
+Omoda,2,mainstream,DRAFT: Chery's European brand
 Opel,2,mainstream,Volume brand
+Ora,2,mainstream,DRAFT: Great Wall EV brand
 Peugeot,2,mainstream,Volume brand
 Renault,2,mainstream,Volume brand
+Rover,2,mainstream,"DRAFT: British volume brand, ended 2005"
 Seat,2,mainstream,VW group volume brand
 Skoda,2,mainstream,VW group volume brand; VW tech at lower price
+Subaru,2,mainstream,DRAFT: Volume brand with AWD focus
 Suzuki,2,mainstream,Small cars and 4x4s
 smart,2,mainstream,City cars
 Abarth,3,upper-mainstream,Fiat performance brand
@@ -27,31 +40,49 @@ BYD,3,upper-mainstream,"Chinese EV maker, priced and equipped above volume brand
 Cupra,3,upper-mainstream,Sporty VW group brand
 DS,3,upper-mainstream,Citroen's upmarket brand
 Jeep,3,upper-mainstream,Lifestyle 4x4 brand
+Lancia,3,upper-mainstream,DRAFT: Italian upper-mainstream
+Lynk & Co,3,upper-mainstream,DRAFT: Geely/Volvo-based
 Mini,3,upper-mainstream,BMW-owned premium-small
+Saab,3,upper-mainstream,"DRAFT: Swedish upper-mainstream, ended 2011"
 Toyota,3,upper-mainstream,"Volume brand, but holds its value exceptionally well"
 Volkswagen,3,upper-mainstream,"A step above volume brands, below premium (Golf vs A3)"
+XPeng,3,upper-mainstream,"DRAFT: Chinese EVs, upper-mainstream pricing"
 Alfa Romeo,4,premium,Only a few models left and all are positioned as premium
+Alpine,4,premium,DRAFT: French sports brand (A110)
 Audi,4,premium,German premium
 BMW,4,premium,German premium
+Cadillac,4,premium,"DRAFT: US luxury brand, small in EU"
+Caterham,4,premium,DRAFT: Lightweight sports cars
+Fisker,4,premium,DRAFT: Premium EVs
 Genesis,4,premium,Hyundai's premium brand
+Ineos,4,premium,DRAFT: Premium off-roaders
+Infiniti,4,premium,DRAFT: Nissan's premium brand
 Jaguar,4,premium,British premium
 Land Rover,4,premium,Premium SUVs (Range Rover models sit higher)
 Lexus,4,premium,Toyota's premium brand
+Lotus,4,premium,DRAFT: British sports brand
 Maserati,4,premium,Luxury badge but weak residual values; used prices sit with premium brands
 Mercedes-Benz,4,premium,German premium
+Morgan,4,premium,DRAFT: Hand-built British sports cars
+NIO,4,premium,DRAFT: Premium Chinese EVs
 Polestar,4,premium,Premium EVs
+TVR,4,premium,DRAFT: British sports cars
 Tesla,4,premium,Premium-priced EVs
 Volvo,4,premium,Swedish premium
+Zeekr,4,premium,DRAFT: Geely's premium EV brand
 Aston Martin,5,luxury-exotic,British luxury sports
 Bentley,5,luxury-exotic,Ultra-luxury
+Donkervoort,5,luxury-exotic,DRAFT: Dutch lightweight supercars
 Ferrari,5,luxury-exotic,Exotic
 Lamborghini,5,luxury-exotic,Exotic
 Maybach,5,luxury-exotic,Mercedes ultra-luxury sub-brand
 McLaren,5,luxury-exotic,Exotic
 Porsche,5,luxury-exotic,"Brand a step above the German big three; models span Touareg-level SUVs (Cayenne) to collectible hypercars (918, Carrera GT)"
 Rolls-Royce,5,luxury-exotic,Ultra-luxury
+Wiesmann,5,luxury-exotic,DRAFT: German luxury sports cars
 Bugatti,6,hypercar,Hypercar; a step above the luxury-exotic brands
 Hennessey,6,hypercar,Hypercar (Venom F5)
 Koenigsegg,6,hypercar,Hypercar
 Pagani,6,hypercar,Hypercar; a step above the luxury-exotic brands
 Rimac,6,hypercar,Electric hypercar
+Zenvo,6,hypercar,DRAFT: Danish hypercars

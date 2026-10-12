@@ -235,7 +235,7 @@ def _vw(model, mv):
     line = _VW_LINE.get(m, m)
     if m == "Golf R" or _has(t, r" r32 | r ") :
         return line, 2
-    if m in {"Golf GTI"} or _has(t, r" gti | gtd | gte "):
+    if m in {"Golf GTI"} or _has(t, r" gti | gtd | gte | gli "):
         return line, 1
     return line, 0
 
