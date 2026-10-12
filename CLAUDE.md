@@ -66,6 +66,7 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 cd CARValML
 .venv\Scripts\python.exe -m src.train_eu [eu_v3|eu_v2|eu_v1] # train (default eu_v3): val report, refit train+val, test score
 .venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
+.venv\Scripts\python.exe -m src.audit_data                    # data audit measurements (~40s) -> reports/data_audit_measured.json; findings in reports/data_audit.md
 .venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
 .venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> data/processed/eu_valuation_lookup_ui.json
 #   then copy that file to carvalfrontend/lib/valuation_lookup_ui.json
@@ -100,4 +101,5 @@ There are no tests and no linter configured.
 
 - `car_age` and `km_per_year` are computed from `datetime.now().year` (in the EU loader at training time, in the API predictor at request time), so predictions from an old pickled model shift as calendar years pass.
 - The frontend's fuel options must match the dataset's `fuel_category` values exactly (`Gasoline`, `Diesel`, `Electric/Gasoline`, `Electric`, `Electric/Diesel`, `LPG`) — "Hybrid" or "Petrol" would one-hot to all-zeros and silently degrade the estimate.
+- Data limits (see `reports/data_audit.md`): `had_accident` is unusable (3 True of 118k), condition fields are mostly "not stated", generations exist only for BMW/Mercedes/Audi/Porsche, and Audi families "RS", "e-tron", and "A6" wrongly merge different cars. Equipment lists are clean (149 standardized items). Prices are asking prices from 7 western-EU countries, and country matters (−8% MAE when known).
 - Trained `.pkl` files in `models/` and the raw CSV in `data/raw/` are large generated artifacts — regenerate rather than edit, and exclude them if git is ever set up.
