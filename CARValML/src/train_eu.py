@@ -12,7 +12,7 @@ test are each scored twice: with every form field filled, and with only
 make/model/year/mileage (what the API sees when the user skips the rest).
 
 Usage:
-    python -m src.train_eu              # default: eu_v2
+    python -m src.train_eu              # default: eu_v3
     python -m src.train_eu eu_v1
 """
 from pathlib import Path
@@ -29,11 +29,11 @@ from xgboost import XGBRegressor
 
 from .config import CONFIGS
 from .data_loading_eu import load_eu_data
-from .evaluation import assign_split, price_metrics, mask_to_form
+from .evaluation import assign_split, price_metrics, mask_to_form, field_dropout
 from .preprocessing import build_preprocessor
 
 MODELS_DIR = Path("models")
-DEFAULT_CONFIG = "eu_v2"
+DEFAULT_CONFIG = "eu_v3"
 
 
 def _build_eu_model(cfg):
@@ -50,6 +50,14 @@ def _build_eu_model(cfg):
             check_inverse=False,
         )
     return pipeline
+
+
+def fit_eu_model(cfg, frame: pd.DataFrame):
+    """Build + fit, applying the config's training-only field dropout."""
+    if cfg.field_dropout:
+        frame = field_dropout(frame, cfg.field_dropout, seed=cfg.random_state)
+    feature_cols = cfg.numeric_features + cfg.categorical_features
+    return _build_eu_model(cfg).fit(frame[feature_cols], frame["price"])
 
 
 def _score(model, part: pd.DataFrame, feature_cols) -> dict:
@@ -88,12 +96,12 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
           f"train {len(train):,}  val {len(val):,}  test {len(test):,}")
 
     print(f"[{version_tag}] Fitting on train ...")
-    model = _build_eu_model(cfg).fit(train[feature_cols], train["price"])
+    model = fit_eu_model(cfg, train)
     val_scores = _score(model, val, feature_cols)
 
     print(f"[{version_tag}] Refitting on train+val for the final model ...")
     train_val = pd.concat([train, val])
-    model = _build_eu_model(cfg).fit(train_val[feature_cols], train_val["price"])
+    model = fit_eu_model(cfg, train_val)
     test_scores = _score(model, test, feature_cols)
 
     print(f"\n{'=' * 72}\n  {version_tag}  (as served by the API)")

@@ -44,6 +44,12 @@ _BOOL_COLS = [
 ]
 
 
+UNKNOWN = "unknown"
+UNKNOWN_FILL_COLS = ["transmission", "drivetrain", "fuel_type", "body_type",
+                     "exterior_color", "interior_color"]
+_MISSING_TOKENS = ["nan", "None", "", "null"]
+
+
 def _parse_equipment_list(val) -> int:
     """Count items in a stringified list cell; 0 for empty / malformed."""
     if not isinstance(val, str) or not val.strip():
@@ -112,6 +118,12 @@ def load_eu_data(
                 "fuel_type", "body_type", "exterior_color", "interior_color"]:
         if col in df.columns:
             df[col] = df[col].astype(str).str.strip()
+
+    # missing descriptive values → one explicit category, the same token the
+    # API's imputer produces for a blank form field (see build_preprocessor)
+    for col in UNKNOWN_FILL_COLS:
+        if col in df.columns:
+            df[col] = df[col].replace(_MISSING_TOKENS, UNKNOWN)
 
     # ── booleans → 0/1 ──────────────────────────────────────────────────────────
     for col in _BOOL_COLS:

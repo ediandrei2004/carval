@@ -18,6 +18,13 @@ class TrainingConfig:
     model_params: Dict
     log_target: bool = True      # whether to apply log1p on the target (price)
     version_tag: Optional[str] = None  # manually set version name (e.g. "v1")
+    # missing values: numeric NaN goes straight to XGBoost (it learns where
+    # unknowns belong), categorical NaN becomes "unknown" instead of the most
+    # frequent value (which turned a blank drivetrain into "4WD")
+    native_missing: bool = False
+    # train on an extra copy of the training rows with optional form fields
+    # blanked, each group independently with this probability (None = off)
+    field_dropout: Optional[float] = None
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -108,7 +115,19 @@ EU_V2_CONFIG = replace(
     version_tag="eu_v2",
 )
 
+# eu_v3 — eu_v2 + honest handling of skipped fields: blank = "unknown" (not the
+# most frequent value) and training on a copy with optional fields blanked.
+# Dropout rate chosen on val by reports/step2_missing_values.md (minimal-form
+# val MAE 15,287 -> 9,129; full form +1.9%).
+EU_V3_CONFIG = replace(
+    EU_V2_CONFIG,
+    native_missing=True,
+    field_dropout=0.75,
+    version_tag="eu_v3",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
+    "eu_v3": EU_V3_CONFIG,
 }

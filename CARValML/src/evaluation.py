@@ -85,3 +85,35 @@ def mask_to_form(X: pd.DataFrame, keep_optional: bool = True) -> pd.DataFrame:
         if col not in keep:
             out[col] = np.nan
     return out
+
+
+# Optional form fields blanked together (the engine dropdown sets hp + liters).
+DROPOUT_GROUPS = [
+    ["engine_hp", "engine_liters"],
+    ["transmission"],
+    ["drivetrain"],
+    ["fuel_type"],
+    ["exterior_color", "interior_color"],
+]
+
+
+def field_dropout(df: pd.DataFrame, p: float, seed: int = 42) -> pd.DataFrame:
+    """
+    Training-set augmentation: return df plus one extra copy in which each
+    optional form-field group is blanked independently with probability p
+    (numeric → NaN, categorical → "unknown"), so the model learns what a
+    skipped field means. Only ever applied to training rows.
+    """
+    rng = np.random.default_rng(seed)
+    copy = df.copy()
+    for group in DROPOUT_GROUPS:
+        cols = [c for c in group if c in copy.columns]
+        if not cols:
+            continue
+        hit = rng.random(len(copy)) < p
+        for col in cols:
+            if pd.api.types.is_numeric_dtype(copy[col]):
+                copy.loc[hit, col] = np.nan
+            else:
+                copy.loc[hit, col] = "unknown"
+    return pd.concat([df, copy], ignore_index=True)

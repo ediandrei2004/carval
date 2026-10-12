@@ -15,6 +15,19 @@ def build_preprocessor(cfg: TrainingConfig) -> ColumnTransformer:
       - imputes and one-hot encodes categorical features
     """
 
+    if cfg.native_missing:
+        # Tree models: numeric passes through with NaN intact (XGBoost routes
+        # missing values itself; scaling is irrelevant for trees), categorical
+        # missing → "unknown", matching the loader's token.
+        categorical_pipeline = Pipeline(steps=[
+            ("imputer", SimpleImputer(strategy="constant", fill_value="unknown")),
+            ("onehot", OneHotEncoder(handle_unknown="ignore")),
+        ])
+        return ColumnTransformer(transformers=[
+            ("num", "passthrough", cfg.numeric_features),
+            ("cat", categorical_pipeline, cfg.categorical_features),
+        ])
+
     # Numeric pipeline: fill missing with median, then scale
     numeric_pipeline = Pipeline(
         steps=[

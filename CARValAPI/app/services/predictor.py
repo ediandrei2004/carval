@@ -14,9 +14,9 @@ if str(_ML_DIR) not in sys.path:
 from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
 
-# Which trained model the API serves. eu_v1 (all listing features) is kept on
+# Which trained model the API serves. Older versions (eu_v1, eu_v2) are kept on
 # disk; switch back by changing this name.
-ACTIVE_CONFIG = "eu_v2"
+ACTIVE_CONFIG = "eu_v3"
 _CFG = CONFIGS[ACTIVE_CONFIG]
 
 _MODEL_PATH = _ML_DIR / "models" / f"model_{_CFG.version_tag}.pkl"

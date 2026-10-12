@@ -32,7 +32,7 @@ MAX_COLORS = 14
 def _clean_values(series: pd.Series, max_items: int | None = None) -> list[str]:
     """Unique non-empty strings, most frequent first."""
     s = series.dropna().astype(str).str.strip()
-    s = s[(s.str.len() > 0) & (~s.str.lower().isin({"nan", "none", "null", "other"}))]
+    s = s[(s.str.len() > 0) & (~s.str.lower().isin({"nan", "none", "null", "other", "unknown"}))]
     counts = s.value_counts()
     values = list(counts.index)
     if max_items:

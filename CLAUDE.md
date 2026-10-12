@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Car price valuation app: one XGBoost model (EU / AutoScout24) + FastAPI backend + Next.js frontend. Three top-level folders:
 
 - `CARValML/` — training pipeline, dataset, trained models
-- `CARValAPI/` — FastAPI service; `app/services/predictor.py` loads the model named by `ACTIVE_CONFIG` (currently `eu_v2` → `CARValML/models/model_eu_v2.pkl`) (imports `CARValML/src` via sys.path), reconstructs the full EU feature row at request time (NaN for unknowns → pipeline imputers), and serves `/predict` in EUR
+- `CARValAPI/` — FastAPI service; `app/services/predictor.py` loads the model named by `ACTIVE_CONFIG` (currently `eu_v3` → `CARValML/models/model_eu_v3.pkl`) (imports `CARValML/src` via sys.path), reconstructs the full EU feature row at request time (NaN for unknowns → pipeline imputers), and serves `/predict` in EUR
 - `carvalfrontend/` — Next.js app; `components/CarForm.tsx` builds its dropdowns from `lib/valuation_lookup_ui.json` (generated from EU data) and calls the API via `NEXT_PUBLIC_API_URL` (`.env.local`)
 - `CARValCNN/` — make/model photo classifier (not yet wired into the API). `src/` holds the original training scripts (still hardcoded to the old `Desktop/nn` / Docker `/workspace` paths). `models/best_model_b3_local.keras` is the best checkpoint as a full model (73 softmax outputs, best val acc 69.6% at epoch 29 of 37; `outputs/training_history.json`); `model_b3_local_weights.weights.h5` holds the last-epoch weights. `models/classes.json` is the output-index → class-name list, reconstructed as the sorted training folder names (Keras `flow_from_directory` order). Model files are gitignored; the originals are in `~/Downloads/nn.zip`. Training images (73 classes, 7,276 imgs) live in WSL `~/nn_data/train`.
 
@@ -64,7 +64,8 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 
 ```powershell
 cd CARValML
-.venv\Scripts\python.exe -m src.train_eu [eu_v2|eu_v1]      # train (default eu_v2): val report, refit train+val, test score
+.venv\Scripts\python.exe -m src.train_eu [eu_v3|eu_v2|eu_v1] # train (default eu_v3): val report, refit train+val, test score
+.venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
 .venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
 .venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> data/processed/eu_valuation_lookup_ui.json
 #   then copy that file to carvalfrontend/lib/valuation_lookup_ui.json
@@ -80,7 +81,7 @@ There are no tests and no linter configured.
 
 ## Architecture
 
-**Config-driven training.** `src/config.py` holds the `TrainingConfig` dataclass, `EU_CONFIG` (`eu_v1`, all 32 listing features), and `EU_V2_CONFIG` (`eu_v2`, only the 15 `FORM_FEATURES`; the live model since 2026-10-12): feature lists, XGBoost hyperparameters, `version_tag`. The loader `src/data_loading_eu.py` produces every engineered column (year from registration_date, engine_liters from cc, equipment-list counts, car_age, km_per_year), so the model pipeline is just `ColumnTransformer (impute+scale numeric, impute+one-hot categorical) → XGBRegressor`, wrapped in `TransformedTargetRegressor` with `log1p`/`expm1` (models predict log-price internally). Prices are EUR; price cap 500k because the dataset is premium-heavy.
+**Config-driven training.** `src/config.py` holds the `TrainingConfig` dataclass, `EU_CONFIG` (`eu_v1`, all 32 listing features), `EU_V2_CONFIG` (`eu_v2`, only the 15 `FORM_FEATURES`), and `EU_V3_CONFIG` (`eu_v3` = eu_v2 + `native_missing` + `field_dropout=0.75`; **the live model** since 2026-10-12): feature lists, XGBoost hyperparameters, `version_tag`. The loader `src/data_loading_eu.py` produces every engineered column (year from registration_date, engine_liters from cc, equipment-list counts, car_age, km_per_year), so the model pipeline is just `ColumnTransformer → XGBRegressor`. With `native_missing` (eu_v3) numeric features pass through with NaN intact (XGBoost routes missing values) and blank categoricals become `"unknown"`, the same token the loader uses for missing descriptive values. Older configs impute median/most-frequent, which turned a blank drivetrain into "4WD". `field_dropout` adds a training-only copy with optional form-field groups blanked (`evaluation.field_dropout`). The whole thing is wrapped in `TransformedTargetRegressor` with `log1p`/`expm1` (models predict log-price internally). Prices are EUR; price cap 500k because the dataset is premium-heavy.
 
 **Evaluation protocol** (`src/evaluation.py`, used by every model incl. future NN/baselines): a 70/15/15 train/val/test split assigned by md5 of the listing `id`, which stays stable when the dataset grows. Metrics are MAE/RMSE/R²/MAPE/MdAPE/within ±10%/±20%, plus segment tables (price band, make, age, generation known). **Tune on val, report on test.** `mask_to_form` reproduces what the API sends (`FORM_FEATURES` in `config.py` must mirror `_build_row`).
 
