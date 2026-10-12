@@ -320,3 +320,19 @@ def apply_taxonomy(df: pd.DataFrame) -> pd.DataFrame:
     seg_map = {(b, l): s for b, l, s in zip(seg["brand"], seg["model_line"], seg["segment"])}
     out["segment"] = [seg_map.get((b, l), "unknown") for b, l in zip(out["manufacturer"], out["model_line"])]
     return out
+
+
+def write_review(df: pd.DataFrame, path) -> pd.DataFrame:
+    """Every model line x variant tier with counts, median hp/price and examples,
+    for manual review of the rules and reference tables (opens in Excel)."""
+    rev = (df.groupby(["manufacturer", "model_line", "segment", "brand_tier", "variant_tier"])
+             .agg(listings=("price", "size"), median_hp=("engine_hp", "median"),
+                  median_price=("price", "median"), median_year=("year", "median"),
+                  raw_models=("model", lambda s: ", ".join(s.value_counts().index[:6].astype(str))),
+                  example_versions=("model_version", lambda s: " ; ".join(
+                      s.dropna().astype(str).value_counts().index[:4])))
+             .reset_index())
+    rev.insert(5, "variant", rev["variant_tier"].map(VARIANT_NAMES))
+    rev = rev.sort_values(["manufacturer", "model_line", "variant_tier"])
+    rev.to_csv(path, index=False, encoding="utf-8-sig")
+    return rev

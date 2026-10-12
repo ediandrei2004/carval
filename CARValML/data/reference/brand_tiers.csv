@@ -1,55 +1,57 @@
 brand,tier,tier_name,note
-Dacia,1,budget,Value brand; lowest new prices in Europe
-Lada,1,budget,Value brand
-SsangYong,1,budget,Value SUVs (now KGM)
-Dongfeng,1,budget,Chinese value brand
-MG,1,budget,Chinese-owned value brand in Europe
 Chery,1,budget,Chinese value brand
-Renault,2,mainstream,Volume brand
-Peugeot,2,mainstream,Volume brand
+Dacia,1,budget,Value brand; lowest new prices in Europe
+Dongfeng,1,budget,Chinese value brand
+Lada,1,budget,Value brand
+MG,1,budget,Chinese-owned value brand in Europe
+SsangYong,1,budget,Value SUVs (now KGM)
+Chevrolet,2,mainstream,Volume brand
 Citroen,2,mainstream,Volume brand
-Opel,2,mainstream,Volume brand
 Fiat,2,mainstream,Volume brand
 Ford,2,mainstream,Volume brand
-Toyota,2,mainstream,Volume brand; strong residual values
-Nissan,2,mainstream,Volume brand
+Honda,2,mainstream,Volume brand
 Hyundai,2,mainstream,Volume brand
 Kia,2,mainstream,Volume brand
-Suzuki,2,mainstream,Small cars and 4x4s
-Mitsubishi,2,mainstream,Volume brand
 Mazda,2,mainstream,Volume brand
-Honda,2,mainstream,Volume brand
+Mitsubishi,2,mainstream,Volume brand
+Nissan,2,mainstream,Volume brand
+Opel,2,mainstream,Volume brand
+Peugeot,2,mainstream,Volume brand
+Renault,2,mainstream,Volume brand
 Seat,2,mainstream,VW group volume brand
 Skoda,2,mainstream,VW group volume brand; VW tech at lower price
-Chevrolet,2,mainstream,Volume brand
+Suzuki,2,mainstream,Small cars and 4x4s
 smart,2,mainstream,City cars
-BYD,2,mainstream,Chinese EV maker priced as mainstream in Europe
-Volkswagen,3,upper-mainstream,"A step above volume brands, below premium (Golf vs A3)"
-Mini,3,upper-mainstream,BMW-owned premium-small
+Abarth,3,upper-mainstream,Fiat performance brand
+BYD,3,upper-mainstream,"Chinese EV maker, priced and equipped above volume brands"
 Cupra,3,upper-mainstream,Sporty VW group brand
-Alfa Romeo,3,upper-mainstream,"Premium aspirations, prices and residuals closer to upper-mainstream"
 DS,3,upper-mainstream,Citroen's upmarket brand
 Jeep,3,upper-mainstream,Lifestyle 4x4 brand
-Abarth,3,upper-mainstream,Fiat performance brand
+Mini,3,upper-mainstream,BMW-owned premium-small
+Toyota,3,upper-mainstream,"Volume brand, but holds its value exceptionally well"
+Volkswagen,3,upper-mainstream,"A step above volume brands, below premium (Golf vs A3)"
+Alfa Romeo,4,premium,Only a few models left and all are positioned as premium
 Audi,4,premium,German premium
 BMW,4,premium,German premium
-Mercedes-Benz,4,premium,German premium
-Volvo,4,premium,Swedish premium
-Lexus,4,premium,Toyota's premium brand
+Genesis,4,premium,Hyundai's premium brand
 Jaguar,4,premium,British premium
 Land Rover,4,premium,Premium SUVs (Range Rover models sit higher)
-Tesla,4,premium,Premium-priced EVs
+Lexus,4,premium,Toyota's premium brand
+Maserati,4,premium,Luxury badge but weak residual values; used prices sit with premium brands
+Mercedes-Benz,4,premium,German premium
 Polestar,4,premium,Premium EVs
-Genesis,4,premium,Hyundai's premium brand
-Porsche,5,high-end,"Sports and luxury; above German premium, below exotic"
-Maserati,5,high-end,Italian luxury/sport
-Maybach,6,luxury-exotic,Mercedes ultra-luxury sub-brand
-Rolls-Royce,6,luxury-exotic,Ultra-luxury
-Bentley,6,luxury-exotic,Ultra-luxury
-Aston Martin,6,luxury-exotic,British luxury sports
-Ferrari,6,luxury-exotic,Exotic
-Lamborghini,6,luxury-exotic,Exotic
-McLaren,6,luxury-exotic,Exotic
-Bugatti,6,luxury-exotic,Hypercar
-Pagani,6,luxury-exotic,Hypercar
-Spyker,6,luxury-exotic,Exotic
+Tesla,4,premium,Premium-priced EVs
+Volvo,4,premium,Swedish premium
+Aston Martin,5,luxury-exotic,British luxury sports
+Bentley,5,luxury-exotic,Ultra-luxury
+Ferrari,5,luxury-exotic,Exotic
+Lamborghini,5,luxury-exotic,Exotic
+Maybach,5,luxury-exotic,Mercedes ultra-luxury sub-brand
+McLaren,5,luxury-exotic,Exotic
+Porsche,5,luxury-exotic,"Sports and luxury; above German premium, below exotic"
+Rolls-Royce,5,luxury-exotic,Ultra-luxury
+Bugatti,6,hypercar,Hypercar; a step above the luxury-exotic brands
+Hennessey,6,hypercar,Hypercar (Venom F5)
+Koenigsegg,6,hypercar,Hypercar
+Pagani,6,hypercar,Hypercar; a step above the luxury-exotic brands
+Rimac,6,hypercar,Electric hypercar

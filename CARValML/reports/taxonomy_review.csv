@@ -1,54 +1,54 @@
 ﻿manufacturer,model_line,segment,brand_tier,variant_tier,variant,listings,median_hp,median_price,median_year,raw_models,example_versions
-Alfa Romeo,145,C,3.0,0,base,3,105.0,3750.0,2000.0,145,1.6 Twin Spark ; 1.4-16V T.Spark L *AIRCO*NIEUWE APK*TREKHAAK* ; 1.9 jtd collaudo ok
-Alfa Romeo,145,C,3.0,1,sport,1,155.0,4500.0,2000.0,145,2.0 2000 Quadrifoglio verde
-Alfa Romeo,146,C,3.0,0,base,4,103.0,2659.0,2000.0,146,"2.0 ts 16v TI c/AC ; 146 1.4 ts 16v L c/airbag,abs,AC ; 1.4 Twin Spark L ; 1.4i 16V Twin Spark"
-Alfa Romeo,147,C,3.0,0,base,158,120.0,1970.0,2006.0,147,147 II 2004 5p 1.9 jtd Distinctive 120cv ; 1.6 TS Distinctive ; 5p 1.9 jtd Progression 120cv ; 5p 1.9 jtd mjt Progression 140cv
-Alfa Romeo,147,C,3.0,1,sport,1,120.0,1990.0,2009.0,147,1.6 TS 16V 120 Quadrifoglio Verde
-Alfa Romeo,147,C,3.0,2,performance,8,251.0,23200.0,2003.0,147,"GTA 3.2 V6*KW-GEWINDE*RAGAZZON*19""FELGE* ; - 3.2i V6 24V cat 3 porte GTA ; 3.2 V6 GTA 250 pk ; 3p 3.2 GTA V6 NOVITEC"
-Alfa Romeo,155,D,3.0,0,base,1,186.0,39990.0,2007.0,155,Alfa 155 155 Q4 Turbo
-Alfa Romeo,156,D,3.0,0,base,68,140.0,2000.0,2003.0,156,SW 1.9 jtd Distinctive 115cv ; 2.0 16V Twin Spark ; 2.0 JTS Selespeed Distinctive ; 156 2001 km 159.108 1.8 Benzina
-Alfa Romeo,156,D,3.0,2,performance,10,250.0,23950.0,2003.0,156,Sportwagon 3.2 V6 GTA ; 156 3.2 V6 GTA 24v 6M GTA ; 3.2 V6 24V GTA -RUST FREE-Full stock original 100% ; 3.2 V6 GTA 24v 6M
-Alfa Romeo,159,D,3.0,0,base,203,161.5,3500.0,2008.0,159,1.9 jtdm 16v Distinctive 150cv ; SW 1.9 jtdm 16v Distinctive 150cv ; 159 Berlina 1.9 jtdm 16v Progression 150cv ; Sportwagon 1.8 TBI 16V
-Alfa Romeo,166,E,3.0,0,base,26,182.0,3500.0,2003.0,166,166 2.5 V6 24V ; 166 Diesel 2.4 JTD 20V M-Jet Progression ; 166 2.4 JTD 20V Distingtive ; 3.0 V6 24v 226cv gpl
-Alfa Romeo,4C,SPORTS,3.0,0,base,18,241.0,72500.0,2016.0,4C,"1.7 Tbi TCT 240 ; 1750 TBi ; Coupe 1750 tbi 240cv tct - 18"" - Spoiler Carbonio ; Spider Targa/Carbon/Alpine/Kamera/BTH/R17"
-Alfa Romeo,8C,SUPER,3.0,0,base,4,450.0,304937.5,2009.5,8C,277.000€ ex VAT ; Competizione Spider 4.7 V8 ; Competizione *3900KM*500 ESEMPLARI* ; 8C Spider 4.7L V8 450pk
-Alfa Romeo,Alfa 6,E,3.0,0,base,2,105.0,945.0,2003.5,Alfa 6,1.6 T.Spark ECO Impression/-Klima/TüvAU01-2026 ; 1.6 T.Spark ECO Distinctive
-Alfa Romeo,Brera,GT,3.0,0,base,51,200.0,8900.0,2007.0,Brera,Brera 2.4 jtdm 210cv ; Brera 2.2 JTS 16V Sky View ; Brera 2.4 jtdm Sky Window 210cv ; Brera 2.2 JTS 16V
-Alfa Romeo,Crosswagon,D,3.0,0,base,6,150.0,3400.0,2005.0,Crosswagon,Crosswagon Q4 1.9 jtd 16v Distinctive Q4 ; 1.9 jtd 16v Distinctive Q4 ; 1.9 jtd 16v Progression Q4 ; 1.9 jtd 16v Luxury Q4
-Alfa Romeo,GT,C,3.0,0,base,60,150.0,2940.0,2006.0,GT,2.0 JTS Distinctive ; GT 3.2 V6 Distinctive ; 2.0 jts Distinctive ; 1.9 jtd mjt Distinctive
-Alfa Romeo,GT,C,3.0,2,performance,1,1.0,21900.0,2004.0,GT,Modello ALFA ROMEO - GTA
-Alfa Romeo,GTV,SPORTS,3.0,0,base,11,150.0,6300.0,2002.0,GTV,2.0 Twin Spark Alu18 HU 10/26 ; 3.0-24V V6 L 2001 CUP ; 2.0 JTS 165cv KM Certificati Iscrivibile ASI ; 2.0 Twin Spark Base
-Alfa Romeo,Giulia,D,3.0,0,base,801,201.0,27500.0,2020.0,Giulia,2.2 t Veloce Q4 210cv awd auto ; 2.2 Turbodiesel 210 CV AT8 AWD Q4 Veloce ; 2.2 t Business Sport Launch Edition 180cv auto ; 2.2 t Super 180cv auto
-Alfa Romeo,Giulia,D,3.0,2,performance,70,510.0,78925.0,2023.0,"Giulia, Quadrifoglio",2.9 T V6 AT8 Quadrifoglio ; Giulia 2.9 V6 Bi-Turbo AT8 Quadrifoglio ; 2.9 V6 Bi-Turbo AT8 Quadrifoglio ; Quadrifoglio Sparco SCHALE CARBON|ACC|KAMERA|
-Alfa Romeo,Giulia,D,3.0,3,halo,5,540.0,229000.0,2024.0,Giulia,2.9 V6 Quadrifoglio 510cv Allestimento GTA ; GTAm / EX BPM / NR. 208 / VERDE MONTREAL / ; 2.9 V6 GTAm 540cv- 26/500 EDIZIONE LIMITATA-PRONTA ; GTAM 2.9T V6 397kW (540CV)  AT GTAM
-Alfa Romeo,Giulietta,C,3.0,0,base,779,120.0,9000.0,2016.0,Giulietta,1.6 jtdm(2) Distinctive ; 1.6 jtdm Super 120cv ; 1.6 jtdm Distinctive E5+ ; 1.6 jtdm Business 120cv
-Alfa Romeo,Giulietta,C,3.0,1,sport,51,241.0,14750.0,2015.0,Giulietta,1750 t. Quadrifoglio Verde 240cv tct ; Giulietta 1750 t. Quadrifoglio Verde 240cv tct ; 1.8 TBi 16V TCT Quadrifoglio Verde ; Quadrifoglio Verde
-Alfa Romeo,Giulietta,C,3.0,2,performance,1,238.0,16000.0,2015.0,Quadrifoglio,Giulietta quadrifoglio 1750
-Alfa Romeo,Junior,SUV-B,3.0,0,base,684,136.0,30792.5,2025.0,Junior,1.2 145 CV Hybrid eDCT6 Speciale ; Junior 1.2 ibrida Speciale 145cv edct6 ; Ibrida Speciale 1.2 MHEV e-DCT6 ; 1.2 136 CV Hybrid eDCT6 Speciale
-Alfa Romeo,MiTo,B,3.0,0,base,418,95.0,5400.0,2014.0,MiTo,1.3 jtdm Distinctive 85cv ; 1.4 Distinctive 78cv E6 ; 1.3 jtdm Super 95cv E6 ; 1.6 jtdm Distinctive 120cv
-Alfa Romeo,MiTo,B,3.0,1,sport,11,170.0,8950.0,2012.0,MiTo,1.4 T Quadrifoglio Verde 170PK Airco/Cruise/Nap/Ap ; MiTo 1.4 T 170 CV M.air S&S Quadrifoglio Verde ; 1.4 T QV ; 1.4 TB Multi-Air S&S QV 170
-Alfa Romeo,Spider,SPORTS,3.0,0,base,38,185.0,9700.0,2007.0,Spider,Spider 2.0i 16V TS L ; Spider 2.0 Twin Spark ; 2.0 JTS APK NIEUW/ORIGINELE STAAT! ; 2.4 jdm Exclusive
-Alfa Romeo,Sportwagon,D,3.0,0,base,5,160.0,3000.0,2007.0,Sportwagon,"1.9 JTS 16V Distinctive - Fahrwerk - 19"" Alufelgen ; 3.2 JTS V6 24V Q4 Elegante Motor Klackert ; 1.9 JTDM 16V Distinctive ; 1.8 TBi 16V Turismo"
-Alfa Romeo,Sprint,C,3.0,0,base,1,120.0,7490.0,2015.0,Sprint,
-Alfa Romeo,Stelvio,SUV-D,3.0,0,base,1748,209.0,29525.0,2022.0,Stelvio,2.2 Turbodiesel 210 CV AT8 Q4 Veloce ; 2.2 t Veloce Q4 210cv auto ; Stelvio 2.2 t Veloce Q4 210cv auto ; 2.2 T.d. 160CV AT8 RWD Sprint
-Alfa Romeo,Stelvio,SUV-D,3.0,2,performance,86,510.0,65738.0,2023.0,"Stelvio, Quadrifoglio",Quadrifoglio Q4 ; V6 2.9 Bi-Turbo AT8-Q4 Quadrifoglio ; Stelvio 2020 2.9 V6 Quadrifoglio Q4 510cv auto ; 2.9 Bi-Turbo V6 520 CV AT8 Q4 Quadrifoglio
-Alfa Romeo,Tonale,SUV-C,3.0,0,base,1655,159.0,29925.0,2024.0,Tonale,1.6 diesel 130 CV TCT6 Sprint ; Tonale 1.6 Sprint 130cv tct6 ; Tonale 1.5 160 CV MHEV TCT7 Veloce ; 1.6 Sprint 130cv tct6
-Alfa Romeo,unknown,unknown,3.0,2,performance,4,510.0,49500.0,2018.5,Quadrifoglio,Q4 V6 2.9 510ch AT8 ; Q4 super
-Aston Martin,Cygnet,A,6.0,0,base,5,98.0,49890.0,2011.0,Cygnet,1.3 ; 1.3i Q color Meteorite Silver! ; 1.3 CVT SPECIAL INTERIORS KM CERT ASTON MARTIN ITA ; 1.3 / BRAND NEW A1 CONDITION
-Aston Martin,DB,GT,6.0,0,base,1,680.0,189007.0,2024.0,DB,"4,0 V8 Coupé 21 Zoll, Mod.25, Deutsch, 1.Hd"
-Aston Martin,DB11,GT,6.0,0,base,24,535.0,124400.0,2019.0,DB11,4.0 V8 32.000km dealer serviced ; 5.2 V12 AMR COUPE - 1. Hand ; Coupe V8 Silver Birch Provenance ; V8 Volante
-Aston Martin,DB12,GT,6.0,0,base,18,680.0,257970.0,2024.0,DB12,4.0 V8 ; DB12 4.0 V8 ; Volante Carribean Blue Pearl Carbonbremse ; *POSSIBILITA' NOLEGGIO*
-Aston Martin,DB7,GT,6.0,0,base,17,420.0,35000.0,2002.0,DB7,5.9 V12 Vantage + CARBON / SPORTSTOELEN ; 5.9 V12 Vantage ; Volante Vantage ; Vantage Coupe
-Aston Martin,DB9,GT,6.0,0,base,46,457.0,59495.0,2007.0,DB9,"Touchtronic2 ; Volante ; DB9 Coupé Touchtronic A ; Volante 6,0 V12, 1.Hand, deutsch, unfallfrei"
-Aston Martin,DBS,GT,6.0,0,base,25,725.0,214800.0,2019.0,DBS,5.9i V12 Touchtronic / Belgian / Full Service AM ; VOLANTE 5.2 BITURBO V12 SUPERLEGGERA ULTIMATE ; 770 Ultimate Volante 1 OF 199/CARBON/BUCKET ; Superleggera | Q paint | Carbon |
-Aston Martin,DBX,SUV-F,6.0,0,base,43,707.0,169990.0,2023.0,DBX,4.0 V8 biturbo 707ch BVA9 ; 707 ; 4.0 V8 biturbo 550ch BVA9 ; 707 4.0 Auto
-Aston Martin,Lagonda,F,6.0,0,base,2,276.0,135000.0,1991.5,Lagonda,Series 4 - 1 of 72 LHD - Full History
-Aston Martin,Rapide,GT,6.0,0,base,14,557.0,74945.0,2013.5,Rapide,Rapide S 6.0 V12 Touchtronic 3 ; 6.0 ; S °8 Gang°560PS°Q by Aston Martin ; 5.9i V12 Touchtronic / GPS / B&O / GARANTIE
-Aston Martin,V8,GT,6.0,0,base,41,436.0,74941.0,2014.0,V8,"Vantage  Coupe Aston Martin Hamburg ; Vantage ; Roadster 4.7l S Sportshift ; Vantage 4,7i, Scheckheft gepflegt bei Aston Martin"
-Aston Martin,Vanquish,GT,6.0,0,base,24,576.0,182500.0,2017.0,Vanquish,Coupe ; Volante B&O KERAMIK CARBON ; Vorführwagen ; S 5.9i V12 - 1st paint - Perfect condition !
-Aston Martin,Vantage,SPORTS,6.0,0,base,117,436.0,89500.0,2013.0,Vantage,Roadster ; Vantage Coupe 4.0 V8 ; Vantage I Coupe Coupe 4.7 V8 sportshift ; Deportivo Automático de 3 Puertas
-Aston Martin,Virage,GT,6.0,0,base,6,497.0,84923.5,2011.5,Virage,V12 6.0 Touchtronic2 ; Virage Coupe Touchtronic ; VIRAGE COUPE V8*KLIMA*NUR 4600 KM*1. HAND ; Virage Coupe 6.0 touchtronic
-Aston Martin,Volante,GT,6.0,0,base,1,689.0,295680.0,2025.0,Volante,V8 4.0 680ch BVA8
+Alfa Romeo,145,C,4.0,0,base,3,105.0,3750.0,2000.0,145,1.6 Twin Spark ; 1.4-16V T.Spark L *AIRCO*NIEUWE APK*TREKHAAK* ; 1.9 jtd collaudo ok
+Alfa Romeo,145,C,4.0,1,sport,1,155.0,4500.0,2000.0,145,2.0 2000 Quadrifoglio verde
+Alfa Romeo,146,C,4.0,0,base,4,103.0,2659.0,2000.0,146,"2.0 ts 16v TI c/AC ; 146 1.4 ts 16v L c/airbag,abs,AC ; 1.4 Twin Spark L ; 1.4i 16V Twin Spark"
+Alfa Romeo,147,C,4.0,0,base,158,120.0,1970.0,2006.0,147,147 II 2004 5p 1.9 jtd Distinctive 120cv ; 1.6 TS Distinctive ; 5p 1.9 jtd Progression 120cv ; 5p 1.9 jtd mjt Progression 140cv
+Alfa Romeo,147,C,4.0,1,sport,1,120.0,1990.0,2009.0,147,1.6 TS 16V 120 Quadrifoglio Verde
+Alfa Romeo,147,C,4.0,2,performance,8,251.0,23200.0,2003.0,147,"GTA 3.2 V6*KW-GEWINDE*RAGAZZON*19""FELGE* ; - 3.2i V6 24V cat 3 porte GTA ; 3.2 V6 GTA 250 pk ; 3p 3.2 GTA V6 NOVITEC"
+Alfa Romeo,155,D,4.0,0,base,1,186.0,39990.0,2007.0,155,Alfa 155 155 Q4 Turbo
+Alfa Romeo,156,D,4.0,0,base,68,140.0,2000.0,2003.0,156,SW 1.9 jtd Distinctive 115cv ; 2.0 16V Twin Spark ; 2.0 JTS Selespeed Distinctive ; 156 2001 km 159.108 1.8 Benzina
+Alfa Romeo,156,D,4.0,2,performance,10,250.0,23950.0,2003.0,156,Sportwagon 3.2 V6 GTA ; 156 3.2 V6 GTA 24v 6M GTA ; 3.2 V6 24V GTA -RUST FREE-Full stock original 100% ; 3.2 V6 GTA 24v 6M
+Alfa Romeo,159,D,4.0,0,base,203,161.5,3500.0,2008.0,159,1.9 jtdm 16v Distinctive 150cv ; SW 1.9 jtdm 16v Distinctive 150cv ; 159 Berlina 1.9 jtdm 16v Progression 150cv ; Sportwagon 1.8 TBI 16V
+Alfa Romeo,166,E,4.0,0,base,26,182.0,3500.0,2003.0,166,166 2.5 V6 24V ; 166 Diesel 2.4 JTD 20V M-Jet Progression ; 166 2.4 JTD 20V Distingtive ; 3.0 V6 24v 226cv gpl
+Alfa Romeo,4C,SPORTS,4.0,0,base,18,241.0,72500.0,2016.0,4C,"1.7 Tbi TCT 240 ; 1750 TBi ; Coupe 1750 tbi 240cv tct - 18"" - Spoiler Carbonio ; Spider Targa/Carbon/Alpine/Kamera/BTH/R17"
+Alfa Romeo,8C,SUPER,4.0,0,base,4,450.0,304937.5,2009.5,8C,277.000€ ex VAT ; Competizione Spider 4.7 V8 ; Competizione *3900KM*500 ESEMPLARI* ; 8C Spider 4.7L V8 450pk
+Alfa Romeo,Alfa 6,E,4.0,0,base,2,105.0,945.0,2003.5,Alfa 6,1.6 T.Spark ECO Impression/-Klima/TüvAU01-2026 ; 1.6 T.Spark ECO Distinctive
+Alfa Romeo,Brera,GT,4.0,0,base,51,200.0,8900.0,2007.0,Brera,Brera 2.4 jtdm 210cv ; Brera 2.2 JTS 16V Sky View ; Brera 2.4 jtdm Sky Window 210cv ; Brera 2.2 JTS 16V
+Alfa Romeo,Crosswagon,D,4.0,0,base,6,150.0,3400.0,2005.0,Crosswagon,Crosswagon Q4 1.9 jtd 16v Distinctive Q4 ; 1.9 jtd 16v Distinctive Q4 ; 1.9 jtd 16v Progression Q4 ; 1.9 jtd 16v Luxury Q4
+Alfa Romeo,GT,C,4.0,0,base,60,150.0,2940.0,2006.0,GT,2.0 JTS Distinctive ; GT 3.2 V6 Distinctive ; 2.0 jts Distinctive ; 1.9 jtd mjt Distinctive
+Alfa Romeo,GT,C,4.0,2,performance,1,1.0,21900.0,2004.0,GT,Modello ALFA ROMEO - GTA
+Alfa Romeo,GTV,SPORTS,4.0,0,base,11,150.0,6300.0,2002.0,GTV,2.0 Twin Spark Alu18 HU 10/26 ; 3.0-24V V6 L 2001 CUP ; 2.0 JTS 165cv KM Certificati Iscrivibile ASI ; 2.0 Twin Spark Base
+Alfa Romeo,Giulia,D,4.0,0,base,801,201.0,27500.0,2020.0,Giulia,2.2 t Veloce Q4 210cv awd auto ; 2.2 Turbodiesel 210 CV AT8 AWD Q4 Veloce ; 2.2 t Business Sport Launch Edition 180cv auto ; 2.2 t Super 180cv auto
+Alfa Romeo,Giulia,D,4.0,2,performance,70,510.0,78925.0,2023.0,"Giulia, Quadrifoglio",2.9 T V6 AT8 Quadrifoglio ; Giulia 2.9 V6 Bi-Turbo AT8 Quadrifoglio ; 2.9 V6 Bi-Turbo AT8 Quadrifoglio ; Quadrifoglio Sparco SCHALE CARBON|ACC|KAMERA|
+Alfa Romeo,Giulia,D,4.0,3,halo,5,540.0,229000.0,2024.0,Giulia,2.9 V6 Quadrifoglio 510cv Allestimento GTA ; GTAm / EX BPM / NR. 208 / VERDE MONTREAL / ; 2.9 V6 GTAm 540cv- 26/500 EDIZIONE LIMITATA-PRONTA ; GTAM 2.9T V6 397kW (540CV)  AT GTAM
+Alfa Romeo,Giulietta,C,4.0,0,base,779,120.0,9000.0,2016.0,Giulietta,1.6 jtdm(2) Distinctive ; 1.6 jtdm Super 120cv ; 1.6 jtdm Distinctive E5+ ; 1.6 jtdm Business 120cv
+Alfa Romeo,Giulietta,C,4.0,1,sport,51,241.0,14750.0,2015.0,Giulietta,1750 t. Quadrifoglio Verde 240cv tct ; Giulietta 1750 t. Quadrifoglio Verde 240cv tct ; 1.8 TBi 16V TCT Quadrifoglio Verde ; Quadrifoglio Verde
+Alfa Romeo,Giulietta,C,4.0,2,performance,1,238.0,16000.0,2015.0,Quadrifoglio,Giulietta quadrifoglio 1750
+Alfa Romeo,Junior,SUV-B,4.0,0,base,684,136.0,30792.5,2025.0,Junior,1.2 145 CV Hybrid eDCT6 Speciale ; Junior 1.2 ibrida Speciale 145cv edct6 ; Ibrida Speciale 1.2 MHEV e-DCT6 ; 1.2 136 CV Hybrid eDCT6 Speciale
+Alfa Romeo,MiTo,B,4.0,0,base,418,95.0,5400.0,2014.0,MiTo,1.3 jtdm Distinctive 85cv ; 1.4 Distinctive 78cv E6 ; 1.3 jtdm Super 95cv E6 ; 1.6 jtdm Distinctive 120cv
+Alfa Romeo,MiTo,B,4.0,1,sport,11,170.0,8950.0,2012.0,MiTo,1.4 T Quadrifoglio Verde 170PK Airco/Cruise/Nap/Ap ; MiTo 1.4 T 170 CV M.air S&S Quadrifoglio Verde ; 1.4 T QV ; 1.4 TB Multi-Air S&S QV 170
+Alfa Romeo,Spider,SPORTS,4.0,0,base,38,185.0,9700.0,2007.0,Spider,Spider 2.0i 16V TS L ; Spider 2.0 Twin Spark ; 2.0 JTS APK NIEUW/ORIGINELE STAAT! ; 2.4 jdm Exclusive
+Alfa Romeo,Sportwagon,D,4.0,0,base,5,160.0,3000.0,2007.0,Sportwagon,"1.9 JTS 16V Distinctive - Fahrwerk - 19"" Alufelgen ; 3.2 JTS V6 24V Q4 Elegante Motor Klackert ; 1.9 JTDM 16V Distinctive ; 1.8 TBi 16V Turismo"
+Alfa Romeo,Sprint,C,4.0,0,base,1,120.0,7490.0,2015.0,Sprint,
+Alfa Romeo,Stelvio,SUV-D,4.0,0,base,1748,209.0,29525.0,2022.0,Stelvio,2.2 Turbodiesel 210 CV AT8 Q4 Veloce ; 2.2 t Veloce Q4 210cv auto ; Stelvio 2.2 t Veloce Q4 210cv auto ; 2.2 T.d. 160CV AT8 RWD Sprint
+Alfa Romeo,Stelvio,SUV-D,4.0,2,performance,86,510.0,65738.0,2023.0,"Stelvio, Quadrifoglio",Quadrifoglio Q4 ; V6 2.9 Bi-Turbo AT8-Q4 Quadrifoglio ; Stelvio 2020 2.9 V6 Quadrifoglio Q4 510cv auto ; 2.9 Bi-Turbo V6 520 CV AT8 Q4 Quadrifoglio
+Alfa Romeo,Tonale,SUV-C,4.0,0,base,1655,159.0,29925.0,2024.0,Tonale,1.6 diesel 130 CV TCT6 Sprint ; Tonale 1.6 Sprint 130cv tct6 ; Tonale 1.5 160 CV MHEV TCT7 Veloce ; 1.6 Sprint 130cv tct6
+Alfa Romeo,unknown,unknown,4.0,2,performance,4,510.0,49500.0,2018.5,Quadrifoglio,Q4 V6 2.9 510ch AT8 ; Q4 super
+Aston Martin,Cygnet,A,5.0,0,base,5,98.0,49890.0,2011.0,Cygnet,1.3 ; 1.3i Q color Meteorite Silver! ; 1.3 CVT SPECIAL INTERIORS KM CERT ASTON MARTIN ITA ; 1.3 / BRAND NEW A1 CONDITION
+Aston Martin,DB,GT,5.0,0,base,1,680.0,189007.0,2024.0,DB,"4,0 V8 Coupé 21 Zoll, Mod.25, Deutsch, 1.Hd"
+Aston Martin,DB11,GT,5.0,0,base,24,535.0,124400.0,2019.0,DB11,4.0 V8 32.000km dealer serviced ; 5.2 V12 AMR COUPE - 1. Hand ; Coupe V8 Silver Birch Provenance ; V8 Volante
+Aston Martin,DB12,GT,5.0,0,base,18,680.0,257970.0,2024.0,DB12,4.0 V8 ; DB12 4.0 V8 ; Volante Carribean Blue Pearl Carbonbremse ; *POSSIBILITA' NOLEGGIO*
+Aston Martin,DB7,GT,5.0,0,base,17,420.0,35000.0,2002.0,DB7,5.9 V12 Vantage + CARBON / SPORTSTOELEN ; 5.9 V12 Vantage ; Volante Vantage ; Vantage Coupe
+Aston Martin,DB9,GT,5.0,0,base,46,457.0,59495.0,2007.0,DB9,"Touchtronic2 ; Volante ; DB9 Coupé Touchtronic A ; Volante 6,0 V12, 1.Hand, deutsch, unfallfrei"
+Aston Martin,DBS,GT,5.0,0,base,25,725.0,214800.0,2019.0,DBS,5.9i V12 Touchtronic / Belgian / Full Service AM ; VOLANTE 5.2 BITURBO V12 SUPERLEGGERA ULTIMATE ; 770 Ultimate Volante 1 OF 199/CARBON/BUCKET ; Superleggera | Q paint | Carbon |
+Aston Martin,DBX,SUV-F,5.0,0,base,43,707.0,169990.0,2023.0,DBX,4.0 V8 biturbo 707ch BVA9 ; 707 ; 4.0 V8 biturbo 550ch BVA9 ; 707 4.0 Auto
+Aston Martin,Lagonda,F,5.0,0,base,2,276.0,135000.0,1991.5,Lagonda,Series 4 - 1 of 72 LHD - Full History
+Aston Martin,Rapide,GT,5.0,0,base,14,557.0,74945.0,2013.5,Rapide,Rapide S 6.0 V12 Touchtronic 3 ; 6.0 ; S °8 Gang°560PS°Q by Aston Martin ; 5.9i V12 Touchtronic / GPS / B&O / GARANTIE
+Aston Martin,V8,GT,5.0,0,base,41,436.0,74941.0,2014.0,V8,"Vantage  Coupe Aston Martin Hamburg ; Vantage ; Roadster 4.7l S Sportshift ; Vantage 4,7i, Scheckheft gepflegt bei Aston Martin"
+Aston Martin,Vanquish,GT,5.0,0,base,24,576.0,182500.0,2017.0,Vanquish,Coupe ; Volante B&O KERAMIK CARBON ; Vorführwagen ; S 5.9i V12 - 1st paint - Perfect condition !
+Aston Martin,Vantage,SPORTS,5.0,0,base,117,436.0,89500.0,2013.0,Vantage,Roadster ; Vantage Coupe 4.0 V8 ; Vantage I Coupe Coupe 4.7 V8 sportshift ; Deportivo Automático de 3 Puertas
+Aston Martin,Virage,GT,5.0,0,base,6,497.0,84923.5,2011.5,Virage,V12 6.0 Touchtronic2 ; Virage Coupe Touchtronic ; VIRAGE COUPE V8*KLIMA*NUR 4600 KM*1. HAND ; Virage Coupe 6.0 touchtronic
+Aston Martin,Volante,GT,5.0,0,base,1,689.0,295680.0,2025.0,Volante,V8 4.0 680ch BVA8
 Audi,100,E,4.0,0,base,1,133.0,1690.0,1992.0,100,Rarität 2.3L 5 Zylinder wenig Rost
 Audi,50,B,4.0,0,base,3,299.0,67845.0,2025.0,50,Sportback TFSIe Black line quattro-ultra S tronic
 Audi,A1,B,4.0,0,base,225,116.0,22490.0,2020.0,A1,Sportback 35 1.5 tfsi S Line Edition s-tronic my20 ; Citycarver 30 1.0 tfsi 116cv ; Sportback 30 1.0 tfsi S Line Edition s-tronic ; Citycarver 30 1.0 tfsi Admired 116cv s-tronic
@@ -169,16 +169,16 @@ BMW,iX1,SUV-C,4.0,0,base,27,204.0,39870.0,2025.0,iX1,edrive 20 Special Edition ;
 BMW,iX2,SUV-C,4.0,0,base,10,204.0,44400.0,2025.0,iX2,eDrive20A ; xdrive 30 MSport ; eDrive20 High Executive M Sport / Panoramadak / Tr ; eDrive20
 BMW,iX3,SUV-D,4.0,0,base,107,286.0,35990.0,2022.0,iX3,iX3 Impressive ; Impressive ; G08 HA0 ; 50 xDrive 113 kWh
 BMW,iX3,SUV-D,4.0,1,sport,1,286.0,38990.0,2022.0,iX3,"M 73,8kWh M Sport * ACC * Pano * Leder * AHK *"
-BYD,Atto 2,SUV-B,2.0,0,base,13,177.0,28980.0,2025.0,Atto 2,"EV Boost 45,12kWh ; EV Active 45,12kWh ; BEV 45KWH ACTIVE 177 5P ; BEV 45KWH BOOST 177CV 5P"
-BYD,Atto 3,SUV-C,2.0,0,base,33,204.0,29890.0,2024.0,Atto 3,ATTO 3 Design PanoDach 360Kam el.HK Ambiente ; Comfort Wärmepumpe Alu LED NAV Kamera360° ; ATTO 3 Design PanoDach 360Kam el. HK Ambiente ; Design 60 kWh | PANO | 360º CAMERA | ACC |
-BYD,Dolphin,C,2.0,0,base,25,156.0,26158.0,2025.0,Dolphin,"60,4 kWh Comfort Österreich Paket ; SURF Comfort VOLLAUSSTATTUNG !!! ; BEV 60KWH DESIGN 204 5P ; BEV 60KWH COMFORT 204 5P"
-BYD,Dolphin Surf,B,2.0,0,base,7,88.0,24030.0,2025.0,Dolphin Surf,"43,2 kWh Boost Österreich Paket ; Comfort 43 kWh ; Dolphin SURF Comfort 43,2kWh ; Boost Keyless Navi Kamera"
-BYD,ETP3,VAN,2.0,0,base,1,136.0,17880.0,2025.0,ETP3,ETP3 8J.-GARANTIE KAMERA SITZHZ
-BYD,Han,E,2.0,0,base,2,347.0,43495.0,2023.0,Han,Executive Fabrieksgarantie ; Executive 4WD
-BYD,Seal,D,2.0,0,base,43,313.0,39990.0,2025.0,Seal,Excellence AWD ; 6 DM-i Touring Comfort Lite ; Elektro Design ; Design ALU LED NAV Panorama Kamera 360°
-BYD,Seal U,SUV-D,2.0,0,base,71,218.0,37640.0,2025.0,Seal U,Design ; DM-i Design 238kW 4x4 ; Design 87 kWh ; Comfort Head-Up 360°-Kamera Panorama
-BYD,Sealion 7,SUV-D,2.0,0,base,18,530.0,49740.0,2025.0,Sealion 7,Excellence Österreich Paket 91.5 kWh AWD ; Comfort ; Excellence AWD MY2025 ; AWD Excellence Alarm LED NAV Kamera 360°
-BYD,Tang,SUV-E,2.0,0,base,11,517.0,59900.0,2025.0,Tang,"AWD Executive 86 kWh | 400 KM rijbereik | Stoelver ; 108,8 kWh Österreich Paket Flagship LAGER ; NEW TANG Flagship 4WD ; Flagship 108.8 kWh | Nieuw model | Bruin Leder | H"
+BYD,Atto 2,SUV-B,3.0,0,base,13,177.0,28980.0,2025.0,Atto 2,"EV Boost 45,12kWh ; EV Active 45,12kWh ; BEV 45KWH ACTIVE 177 5P ; BEV 45KWH BOOST 177CV 5P"
+BYD,Atto 3,SUV-C,3.0,0,base,33,204.0,29890.0,2024.0,Atto 3,ATTO 3 Design PanoDach 360Kam el.HK Ambiente ; Comfort Wärmepumpe Alu LED NAV Kamera360° ; ATTO 3 Design PanoDach 360Kam el. HK Ambiente ; Design 60 kWh | PANO | 360º CAMERA | ACC |
+BYD,Dolphin,C,3.0,0,base,25,156.0,26158.0,2025.0,Dolphin,"60,4 kWh Comfort Österreich Paket ; SURF Comfort VOLLAUSSTATTUNG !!! ; BEV 60KWH DESIGN 204 5P ; BEV 60KWH COMFORT 204 5P"
+BYD,Dolphin Surf,B,3.0,0,base,7,88.0,24030.0,2025.0,Dolphin Surf,"43,2 kWh Boost Österreich Paket ; Comfort 43 kWh ; Dolphin SURF Comfort 43,2kWh ; Boost Keyless Navi Kamera"
+BYD,ETP3,VAN,3.0,0,base,1,136.0,17880.0,2025.0,ETP3,ETP3 8J.-GARANTIE KAMERA SITZHZ
+BYD,Han,E,3.0,0,base,2,347.0,43495.0,2023.0,Han,Executive Fabrieksgarantie ; Executive 4WD
+BYD,Seal,D,3.0,0,base,43,313.0,39990.0,2025.0,Seal,Excellence AWD ; 6 DM-i Touring Comfort Lite ; Elektro Design ; Design ALU LED NAV Panorama Kamera 360°
+BYD,Seal U,SUV-D,3.0,0,base,71,218.0,37640.0,2025.0,Seal U,Design ; DM-i Design 238kW 4x4 ; Design 87 kWh ; Comfort Head-Up 360°-Kamera Panorama
+BYD,Sealion 7,SUV-D,3.0,0,base,18,530.0,49740.0,2025.0,Sealion 7,Excellence Österreich Paket 91.5 kWh AWD ; Comfort ; Excellence AWD MY2025 ; AWD Excellence Alarm LED NAV Kamera 360°
+BYD,Tang,SUV-E,3.0,0,base,11,517.0,59900.0,2025.0,Tang,"AWD Executive 86 kWh | 400 KM rijbereik | Stoelver ; 108,8 kWh Österreich Paket Flagship LAGER ; NEW TANG Flagship 4WD ; Flagship 108.8 kWh | Nieuw model | Bruin Leder | H"
 Dongfeng,Box,B,1.0,0,base,24,95.0,22925.0,2025.0,Box,Premium Edition | 360° Camera | Adaptieve Cruise C ; BEV 42KWH 70KW PLUS 95CV 5P ; Launch Edition | 360° Camera | Adaptieve Cruise Co ; PREMIUM EDITION
 Ford,B-Max,MPV,2.0,0,base,4,101.0,8439.5,2015.5,B-Max,"1.4 titanium gpl 87cv e6 ; Sync Edition 1.0 EcoBoost Sitzheizung ; 1.0 EcoBoost Titanium, NAP, Camera, Trekhaak ; B-MAX 1.0 EcoBoost Trend"
 Ford,C-Max,MPV,2.0,0,base,21,125.0,7500.0,2015.0,"C-Max, Grand C-Max, Focus C-Max",Business Edition 1.0 EcoBoost Navi Klima ; C-Max III 2016 1.5 tdci Euro 6 ; Titanium *NAVI*KAMERA*Sitzhzg*Family*Park-Assist* ; C-Max II 2010 1.6 ecoboost Titanium 150cv
@@ -248,30 +248,30 @@ Kia,Sportage,SUV-C,2.0,0,base,8,148.5,25175.0,2023.0,Sportage,1.6 CRDi DCT Spiri
 Kia,Stinger,E,2.0,0,base,1,256.0,27989.0,2017.0,Stinger,2.0 T-GDI GT-Line +Automatik+Navi+R.Kam++
 Kia,Stonic,SUV-B,2.0,0,base,1,77.0,19900.0,2025.0,Stonic,Stonic 1.2 MPI GPL Style Special Edition
 Kia,e-Niro,SUV-C,2.0,0,base,1,204.0,19990.0,2021.0,e-Niro,Spirit  Navi/Leder/ACC/TWA/Kamera
-Maserati,3200,GT,5.0,0,base,2,354.5,26350.0,2000.5,3200,3.2 336CH GT BA ; 3.2 V8 GT EUROPA+COC LIKE NEW
-Maserati,4200,GT,5.0,0,base,3,390.0,22730.0,2004.0,4200,Coupe Cambiocorsa V8 perfekter Zustand ; Coupe GT Cambiocorsa|Deut.Fahr.|TOP ; Cambiocorsa
-Maserati,Biturbo,D,5.0,0,base,3,224.0,29000.0,1989.0,Biturbo,2.5 Spyder V6 | Perfecte staat! | Tijdloze Italiaa ; 2.0 224 V ; SI -Conservata-
-Maserati,Coupe,GT,5.0,0,base,5,390.0,26990.0,2003.0,Coupe,Coupe 3.2 GT V8 Biturbo 370CV MANUALE full service ; Coupe 4.2 390 cv CambioCorsa ASI NO BOLLO ; GT ; 4.2 GT  ASI DA CONCORSO!
-Maserati,Ghibli,E,5.0,0,base,43,275.0,38900.0,2019.0,Ghibli,Ghibli V6 Diesel Granlusso ; GT GranSport/1.Hd./GARANTIE/Fahrassist+ ; Ghibli 330 CV MHEV GT Ultima ; Ghibli III 2013 3.0 V6 ds 275cv auto
-Maserati,Ghibli,E,5.0,1,sport,9,430.0,49500.0,2018.0,Ghibli,V6 430 CV AWD Modena S Q4 ; 3.0 V6 Modena S Q4 430cv auto ; Ghibli Modena S Q4 ; Ghibli 3.0 V6 bt S Q4 410cv auto
-Maserati,Ghibli,E,5.0,2,performance,5,581.0,79900.0,2021.0,Ghibli,Trofeo V8 580PS RWD - Carbon - Bowers&Wilkins ; 3.8 V8 Trofeo 580pk | Carbon Ext. Pack | Driver As ; Trofeo 3.8 V8 Carbon-Pack* H&K* 360°* 21 ; 3.8 V8 Trofeo 580cv rwd auto
-Maserati,GranCabrio,GT,5.0,0,base,4,449.5,58720.0,2012.0,GranCabrio,4.7 | Youngtimer | BTW-auto | Lage fiscale waarde ; Sport ; MC Sport V8/NAVI/XENON/FINANZIERUNG ; 4.7 V8 AUTO
-Maserati,GranSport,GT,5.0,0,base,1,401.0,31999.0,2006.0,GranSport,GranSport Coupé 4.2 V8*Service NEU*Top Zustand
-Maserati,GranTurismo,GT,5.0,0,base,25,460.0,97890.0,2015.0,GranTurismo,"4.7 V8 Sport ; MC Stradale EXP € 126.980,- ; 4.7 Sport auto E6 ; Gran Turismo Modena"
-Maserati,GranTurismo,GT,5.0,1,sport,4,439.0,54445.0,2010.5,GranTurismo,"Granturismo S 4.7 V8 A ; 4.7 V8 S Automatik ; S 4.7 cambiocorsa-Dettagli in Bio ; 4.7 S (AUTOMATICA CON LEVA) NAVIGATORE CERCHI 20"""
-Maserati,GranTurismo,GT,5.0,2,performance,3,549.0,165999.0,2025.0,GranTurismo,Granturismo 3.0 Trofeo awd auto FULL ; V6 550 CV AWD Trofeo IVA ESP. ; Trofeo Aut. 550 AWD
-Maserati,Grecale,SUV-D,5.0,0,base,30,300.0,60945.0,2023.0,Grecale,"2.0 mhev gt 300cv auto **AZIENDALE** ; 2.0 GT|HUD|PANO|360°|SHZ v+h|NAV|ACC|20"" ; 2.0 mhev Modena 330cv auto ; Grecale MHEV 330 CV AWD Modena - IVA ESPOSTA"
-Maserati,Grecale,SUV-D,5.0,2,performance,3,530.0,69000.0,2023.0,Grecale,V6 530 CV AWD Trofeo PREZZO NETTO ; 3.0 V6 Trofeo 530cv auto ; Grecale Trofeo FAHRASSIST LVL2+SITZLÜFTUNG
-Maserati,Levante,SUV-E,5.0,0,base,62,275.0,41795.0,2019.0,Levante,350 GranSport Aut. ; 2.0 mhev GT 330cv auto ; V6 Diesel AWD Gransport ; Levante 3.0 V6 250cv auto my19
-Maserati,Levante,SUV-E,5.0,1,sport,8,430.0,48490.0,2019.0,Levante,S Q4 Grand sport 3.0l v6 430ch Full options FR Entretien Etat neuf ; S Q4 ; 430 GranSport S Aut. ; V6 430 CV S AWD Gransport
-Maserati,Levante,SUV-E,5.0,2,performance,1,581.0,79939.0,2021.0,Levante,"Trofeo V8 Pano/B&W/Novitec-22"""
-Maserati,MC20,SUPER,5.0,0,base,10,630.0,249450.0,2023.0,MC20,V6 BI-turbo 630CH MALUS INCLUS ; Cielo 3.0 V6 630cv rwd auto ; MC20 ; *CARBON*LIFT*PPF*2J.GARANTIE*Maserati-IN*
-Maserati,Merak,SPORTS,5.0,0,base,1,159.0,66985.0,1981.0,Merak,"2000 GT V6, 15000 km"
-Maserati,Quattroporte,F,5.0,0,base,17,311.5,29950.0,2013.0,Quattroporte,3.0 V6 DS 275CV AUTO ; 4.2 auto ; 3.0 V6 ds Granlusso 250cv auto my19 ; 3.2 V8 Ottocilindri - Engine rebuilt
-Maserati,Quattroporte,F,5.0,1,sport,6,430.0,59695.0,2016.5,Quattroporte,Quattroporte 3.0 V6 Bi-Turbo 430 S Q4 GranSport ; 3.0 S Q4 411PK - LEDER - FLIPPERS - SCHUIFKANTEL - ; 3.0 S Q4 411pk Navigatie/Stoelverwarming/Camera ; GranSport GTS
-Maserati,Spyder,SPORTS,5.0,0,base,2,266.5,27365.0,1997.5,Spyder,"Cambiocorsa 4.2 V8 Sammlerzustand ; TC 3.0 - V6 , by Chrysler, vom Feinsten !"
-Maybach,57,F,6.0,0,base,22,551.0,81450.0,2006.0,57,S Facelift  Deutsches Fahrzeug ; Deutsches Fahrzeug ; 580 S ; - dt. Werkswagen - toporiginal - 69tkm !
-Maybach,62,F,6.0,0,base,4,551.0,89925.0,2004.0,62,Maybach 62 S ; 5.5 V12 | Youngtimer | Inruil welkom! ; 1 OWNER. M0752 ; * Abstandstempomat*
+Maserati,3200,GT,4.0,0,base,2,354.5,26350.0,2000.5,3200,3.2 336CH GT BA ; 3.2 V8 GT EUROPA+COC LIKE NEW
+Maserati,4200,GT,4.0,0,base,3,390.0,22730.0,2004.0,4200,Coupe Cambiocorsa V8 perfekter Zustand ; Coupe GT Cambiocorsa|Deut.Fahr.|TOP ; Cambiocorsa
+Maserati,Biturbo,D,4.0,0,base,3,224.0,29000.0,1989.0,Biturbo,2.5 Spyder V6 | Perfecte staat! | Tijdloze Italiaa ; 2.0 224 V ; SI -Conservata-
+Maserati,Coupe,GT,4.0,0,base,5,390.0,26990.0,2003.0,Coupe,Coupe 3.2 GT V8 Biturbo 370CV MANUALE full service ; Coupe 4.2 390 cv CambioCorsa ASI NO BOLLO ; GT ; 4.2 GT  ASI DA CONCORSO!
+Maserati,Ghibli,E,4.0,0,base,43,275.0,38900.0,2019.0,Ghibli,Ghibli V6 Diesel Granlusso ; GT GranSport/1.Hd./GARANTIE/Fahrassist+ ; Ghibli 330 CV MHEV GT Ultima ; Ghibli III 2013 3.0 V6 ds 275cv auto
+Maserati,Ghibli,E,4.0,1,sport,9,430.0,49500.0,2018.0,Ghibli,V6 430 CV AWD Modena S Q4 ; 3.0 V6 Modena S Q4 430cv auto ; Ghibli Modena S Q4 ; Ghibli 3.0 V6 bt S Q4 410cv auto
+Maserati,Ghibli,E,4.0,2,performance,5,581.0,79900.0,2021.0,Ghibli,Trofeo V8 580PS RWD - Carbon - Bowers&Wilkins ; 3.8 V8 Trofeo 580pk | Carbon Ext. Pack | Driver As ; Trofeo 3.8 V8 Carbon-Pack* H&K* 360°* 21 ; 3.8 V8 Trofeo 580cv rwd auto
+Maserati,GranCabrio,GT,4.0,0,base,4,449.5,58720.0,2012.0,GranCabrio,4.7 | Youngtimer | BTW-auto | Lage fiscale waarde ; Sport ; MC Sport V8/NAVI/XENON/FINANZIERUNG ; 4.7 V8 AUTO
+Maserati,GranSport,GT,4.0,0,base,1,401.0,31999.0,2006.0,GranSport,GranSport Coupé 4.2 V8*Service NEU*Top Zustand
+Maserati,GranTurismo,GT,4.0,0,base,25,460.0,97890.0,2015.0,GranTurismo,"4.7 V8 Sport ; MC Stradale EXP € 126.980,- ; 4.7 Sport auto E6 ; Gran Turismo Modena"
+Maserati,GranTurismo,GT,4.0,1,sport,4,439.0,54445.0,2010.5,GranTurismo,"Granturismo S 4.7 V8 A ; 4.7 V8 S Automatik ; S 4.7 cambiocorsa-Dettagli in Bio ; 4.7 S (AUTOMATICA CON LEVA) NAVIGATORE CERCHI 20"""
+Maserati,GranTurismo,GT,4.0,2,performance,3,549.0,165999.0,2025.0,GranTurismo,Granturismo 3.0 Trofeo awd auto FULL ; V6 550 CV AWD Trofeo IVA ESP. ; Trofeo Aut. 550 AWD
+Maserati,Grecale,SUV-D,4.0,0,base,30,300.0,60945.0,2023.0,Grecale,"2.0 mhev gt 300cv auto **AZIENDALE** ; 2.0 GT|HUD|PANO|360°|SHZ v+h|NAV|ACC|20"" ; 2.0 mhev Modena 330cv auto ; Grecale MHEV 330 CV AWD Modena - IVA ESPOSTA"
+Maserati,Grecale,SUV-D,4.0,2,performance,3,530.0,69000.0,2023.0,Grecale,V6 530 CV AWD Trofeo PREZZO NETTO ; 3.0 V6 Trofeo 530cv auto ; Grecale Trofeo FAHRASSIST LVL2+SITZLÜFTUNG
+Maserati,Levante,SUV-E,4.0,0,base,62,275.0,41795.0,2019.0,Levante,350 GranSport Aut. ; 2.0 mhev GT 330cv auto ; V6 Diesel AWD Gransport ; Levante 3.0 V6 250cv auto my19
+Maserati,Levante,SUV-E,4.0,1,sport,8,430.0,48490.0,2019.0,Levante,S Q4 Grand sport 3.0l v6 430ch Full options FR Entretien Etat neuf ; S Q4 ; 430 GranSport S Aut. ; V6 430 CV S AWD Gransport
+Maserati,Levante,SUV-E,4.0,2,performance,1,581.0,79939.0,2021.0,Levante,"Trofeo V8 Pano/B&W/Novitec-22"""
+Maserati,MC20,SUPER,4.0,0,base,10,630.0,249450.0,2023.0,MC20,V6 BI-turbo 630CH MALUS INCLUS ; Cielo 3.0 V6 630cv rwd auto ; MC20 ; *CARBON*LIFT*PPF*2J.GARANTIE*Maserati-IN*
+Maserati,Merak,SPORTS,4.0,0,base,1,159.0,66985.0,1981.0,Merak,"2000 GT V6, 15000 km"
+Maserati,Quattroporte,F,4.0,0,base,17,311.5,29950.0,2013.0,Quattroporte,3.0 V6 DS 275CV AUTO ; 4.2 auto ; 3.0 V6 ds Granlusso 250cv auto my19 ; 3.2 V8 Ottocilindri - Engine rebuilt
+Maserati,Quattroporte,F,4.0,1,sport,6,430.0,59695.0,2016.5,Quattroporte,Quattroporte 3.0 V6 Bi-Turbo 430 S Q4 GranSport ; 3.0 S Q4 411PK - LEDER - FLIPPERS - SCHUIFKANTEL - ; 3.0 S Q4 411pk Navigatie/Stoelverwarming/Camera ; GranSport GTS
+Maserati,Spyder,SPORTS,4.0,0,base,2,266.5,27365.0,1997.5,Spyder,"Cambiocorsa 4.2 V8 Sammlerzustand ; TC 3.0 - V6 , by Chrysler, vom Feinsten !"
+Maybach,57,F,5.0,0,base,22,551.0,81450.0,2006.0,57,S Facelift  Deutsches Fahrzeug ; Deutsches Fahrzeug ; 580 S ; - dt. Werkswagen - toporiginal - 69tkm !
+Maybach,62,F,5.0,0,base,4,551.0,89925.0,2004.0,62,Maybach 62 S ; 5.5 V12 | Youngtimer | Inruil welkom! ; 1 OWNER. M0752 ; * Abstandstempomat*
 Mercedes-Benz,A-Class,C,4.0,0,base,1366,150.0,37820.0,2025.0,"A 200, A 180, A 250, A 220",d ; A-Klasse ; 200 d 150ch AMG Line 8G-DCT ; Automatic Business Extra
 Mercedes-Benz,A-Class,C,4.0,1,sport,45,306.0,52490.0,2025.0,A 35 AMG,A 35 4M Kompakt AMG+PANO+360°+MULTIBEAM+BURMESTER ; A 35 4M Kompakt AMG+PANO+MULTIBEAM+STHZG+BURMESTER ; A 35 4M Kompakt AMG+PANO+360°+MULTIBEAM+STHZG+HUD ; A 35 4M Kompakt AMG+PANO+MULTIBEAM+KAMERA+HUD+TOTW
 Mercedes-Benz,A-Class,C,4.0,2,performance,17,421.0,64900.0,2025.0,A 45 AMG,S 4MATIC+ | 360° | Burmester | Keyless | Memory | ; A 45 S AMG*360*BURMESTER*MEMORY*PANO*ACC*KEYLESS ; A S Automaat 4MATIC+ | Premium Plus Pakket | AMG N ; A S Automaat 4MATIC+ | MANUFAKTUR | Premium Plus P
@@ -413,19 +413,19 @@ Renault,Talisman,D,2.0,0,base,2,174.5,21150.0,2020.5,Talisman,Sporter Blue dCi 1
 Renault,Trafic,VAN,2.0,0,base,1,120.0,12959.0,2017.0,Trafic,Kasten L1H1 Bluetooth EURO6 Klima Komfort
 Renault,Twingo,A,2.0,0,base,5,75.0,3900.0,2011.0,Twingo,0.9 Energy Intens ; 1.2 Spring SOLO 52.000 Km uniproprietario 30 ANNI ; 1.2-16V Collection ; SCe70 Life KLIMA BT Lückenlos Scheckheft
 Renault,Wind,SPORTS,2.0,0,base,1,102.0,6490.0,2011.0,Wind,Wind TCe 100 Night and Day
-Rolls-Royce,Corniche,GT,6.0,0,base,10,200.0,84925.0,1986.0,Corniche,ll Drophead Coupé V8 Weißwandreifen ; Descapotable Automático de 2 Puertas ; Convertibile DHC ; ROLLS-ROYCE CORNICHE
-Rolls-Royce,Cullinan,SUV-F,6.0,0,base,16,585.5,420689.5,2023.0,Cullinan,Cullinan 6.7 V12 Silver Badge ; 6.8 V12 ; Black Badge -SHOOTING STAR-THEATRE- ; MANSORY *FORGED CARBON*ONLY 7600 KM*
-Rolls-Royce,Dawn,GT,6.0,0,base,10,572.0,389500.0,2017.5,Dawn,6.6l V12 ; Dawn Black Badge Sportabgas/BespokeAudio/TopView ; 6.6 V12 ; 6.6 V12 - Midnight Sapphire -
-Rolls-Royce,Ghost,F,6.0,0,base,38,571.0,252000.0,2020.5,Ghost,6.6 V12 ; Black Badge ; 6.6 ; *PROVENANCE*
-Rolls-Royce,Phantom,F,6.0,0,base,14,460.0,227500.0,2010.0,Phantom,"2006 “Als Nieuw conditie” (Prijs=Incl. BTW) ; Extended Wheelbase ; 6,7 V12-NAVI STERNEHIMMEL 24 ZOLL ; 6.7 V12 Vll l Uniek l 1e eigenaar l Full Options"
-Rolls-Royce,Phantom Drophead,GT,6.0,0,base,3,460.0,199000.0,2008.0,Phantom Drophead,Bespoke Spezial ; - Full Service History - Teak Deck - Belgium Deliv ; Phantom 6.7 Drophead
-Rolls-Royce,Silver Seraph,F,6.0,0,base,1,326.0,58900.0,1998.0,Silver Seraph,Silver Seraph 5.4
-Rolls-Royce,Silver Shadow,F,6.0,0,base,1,173.0,22850.0,1980.0,Silver Shadow,(darf's auch mal in rot sein?)
-Rolls-Royce,Silver Spirit,F,6.0,0,base,7,218.0,19450.0,1988.0,Silver Spirit,"Silver Spirit 6.8 ; II (I) 6.8 ; aus königlichem Besitz (Windsor), blaues Leder ; I+Klima+Leder+Radio+Tempomat+++ Klima Leder"
-Rolls-Royce,Silver Spur,F,6.0,0,base,6,301.5,42000.0,1996.0,Silver Spur,IV turbo ; Silver Spur 6.8 ; 6.8 - Dutch Delivered - Mint Condition - ; silver spur 3
-Rolls-Royce,Silver Wraith II,F,6.0,0,base,1,204.0,35000.0,1980.0,Silver Wraith II,Passo Lungo - da collezione
-Rolls-Royce,Spectre,GT,6.0,0,base,6,585.0,449975.0,2024.5,Spectre,Spectre ; / Starlight Roof & Doors / Bespoke Audio / Black P ; | Shooting star Headliner | Massage | Bespoke audi ; 632 pk | Shooting Star | Massage | Bespoke Audio |
-Rolls-Royce,Wraith,GT,6.0,0,base,25,632.0,259900.0,2017.0,Wraith,6.6 V12 ; 6.6 V12 / ACHAT-VENTE-REPRISE/EXCLUSIVE ; Midnight Sapphire / Starlight / Coachline ; Wraith Black Badge
+Rolls-Royce,Corniche,GT,5.0,0,base,10,200.0,84925.0,1986.0,Corniche,ll Drophead Coupé V8 Weißwandreifen ; Descapotable Automático de 2 Puertas ; Convertibile DHC ; ROLLS-ROYCE CORNICHE
+Rolls-Royce,Cullinan,SUV-F,5.0,0,base,16,585.5,420689.5,2023.0,Cullinan,Cullinan 6.7 V12 Silver Badge ; 6.8 V12 ; Black Badge -SHOOTING STAR-THEATRE- ; MANSORY *FORGED CARBON*ONLY 7600 KM*
+Rolls-Royce,Dawn,GT,5.0,0,base,10,572.0,389500.0,2017.5,Dawn,6.6l V12 ; Dawn Black Badge Sportabgas/BespokeAudio/TopView ; 6.6 V12 ; 6.6 V12 - Midnight Sapphire -
+Rolls-Royce,Ghost,F,5.0,0,base,38,571.0,252000.0,2020.5,Ghost,6.6 V12 ; Black Badge ; 6.6 ; *PROVENANCE*
+Rolls-Royce,Phantom,F,5.0,0,base,14,460.0,227500.0,2010.0,Phantom,"2006 “Als Nieuw conditie” (Prijs=Incl. BTW) ; Extended Wheelbase ; 6,7 V12-NAVI STERNEHIMMEL 24 ZOLL ; 6.7 V12 Vll l Uniek l 1e eigenaar l Full Options"
+Rolls-Royce,Phantom Drophead,GT,5.0,0,base,3,460.0,199000.0,2008.0,Phantom Drophead,Bespoke Spezial ; - Full Service History - Teak Deck - Belgium Deliv ; Phantom 6.7 Drophead
+Rolls-Royce,Silver Seraph,F,5.0,0,base,1,326.0,58900.0,1998.0,Silver Seraph,Silver Seraph 5.4
+Rolls-Royce,Silver Shadow,F,5.0,0,base,1,173.0,22850.0,1980.0,Silver Shadow,(darf's auch mal in rot sein?)
+Rolls-Royce,Silver Spirit,F,5.0,0,base,7,218.0,19450.0,1988.0,Silver Spirit,"Silver Spirit 6.8 ; II (I) 6.8 ; aus königlichem Besitz (Windsor), blaues Leder ; I+Klima+Leder+Radio+Tempomat+++ Klima Leder"
+Rolls-Royce,Silver Spur,F,5.0,0,base,6,301.5,42000.0,1996.0,Silver Spur,IV turbo ; Silver Spur 6.8 ; 6.8 - Dutch Delivered - Mint Condition - ; silver spur 3
+Rolls-Royce,Silver Wraith II,F,5.0,0,base,1,204.0,35000.0,1980.0,Silver Wraith II,Passo Lungo - da collezione
+Rolls-Royce,Spectre,GT,5.0,0,base,6,585.0,449975.0,2024.5,Spectre,Spectre ; / Starlight Roof & Doors / Bespoke Audio / Black P ; | Shooting star Headliner | Massage | Bespoke audi ; 632 pk | Shooting Star | Massage | Bespoke Audio |
+Rolls-Royce,Wraith,GT,5.0,0,base,25,632.0,259900.0,2017.0,Wraith,6.6 V12 ; 6.6 V12 / ACHAT-VENTE-REPRISE/EXCLUSIVE ; Midnight Sapphire / Starlight / Coachline ; Wraith Black Badge
 SsangYong,Actyon,SUV-C,1.0,0,base,1,163.0,44150.0,2025.0,Actyon,LUX
 SsangYong,Korando,SUV-C,1.0,0,base,31,163.0,21490.0,2023.0,Korando,G15 Urban Plus 4x2 L.P. ; D22T Limited 4x2 ; E-Motion Titanium ; E-Motion Titanium Aut./LED/KAMERA NAVI/
 SsangYong,Kyron,SUV-D,1.0,0,base,3,141.0,2600.0,2007.0,Kyron,200 XDi Luxe*prix emporté *parfait état. ; Kyron 2.0 Turbo M 200 Xdi 4WD S

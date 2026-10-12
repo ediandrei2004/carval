@@ -16,7 +16,8 @@ Scenarios:
   rare models     full form, only cars whose model family has < 200 train rows
 
 Usage:
-    python -m src.experiment_taxonomy    -> reports/taxonomy_experiment.{md,json}
+    python -m src.experiment_taxonomy    -> reports/taxonomy_experiment.{md,json},
+                                            reports/taxonomy_review.csv
 """
 from dataclasses import replace
 from datetime import datetime
@@ -31,7 +32,7 @@ from .config import EU_V3_CONFIG, FORM_REQUIRED_FEATURES
 from .data_loading_eu import load_eu_data
 from .evaluation import assign_split, price_metrics
 from .evaluate_eu import _fmt_table
-from .taxonomy import apply_taxonomy
+from .taxonomy import apply_taxonomy, write_review
 from .train_eu import fit_eu_model
 
 REPORTS_DIR = Path("reports")
@@ -58,6 +59,8 @@ def run():
     t0 = time.time()
     df = apply_taxonomy(load_eu_data())
     df["split"] = assign_split(df["id"])
+    REPORTS_DIR.mkdir(exist_ok=True)
+    write_review(df, REPORTS_DIR / "taxonomy_review.csv")
     train, val = df[df.split == "train"], df[df.split == "val"]
     counts = train["model_family"].value_counts()
     rare = val["model_family"].map(counts).fillna(0) < RARE_THRESHOLD
