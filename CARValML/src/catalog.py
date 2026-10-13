@@ -105,6 +105,8 @@ def map_model(make: str, source_model: str) -> tuple[str, str, str]:
             return "911", "911", clean + " speedster"
         if clean.startswith("Carrera GT"):
             return "Carrera GT", "Carrera GT", clean
+        if clean.startswith("918"):
+            return "918", "918", clean
         first = tokens[0]
         model_tok = {"Boxster": "718", "Cayman": "718"}.get(first, first)
         line, _ = line_and_variant(make, model_tok, " ".join(tokens[1:]))
@@ -152,14 +154,59 @@ def map_model(make: str, source_model: str) -> tuple[str, str, str]:
     return line, base, clean
 
 
-def _engine_tier(make: str, model_tok: str, clean_model: str, label: str) -> int:
+_MB_COMPACT = {"A-Class", "CLA", "GLA", "GLB"}
+
+
+def _amg_number(line: str, label: str, hp: float, cyl: float) -> tuple[int, str]:
+    """AMG level from the engine itself: (tier, badge number)."""
+    hit = re.search(r"\b(35|43|45|53|55|63|65)\b", label)
+    if hit:
+        n = int(hit.group(1))
+        return (2 if n in {45, 55, 63, 65} else 1), str(n)
+    hp = 0 if pd.isna(hp) else hp
+    cyl = 0 if pd.isna(cyl) else cyl
+    if line in _MB_COMPACT:
+        return (2, "45") if hp >= 355 else (1, "35")
+    if cyl >= 12:
+        return 2, "65"
+    if cyl >= 8 or hp >= 450:
+        return 2, "63"
+    return 1, ("53" if hp >= 420 else "43")
+
+
+def engine_variant(make, source_make, source_model, clean_model, line, model_tok, label, hp, cyl):
+    """(variant name, variant tier) for one catalog engine.
+    The variant identity lives in the source model ("S5", "RS 5", "M3",
+    "911 Turbo S", make "Mercedes-AMG"), not in the engine label."""
+    label = str(label)
+    if line in {"918", "Carrera GT"}:
+        return line, 3
     if make == "Mercedes-Benz":
-        # AMG level lives in the engine label ("C 63 AMG S", "E 53 AMG 4MATIC+")
-        txt = re.sub(r"\(\d+ ?HP\)", "", label)
-        if model_tok in {"GT", "AMG"} or "AMG GT" in clean_model:
-            return line_and_variant(make, "AMG GT", txt)[1]
-        return line_and_variant(make, txt, clean_model)[1]
-    return line_and_variant(make, model_tok, f"{clean_model} {label}")[1]
+        amg = (source_make == "Mercedes-AMG" or "AMG" in source_model.upper() or re.search(r"\bAMG\b", label)
+               # AMGs listed under plain entries (C 63 under "C-Klasse T-Modell"): 450+ hp outside
+               # the lines where non-AMG cars also exceed it (S 580, S 600, GLS 580, Maybach)
+               or (not pd.isna(hp) and hp >= 450 and line not in {"S-Class", "GLS", "CL", "Pullman"}))
+        if not amg:
+            return line, 0
+        if re.search(r"black series", f"{source_model} {label}", re.I):
+            return f"{line} AMG Black Series", 3
+        tier, num = _amg_number(line, label, hp, cyl)
+        base = line.replace("-Class", "")
+        return (f"AMG GT {num}" if line == "AMG GT" else f"{base} {num} AMG"), tier
+    tier = line_and_variant(make, model_tok, f"{clean_model} {label}")[1]
+    name = re.sub(r"\s+", " ", clean_model).strip()
+    if make == "BMW" and tier < 2:
+        # M Performance: an M + 2-3 digit code in the label (M135i, M340i, M50d);
+        # plain 135i / 335i without the M stay base
+        hit = re.search(r"\b(M\d{2,3}[id]?)\b", label)
+        if hit:
+            return hit.group(1), 1
+    if make == "Volkswagen" and "/" in name:
+        hit = re.search(r"\b(GTI|GTD|GTE)\b", label, re.I)   # "Golf GTI / GTD / GTE" → the actual one
+        name = f"{line} {hit.group(1).upper()}" if hit else f"{line} GTI/GTD/GTE"
+    if name.lower() in {line.lower(), ""} or tier == 0 and not re.search(r"\d", name.replace(line, "")):
+        name = line
+    return name, tier
 
 
 def _chassis(names) -> str:
@@ -196,13 +243,17 @@ def build():
     g["clean_model"] = [mapped[k][2] for k in zip(g["make"], g["source_model"])]
 
     # engines: label "(NNN HP)" wins over a disagreeing power_hp field
-    e = eng.merge(g[["gen_id", "make", "model_line", "model_tok", "clean_model", "year_start"]], on="gen_id")
+    e = eng.merge(g[["gen_id", "source_make", "source_model", "make", "model_line", "model_tok",
+                     "clean_model", "year_start"]], on="gen_id")
     label_hp = e["label"].str.extract(r"\((\d{2,4})\s*HP\)", flags=re.IGNORECASE)[0].astype(float)
     e["hp_mismatch"] = label_hp.notna() & e["power_hp"].notna() & (label_hp != e["power_hp"])
     e["power_hp"] = label_hp.fillna(e["power_hp"])
-    e["variant_tier"] = [_engine_tier(mk, tok, cm, str(lb))
-                         for mk, tok, cm, lb in zip(e["make"], e["model_tok"], e["clean_model"], e["label"])]
-    e = e.drop_duplicates(subset=["make", "model_line", "year_start", "label", "power_hp"])
+    vt = [engine_variant(*r) for r in zip(e["make"], e["source_make"], e["source_model"], e["clean_model"],
+                                           e["model_line"], e["model_tok"], e["label"], e["power_hp"], e["cylinders"])]
+    e["variant"] = [v[0] for v in vt]
+    e["variant_tier"] = [v[1] for v in vt]
+    e["variant_level"] = e["variant_tier"].map({0: "base", 1: "sport", 2: "performance", 3: "halo"})
+    e = e.drop_duplicates(subset=["make", "model_line", "variant", "year_start", "label", "power_hp"])
 
     # phases: one row per (make, line, start year); body-style duplicates merge
     ph = (g.groupby(["make", "model_line", "year_start"])
@@ -234,10 +285,11 @@ def build():
                    .agg(model_line=("model_line", "first"), year_start=("year_start", "min"))
                    .reset_index().sort_values(["make", "model_line", "source_model"]))
 
-    engines_out = e[["make", "model_line", "year_start", "label", "fuel_type", "cylinders", "displacement_cc",
-                     "power_hp", "torque_nm", "transmission", "drivetrain", "variant_tier", "hp_mismatch"]]
+    engines_out = e[["make", "model_line", "variant", "variant_level", "variant_tier", "year_start", "label",
+                     "fuel_type", "cylinders", "displacement_cc", "power_hp", "torque_nm", "transmission",
+                     "drivetrain", "hp_mismatch", "source_model"]]
     engines_out = engines_out.rename(columns={"year_start": "phase_start"}).sort_values(
-        ["make", "model_line", "phase_start", "power_hp"])
+        ["make", "model_line", "variant_tier", "variant", "phase_start", "power_hp"])
 
     OUT_DIR.mkdir(parents=True, exist_ok=True)
     lines.to_csv(OUT_DIR / "lines.csv", index=False, encoding="utf-8")

@@ -3296,14 +3296,14 @@ Porsche,718 Boxster/Cayman,2004,2008.0,Boxster (2004) | Boxster S (2004),,8,240.
 Porsche,718 Boxster/Cayman,2005,2008.0,Cayman S (2005),,2,295.0,295.0
 Porsche,718 Boxster/Cayman,2006,2009.0,Cayman (2006),,2,245.0,245.0
 Porsche,718 Boxster/Cayman,2008,2011.0,Boxster (2008) | Boxster S (2008),,6,256.0,330.0
-Porsche,718 Boxster/Cayman,2009,2012.0,Boxster Spyder (2009) | Cayman (2009) | Cayman S (2009),,4,265.0,320.0
+Porsche,718 Boxster/Cayman,2009,2012.0,Boxster Spyder (2009) | Cayman (2009) | Cayman S (2009),,5,265.0,320.0
 Porsche,718 Boxster/Cayman,2010,2011.0,Cayman R (2010),,2,330.0,330.0
 Porsche,718 Boxster/Cayman,2012,2016.0,Boxster (2012) | Boxster S (2012) | Cayman (2012) | Cayman S (2012),,8,265.0,325.0
 Porsche,718 Boxster/Cayman,2015,2019.0,718 Cayman GT4 (2015) | Boxster Spyder (2015),,2,375.0,385.0
-Porsche,718 Boxster/Cayman,2016,,718 Boxster (2016) | 718 Boxster S (2016) | 718 Cayman (2016) | 718 Cayman S (2016),,6,300.0,350.0
-Porsche,718 Boxster/Cayman,2017,,718 Boxster GTS (2017) | 718 Cayman GTS (2017),,2,365.0,365.0
-Porsche,718 Boxster/Cayman,2018,2025.0,718 Boxster (2018) | 718 Cayman (2018),,2,300.0,300.0
-Porsche,718 Boxster/Cayman,2019,2023.0,718 Boxster GTS (2019) | 718 Cayman GT4 (2019) | 718 Cayman GTS (2019) | 718 Spyder (2019),,3,400.0,420.0
+Porsche,718 Boxster/Cayman,2016,,718 Boxster (2016) | 718 Boxster S (2016) | 718 Cayman (2016) | 718 Cayman S (2016),,8,300.0,350.0
+Porsche,718 Boxster/Cayman,2017,,718 Boxster GTS (2017) | 718 Cayman GTS (2017),,4,365.0,365.0
+Porsche,718 Boxster/Cayman,2018,2025.0,718 Boxster (2018) | 718 Cayman (2018),,4,300.0,300.0
+Porsche,718 Boxster/Cayman,2019,2023.0,718 Boxster GTS (2019) | 718 Cayman GT4 (2019) | 718 Cayman GTS (2019) | 718 Spyder (2019),,4,400.0,420.0
 Porsche,718 Boxster/Cayman,2021,,718 Cayman GT4 (2021),,1,500.0,500.0
 Porsche,718 Boxster/Cayman,2023,,718 Spyder (2023),,1,500.0,500.0
 Porsche,911,1988,1993.0,911 Carrera 4 (1988),,1,250.0,250.0
@@ -3311,7 +3311,7 @@ Porsche,911,1989,1993.0,911 Carrera (1989) | 911 Carrera Cabriolet (1989) | 911 
 Porsche,911,1990,1995.0,911 Turbo (1990),,2,320.0,360.0
 Porsche,911,1991,1992.0,911 Carrera RS (1991),,1,260.0,260.0
 Porsche,911,1993,1997.0,911 Carrera (1993) | 911 Carrera RS (1993),,3,272.0,305.0
-Porsche,911,1994,1997.0,911 Carrera 4 (1994) | 911 Carrera Cabriolet (1994),,2,272.0,285.0
+Porsche,911,1994,1997.0,911 Carrera 4 (1994) | 911 Carrera Cabriolet (1994),,4,272.0,285.0
 Porsche,911,1995,1998.0,911 Carrera 4S (1995) | 911 Carrera RS (1995) | 911 Carrera S (1995) | 911 GT2 (1995) | 911 Targa (1995) | 911 Turbo (1995),,7,285.0,435.0
 Porsche,911,1997,2001.0,911 Carrera (1997),,1,300.0,300.0
 Porsche,911,1998,2001.0,911 Carrera 4 (1998) | 911 Carrera 4 Cabriolet (1998) | 911 Carrera Cabriolet (1998),,4,300.0,300.0
@@ -3323,12 +3323,12 @@ Porsche,911,2004,2008.0,911 Carrera (2004) | 911 Carrera S (2004) | 911 GT3 RS (
 Porsche,911,2005,2008.0,911 Carrera 4 (2005) | 911 Carrera 4 Cabriolet (2005) | 911 Carrera 4S (2005) | 911 Carrera 4S Cabriolet (2005) | 911 Carrera Cabriolet (2005) | 911 Carrera S Cabriolet (2005),,10,325.0,355.0
 Porsche,911,2006,2009.0,911 GT3 (2006) | 911 GT3 RS (2006) | 911 Targa 4 (2006) | 911 Targa 4S (2006) | 911 Turbo (2006),,8,325.0,480.0
 Porsche,911,2007,2009.0,911 GT2 (2007) | 911 Turbo Cabriolet (2007),,3,480.0,530.0
-Porsche,911,2008,2013.0,911 Carrera (2008) | 911 Carrera 4 (2008) | 911 Carrera 4 Cabriolet (2008) | 911 Carrera 4S (2008) | 911 Carrera 4S Cabriolet (2008) | 911 Carrera Cabriolet (2008) | 911 Carrera S (2008) | 911 Carrera S Cabriolet (2008) | 911 Targa 4 (2008) | 911 Targa 4S (2008),,10,345.0,385.0
+Porsche,911,2008,2013.0,911 Carrera (2008) | 911 Carrera 4 (2008) | 911 Carrera 4 Cabriolet (2008) | 911 Carrera 4S (2008) | 911 Carrera 4S Cabriolet (2008) | 911 Carrera Cabriolet (2008) | 911 Carrera S (2008) | 911 Carrera S Cabriolet (2008) | 911 Targa 4 (2008) | 911 Targa 4S (2008),,14,345.0,385.0
 Porsche,911,2009,2011.0,911 GT3 (2009) | 911 GT3 RS (2009) | 911 Turbo (2009) | 911 Turbo Cabriolet (2009),,6,435.0,500.0
 Porsche,911,2010,2012.0,911 Carrera GTS (2010) | 911 Carrera GTS Cabriolet (2010) | 911 GT2 RS (2010) | 911 Sport Classic (2010) | 911 Turbo S (2010) | 911 Turbo S Cabriolet (2010),,4,408.0,620.0
 Porsche,911,2011,2013.0,911 GT3 RS (2011),,1,500.0,500.0
 Porsche,911,2012,2018.0,911 Carrera (2012) | 911 Carrera 4 (2012) | 911 Carrera 4 Cabriolet (2012) | 911 Carrera 4S (2012) | 911 Carrera 4S Cabriolet (2012) | 911 Carrera Cabriolet (2012) | 911 Carrera S (2012) | 911 Carrera S Cabriolet (2012),,9,350.0,400.0
-Porsche,911,2013,2017.0,911 GT3 (2013) | 911 Turbo (2013) | 911 Turbo Cabriolet (2013) | 911 Turbo S (2013) | 911 Turbo S Cabriolet (2013) | 918 (2013),,6,475.0,899.0
+Porsche,911,2013,2017.0,911 GT3 (2013) | 911 Turbo (2013) | 911 Turbo Cabriolet (2013) | 911 Turbo S (2013) | 911 Turbo S Cabriolet (2013),,5,475.0,560.0
 Porsche,911,2014,2021.0,911 Carrera 4 GTS (2014) | 911 Carrera 4 GTS Cabriolet (2014) | 911 Carrera GTS (2014) | 911 Carrera GTS Cabriolet (2014) | 911 Targa 4 (2014) | 911 Targa 4S (2014),,11,350.0,430.0
 Porsche,911,2015,2021.0,911 Carrera (2015) | 911 Carrera Cabriolet (2015) | 911 Carrera S (2015) | 911 Carrera S Cabriolet (2015) | 911 Targa 4 GTS (2015),,8,370.0,430.0
 Porsche,911,2016,2020.0,911 GT3 RS (2016) | 911 R (2016) | 911 Targa 4 (2016) | 911 Turbo (2016) | 911 Turbo Cabriolet (2016) | 911 Turbo S (2016) | 911 Turbo S Cabriolet (2016),,6,370.0,580.0
@@ -3336,10 +3336,11 @@ Porsche,911,2017,2022.0,911 Carrera T (2017) | 911 GT2 RS (2017) | 911 GT3 (2017
 Porsche,911,2018,2025.0,911 Carrera 4S (2018) | 911 Carrera 4S Cabriolet (2018) | 911 GT3 RS (2018),,3,450.0,520.0
 Porsche,911,2019,2024.0,911 Carrera Cabriolet (2019) | 911 Carrera S (2019) | Speedster (2019),,4,385.0,502.0
 Porsche,911,2020,2025.0,911 Targa 4 (2020) | 911 Targa 4S (2020) | 911 Turbo (2020) | 911 Turbo S (2020) | 911 Turbo S Cabriolet (2020),,5,385.0,650.0
-Porsche,911,2021,2024.0,911 Carrera 4 GTS (2021) | 911 GT3 (2021) | 911 Targa 4 GTS (2021),,3,480.0,510.0
+Porsche,911,2021,2024.0,911 Carrera 4 GTS (2021) | 911 GT3 (2021) | 911 Targa 4 GTS (2021),,4,480.0,510.0
 Porsche,911,2022,,911 Carrera T (2022) | 911 GT3 (2022),,2,380.0,525.0
 Porsche,911,2024,,911 Carrera 4 GTS (2024) | 911 Carrera Cabriolet (2024) | 911 GT3 (2024),,4,394.0,541.0
 Porsche,911,2025,,911 Turbo S (2025) | 911 Turbo S Cabriolet (2025),,2,711.0,711.0
+Porsche,918,2013,2015.0,918 (2013),,1,899.0,899.0
 Porsche,928,1986,1991.0,928 S (1986),,2,320.0,320.0
 Porsche,928,1989,1991.0,928 GT (1989),,1,330.0,330.0
 Porsche,928,1992,1995.0,928 GTS (1992),,2,350.0,350.0
@@ -3363,7 +3364,7 @@ Porsche,Cayenne,2017,2023.0,Cayenne (2017) | Cayenne S (2017) | Cayenne Turbo (2
 Porsche,Cayenne,2018,2023.0,Cayenne (2018),,1,462.0,462.0
 Porsche,Cayenne,2019,2023.0,Cayenne Coupe (2019) | Cayenne Turbo Coupe (2019) | Cayenne Turbo S E-Hybrid (2019),,3,340.0,680.0
 Porsche,Cayenne,2020,2024.0,Cayenne GTS (2020) | Cayenne GTS Coupe (2020),,1,460.0,460.0
-Porsche,Cayenne,2023,,Cayenne (2023) | Cayenne Coupe (2023) | Cayenne S (2023) | Cayenne Turbo E-Hybrid (2023) | Cayenne Turbo E-Hybrid Coupe (2023),,6,353.0,739.0
+Porsche,Cayenne,2023,,Cayenne (2023) | Cayenne Coupe (2023) | Cayenne S (2023) | Cayenne Turbo E-Hybrid (2023) | Cayenne Turbo E-Hybrid Coupe (2023),,7,353.0,739.0
 Porsche,Cayenne,2024,,Cayenne GTS (2024),,1,500.0,500.0
 Porsche,Macan,2014,2019.0,Macan (2014) | Macan S (2014) | Macan S Diesel (2014) | Macan Turbo (2014),,5,252.0,400.0
 Porsche,Macan,2015,2019.0,Macan GTS (2015),,1,360.0,360.0
@@ -3375,14 +3376,14 @@ Porsche,Macan,2024,,Macan 4 Electric (2024) | Macan Turbo Electric (2024),,2,408
 Porsche,Macan,2025,,Macan GTS (2025),,1,571.0,571.0
 Porsche,Panamera,2009,2013.0,Panamera (2009) | Panamera 4 (2009) | Panamera 4S (2009) | Panamera S (2009) | Panamera Turbo (2009),,7,300.0,500.0
 Porsche,Panamera,2011,2013.0,Panamera Diesel (2011) | Panamera GTS (2011) | Panamera S Hybrid (2011) | Panamera Turbo S (2011),,4,300.0,550.0
-Porsche,Panamera,2013,2016.0,Panamera (2013) | Panamera 4 (2013) | Panamera 4S (2013) | Panamera Diesel (2013) | Panamera GTS (2013) | Panamera S (2013) | Panamera S E-Hybrid (2013) | Panamera Turbo (2013) | Panamera Turbo S (2013),,8,300.0,570.0
+Porsche,Panamera,2013,2016.0,Panamera (2013) | Panamera 4 (2013) | Panamera 4S (2013) | Panamera Diesel (2013) | Panamera GTS (2013) | Panamera S (2013) | Panamera S E-Hybrid (2013) | Panamera Turbo (2013) | Panamera Turbo S (2013),,9,300.0,570.0
 Porsche,Panamera,2016,2020.0,Panamera (2016) | Panamera 4 (2016) | Panamera 4 E-Hybrid (2016) | Panamera 4S (2016) | Panamera 4S Diesel (2016) | Panamera Turbo (2016),,6,330.0,550.0
-Porsche,Panamera,2017,2023.0,Panamera 4 E-Hybrid Sport Turismo (2017) | Panamera 4 Sport Turismo (2017) | Panamera 4S Diesel Sport Turismo (2017) | Panamera 4S Sport Turismo (2017) | Panamera Turbo S E-Hybrid (2017) | Panamera Turbo S E-Hybrid Sport Turismo (2017) | Panamera Turbo Sport Turismo (2017),,6,330.0,680.0
-Porsche,Panamera,2018,2020.0,Panamera GTS (2018) | Panamera GTS Sport Turismo (2018),,1,460.0,460.0
-Porsche,Panamera,2020,2023.0,Panamera (2020) | Panamera 4 (2020) | Panamera 4S E-Hybrid (2020) | Panamera GTS (2020) | Panamera GTS Sport Turismo (2020) | Panamera Turbo S (2020) | Panamera Turbo S Sport Turismo (2020),,6,330.0,630.0
+Porsche,Panamera,2017,2023.0,Panamera 4 E-Hybrid Sport Turismo (2017) | Panamera 4 Sport Turismo (2017) | Panamera 4S Diesel Sport Turismo (2017) | Panamera 4S Sport Turismo (2017) | Panamera Turbo S E-Hybrid (2017) | Panamera Turbo S E-Hybrid Sport Turismo (2017) | Panamera Turbo Sport Turismo (2017),,7,330.0,680.0
+Porsche,Panamera,2018,2020.0,Panamera GTS (2018) | Panamera GTS Sport Turismo (2018),,2,460.0,460.0
+Porsche,Panamera,2020,2023.0,Panamera (2020) | Panamera 4 (2020) | Panamera 4S E-Hybrid (2020) | Panamera GTS (2020) | Panamera GTS Sport Turismo (2020) | Panamera Turbo S (2020) | Panamera Turbo S Sport Turismo (2020),,8,330.0,630.0
 Porsche,Panamera,2023,,Panamera 4 (2023) | Panamera Turbo E Hybrid (2023),,2,353.0,680.0
 Porsche,Taycan,2019,2024.0,Taycan (2019) | Taycan Turbo (2019),,4,530.0,625.0
-Porsche,Taycan,2021,2024.0,Taycan (2021) | Taycan Cross Turismo (2021) | Taycan GTS (2021) | Taycan GTS Sport Turismo (2021),,7,402.0,761.0
+Porsche,Taycan,2021,2024.0,Taycan (2021) | Taycan Cross Turismo (2021) | Taycan GTS (2021) | Taycan GTS Sport Turismo (2021),,8,402.0,761.0
 Porsche,Taycan,2024,,Taycan (2024) | Taycan Cross Turismo (2024) | Taycan GTS (2024) | Taycan Sport Turismo (2024) | Taycan Turbo (2024),,11,408.0,952.0
 Proton,Arena / Jumbuck,2002,2011.0,Arena / Jumbuck (2002),,1,85.0,85.0
 Proton,Ertiga,2016,2018.0,Ertiga (2016),,2,92.0,92.0
@@ -3625,7 +3626,7 @@ Seat,Ibiza,1993,1996.0,Ibiza 3 Doors (1993) | Ibiza 5 Doors (1993),,16,45.0,129.
 Seat,Ibiza,1996,1999.0,Ibiza 3 Doors (1996) | Ibiza 5 Doors (1996) | Ibiza Cupra (1996),,11,50.0,150.0
 Seat,Ibiza,1999,2002.0,Ibiza 3 Doors (1999) | Ibiza 5 Doors (1999) | Ibiza Cupra (1999),,12,60.0,180.0
 Seat,Ibiza,2002,2006.0,Ibiza 3 Doors (2002) | Ibiza 5 Doors (2002),,15,64.0,150.0
-Seat,Ibiza,2006,2009.0,Ibiza 3 Doors (2006) | Ibiza 5 Doors (2006) | Ibiza Cupra (2006),,16,64.0,180.0
+Seat,Ibiza,2006,2009.0,Ibiza 3 Doors (2006) | Ibiza 5 Doors (2006) | Ibiza Cupra (2006),,17,64.0,180.0
 Seat,Ibiza,2008,2017.0,Ibiza 3 Doors (2008) | Ibiza 5 Doors (2008),,10,60.0,105.0
 Seat,Ibiza,2009,2012.0,Ibiza Cupra (2009),,1,180.0,180.0
 Seat,Ibiza,2010,2017.0,Ibiza ST (2010),,10,60.0,150.0
@@ -4195,7 +4196,7 @@ Volkswagen,Gol,2012,2016.0,Gol (2012),,3,76.0,104.0
 Volkswagen,Golf,1983,1992.0,Golf 3 Doors (1983) | Golf 5 Doors (1983),,10,45.0,90.0
 Volkswagen,Golf,1984,1992.0,Golf GTI / GTD / GTE (1984),,4,107.0,160.0
 Volkswagen,Golf,1991,1997.0,Golf 3 Doors (1991),,13,60.0,190.0
-Volkswagen,Golf,1992,1997.0,Golf 5 Doors (1992) | Golf GTI / GTD / GTE (1992),,14,60.0,190.0
+Volkswagen,Golf,1992,1997.0,Golf 5 Doors (1992) | Golf GTI / GTD / GTE (1992),,15,60.0,190.0
 Volkswagen,Golf,1993,1999.0,Golf Cabrio (1993) | Golf Variant (1993),,11,60.0,190.0
 Volkswagen,Golf,1997,2003.0,Golf 3 Doors (1997) | Golf 5 Doors (1997),,19,68.0,204.0
 Volkswagen,Golf,1998,2002.0,Golf Cabrio (1998),,7,75.0,116.0

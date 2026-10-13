@@ -1184,16 +1184,17 @@ Polestar,2,2019,,2,6,272.0,476.0,,2
 Polestar,3,2022,,1,2,490.0,517.0,,3
 Polestar,4,2023,,1,2,272.0,544.0,,4
 Polestar,5,2025,,1,2,748.0,884.0,,5
-Porsche,718 Boxster/Cayman,1996,,17,59,204.0,500.0,SPORTS,718 | 718 Boxster | 718 Boxster GTS | 718 Boxster S | 718 Cayman | 718 Cayman GT4 | 718 Cayman GTS | 718 Cayman S | Boxster | Boxster S | Cayman | Cayman R | Cayman S
-Porsche,911,1988,,34,155,250.0,899.0,SPORTS,911 Carrera | 911 Carrera 4 | 911 Carrera 4 GTS | 911 Carrera 4S | 911 Carrera GTS | 911 Carrera RS | 911 Carrera S | 911 Carrera T | 911 GT2 | 911 GT2 RS | 911 GT3 | 911 GT3 RS | 911 R | 911 Sport Classic | 911 Targa | 911 Targa 4 | 911 Targa 4 GTS | 911 Targa 4S | 911 Turbo | 911 Turbo S | 918 | Speedster
+Porsche,718 Boxster/Cayman,1996,,17,67,204.0,500.0,SPORTS,718 | 718 Boxster | 718 Boxster GTS | 718 Boxster S | 718 Cayman | 718 Cayman GT4 | 718 Cayman GTS | 718 Cayman S | Boxster | Boxster S | Cayman | Cayman R | Cayman S
+Porsche,911,1988,,34,161,250.0,711.0,SPORTS,911 Carrera | 911 Carrera 4 | 911 Carrera 4 GTS | 911 Carrera 4S | 911 Carrera GTS | 911 Carrera RS | 911 Carrera S | 911 Carrera T | 911 GT2 | 911 GT2 RS | 911 GT3 | 911 GT3 RS | 911 R | 911 Sport Classic | 911 Targa | 911 Targa 4 | 911 Targa 4 GTS | 911 Targa 4S | 911 Turbo | 911 Turbo S | Speedster
+Porsche,918,2013,2015.0,1,1,899.0,899.0,SUPER,918
 Porsche,928,1986,1995.0,3,5,320.0,350.0,GT,928 GT | 928 GTS | 928 S
 Porsche,944,1981,1991.0,3,5,163.0,250.0,SPORTS,944 | 944 S | 944 Turbo
 Porsche,968,1991,1995.0,3,4,240.0,305.0,,968 | 968 Turbo S
 Porsche,Carrera GT,2003,2006.0,1,1,612.0,612.0,SUPER,Carrera GT
-Porsche,Cayenne,2002,,15,52,240.0,739.0,SUV-E,Cayenne | Cayenne Diesel | Cayenne GTS | Cayenne S | Cayenne S Diesel | Cayenne S E-Hybrid | Cayenne S Hybrid | Cayenne S TransSyberia | Cayenne Turbo | Cayenne Turbo E-Hybrid | Cayenne Turbo S | Cayenne Turbo S E-Hybrid
+Porsche,Cayenne,2002,,15,53,240.0,739.0,SUV-E,Cayenne | Cayenne Diesel | Cayenne GTS | Cayenne S | Cayenne S Diesel | Cayenne S E-Hybrid | Cayenne S Hybrid | Cayenne S TransSyberia | Cayenne Turbo | Cayenne Turbo E-Hybrid | Cayenne Turbo S | Cayenne Turbo S E-Hybrid
 Porsche,Macan,2014,,8,17,245.0,639.0,SUV-D,Macan | Macan 4 Electric | Macan GTS | Macan S | Macan S Diesel | Macan T | Macan Turbo | Macan Turbo Electric
-Porsche,Panamera,2009,,8,40,300.0,680.0,GT,Panamera | Panamera 4 | Panamera 4 E-Hybrid | Panamera 4 E-Hybrid Sport Turismo | Panamera 4 Sport Turismo | Panamera 4S | Panamera 4S Diesel | Panamera 4S Diesel Sport Turismo | Panamera 4S E-Hybrid | Panamera 4S Sport Turismo | Panamera Diesel | Panamera GTS | Panamera GTS Sport Turismo | Panamera S | Panamera S E-Hybrid | Panamera S Hybrid | Panamera Turbo | Panamera Turbo E Hybrid | Panamera Turbo S | Panamera Turbo S E-Hybrid | Panamera Turbo S E-Hybrid Sport Turismo | Panamera Turbo S Sport Turismo | Panamera Turbo Sport Turismo
-Porsche,Taycan,2019,,3,22,402.0,952.0,GT,Taycan | Taycan Cross Turismo | Taycan GTS | Taycan GTS Sport Turismo | Taycan Sport Turismo | Taycan Turbo
+Porsche,Panamera,2009,,8,45,300.0,680.0,GT,Panamera | Panamera 4 | Panamera 4 E-Hybrid | Panamera 4 E-Hybrid Sport Turismo | Panamera 4 Sport Turismo | Panamera 4S | Panamera 4S Diesel | Panamera 4S Diesel Sport Turismo | Panamera 4S E-Hybrid | Panamera 4S Sport Turismo | Panamera Diesel | Panamera GTS | Panamera GTS Sport Turismo | Panamera S | Panamera S E-Hybrid | Panamera S Hybrid | Panamera Turbo | Panamera Turbo E Hybrid | Panamera Turbo S | Panamera Turbo S E-Hybrid | Panamera Turbo S E-Hybrid Sport Turismo | Panamera Turbo S Sport Turismo | Panamera Turbo Sport Turismo
+Porsche,Taycan,2019,,3,23,402.0,952.0,GT,Taycan | Taycan Cross Turismo | Taycan GTS | Taycan GTS Sport Turismo | Taycan Sport Turismo | Taycan Turbo
 Proton,Arena / Jumbuck,2002,2011.0,1,1,85.0,85.0,,Arena / Jumbuck
 Proton,Ertiga,2016,2018.0,1,2,92.0,92.0,,Ertiga
 Proton,Exora,2009,2019.0,2,5,125.0,140.0,,Exora
@@ -1295,7 +1296,7 @@ Seat,Cordoba,1996,2009.0,4,29,60.0,156.0,,Cordoba | Cordoba Cupra
 Seat,Cordoba SX,1996,2003.0,2,9,75.0,150.0,,Cordoba SX
 Seat,Cordoba Vario,1996,2003.0,2,14,60.0,110.0,,Cordoba Vario
 Seat,Exeo,2008,2013.0,2,20,102.0,210.0,,Exeo | Exeo ST
-Seat,Ibiza,1993,,12,121,45.0,180.0,,Ibiza | Ibiza Cupra | Ibiza ST
+Seat,Ibiza,1993,,12,122,45.0,180.0,,Ibiza | Ibiza Cupra | Ibiza ST
 Seat,Ibiza Bocanegra,2009,2017.0,1,2,150.0,180.0,,Ibiza Bocanegra
 Seat,Ibiza FR,2009,2017.0,1,12,60.0,150.0,,Ibiza FR
 Seat,Leon,2000,,11,91,68.0,310.0,,Leon | Leon Cupra | Leon Cupra R | Leon ST | Leon ST Cupra
@@ -1481,7 +1482,7 @@ Volkswagen,Corrado,1989,1995.0,1,8,116.0,190.0,,Corrado
 Volkswagen,Eos,2006,2016.0,2,13,122.0,250.0,C,Eos
 Volkswagen,Fox,2005,2009.0,1,3,55.0,75.0,A,Fox
 Volkswagen,Gol,2008,2016.0,2,5,72.0,104.0,,Gol
-Volkswagen,Golf,1983,,28,370,45.0,333.0,C,Golf | Golf Alltrack | Golf Cabrio | Golf GTD Variant | Golf GTI / GTD / GTE | Golf GTI cabrio | Golf Plus | Golf R | Golf R Cabrio | Golf R Variant | Golf Sportsvan | Golf Variant | e-Golf
+Volkswagen,Golf,1983,,28,371,45.0,333.0,C,Golf | Golf Alltrack | Golf Cabrio | Golf GTD Variant | Golf GTI / GTD / GTE | Golf GTI cabrio | Golf Plus | Golf R | Golf R Cabrio | Golf R Variant | Golf Sportsvan | Golf Variant | e-Golf
 Volkswagen,ID. Buzz,2023,,1,3,204.0,340.0,,ID. Buzz
 Volkswagen,ID.3,2020,,3,8,145.0,326.0,C,ID.3 | ID.3 GTX
 Volkswagen,ID.4,2020,,2,2,201.0,299.0,,ID.4
