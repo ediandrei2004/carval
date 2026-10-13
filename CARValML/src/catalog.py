@@ -26,6 +26,7 @@ import re
 import sqlite3
 import urllib.request
 
+import numpy as np
 import pandas as pd
 
 from .taxonomy import line_and_variant, REF_DIR
@@ -44,12 +45,13 @@ _BODY = [
     r"sw", r"break", r"weekend", r"station", r"allroad", r"allstreet", r"alltrack", r"hatchback",
     r"liftback", r"roadster", r"kurz", r"lang", r"gtc", r"van", r"stepway", r"living", r"trekking",
     r"urban", r"city cross", r"suv", r"and predecessors", r"tourer", r"mcv", r"xmod",
+    r"combi", r"scout", r"spaceback", r"4x4",
 ]
 _BODY_RE = re.compile(r"\b(" + "|".join(_BODY) + r")\b", re.IGNORECASE)
 # performance / version words: removed from the line name, kept for tier detection
 _VERSION_WORDS = {"gti", "gtd", "gte", "gtx", "rs", "rs2", "opc", "gsi", "vxr", "st", "cupra", "amg",
                   "quadrifoglio", "verde", "veloce", "abarth", "nismo", "n", "r", "type", "/", "s", "plus",
-                  "bluegt", "gli"}
+                  "bluegt", "gli", "fr", "bocanegra", "sc", "x-perience"}
 
 
 def download_source(path: Path = RAW_PATH) -> Path:
@@ -61,7 +63,8 @@ def download_source(path: Path = RAW_PATH) -> Path:
 
 
 def _clean(name: str) -> str:
-    n = re.sub(r"^MERCEDES BENZ\s+", "", name.strip(), flags=re.IGNORECASE)
+    # some sources repeat the make in the model name ("MERCEDES BENZ C-Klasse", "SKODA Octavia")
+    n = re.sub(r"^(MERCEDES BENZ|SKODA|ŠKODA|CITROEN|CITROËN)\s+", "", name.strip(), flags=re.IGNORECASE)
     n = re.sub(r"[- ]?(klasse|class)\b", "-Class", n, flags=re.IGNORECASE)
     n = re.sub(r"-+\s*-*Class", "-Class", n.replace("CLASS", "Class"))
     stripped = re.sub(r"\s+", " ", _BODY_RE.sub(" ", n)).strip(" /")
@@ -85,9 +88,26 @@ _MB_FAMILY = {"CLA-Class": "CLA", "CLS-Class": "CLS", "CLE-Class": "CLE", "GLA-C
               "G": "G-Class"}
 
 
+# "International / other-market" names: keep the European one
+_ALIAS_EU = {
+    "Escudo / Grand Vitara": "Grand Vitara", "Escudo / Vitara": "Vitara", "Aerio / Liana": "Liana",
+    "Contour/Mondeo": "Mondeo", "Nubira / Lacetti": "Lacetti", "Rodeo / D-Max": "D-Max", "i800 / H-1": "H-1",
+    "Cherokee/Liberty": "Cherokee", "Cerato/Forte": "Cerato", "Prius v/Prius+": "Prius+",
+    "Leon FR / Topsport": "Leon", "3 MPS / MAZDASPEED 3": "3 MPS",
+}
+
+
+def _eu_name(source_model: str) -> str:
+    if source_model in _ALIAS_EU:
+        return _ALIAS_EU[source_model]
+    if " / " in source_model:                       # "Jazz / Fit" → "Jazz" (first = European name)
+        return source_model.split(" / ")[0]
+    return source_model                             # "F40/F50/Enzo", "4/4", "1310/1410" stay
+
+
 def map_model(make: str, source_model: str) -> tuple[str, str, str]:
     """source model name → (model_line, model token for the badge rules, extra text)."""
-    clean = _clean(source_model)
+    clean = _clean(_eu_name(source_model))
     tokens = clean.split() or [source_model]
 
     if make == "Mercedes-Benz":
@@ -149,7 +169,7 @@ def map_model(make: str, source_model: str) -> tuple[str, str, str]:
         return "up!", "up!", clean
     base = " ".join(_strip_versions(tokens)).rstrip("/")
     if make == "Honda":
-        base = re.sub(r"\s+Type R$", "", base)
+        base = re.sub(r"\s+Type[- ]R$", "", base)  # "Civic Type R" / "Civic Type-R" → Civic
     line, _ = line_and_variant(make, base, clean)
     return line, base, clean
 
@@ -229,7 +249,12 @@ def build():
                g.year_start, g.year_end
         from generations g join models m on m.id = g.model_id join makes k on k.id = m.make_id""", con)
     eng = pd.read_sql("""select id as engine_id, generation_id as gen_id, label, fuel_type, cylinders,
-                                displacement_cc, power_hp, torque_nm, transmission, drivetrain from engines""", con)
+                                displacement_cc, power_hp, torque_nm, transmission, drivetrain,
+                                length_mm, width_mm, height_mm, curb_weight_kg from engines""", con)
+    # a few source values are garbage (a 5 mm car, a 119 km car): keep plausible ranges only
+    for col, lo, hi in [("length_mm", 2300, 6500), ("width_mm", 1300, 2600),
+                        ("height_mm", 900, 3200), ("curb_weight_kg", 400, 4500)]:
+        eng[col] = eng[col].where(eng[col].between(lo, hi))
 
     g = gens[gens["source_make"].isin(make_map)].copy()
     g["make"] = g["source_make"].map(make_map)
@@ -266,6 +291,17 @@ def build():
     ph = ph.merge(ph_eng, on=["make", "model_line", "year_start"], how="left")
     ph["engines"] = ph["engines"].fillna(0).astype(int)
     ph = ph.rename(columns={"year_start": "phase_start", "year_end": "phase_end"})
+
+    # hand-maintained additions for models/phases the source lacks (A6 e-tron, Sprinter, BYD ...)
+    add_path = REF_DIR / "catalog_additions.csv"
+    if add_path.exists():
+        add = pd.read_csv(add_path)
+        have = set(zip(ph["make"], ph["model_line"], ph["phase_start"]))
+        add = add[[(m, l, s) not in have for m, l, s in zip(add["make"], add["model_line"], add["phase_start"])]]
+        add = add.assign(source_names="(added by hand) " + add["note"].fillna(""), chassis="", engines=0,
+                         hp_min=np.nan, hp_max=np.nan)
+        ph = pd.concat([ph, add[ph.columns]], ignore_index=True)
+        print(f"[catalog] {len(add)} hand-added phases from catalog_additions.csv")
     ph = ph.sort_values(["make", "model_line", "phase_start"])
 
     seg = pd.read_csv(REF_DIR / "model_lines.csv")
@@ -287,7 +323,8 @@ def build():
 
     engines_out = e[["make", "model_line", "variant", "variant_level", "variant_tier", "year_start", "label",
                      "fuel_type", "cylinders", "displacement_cc", "power_hp", "torque_nm", "transmission",
-                     "drivetrain", "hp_mismatch", "source_model"]]
+                     "drivetrain", "length_mm", "width_mm", "height_mm", "curb_weight_kg",
+                     "hp_mismatch", "source_model"]]
     engines_out = engines_out.rename(columns={"year_start": "phase_start"}).sort_values(
         ["make", "model_line", "variant_tier", "variant", "phase_start", "power_hp"])
 

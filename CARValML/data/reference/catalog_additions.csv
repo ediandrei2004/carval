@@ -1,0 +1,23 @@
+make,model_line,phase_start,phase_end,note
+Audi,A6 e-tron,2024,,electric; PPE platform; not in source
+Mercedes-Benz,Sprinter,1995,2006,T1N
+Mercedes-Benz,Sprinter,2006,2018,NCV3
+Mercedes-Benz,Sprinter,2018,,VS30
+BYD,Seal,2023,,
+BYD,Seal U,2024,,
+BYD,Tang,2022,,EU launch
+BYD,Sealion 7,2025,,
+BYD,Dolphin Surf,2025,,
+BYD,Atto 2,2025,,
+Suzuki,Wagon R+,2000,2008,
+Suzuki,Celerio,2014,2021,EU sales period
+smart,#1,2023,,
+smart,#3,2024,,
+smart,#5,2025,,
+Dongfeng,Box,2024,,
+Mercedes-Benz,Vito,1996,2003,W638; source only lists 2020+
+Mercedes-Benz,Vito,2003,2014,W639
+Mercedes-Benz,Vito,2014,2020,W447
+Mercedes-Benz,Citan,2012,2021,W415; source only lists 2021+
+BMW,Z4,2018,,G29; missing in source
+Mercedes-Benz,V-Class,2024,,W447 second facelift

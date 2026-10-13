@@ -1,0 +1,320 @@
+﻿make,model_line,auto_segment,length,length_adj,height,hp_max
+Alfa Romeo,159 Sportwagon,E,4661.0,4805.0,1425.0,260.0
+Alfa Romeo,164,E,4666.0,5026.0,1389.0,230.0
+Alfa Romeo,33 Sport,D,4199.0,4559.0,1379.0,105.0
+Alfa Romeo,Giulia GTA,unknown,,,,540.0
+Alpine,A390,SUV-C,4615.0,4615.0,1532.0,470.0
+Aston Martin,DB12 Volante,unknown,,,,680.0
+Aston Martin,V12 Speedster,unknown,,,,700.0
+Aston Martin,Valhalla,unknown,,,,937.0
+Aston Martin,Vanquish Volante,unknown,4849.0,4849.0,,835.0
+Aston Martin,Vantage GT12,unknown,,,,600.0
+Audi,80,E,4481.0,4805.0,1410.0,316.0
+Audi,90,D,4394.0,4766.0,1397.0,170.0
+Audi,Quattro,E,4402.0,4858.0,1339.0,220.0
+BYD,ATTO 2,SUV-B,4310.0,4310.0,1674.0,212.0
+Bentley,Batur,unknown,,,,750.0
+Bentley,Flying Spur,unknown,,,,782.0
+Bentley,Mulliner,unknown,,,,731.0
+Cadillac,BLS,E,4681.0,4813.0,1471.0,280.0
+Cadillac,CT4,D,4755.0,4755.0,1422.0,313.0
+Cadillac,CT4-V,D,4755.0,4755.0,1422.0,472.0
+Cadillac,CTS,E,4867.0,4999.0,1473.0,426.0
+Cadillac,Celestiq,unknown,,,,600.0
+Cadillac,ELR,D,4724.0,4772.0,1420.0,207.0
+Cadillac,Lyriq,E,4996.0,4996.0,1623.0,507.0
+Cadillac,SRX,SUV-E,4950.0,5106.0,1669.0,328.0
+Cadillac,XT4,SUV-C,4597.0,4597.0,1628.0,241.0
+Cadillac,XT6,unknown,,,,
+Caterham,Seven 160,unknown,,,,80.0
+Caterham,Seven 620,unknown,,,,314.0
+Caterham,Superlight,unknown,,,,266.0
+Caterham,Supersport,unknown,,,,182.0
+Chevrolet,Agile,B,3995.0,4055.0,1539.0,102.0
+Chevrolet,Astro,SUV-E,4821.0,5109.0,1902.0,190.0
+Chevrolet,Blazer,SUV-D,4868.0,4868.0,1702.0,308.0
+Chevrolet,Bolt,SUV-B,4305.0,4305.0,1615.0,210.0
+Chevrolet,Corvette E-Ray,unknown,,,,
+Chevrolet,Equinox,SUV-D,4651.0,4651.0,1661.0,288.0
+Chevrolet,Matiz,A,3635.0,3647.0,1483.0,99.0
+Chevrolet,SS,D,4966.0,5008.0,1471.0,415.0
+Chevrolet,Tracker,SUV-B,4247.0,4307.0,1674.0,140.0
+Chevrolet,TrailBlazer,SUV-C,4407.0,4407.0,1656.0,157.0
+Chevrolet,Traverse,SUV-F,5189.0,5189.0,1796.0,333.0
+Chrysler,300C,unknown,,,,485.0
+Chrysler,Pacifica,SUV-F,5177.0,5201.0,1775.0,287.0
+Chrysler,Sebring,D,4844.0,5024.0,1397.0,253.0
+Citroen,BX,D,4399.0,4747.0,1430.0,148.0
+Citroen,C-Elysee,C,4430.0,4490.0,1471.0,115.0
+Citroen,C5 X,D,4806.0,4806.0,1486.0,224.0
+Citroen,C6,F,4910.0,5066.0,1461.0,241.0
+Citroen,DS3,B,3947.0,4055.0,1458.0,202.0
+Citroen,XM,D,4709.0,4997.0,1389.0,200.0
+Citroen,Xantia,D,4521.0,4797.0,1379.0,196.0
+Cupra,Ateca,SUV-C,4376.0,4376.0,1610.0,300.0
+Cupra,Tavascan,SUV-C,4643.0,4643.0,1598.0,340.0
+Dacia,1320,D,4397.0,4757.0,1438.0,65.0
+Dacia,1325,C,4150.0,4486.0,1430.0,75.0
+Daewoo,Cielo,D,4483.0,4771.0,1392.0,90.0
+Daewoo,Damas II,A,3485.0,3665.0,1920.0,38.0
+Daewoo,Lanos,C,4234.0,4498.0,1433.0,107.0
+Daewoo,Matiz,A,3495.0,3699.0,1486.0,67.0
+Daewoo,Nubira,D,4496.0,4748.0,1427.0,133.0
+Daewoo,Tico,A,3340.0,3664.0,1394.0,41.0
+Daihatsu,Ayla,A,3599.0,3659.0,1519.0,88.0
+Daihatsu,Feroza Hardtop,B,3790.0,4096.0,1720.0,95.0
+Daihatsu,Gran Move,SUV-B,4079.5,4325.5,1599.0,91.0
+Daihatsu,Rocky,C,3790.0,4150.0,1829.0,102.0
+Daihatsu,Rocky Hardtop,C,3790.0,4150.0,1829.0,91.0
+Daihatsu,Sirion,B,3604.0,3700.0,1549.0,69.0
+Daihatsu,Sirion 2,B,3599.0,3755.0,1549.0,87.0
+Dodge,Challenger SRT,F,5022.0,5058.0,1450.0,1039.0
+Dodge,Dart,D,4671.0,4743.0,1466.0,188.0
+Dodge,Durango,SUV-F,5110.0,5170.0,1801.0,360.0
+Dodge,Nitro,SUV-D,4544.0,4688.0,1775.0,258.0
+Dodge,Stratus,F,4849.0,5053.0,1379.0,203.0
+Ferrari,F60 America,unknown,,,,740.0
+Fiat,500,A,3645.0,3669.0,1486.0,190.0
+Fiat,500 3+1,unknown,,,,118.0
+Fiat,500e,A,3617.0,3677.0,1527.0,113.0
+Fiat,600,unknown,,,,156.0
+Fiat,Brava,C,4186.0,4462.0,1420.0,113.0
+Fiat,Bravo,C,4336.0,4468.0,1499.0,165.0
+Fiat,Coupe,C,4249.0,4537.0,1341.0,220.0
+Fiat,Mille,C,3693.0,4113.0,1445.0,65.0
+Fiat,Panda,B,3653.0,3737.0,1552.0,85.0
+Fiat,Panda Cross,B,3706.0,3754.0,1638.0,90.0
+Fiat,Tipo,C,4531.0,4555.0,1496.0,120.0
+Fiat,Tipo Cross,unknown,,,,130.0
+Fiat,Topolino,unknown,2530.0,2530.0,,
+Ford,Capri,SUV-C,4633.0,4633.0,1626.0,340.0
+Ford,Econovan,SUV-E,4689.0,4917.0,1981.0,97.0
+Ford,Everest,SUV-E,4902.0,4902.0,1836.0,250.0
+Ford,Focus US,C,4557.0,4557.0,1488.0,280.0
+Ford,Ka,B,3620.0,3740.0,1504.0,75.0
+Ford,Maverick LWB,SUV-E,4620.5,4902.5,1830.0,124.0
+Ford,Orion,C,4229.0,4565.0,1349.0,105.0
+Ford,Scorpio,F,4740.0,5052.0,1440.0,207.0
+Ford,Sierra,D,4420.0,4756.0,1410.0,146.0
+Ford,Super Duty,unknown,,,,475.0
+Genesis,G80,E,4991.0,5015.0,1481.0,426.0
+Genesis,GV80,unknown,,,,375.0
+Honda,Accord Euro,D,4661.0,4805.0,1440.0,220.0
+Honda,Civic Si US,unknown,,,,203.0
+Honda,Element,SUV-C,4229.0,4409.0,1765.0,166.0
+Honda,Logo,B,3780.0,4044.0,1519.0,65.0
+Honda,Pilot,SUV-E,4940.0,4940.0,1773.0,289.0
+Honda,Prologue,SUV-D,4877.0,4877.0,1643.0,288.0
+Honda,e:Ny1,unknown,,,,204.0
+Hyundai,Atos,B,3561.0,3729.0,1570.0,63.0
+Hyundai,Atos Multi,B,3500.0,3740.0,1621.0,55.0
+Hyundai,Atos Spirit,B,3500.0,3728.0,1580.0,58.0
+Hyundai,Grandeur,D,5034.0,5034.0,1461.0,300.0
+Hyundai,Ioniq,C,4470.0,4470.0,1450.0,306.0
+Hyundai,Ioniq 6,D,4854.0,4854.0,1496.0,325.0
+Hyundai,Mistra,D,4709.0,4757.0,1471.0,155.0
+Hyundai,Scoupe,C,4209.0,4521.0,1341.0,116.0
+Hyundai,Terracan,SUV-E,4709.0,4913.0,1801.0,194.0
+Hyundai,XG,F,4879.0,5059.0,1420.0,197.0
+Hyundai,i20 Active,B,4064.0,4082.0,1473.0,120.0
+Hyundai,ix55,SUV-E,4839.0,4947.0,1806.0,264.0
+Ineos,Grenadier,SUV-D,4897.0,4897.0,2037.0,286.0
+Infiniti,G,E,4736.0,4832.0,1424.0,348.0
+Infiniti,G20,D,4474.5,4750.5,1394.5,145.0
+Infiniti,M,E,4945.0,5041.0,1501.0,426.0
+Infiniti,Q40,D,4732.0,4780.0,1453.0,328.0
+Infiniti,Q50,E,4803.0,4827.0,1443.0,400.0
+Infiniti,Q70,E,4945.0,5005.0,1501.0,426.0
+Infiniti,QX30,C,4425.0,4461.0,1496.0,211.0
+Infiniti,QX50,SUV-D,4691.0,4703.0,1634.5,334.0
+Infiniti,QX55,unknown,,,,268.0
+Infiniti,QX70,SUV-E,4859.0,4919.0,1679.0,395.0
+Isuzu,Axiom,SUV-D,4638.0,4842.0,1707.0,250.0
+Isuzu,MU-7,SUV-E,4953.0,5121.0,1805.0,177.0
+Isuzu,Trooper,SUV-C,4366.0,4606.0,1834.0,230.0
+Jaguar,F-Pace SVR,unknown,,,,550.0
+Jaguar,I-Pace,SUV-D,4681.0,4681.0,1557.0,394.0
+Jaguar,S-Type,F,4900.0,5068.0,1450.0,405.0
+Jaguar,X-Type,E,4671.0,4857.0,1392.0,234.0
+Jaguar,XFR,F,4961.0,5069.0,1461.0,510.0
+Jeep,Cherokee,SUV-C,4623.0,4623.0,1669.0,271.0
+Jeep,Commander,SUV-E,4788.0,4944.0,1826.0,334.0
+Jeep,Compass,SUV-C,4394.0,4394.0,1623.0,240.0
+Jeep,Grand Cherokee,SUV-D,4821.0,4851.0,1760.0,719.0
+Jeep,Recon,SUV-E,4910.0,4910.0,1875.0,650.0
+Jeep,Wrangler Rubicon,unknown,,,,470.0
+Kia,EV3,SUV-B,4300.0,4300.0,1560.0,204.0
+Kia,EV5,SUV-C,4615.0,4615.0,1715.0,313.0
+Kia,K4,unknown,,,,193.0
+Kia,K7,D,4966.0,5026.0,1476.0,293.0
+Kia,Optima Sportswagon,D,4854.0,4854.0,1471.0,245.0
+Kia,Rio,B,4064.0,4088.0,1450.0,130.0
+Kia,Seltos,SUV-C,4369.0,4369.0,1600.0,198.0
+Lada,110,C,4260.0,4500.0,1420.0,94.0
+Lada,111,C,4280.0,4520.0,1499.0,94.0
+Lada,Nova,C,4130.0,4574.0,1440.0,75.0
+Lada,Priora,C,4351.0,4471.0,1420.0,106.0
+Lancia,Flavia,D,4948.0,5008.0,1471.0,175.0
+Lancia,Thesis,F,4887.0,5091.0,1466.0,230.0
+Land Rover,Discovery,SUV-E,4829.0,4937.0,1887.0,375.0
+Land Rover,Discovery SVX,SUV-E,4956.0,4956.0,1910.0,525.0
+Land Rover,Discovery Sport,SUV-C,4598.5,4616.5,1726.0,290.0
+Land Rover,Freelander,SUV-C,4498.0,4606.0,1740.0,240.0
+Land Rover,Range Rover Evoque,SUV-C,4371.0,4371.0,1648.0,309.0
+Land Rover,Range Rover Sport,SUV-E,4945.0,4945.0,1824.0,635.0
+Land Rover,Range Rover Sport PHEV,SUV-D,4879.0,4891.0,1803.0,404.0
+Land Rover,Range Rover Sport SVR,SUV-D,4864.0,4888.0,1792.0,575.0
+Lexus,GX,unknown,,,,354.0
+Lexus,HS,E,4694.0,4802.0,1506.0,190.0
+Lexus,LM,SUV-E,5131.0,5131.0,1946.0,250.0
+Lexus,LX,SUV-E,5065.0,5101.0,1910.0,409.0
+Lexus,NX,SUV-C,4634.0,4646.0,1646.0,302.0
+Lexus,RC F,D,4704.0,4752.0,1389.0,467.0
+Lexus,RX,SUV-D,4890.0,4896.0,1709.0,371.0
+Lexus,TX,SUV-F,5159.0,5159.0,1781.0,406.0
+Lotus,3 Eleven,unknown,,,,436.0
+Lotus,Eletre,F,5103.0,5103.0,1636.0,905.0
+Lotus,Emeya,unknown,,,,612.0
+Lotus,Exige,unknown,,,,420.0
+MG,IM6,unknown,,,,
+MG,MG 5,unknown,,,,154.0
+MG,Marvel,SUV-D,4674.0,4674.0,1613.0,288.0
+MG,ZS,SUV-B,4313.0,4313.0,1610.0,111.0
+Maserati,Grecale Trofeo,SUV-D,4859.0,4859.0,1659.0,530.0
+Mazda,121,C,3810.0,4134.0,1471.0,72.0
+Mazda,2,B,4064.0,4064.0,1496.0,116.0
+Mazda,3,C,4465.0,4489.0,1450.0,186.0
+Mazda,323,C,4214.0,4562.0,1379.0,144.0
+Mazda,626,D,4580.0,4832.0,1427.0,165.0
+Mazda,CX-3,SUV-B,4275.0,4311.0,1534.0,150.0
+Mazda,CX-30,SUV-C,4394.0,4394.0,1539.0,180.0
+Mazda,CX-5,SUV-D,4689.0,4689.0,1694.0,141.0
+Mazda,CX-70,unknown,,,,345.0
+Mazda,CX-8,SUV-E,4900.0,4912.0,1730.0,230.0
+Mazda,CX-9,SUV-F,5090.0,5150.0,1727.0,273.0
+Mazda,CX-90,SUV-E,5121.0,5121.0,1745.0,340.0
+Mazda,MX-30,SUV-C,4394.0,4394.0,1562.0,170.0
+Mazda,Verisa,C,3975.0,4143.0,1529.0,113.0
+McLaren,600LT,unknown,4580.0,4580.0,,600.0
+McLaren,Elva,unknown,,,,815.0
+McLaren,Senna,unknown,,,,800.0
+Mercedes-Benz,M-Class,SUV-E,4788.0,4908.0,1796.0,525.0
+Mercedes-Benz,Pullman,unknown,6500.0,6518.0,,630.0
+Mercedes-Benz,R-Class,SUV-E,4938.0,5094.0,1664.0,510.0
+Mini,Classic,unknown,,,,204.0
+Mini,Countryman,SUV-B,4299.0,4299.0,1557.0,313.0
+Mitsubishi,Attrage,SUV-B,4244.0,4304.0,1514.0,78.0
+Mitsubishi,Galant,D,4841.0,5009.0,1471.0,232.0
+Mitsubishi,L300,SUV-D,4275.0,4659.0,1834.0,111.0
+Mitsubishi,Sigma,F,4750.0,5074.0,1440.0,205.0
+Morgan,Plus 4,unknown,,,,258.0
+NIO,EC6,SUV-D,4849.0,4849.0,1715.0,544.0
+NIO,ES6,SUV-D,4849.0,4849.0,1730.0,544.0
+NIO,ET7,F,5098.0,5098.0,1506.0,653.0
+Nissan,100 NX,C,4140.0,4464.0,1321.0,143.0
+Nissan,Ariya,SUV-C,4595.0,4595.0,1656.0,435.0
+Nissan,Bluebird,D,4359.0,4743.0,1400.0,135.0
+Nissan,Bluebird Traveller,D,4440.0,4824.0,1420.0,105.0
+Nissan,Elgrand,unknown,,,,
+Nissan,Kicks,SUV-B,4295.0,4295.0,1608.0,143.0
+Nissan,Murano,SUV-D,4897.0,4897.0,1722.0,260.0
+Nissan,Murano CrossCabriolet,SUV-E,4829.0,4913.0,1681.0,265.0
+Nissan,Patrol LWB,unknown,,,,425.0
+Nissan,Patrol SWB,SUV-C,4399.0,4639.0,1839.0,160.0
+Nissan,Pixo,A,3566.0,3674.0,1471.0,68.0
+Nissan,Primera,D,4519.0,4747.0,1410.0,150.0
+Nissan,Rogue,SUV-C,4648.0,4648.0,1730.0,248.0
+Nissan,Sunny Traveller,C,4181.0,4481.0,1481.0,102.0
+Nissan,Terrano,SUV-C,4331.0,4391.0,1671.0,105.0
+Nissan,Tiida,C,4496.0,4496.0,1455.0,122.0
+Nissan,X-Trail,SUV-D,4681.0,4693.0,1725.0,204.0
+Nissan,XTerra,SUV-D,4539.0,4695.0,1902.0,265.0
+Opel,Adam,B,3698.0,3758.0,1483.0,115.0
+Opel,Cascada,D,4696.0,4756.0,1443.0,200.0
+Opel,Monterey,SUV-D,4539.0,4851.0,1839.0,177.0
+Opel,Signum,D,4648.0,4804.0,1471.0,250.0
+Peugeot,2008,SUV-B,4300.0,4300.0,1554.0,156.0
+Peugeot,206 CC,B,3840.0,4044.0,1369.0,138.0
+Peugeot,301,C,4443.5,4485.5,1436.5,115.0
+Peugeot,307 CC,C,4361.0,4517.0,1420.0,177.0
+Peugeot,308 CC,C,4440.0,4524.0,1425.0,200.0
+Peugeot,4008,SUV-C,4336.0,4408.0,1626.0,150.0
+Peugeot,405,D,4404.0,4770.0,1425.0,160.0
+Peugeot,406,D,4620.0,4848.0,1400.0,210.0
+Peugeot,5008,SUV-C,4641.0,4641.0,1651.0,326.0
+Peugeot,505,D,4580.0,5048.0,1450.0,170.0
+Peugeot,508,D,4750.0,4750.0,1405.0,360.0
+Peugeot,605,F,4765.0,5053.0,1415.0,200.0
+Peugeot,607,F,4902.0,5058.0,1461.0,211.0
+Peugeot,Pick Up,unknown,,,,115.0
+Polestar,3,unknown,,,1628.0,517.0
+Polestar,4,E,4839.0,4839.0,1544.0,544.0
+Polestar,5,unknown,,,,884.0
+Proton,Exora,SUV-D,4592.0,4664.0,1692.0,140.0
+Proton,Gen-2,C,4310.0,4478.0,1435.0,110.0
+Proton,Perdana,D,4999.0,5023.0,1476.0,180.0
+Proton,Preve,SUV-C,4544.0,4628.0,1524.0,140.0
+Proton,Saga,SUV-C,4304.0,4358.0,1505.0,95.0
+Proton,Satria Neo,B,3904.0,4048.0,1420.0,110.0
+Renault,19,C,4161.0,4473.0,1410.0,137.0
+Renault,25,F,4709.0,5069.0,1420.0,205.0
+Renault,City K-ZE,B,3734.0,3734.0,1483.0,45.0
+Renault,Kwid,B,3678.0,3714.0,1478.0,68.0
+Renault,Laguna,D,4641.0,4773.0,1430.0,240.0
+Renault,Latitude,D,4897.0,4993.0,1483.0,240.0
+Renault,Safrane,D,4729.0,5041.0,1440.0,268.0
+Rolls-Royce,Arcadia,unknown,,,,
+Rolls-Royce,La Rose Noire,unknown,,,,593.0
+Saab,9-3,D,4648.0,4756.0,1438.0,255.0
+Saab,9-3 Sport,D,4648.0,4756.0,1473.0,280.0
+Saab,9-3 SportCombi,D,4650.5,4788.5,1482.0,250.0
+Saab,9-5,D,4836.0,4992.0,1448.0,300.0
+Saab,9-5 SportCombi,D,4831.0,5035.0,1496.0,260.0
+Saab,9000,F,4760.0,5084.0,1420.0,224.0
+Seat,Ateca,SUV-C,4364.0,4388.0,1600.0,190.0
+Seat,Exeo,D,4661.0,4781.0,1430.0,210.0
+Seat,Toledo,C,4483.0,4555.0,1461.0,170.0
+Skoda,Enyaq,SUV-D,4653.0,4653.0,1621.0,340.0
+Skoda,Felicia,C,3853.0,4129.0,1415.0,75.0
+Skoda,Karoq,SUV-C,4382.0,4394.0,1603.0,190.0
+Skoda,Rapid,C,4483.0,4555.0,1461.0,122.0
+Skoda,Slavia,C,4542.0,4542.0,1486.0,150.0
+Subaru,Exiga Liberty,SUV-D,4740.0,4860.0,1661.0,265.0
+Subaru,Forester,SUV-C,4640.5,4640.5,1737.5,182.0
+Subaru,Impreza,C,4475.0,4475.0,1481.0,182.0
+Subaru,Legacy,D,4796.0,4796.0,1499.0,260.0
+Subaru,Outback,SUV-D,4859.0,4859.0,1679.0,263.0
+Subaru,Outback Wilderness,unknown,,,,263.0
+Subaru,Solterra,SUV-D,4689.0,4689.0,1651.0,338.0
+Subaru,Trezia,B,3995.0,4091.0,1595.0,99.0
+Suzuki,R,B,3520.5,3718.5,1696.5,94.0
+Suzuki,Reno,C,4295.0,4463.0,1445.0,127.0
+Suzuki,SX4 Crossover,SUV-B,4300.0,4324.0,1580.0,140.0
+Suzuki,XL7,SUV-E,4760.0,4928.0,1740.0,252.0
+Tesla,Model,E,4978.0,5002.0,1445.0,1020.0
+Toyota,4Runner,unknown,,,,282.0
+Toyota,Agya,A,3599.0,3671.0,1519.0,65.0
+Toyota,Aqua,B,4049.0,4049.0,1486.0,116.0
+Toyota,Avensis,D,4709.0,4793.0,1481.0,180.0
+Toyota,Aygo X,B,3701.0,3701.0,1524.0,116.0
+Toyota,C-HR,SUV-C,4384.0,4384.0,1570.0,343.0
+Toyota,Grand Highlander,SUV-E,5116.0,5116.0,1831.0,367.0
+Toyota,Highlander,SUV-E,4890.0,4914.0,1730.0,306.0
+Toyota,Land Cruiser,SUV-D,4841.0,4853.0,1844.0,381.0
+Toyota,Prius Prime,C,4539.0,4563.0,1471.0,122.0
+Toyota,RAV4,SUV-C,4595.0,4595.0,1699.0,324.0
+Toyota,Rukus,SUV-C,4260.0,4392.0,1646.0,185.0
+Toyota,Starlet,B,3721.0,4057.0,1389.0,135.0
+Toyota,Venza,SUV-D,4801.0,4873.0,1610.0,268.0
+Toyota,Vios,C,4409.0,4469.0,1476.0,109.0
+Toyota,bZ4X,SUV-D,4689.0,4689.0,1651.0,380.0
+Volkswagen,ID.5,SUV-C,4600.0,4600.0,1615.0,299.0
+Volkswagen,Vento,C,4384.0,4480.0,1466.0,105.0
+Volvo,850,E,4690.5,4990.5,1420.0,241.0
+Volvo,EM90,unknown,,,,272.0
+Volvo,ES90,E,5001.0,5001.0,1547.0,
+Volvo,XC60 Polestar,SUV-D,4689.0,4689.0,1659.0,405.0
+XPeng,G9,SUV-D,4892.0,4892.0,1679.0,551.0
+XPeng,P5,D,4808.0,4808.0,1519.0,211.0
+smart,3,SUV-C,4399.0,4399.0,1557.0,428.0
+smart,5,SUV-D,4694.0,4694.0,1704.0,587.0

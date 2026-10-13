@@ -1,372 +1,1631 @@
-brand,model_line,segment
-Alfa Romeo,Stelvio,SUV-D
-Alfa Romeo,Tonale,SUV-C
-Alfa Romeo,Giulia,D
-Alfa Romeo,Giulietta,C
-Alfa Romeo,Junior,SUV-B
-Alfa Romeo,MiTo,B
-Alfa Romeo,159,D
-Alfa Romeo,147,C
-Alfa Romeo,156,D
-Alfa Romeo,GT,C
-Alfa Romeo,Brera,GT
-Alfa Romeo,Spider,SPORTS
-Alfa Romeo,166,E
-Alfa Romeo,4C,SPORTS
-Alfa Romeo,GTV,SPORTS
-Alfa Romeo,Crosswagon,D
-Alfa Romeo,Sportwagon,D
-Alfa Romeo,145,C
-Alfa Romeo,146,C
-Alfa Romeo,8C,SUPER
-Alfa Romeo,Alfa 6,E
-Alfa Romeo,155,D
-Alfa Romeo,Sprint,C
-Aston Martin,Vantage,SPORTS
-Aston Martin,DB9,GT
-Aston Martin,DBX,SUV-F
-Aston Martin,V8,GT
-Aston Martin,DBS,GT
-Aston Martin,DB11,GT
-Aston Martin,Vanquish,GT
-Aston Martin,DB12,GT
-Aston Martin,DB7,GT
-Aston Martin,Rapide,GT
-Aston Martin,Virage,GT
-Aston Martin,Cygnet,A
-Aston Martin,Lagonda,F
-Aston Martin,DB,GT
-Aston Martin,Volante,GT
-Audi,A6,E
-Audi,Q5,SUV-D
-Audi,A3,C
-Audi,Q3,SUV-C
-Audi,A5,D
-Audi,Q8,SUV-E
-Audi,A4,D
-Audi,Q7,SUV-E
-Audi,Q2,SUV-B
-Audi,Q8 e-tron,SUV-E
-Audi,Q6 e-tron,SUV-D
-Audi,A6 e-tron,E
-Audi,A1,B
-Audi,A7,E
-Audi,A8,F
-Audi,TT,SPORTS
-Audi,Q4 e-tron,SUV-C
-Audi,e-tron GT,GT
-Audi,R8,SUPER
-Audi,50,B
-Audi,QUATTRO,GT
-Audi,Cabriolet,D
-Audi,100,E
-Audi,A2,B
-Audi,S2,D
-BMW,3 Series,D
-BMW,5 Series,E
-BMW,1 Series,C
-BMW,X5,SUV-E
-BMW,X3,SUV-D
-BMW,4 Series,D
-BMW,2 Series,C
-BMW,X1,SUV-C
-BMW,X4,SUV-D
-BMW,X2,SUV-C
-BMW,X6,SUV-E
-BMW,7 Series,F
-BMW,6 Series,GT
-BMW,8 Series,GT
-BMW,Z4,SPORTS
-BMW,X7,SUV-F
-BMW,i3,B
-BMW,i4,D
-BMW,iX,SUV-E
-BMW,i8,SPORTS
-BMW,XM,SUV-F
-BMW,iX3,SUV-D
-BMW,Z3,SPORTS
-BMW,i7,F
-BMW,i5,E
-BMW,iX1,SUV-C
-BMW,iX2,SUV-C
-BMW,M1,SUPER
-BMW,Z8,SPORTS
-BYD,Seal U,SUV-D
-BYD,Seal,D
-BYD,Atto 3,SUV-C
-BYD,Dolphin,C
-BYD,Sealion 7,SUV-D
-BYD,Atto 2,SUV-B
-BYD,Tang,SUV-E
-BYD,Dolphin Surf,B
-BYD,Han,E
-BYD,ETP3,VAN
-Dongfeng,Box,B
-Ford,Focus,C
-Ford,Fiesta,B
-Ford,Kuga,SUV-C
-Ford,C-Max,MPV
-Ford,EcoSport,SUV-B
-Ford,Mondeo,D
-Ford,Puma,SUV-B
-Ford,Ka/Ka+,A
-Ford,S-Max,MPV
-Ford,Tourneo Connect,VAN
-Ford,Edge,SUV-D
-Ford,Transit Custom,VAN
-Ford,Galaxy,MPV
-Ford,Mustang,SPORTS
-Ford,Tourneo Courier,VAN
-Ford,B-Max,MPV
-Ford,Transit,VAN
-Ford,Transit Courier,VAN
-Ford,Ranger,PICKUP
-Ford,Explorer,SUV-E
-Ford,F-150,PICKUP
-Ford,Fusion,B
-Ford,Mustang Mach-E,SUV-D
-Ford,Transit Connect,VAN
-Ford,Grand Tourneo,VAN
-Ford,Tourneo Custom,VAN
-Honda,Civic,C
-Honda,CR-V,SUV-C
-Honda,Jazz,B
-Honda,HR-V,SUV-B
-Honda,Accord,D
-Honda,Insight,C
-Honda,CR-Z,C
-Honda,FR-V,MPV
-Honda,Concerto,C
-Honda,Legend,E
-Honda,Stream,MPV
-Hyundai,iX35,SUV-C
-Hyundai,i10,A
-Hyundai,i20,B
-Hyundai,i30,C
-Hyundai,IONIQ 9,SUV-E
-Hyundai,iX20,MPV
-Hyundai,Santa Fe,SUV-D
-Hyundai,i40,D
-Hyundai,IONIQ,C
-Hyundai,H-1,VAN
-Hyundai,Tucson,SUV-C
-Hyundai,Veloster,C
-Hyundai,Bayon,SUV-B
-Hyundai,Genesis,E
-Hyundai,IONIQ 5,SUV-D
-Kia,Sportage,SUV-C
-Kia,Ceed / cee'd,C
-Kia,EV6,SUV-D
-Kia,Niro,SUV-C
-Kia,Carens,MPV
-Kia,Ceed SW / cee'd SW,C
-Kia,Stinger,E
-Kia,Stonic,SUV-B
-Kia,e-Niro,SUV-C
-Maserati,Levante,SUV-E
-Maserati,Ghibli,E
-Maserati,Grecale,SUV-D
-Maserati,GranTurismo,GT
-Maserati,Quattroporte,F
-Maserati,MC20,SUPER
-Maserati,Coupe,GT
-Maserati,GranCabrio,GT
-Maserati,4200,GT
-Maserati,Biturbo,D
-Maserati,3200,GT
-Maserati,Spyder,SPORTS
-Maserati,GranSport,GT
-Maserati,Merak,SPORTS
-Maybach,57,F
-Maybach,62,F
-Mercedes-Benz,GLC,SUV-D
-Mercedes-Benz,A-Class,C
-Mercedes-Benz,CLA,C
-Mercedes-Benz,GLE,SUV-E
-Mercedes-Benz,E-Class,E
-Mercedes-Benz,C-Class,D
-Mercedes-Benz,GLA,SUV-C
-Mercedes-Benz,V-Class,MPV
-Mercedes-Benz,GLB,SUV-C
-Mercedes-Benz,G-Class,SUV-F
-Mercedes-Benz,CLE,D
-Mercedes-Benz,B-Class,MPV
-Mercedes-Benz,Vito,VAN
-Mercedes-Benz,S-Class,F
-Mercedes-Benz,EQB,SUV-C
-Mercedes-Benz,GLS,SUV-F
-Mercedes-Benz,EQA,SUV-C
-Mercedes-Benz,Sprinter,VAN
-Mercedes-Benz,Citan,VAN
-Mercedes-Benz,AMG GT,SPORTS
-Mercedes-Benz,EQE,E
-Mercedes-Benz,SL,GT
-Mercedes-Benz,T-Class,MPV
-Mercedes-Benz,EQE SUV,SUV-E
-Mercedes-Benz,EQV,MPV
-Mercedes-Benz,EQS,F
-Mercedes-Benz,EQS SUV,SUV-F
-Mercedes-Benz,EQT,MPV
-Mercedes-Benz,CLS,E
-Mercedes-Benz,GL,SUV-F
-Mercedes-Benz,GLK,SUV-D
-Mercedes-Benz,CLK,D
-Mercedes-Benz,SLC,SPORTS
-Mercedes-Benz,SLK,SPORTS
-Mercedes-Benz,SLR,SUPER
-Mercedes-Benz,SLS,SUPER
-Mitsubishi,Eclipse Cross,SUV-C
-Mitsubishi,Space Star,A
-Mitsubishi,ASX,SUV-C
-Mitsubishi,Outlander,SUV-D
-Mitsubishi,Colt,B
-Mitsubishi,Pajero,SUV-E
-Mitsubishi,L200,PICKUP
-Mitsubishi,Lancer,C
-Mitsubishi,3000 GT,SPORTS
-Mitsubishi,Carisma,D
-Mitsubishi,Lancer Evo,C
-Mitsubishi,Pajero Pinin,SUV-B
-Mitsubishi,Starion,SPORTS
-Opel,Astra,C
-Opel,Corsa,B
-Opel,Mokka,SUV-B
-Opel,Insignia,D
-Opel,Zafira,MPV
-Opel,Frontera,SUV-D
-Opel,Antara,SUV-C
-Opel,Crossland X,SUV-B
-Opel,Meriva,MPV
-Opel,Crossland,SUV-B
-Opel,Grandland X,SUV-C
-Opel,Karl,A
-Opel,Mokka X,SUV-B
-Opel,Rocks-e,A
-Opel,Tigra,B
-Opel,Vectra,D
-Opel,Zafira Life,VAN
-Opel,Zafira Tourer,MPV
-Porsche,911,SPORTS
-Porsche,Cayenne,SUV-E
-Porsche,Macan,SUV-D
-Porsche,718 Boxster/Cayman,SPORTS
-Porsche,Panamera,GT
-Porsche,Taycan,GT
-Porsche,Carrera GT,SUPER
-Porsche,944,SPORTS
-Porsche,356,SPORTS
-Porsche,918,SUPER
-Porsche,928,GT
-Renault,Clio,B
-Renault,Megane,C
-Renault,Captur,SUV-B
-Renault,Twingo,A
-Renault,Scenic,MPV
-Renault,Koleos,SUV-D
-Renault,Arkana,SUV-C
-Renault,Kadjar,SUV-C
-Renault,Talisman,D
-Renault,Austral,SUV-C
-Renault,Espace,MPV
-Renault,Grand Scenic,MPV
-Renault,Kangoo,VAN
-Renault,Master,VAN
-Renault,Rafale,SUV-D
-Renault,Trafic,VAN
-Renault,Wind,SPORTS
-Rolls-Royce,Ghost,F
-Rolls-Royce,Wraith,GT
-Rolls-Royce,Cullinan,SUV-F
-Rolls-Royce,Phantom,F
-Rolls-Royce,Corniche,GT
-Rolls-Royce,Dawn,GT
-Rolls-Royce,Silver Spirit,F
-Rolls-Royce,Silver Spur,F
-Rolls-Royce,Spectre,GT
-Rolls-Royce,Phantom Drophead,GT
-Rolls-Royce,Silver Seraph,F
-Rolls-Royce,Silver Shadow,F
-Rolls-Royce,Silver Wraith II,F
-SsangYong,Tivoli,SUV-B
-SsangYong,Rexton,SUV-E
-SsangYong,Korando,SUV-C
-SsangYong,Torres,SUV-D
-SsangYong,Musso,PICKUP
-SsangYong,Rodius,MPV
-SsangYong,Kyron,SUV-D
-SsangYong,XLV,SUV-B
-SsangYong,Actyon,SUV-C
-Suzuki,Swift,B
-Suzuki,Vitara,SUV-B
-Suzuki,S-Cross,SUV-C
-Suzuki,Ignis,A
-Suzuki,Jimny,SUV-B
-Suzuki,Grand Vitara,SUV-C
-Suzuki,Alto,A
-Suzuki,SX4,SUV-B
-Suzuki,Swace,C
-Suzuki,Across,SUV-D
-Suzuki,Baleno,B
-Suzuki,Splash,B
-Suzuki,Wagon R+,A
-Suzuki,Celerio,A
-Suzuki,Liana,C
-Suzuki,Kizashi,D
-Suzuki,Santana,SUV-B
-Suzuki,XL-7,SUV-D
-Suzuki,Samurai,SUV-B
-Tesla,Model 3,D
-Tesla,Model S,E
-Tesla,Model X,SUV-E
-Tesla,Model Y,SUV-D
-Volkswagen,Golf,C
-Volkswagen,Polo,B
-Volkswagen,Tiguan,SUV-C
-Volkswagen,Passat,D
-Volkswagen,Touran,MPV
-Volkswagen,T-Roc,SUV-C
-Volkswagen,T-Cross,SUV-B
-Volkswagen,Transporter,VAN
-Volkswagen,up!,A
-Volkswagen,Caddy,VAN
-Volkswagen,Taigo,SUV-B
-Volkswagen,Sharan,MPV
-Volkswagen,Arteon,D
-Volkswagen,Beetle,C
-Volkswagen,Touareg,SUV-E
-Volkswagen,ID.3,C
-Volkswagen,Passat CC,D
-Volkswagen,Scirocco,C
-Volkswagen,Bora,C
-Volkswagen,CC,D
-Volkswagen,Eos,C
-Volkswagen,Fox,A
-Volkswagen,Jetta,C
-Volkswagen,Lupo,A
-Volkswagen,Phaeton,F
-Volvo,XC60,SUV-D
-Volvo,V60,D
-Volvo,XC40,SUV-C
-Volvo,V40,C
-Volvo,XC90,SUV-E
-Volvo,V70,D
-Volvo,V50,C
-Volvo,V90,E
-Volvo,S60,D
-Volvo,S40,C
-Volvo,XC70,D
-Volvo,C30,C
-Volvo,S80,E
-Volvo,S90,E
-Volvo,C70,D
-Volvo,EX30,SUV-B
-Volvo,EX40,SUV-C
-Volvo,440,C
-Volvo,S70,D
-smart,forTwo,A
-smart,forFour,A
-smart,#1,SUV-B
-smart,#3,SUV-C
-smart,brabus,A
-smart,roadster,SPORTS
-smart,#5,SUV-D
+brand,model_line,segment,segment_source,confidence
+Alfa Romeo,145,C,manual,
+Alfa Romeo,146,C,manual,
+Alfa Romeo,147,C,manual,
+Alfa Romeo,155,D,manual,
+Alfa Romeo,156,D,manual,
+Alfa Romeo,156 Sportwagon,D,auto,high
+Alfa Romeo,159,D,manual,
+Alfa Romeo,159 Sportwagon,E,auto,low
+Alfa Romeo,164,E,auto,low
+Alfa Romeo,166,E,manual,
+Alfa Romeo,33,C,auto,high
+Alfa Romeo,33 Sport,D,auto,low
+Alfa Romeo,4C,SPORTS,manual,
+Alfa Romeo,75,D,auto,high
+Alfa Romeo,8C,SUPER,manual,
+Alfa Romeo,Alfa 6,E,manual,
+Alfa Romeo,Brera,GT,manual,
+Alfa Romeo,Crosswagon,D,manual,
+Alfa Romeo,Crosswagon Q4,D,auto,high
+Alfa Romeo,GT,C,manual,
+Alfa Romeo,GTV,SPORTS,manual,
+Alfa Romeo,Giulia,D,manual,
+Alfa Romeo,Giulia GTA,unknown,auto,low
+Alfa Romeo,Giulietta,C,manual,
+Alfa Romeo,Junior,SUV-B,manual,
+Alfa Romeo,MiTo,B,manual,
+Alfa Romeo,Spider,SPORTS,manual,
+Alfa Romeo,Sportwagon,D,manual,
+Alfa Romeo,Sprint,C,manual,
+Alfa Romeo,Stelvio,SUV-D,manual,
+Alfa Romeo,Tonale,SUV-C,manual,
+Alpine,A110,SPORTS,auto,high
+Alpine,A110S,SPORTS,auto,high
+Alpine,A290,B,auto,high
+Alpine,A390,SUV-C,auto,low
+Aro,10 Series,C,auto,high
+Aro,24 Series,SUV-C,auto,high
+Aston Martin,Cygnet,A,manual,
+Aston Martin,DB,GT,manual,
+Aston Martin,DB AR1,GT,auto,high
+Aston Martin,DB11,GT,manual,
+Aston Martin,DB11 Volante,GT,auto,high
+Aston Martin,DB12,GT,manual,
+Aston Martin,DB12 Volante,unknown,auto,low
+Aston Martin,DB7,GT,manual,
+Aston Martin,DB7 Volante,GT,auto,high
+Aston Martin,DB9,GT,manual,
+Aston Martin,DB9 Volante,GT,auto,high
+Aston Martin,DBS,GT,manual,
+Aston Martin,DBS Volante,GT,auto,high
+Aston Martin,DBX,SUV-F,manual,
+Aston Martin,Lagonda,F,manual,
+Aston Martin,One-77,SUPER,auto,high
+Aston Martin,Rapide,GT,manual,
+Aston Martin,Rapide AMR,GT,auto,high
+Aston Martin,Rapide E,GT,auto,high
+Aston Martin,V12 Speedster,unknown,auto,low
+Aston Martin,V12 Vantage,SUPER,auto,high
+Aston Martin,V12 Vantage AMR,SUPER,auto,high
+Aston Martin,V12 Zagato,SPORTS,auto,high
+Aston Martin,V8,GT,manual,
+Aston Martin,V8 Vantage,SUPER,auto,high
+Aston Martin,V8 Volante,SPORTS,auto,high
+Aston Martin,Valhalla,unknown,auto,low
+Aston Martin,Vanquish,GT,manual,
+Aston Martin,Vanquish Volante,unknown,auto,low
+Aston Martin,Vantage,SPORTS,manual,
+Aston Martin,Vantage GT12,unknown,auto,low
+Aston Martin,Vantage GT8,SPORTS,auto,high
+Aston Martin,Virage,GT,manual,
+Aston Martin,Virage Volante,GT,auto,high
+Aston Martin,Volante,GT,manual,
+Aston Martin,Vulcan,SUPER,auto,high
+Audi,100,E,manual,
+Audi,50,B,manual,
+Audi,80,E,auto,low
+Audi,90,D,auto,low
+Audi,A1,B,manual,
+Audi,A2,B,manual,
+Audi,A3,C,manual,
+Audi,A4,D,manual,
+Audi,A5,D,manual,
+Audi,A6,E,manual,
+Audi,A6 e-tron,E,manual,
+Audi,A7,E,manual,
+Audi,A8,F,manual,
+Audi,Cabriolet,D,manual,
+Audi,Coupe,D,auto,high
+Audi,E5,E,auto,high
+Audi,Q2,SUV-B,manual,
+Audi,Q3,SUV-C,manual,
+Audi,Q4 e-tron,SUV-C,manual,
+Audi,Q5,SUV-D,manual,
+Audi,Q6 e-tron,SUV-D,manual,
+Audi,Q7,SUV-E,manual,
+Audi,Q8,SUV-E,manual,
+Audi,Q8 e-tron,SUV-E,manual,
+Audi,QUATTRO,GT,manual,
+Audi,Quattro,E,auto,low
+Audi,R8,SUPER,manual,
+Audi,S2,D,manual,
+Audi,TT,SPORTS,manual,
+Audi,V8,F,auto,high
+Audi,e-tron GT,GT,manual,
+BMW,1 Series,C,manual,
+BMW,2 Series,C,manual,
+BMW,2 Series Active Tourer,MPV,auto,high
+BMW,2 Series Gran Tourer,MPV,auto,high
+BMW,3 Series,D,manual,
+BMW,4 Series,D,manual,
+BMW,5 Series,E,manual,
+BMW,6 Series,GT,manual,
+BMW,7 Series,F,manual,
+BMW,8 Series,GT,manual,
+BMW,M1,SUPER,manual,
+BMW,X1,SUV-C,manual,
+BMW,X2,SUV-C,manual,
+BMW,X3,SUV-D,manual,
+BMW,X4,SUV-D,manual,
+BMW,X5,SUV-E,manual,
+BMW,X6,SUV-E,manual,
+BMW,X7,SUV-F,manual,
+BMW,XM,SUV-F,manual,
+BMW,Z1,SPORTS,auto,high
+BMW,Z3,SPORTS,manual,
+BMW,Z4,SPORTS,manual,
+BMW,Z8,SPORTS,manual,
+BMW,i3,B,manual,
+BMW,i4,D,manual,
+BMW,i5,E,manual,
+BMW,i7,F,manual,
+BMW,i8,SPORTS,manual,
+BMW,iX,SUV-E,manual,
+BMW,iX1,SUV-C,manual,
+BMW,iX2,SUV-C,manual,
+BMW,iX3,SUV-D,manual,
+BYD,ATTO 2,SUV-B,auto,low
+BYD,ATTO 3,SUV-C,auto,high
+BYD,Atto 2,SUV-B,manual,
+BYD,Atto 3,SUV-C,manual,
+BYD,DOLPHIN,B,auto,high
+BYD,Dolphin,C,manual,
+BYD,Dolphin Surf,B,manual,
+BYD,ETP3,VAN,manual,
+BYD,Han,E,manual,
+BYD,Seal,D,manual,
+BYD,Seal U,SUV-D,manual,
+BYD,Sealion 7,SUV-D,manual,
+BYD,Tang,SUV-E,manual,
+Bentley,Arnage,F,auto,high
+Bentley,Azure,F,auto,high
+Bentley,Batur,unknown,auto,low
+Bentley,Bentayga,SUV-F,auto,high
+Bentley,Bentayga Speed,SUV-F,auto,high
+Bentley,Brooklands,F,auto,high
+Bentley,Continental,GT,auto,high
+Bentley,Continental Flying Spur,F,auto,high
+Bentley,Continental GT,GT,auto,high
+Bentley,Flying Spur,unknown,auto,low
+Bentley,Mulliner,unknown,auto,low
+Bentley,Mulsanne,F,auto,high
+Borgward,BX7,SUV-D,auto,high
+Bugatti,Bolide,SUPER,auto,high
+Bugatti,Brouillard,SUPER,auto,high
+Bugatti,Centodieci,SUPER,auto,high
+Bugatti,Chiron,SUPER,auto,high
+Bugatti,Divo,SUPER,auto,high
+Bugatti,EB 110,SUPER,auto,high
+Bugatti,La Voiture Noire,SUPER,auto,high
+Bugatti,Mistral,SUPER,auto,high
+Bugatti,Tourbillon,SUPER,auto,high
+Bugatti,Veyron,SUPER,auto,high
+Cadillac,ATS,SUV-D,auto,high
+Cadillac,ATS-V,D,auto,high
+Cadillac,Allante,E,auto,high
+Cadillac,BLS,E,auto,low
+Cadillac,Brougham,F,auto,high
+Cadillac,CT4,D,auto,low
+Cadillac,CT4-V,D,auto,low
+Cadillac,CT5,E,auto,high
+Cadillac,CT5-V,E,auto,high
+Cadillac,CT6,F,auto,high
+Cadillac,CTS,E,auto,low
+Cadillac,CTS Sport,E,auto,high
+Cadillac,CTS V-Series,E,auto,high
+Cadillac,CTS-V,E,auto,high
+Cadillac,CTS-V Sport,E,auto,high
+Cadillac,Catera,F,auto,high
+Cadillac,Celestiq,unknown,auto,low
+Cadillac,DTS,F,auto,high
+Cadillac,DeVille,F,auto,high
+Cadillac,ELR,D,auto,low
+Cadillac,Eldorado,F,auto,high
+Cadillac,Escalade,SUV-F,auto,high
+Cadillac,Escalade ESV,SUV-F,auto,high
+Cadillac,Escalade EXT,SUV-F,auto,high
+Cadillac,Escalade IQL,SUV-F,auto,high
+Cadillac,Lyriq,E,auto,low
+Cadillac,Lyriq-V,SUV-E,auto,high
+Cadillac,Optiq,SUV-D,auto,high
+Cadillac,Optiq-V,SUV-D,auto,high
+Cadillac,SRX,SUV-E,auto,low
+Cadillac,STS,F,auto,high
+Cadillac,Seville,F,auto,high
+Cadillac,Vistiq,SUV-F,auto,high
+Cadillac,XLR,SPORTS,auto,high
+Cadillac,XLR V-Series,SPORTS,auto,high
+Cadillac,XT4,SUV-C,auto,low
+Cadillac,XT5,SUV-D,auto,high
+Cadillac,XT6,unknown,auto,low
+Cadillac,XTS,F,auto,high
+Caterham,CSR,SPORTS,auto,high
+Caterham,Classic,SPORTS,auto,high
+Caterham,Roadsport,SPORTS,auto,high
+Caterham,Seven 160,unknown,auto,low
+Caterham,Seven 620,unknown,auto,low
+Caterham,Superlight,unknown,auto,low
+Caterham,Supersport,unknown,auto,low
+Caterham,The Super Seven 1600,SPORTS,auto,high
+Chery,TIGGO 7,SUV-C,auto,high
+Chery,TIGGO 8,SUV-D,auto,high
+Chery,TIGGO 9,SUV-D,auto,high
+Chevrolet,Agile,B,auto,low
+Chevrolet,Astro,SUV-E,auto,low
+Chevrolet,Avalanche,SUV-F,auto,high
+Chevrolet,Aveo,C,auto,high
+Chevrolet,Blazer,SUV-D,auto,low
+Chevrolet,Bolt,SUV-B,auto,low
+Chevrolet,Camaro,GT,auto,high
+Chevrolet,Captiva,SUV-D,auto,high
+Chevrolet,Cavalier,GT,auto,high
+Chevrolet,Celta,B,auto,high
+Chevrolet,Classic,C,auto,high
+Chevrolet,Cobalt,C,auto,high
+Chevrolet,Colorado,PICKUP,auto,high
+Chevrolet,Colorado Regular Cab,PICKUP,auto,high
+Chevrolet,Corvette,SUPER,auto,high
+Chevrolet,Corvette E-Ray,unknown,auto,low
+Chevrolet,Corvette Z06,SUPER,auto,high
+Chevrolet,Corvette ZR1,SUPER,auto,high
+Chevrolet,Cruze,D,auto,high
+Chevrolet,Epica,D,auto,high
+Chevrolet,Equinox,SUV-D,auto,low
+Chevrolet,Evanda,D,auto,high
+Chevrolet,Express,SUV-F,auto,high
+Chevrolet,HHR,SUV-C,auto,high
+Chevrolet,Impala,F,auto,high
+Chevrolet,Lacetti,C,auto,high
+Chevrolet,Malibu,D,auto,high
+Chevrolet,Malibu Maxx,D,auto,high
+Chevrolet,Matiz,A,auto,low
+Chevrolet,Monte Carlo,F,auto,high
+Chevrolet,Onix,B,auto,high
+Chevrolet,Orlando,SUV-D,auto,high
+Chevrolet,Prisma,C,auto,high
+Chevrolet,S-10,F,auto,high
+Chevrolet,SS,D,auto,low
+Chevrolet,SSR,SUV-E,auto,high
+Chevrolet,Silverado,PICKUP,auto,high
+Chevrolet,Silverado 1500,PICKUP,auto,high
+Chevrolet,Silverado 2500HD,PICKUP,auto,high
+Chevrolet,Silverado 3500HD,PICKUP,auto,high
+Chevrolet,Silverado Hybrid,PICKUP,auto,high
+Chevrolet,Sonic,SUV-C,auto,high
+Chevrolet,Spark EV,B,auto,high
+Chevrolet,Spin,SUV-C,auto,high
+Chevrolet,Suburban,SUV-F,auto,high
+Chevrolet,Tacuma,SUV-C,auto,high
+Chevrolet,Tahoe,SUV-F,auto,high
+Chevrolet,Tracker,SUV-B,auto,low
+Chevrolet,TrailBlazer,SUV-C,auto,low
+Chevrolet,Traverse,SUV-F,auto,low
+Chevrolet,Trax,SUV-B,auto,high
+Chevrolet,Uplander,SUV-F,auto,high
+Chevrolet,Venture,SUV-E,auto,high
+Chevrolet,Volt,C,auto,high
+Chrysler,200,D,auto,high
+Chrysler,300,F,auto,high
+Chrysler,300C,unknown,auto,low
+Chrysler,300M,F,auto,high
+Chrysler,Aspen,SUV-F,auto,high
+Chrysler,Concorde,F,auto,high
+Chrysler,Crossfire,SPORTS,auto,high
+Chrysler,Daytona,D,auto,high
+Chrysler,Grand Voyager,SUV-F,auto,high
+Chrysler,New Yorker,F,auto,high
+Chrysler,PT Cruiser,SUV-C,auto,high
+Chrysler,Pacifica,SUV-F,auto,low
+Chrysler,Saratoga,D,auto,high
+Chrysler,Sebring,D,auto,low
+Chrysler,Town & Country,SUV-F,auto,high
+Chrysler,Voyager,SUV-F,auto,high
+Citroen,2CV,C,auto,high
+Citroen,AMI,A,auto,high
+Citroen,AX,B,auto,high
+Citroen,BX,D,auto,low
+Citroen,Berlingo,VAN,auto,high
+Citroen,C-Crosser,SUV-D,auto,high
+Citroen,C-Elysee,C,auto,low
+Citroen,C-Zero,A,auto,high
+Citroen,C1,A,auto,high
+Citroen,C2,B,auto,high
+Citroen,C3,B,auto,high
+Citroen,C3 Aircross,SUV-B,auto,high
+Citroen,C3 Picasso,MPV,auto,high
+Citroen,C3 Pluriel,B,manual,
+Citroen,C4,C,manual,
+Citroen,C4 Aircross,SUV-C,auto,high
+Citroen,C4 Cactus,C,manual,
+Citroen,C4 Picasso,MPV,auto,high
+Citroen,C5,D,auto,high
+Citroen,C5 Aircross,SUV-C,auto,high
+Citroen,C5 Crosstourer,D,auto,high
+Citroen,C5 X,D,auto,low
+Citroen,C6,F,auto,low
+Citroen,C8,MPV,auto,high
+Citroen,CX,F,auto,high
+Citroen,DS3,B,auto,low
+Citroen,DS4,C,manual,
+Citroen,DS5,D,manual,
+Citroen,E-Mehari,B,auto,high
+Citroen,Evasion,MPV,auto,high
+Citroen,Grand C4 Picasso,MPV,auto,high
+Citroen,Nemo,VAN,manual,
+Citroen,Saxo,B,auto,high
+Citroen,XM,D,auto,low
+Citroen,Xantia,D,auto,low
+Citroen,Xsara,C,auto,high
+Citroen,Xsara Picasso,MPV,auto,high
+Citroen,ZX,C,auto,high
+Cupra,Ateca,SUV-C,auto,low
+Cupra,Born,SUV-B,auto,high
+Cupra,Formentor,SUV-C,auto,high
+Cupra,Leon,C,auto,high
+Cupra,Leon Sportstourer,C,auto,high
+Cupra,Tavascan,SUV-C,auto,low
+Cupra,Terramar,SUV-C,auto,high
+DS,AUTOMOBILES DS 3,B,auto,high
+DS,AUTOMOBILES DS 3 Crossback,SUV-B,auto,high
+DS,AUTOMOBILES DS 4,C,auto,high
+DS,AUTOMOBILES DS 5,SUV-C,auto,high
+DS,AUTOMOBILES DS 5LS,SUV-C,auto,high
+DS,AUTOMOBILES DS 7,SUV-C,auto,high
+DS,AUTOMOBILES DS 9,D,auto,high
+DS,AUTOMOBILES DS N8,SUV-D,auto,high
+Dacia,1310,C,auto,high
+Dacia,1310/1410 Sport,C,auto,high
+Dacia,1320,D,auto,low
+Dacia,1325,C,auto,low
+Dacia,500,A,auto,high
+Dacia,Bigster,SUV-C,auto,high
+Dacia,Dokker,VAN,auto,high
+Dacia,Duster,SUV-C,manual,
+Dacia,JOGGER,MPV,auto,high
+Dacia,Lodgy,MPV,auto,high
+Dacia,Logan,B,manual,
+Dacia,Nova,B,manual,
+Dacia,Sandero,B,manual,
+Dacia,Solenza,B,manual,
+Dacia,Spring,A,manual,
+Dacia,SuperNova,B,manual,
+Daewoo,Cielo,D,auto,low
+Daewoo,Damas II,A,auto,low
+Daewoo,Espero,D,auto,high
+Daewoo,G2X,SPORTS,auto,high
+Daewoo,Gentra,SUV-C,auto,high
+Daewoo,Lacetti,C,auto,high
+Daewoo,Lanos,C,auto,low
+Daewoo,Leganza,D,auto,high
+Daewoo,Magnus,D,auto,high
+Daewoo,Matiz,A,auto,low
+Daewoo,Nubira,D,auto,low
+Daewoo,Statesman,F,auto,high
+Daewoo,Tacuma,SUV-C,auto,high
+Daewoo,Tico,A,auto,low
+Daewoo,Tosca,D,auto,high
+Daewoo,Winstorm,SUV-D,auto,high
+Daihatsu,Altis,D,auto,high
+Daihatsu,Applause,C,auto,high
+Daihatsu,Ayla,A,auto,low
+Daihatsu,Copen,SPORTS,auto,high
+Daihatsu,Cuore,A,auto,high
+Daihatsu,Feroza Hardtop,B,auto,low
+Daihatsu,Feroza Softtop,B,auto,high
+Daihatsu,Gran Move,SUV-B,auto,low
+Daihatsu,Materia,B,auto,high
+Daihatsu,Move,A,auto,high
+Daihatsu,Rocky,C,auto,low
+Daihatsu,Rocky Hardtop,C,auto,low
+Daihatsu,Sirion,B,auto,low
+Daihatsu,Sirion 2,B,auto,low
+Daihatsu,Terios,SUV-B,auto,high
+Daihatsu,Trevis,A,auto,high
+Daihatsu,Valera,C,auto,high
+Dodge,Avenger,D,auto,high
+Dodge,Caliber,SUV-C,auto,high
+Dodge,Caliber SRT4,SUV-C,auto,high
+Dodge,Caravan,SUV-F,auto,high
+Dodge,Challenger,F,auto,high
+Dodge,Challenger SRT,F,auto,low
+Dodge,Charger,F,auto,high
+Dodge,Charger SRT,F,auto,high
+Dodge,Dakota,F,auto,high
+Dodge,Dakota Club Cab,F,auto,high
+Dodge,Dakota Quad Cab,F,auto,high
+Dodge,Dart,D,auto,low
+Dodge,Durango,SUV-F,auto,low
+Dodge,Durango SRT,SUV-E,auto,high
+Dodge,Hornet,SUV-C,auto,high
+Dodge,Journey,SUV-E,auto,high
+Dodge,Magnum,F,auto,high
+Dodge,Magnum SRT8,F,auto,high
+Dodge,Neon,C,auto,high
+Dodge,Nitro,SUV-D,auto,low
+Dodge,Ram,SUV-F,auto,high
+Dodge,Stratus,F,auto,low
+Dodge,Viper,SUPER,auto,high
+Dongfeng,Box,B,manual,
+Donkervoort,D8,SPORTS,auto,high
+Ferrari,12Cilindri,GT,auto,high
+Ferrari,288 GTO/F40/F50/Enzo/LaFerrari,SUPER,auto,high
+Ferrari,296 GTB,SUPER,auto,high
+Ferrari,296 GTS,SUPER,auto,high
+Ferrari,296 Speciale,SUPER,auto,high
+Ferrari,348,SPORTS,auto,high
+Ferrari,360,SUPER,auto,high
+Ferrari,360 Challenge Stradale,SUPER,auto,high
+Ferrari,360 Modena,SUPER,auto,high
+Ferrari,456 GT,GT,auto,high
+Ferrari,458,SUPER,auto,high
+Ferrari,458 Italia,SUPER,auto,high
+Ferrari,458 Speciale,SUPER,auto,high
+Ferrari,458 Speciale A,SUPER,auto,high
+Ferrari,488,SUPER,auto,high
+Ferrari,488 GTB,SUPER,auto,high
+Ferrari,488 Pista,SUPER,auto,high
+Ferrari,550 Barchetta/575M Superamerica,SPORTS,auto,high
+Ferrari,550/575M Maranello,SPORTS,auto,high
+Ferrari,599,GT,auto,high
+Ferrari,612 Scaglietti,GT,auto,high
+Ferrari,812,GT,auto,high
+Ferrari,Amalfi,GT,auto,high
+Ferrari,California T,GT,auto,high
+Ferrari,Daytona,SUPER,auto,high
+Ferrari,F12 Berlinetta,GT,auto,high
+Ferrari,F12 TRS,GT,auto,high
+Ferrari,F12tdf,GT,auto,high
+Ferrari,F149 California,GT,auto,high
+Ferrari,F355,SPORTS,auto,high
+Ferrari,F430,SUPER,auto,high
+Ferrari,F60 America,unknown,auto,low
+Ferrari,F8,SUPER,auto,high
+Ferrari,F80,SUPER,auto,high
+Ferrari,FF,GT,auto,high
+Ferrari,FXX,SUPER,auto,high
+Ferrari,GTC4Lusso,GT,auto,high
+Ferrari,GTC4Lusso T,GT,auto,high
+Ferrari,LaFerrari,SUPER,auto,high
+Ferrari,Mondial,SPORTS,auto,high
+Ferrari,Monza,SUPER,auto,high
+Ferrari,Portofino,GT,auto,high
+Ferrari,Purosangue,SUV-F,auto,high
+Ferrari,Roma,GT,auto,high
+Ferrari,SF90,SUPER,auto,high
+Ferrari,Scuderia,SUPER,auto,high
+Ferrari,Testarossa,SUPER,auto,high
+Ferrari,Testarossa/512 TR/512M,SUPER,auto,high
+Fiat,124,SPORTS,auto,high
+Fiat,126,A,auto,high
+Fiat,500,A,auto,low
+Fiat,500 3+1,unknown,auto,low
+Fiat,500L,MPV,auto,high
+Fiat,500X,SUV-B,auto,high
+Fiat,500e,A,auto,low
+Fiat,600,unknown,auto,low
+Fiat,Albea,C,auto,high
+Fiat,Barchetta,SPORTS,auto,high
+Fiat,Brava,C,auto,low
+Fiat,Bravo,C,auto,low
+Fiat,Cinquecento,A,auto,high
+Fiat,Coupe,C,auto,low
+Fiat,Croma,D,manual,
+Fiat,Doblo,VAN,auto,high
+Fiat,Freemont,SUV-D,manual,
+Fiat,Fullback,PICKUP,auto,high
+Fiat,Grande Panda,B,auto,high
+Fiat,Grande Punto,B,manual,
+Fiat,Idea,MPV,auto,high
+Fiat,Linea,C,auto,high
+Fiat,Marea,C,auto,high
+Fiat,Mille,C,auto,low
+Fiat,Multipla,MPV,auto,high
+Fiat,Palio,B,manual,
+Fiat,Panda,B,auto,low
+Fiat,Panda Cross,B,auto,low
+Fiat,Punto,B,manual,
+Fiat,Qubo,VAN,auto,high
+Fiat,Sedici,SUV-B,auto,high
+Fiat,Seicento,A,auto,high
+Fiat,Stilo,C,auto,high
+Fiat,Stilo Multi,C,manual,
+Fiat,Tempra,C,auto,high
+Fiat,Tipo,C,auto,low
+Fiat,Tipo Cross,unknown,auto,low
+Fiat,Topolino,unknown,auto,low
+Fiat,Ulysse,MPV,auto,high
+Fiat,Uno,B,auto,high
+Fiat,Viaggio,D,auto,high
+Fisker,Karma,GT,auto,high
+Fisker,Ocean,SUV-D,auto,high
+Ford,B-Max,MPV,manual,
+Ford,Bronco,SUV-C,auto,high
+Ford,C-Max,MPV,manual,
+Ford,Capri,SUV-C,auto,low
+Ford,Cougar,GT,auto,high
+Ford,Crown Victoria,F,auto,high
+Ford,E-Tourneo,VAN,auto,high
+Ford,EcoSport,SUV-B,manual,
+Ford,Econovan,SUV-E,auto,low
+Ford,Edge,SUV-D,manual,
+Ford,Escape,SUV-C,auto,high
+Ford,Escort,C,auto,high
+Ford,Escort Clipper,C,auto,high
+Ford,Everest,SUV-E,auto,low
+Ford,Excursion,SUV-F,auto,high
+Ford,Expedition,SUV-F,auto,high
+Ford,Explorer,SUV-E,manual,
+Ford,Explorer Electric,SUV-C,auto,high
+Ford,Explorer Sport,SUV-D,auto,high
+Ford,Explorer Sport Trac,SUV-F,auto,high
+Ford,F-150,PICKUP,manual,
+Ford,F-150 Raptor,PICKUP,auto,high
+Ford,F-150 Regular Cab,PICKUP,auto,high
+Ford,F-150 Super Cab,PICKUP,auto,high
+Ford,F-150 Super Crew,PICKUP,auto,high
+Ford,Fiesta,B,manual,
+Ford,Figo,B,auto,high
+Ford,Five Hundred,F,auto,high
+Ford,Flex,SUV-F,auto,high
+Ford,Focus,C,manual,
+Ford,Focus CC,C,auto,high
+Ford,Focus US,C,auto,low
+Ford,Freestar,SUV-F,auto,high
+Ford,Freestyle,SUV-F,auto,high
+Ford,Fusion,B,manual,
+Ford,Fusion European,SUV-B,auto,high
+Ford,Fusion North American,D,auto,high
+Ford,GT,SUPER,auto,high
+Ford,Galaxy,MPV,manual,
+Ford,Grand C-MAX,MPV,auto,high
+Ford,Grand Tourneo,VAN,manual,
+Ford,Ka,B,auto,low
+Ford,Ka+,B,auto,high
+Ford,Ka+ Active,B,auto,high
+Ford,Ka/Ka+,A,manual,
+Ford,Kuga,SUV-C,manual,
+Ford,Maverick,SUV-E,auto,high
+Ford,Maverick LWB,SUV-E,auto,low
+Ford,Maverick SWB,SUV-C,auto,high
+Ford,Mondeo,D,manual,
+Ford,Mustang,SPORTS,manual,
+Ford,Mustang MACH-E,SUV-D,auto,high
+Ford,Mustang Mach 1,GT,auto,high
+Ford,Mustang Mach-E,SUV-D,manual,
+Ford,Orion,C,auto,low
+Ford,Probe,GT,auto,high
+Ford,Puma,SUV-B,manual,
+Ford,Ranger,PICKUP,manual,
+Ford,Ranger Regular Cab,PICKUP,auto,high
+Ford,Ranger Super Cab,PICKUP,auto,high
+Ford,Ranger Tremor,PICKUP,auto,high
+Ford,Ranger Wildtrak,PICKUP,auto,high
+Ford,Raptor Ranger,PICKUP,auto,high
+Ford,S-Max,MPV,manual,
+Ford,Scorpio,F,auto,low
+Ford,Sierra,D,auto,low
+Ford,SportKa,B,auto,high
+Ford,StreetKa,SPORTS,auto,high
+Ford,Super Duty,unknown,auto,low
+Ford,Taurus,F,auto,high
+Ford,Taurus SHO,F,auto,high
+Ford,Taurus X,SUV-F,auto,high
+Ford,Territory,SUV-C,auto,high
+Ford,Thunderbird,GT,auto,high
+Ford,Tourneo,VAN,auto,high
+Ford,Tourneo Connect,VAN,manual,
+Ford,Tourneo Courier,VAN,manual,
+Ford,Tourneo Custom,VAN,manual,
+Ford,Transit,VAN,manual,
+Ford,Transit Connect,VAN,manual,
+Ford,Transit Courier,VAN,manual,
+Ford,Transit Custom,VAN,manual,
+Ford,Wildtrak,SUV-F,auto,high
+Ford,Windstar,F,auto,high
+Genesis,G70,D,auto,high
+Genesis,G80,E,auto,low
+Genesis,G90,F,auto,high
+Genesis,GV60,SUV-C,auto,high
+Genesis,GV70,SUV-D,auto,high
+Genesis,GV80,unknown,auto,low
+Honda,Accord,D,manual,
+Honda,Accord Crosstour,SUV-E,auto,high
+Honda,Accord Euro,D,auto,low
+Honda,Airwave,SUV-C,auto,high
+Honda,Avancier,D,auto,high
+Honda,Beat,SPORTS,auto,high
+Honda,CR-V,SUV-C,manual,
+Honda,CR-Z,C,manual,
+Honda,CRX Del Sol,SPORTS,auto,high
+Honda,Civic,C,manual,
+Honda,Civic Aero Deck,C,auto,high
+Honda,Civic CRX,SPORTS,auto,high
+Honda,Civic Shuttle,MPV,auto,high
+Honda,Civic Si US,unknown,auto,low
+Honda,Clarity,D,auto,high
+Honda,Concerto,C,manual,
+Honda,Element,SUV-C,auto,low
+Honda,FR-V,MPV,manual,
+Honda,Fit EV,B,manual,
+Honda,HR-V,SUV-B,manual,
+Honda,Insight,C,manual,
+Honda,Jazz,B,manual,
+Honda,Legend,E,manual,
+Honda,Logo,B,auto,low
+Honda,MDX,SUV-E,auto,high
+Honda,Mobilio,MPV,auto,high
+Honda,NSX,SUPER,auto,high
+Honda,Odyssey,MPV,auto,high
+Honda,Passport,SUV-D,auto,high
+Honda,Pilot,SUV-E,auto,low
+Honda,Prelude,SPORTS,auto,high
+Honda,Prologue,SUV-D,auto,low
+Honda,Ridgeline,SUV-F,auto,high
+Honda,S2000,SPORTS,auto,high
+Honda,S660,SPORTS,auto,high
+Honda,Shuttle,MPV,auto,high
+Honda,Stream,MPV,manual,
+Honda,That's,A,auto,high
+Honda,ZR-V,SUV-C,auto,high
+Honda,e,B,auto,high
+Honda,e:Ny1,unknown,auto,low
+Hyundai,Accent,C,auto,high
+Hyundai,Atos,B,auto,low
+Hyundai,Atos Multi,B,auto,low
+Hyundai,Atos Spirit,B,auto,low
+Hyundai,Bayon,SUV-B,manual,
+Hyundai,Coupe,SPORTS,auto,high
+Hyundai,Elantra,C,auto,high
+Hyundai,Elantra GT,C,auto,high
+Hyundai,Equus,F,auto,high
+Hyundai,Excel,C,auto,high
+Hyundai,Genesis,E,manual,
+Hyundai,Getz,B,auto,high
+Hyundai,Grandeur,D,auto,low
+Hyundai,H-1,VAN,manual,
+Hyundai,IONIQ,C,manual,
+Hyundai,IONIQ 5,SUV-D,manual,
+Hyundai,IONIQ 9,SUV-E,manual,
+Hyundai,Ioniq,C,auto,low
+Hyundai,Ioniq 5,SUV-D,auto,high
+Hyundai,Ioniq 6,D,auto,low
+Hyundai,Ioniq 9,SUV-E,auto,high
+Hyundai,Kona,SUV-B,auto,high
+Hyundai,Kona Electric,SUV-B,auto,high
+Hyundai,Lantra,C,auto,high
+Hyundai,Matrix,MPV,auto,high
+Hyundai,Mistra,D,auto,low
+Hyundai,NEXO,SUV-D,auto,high
+Hyundai,Palisade,SUV-E,auto,high
+Hyundai,Pony,C,auto,high
+Hyundai,Santa Cruz,PICKUP,auto,high
+Hyundai,Santa Fe,SUV-D,manual,
+Hyundai,Satellite,VAN,manual,
+Hyundai,Scoupe,C,auto,low
+Hyundai,Sonata,D,auto,high
+Hyundai,Sonata Hybrid,D,auto,high
+Hyundai,Staria,VAN,auto,high
+Hyundai,Terracan,SUV-E,auto,low
+Hyundai,Trajet,MPV,auto,high
+Hyundai,Tucson,SUV-C,manual,
+Hyundai,Veloster,C,manual,
+Hyundai,Venue,SUV-B,auto,high
+Hyundai,XG,F,auto,low
+Hyundai,i10,A,manual,
+Hyundai,i20,B,manual,
+Hyundai,i20 Active,B,auto,low
+Hyundai,i30,C,manual,
+Hyundai,i40,D,manual,
+Hyundai,iX20,MPV,manual,
+Hyundai,iX35,SUV-C,manual,
+Hyundai,ix20,MPV,auto,high
+Hyundai,ix35,SUV-C,auto,high
+Hyundai,ix55,SUV-E,auto,low
+Ineos,Grenadier,SUV-D,auto,low
+Infiniti,EX,SUV-D,auto,high
+Infiniti,FX,SUV-E,auto,high
+Infiniti,G,E,auto,low
+Infiniti,G20,D,auto,low
+Infiniti,G35,E,auto,high
+Infiniti,I,F,auto,high
+Infiniti,J,F,auto,high
+Infiniti,JX,SUV-E,auto,high
+Infiniti,M,E,auto,low
+Infiniti,Q,F,auto,high
+Infiniti,Q40,D,auto,low
+Infiniti,Q50,E,auto,low
+Infiniti,Q60,D,auto,high
+Infiniti,Q70,E,auto,low
+Infiniti,QX,SUV-F,auto,high
+Infiniti,QX30,C,auto,low
+Infiniti,QX50,SUV-D,auto,low
+Infiniti,QX55,unknown,auto,low
+Infiniti,QX60,SUV-E,auto,high
+Infiniti,QX70,SUV-E,auto,low
+Infiniti,QX80,SUV-F,auto,high
+Isuzu,Amigo,SUV-C,auto,high
+Isuzu,Ascender,SUV-E,auto,high
+Isuzu,Axiom,SUV-D,auto,low
+Isuzu,D-Max,PICKUP,auto,high
+Isuzu,Hombre,F,auto,high
+Isuzu,MU-7,SUV-E,auto,low
+Isuzu,Trooper,SUV-C,auto,low
+Isuzu,i-Series,F,auto,high
+Jaguar,E-Pace,SUV-C,auto,high
+Jaguar,F-Pace,SUV-D,auto,high
+Jaguar,F-Pace SVR,unknown,auto,low
+Jaguar,F-Type,SPORTS,auto,high
+Jaguar,F-Type SVR,SPORTS,auto,high
+Jaguar,I-Pace,SUV-D,auto,low
+Jaguar,S-Type,F,auto,low
+Jaguar,X-Type,E,auto,low
+Jaguar,XE,D,auto,high
+Jaguar,XE SV,D,auto,high
+Jaguar,XF,E,auto,high
+Jaguar,XF Sportbrake,E,auto,high
+Jaguar,XFR,F,auto,low
+Jaguar,XJ,F,auto,high
+Jaguar,XJ220,SUPER,auto,high
+Jaguar,XJR,F,auto,high
+Jaguar,XK,GT,auto,high
+Jaguar,XKR,GT,auto,high
+Jeep,Avenger,SUV-B,auto,high
+Jeep,Cherokee,SUV-C,auto,low
+Jeep,Commander,SUV-E,auto,low
+Jeep,Compass,SUV-C,auto,low
+Jeep,Gladiator,PICKUP,auto,high
+Jeep,Grand Cherokee,SUV-D,auto,low
+Jeep,Patriot,SUV-C,auto,high
+Jeep,Recon,SUV-E,auto,low
+Jeep,Renegade,SUV-B,auto,high
+Jeep,Wagoneer,SUV-F,auto,high
+Jeep,Wrangler,SUV-B,auto,high
+Jeep,Wrangler Rubicon,unknown,auto,low
+Jeep,Wrangler Unlimited,B,auto,high
+Kia,Borrego,SUV-E,auto,high
+Kia,Carens,MPV,manual,
+Kia,Carnival,MPV,auto,high
+Kia,Ceed,C,manual,
+Kia,Ceed / cee'd,C,manual,
+Kia,Ceed SW / cee'd SW,C,manual,
+Kia,Cerato,C,auto,high
+Kia,EV3,SUV-B,auto,low
+Kia,EV4,C,auto,high
+Kia,EV5,SUV-C,auto,low
+Kia,EV6,SUV-D,manual,
+Kia,EV9,SUV-E,auto,high
+Kia,Forte,C,auto,high
+Kia,Forte 5 Door,C,auto,high
+Kia,Forte Koup,C,auto,high
+Kia,Joice,MPV,auto,high
+Kia,K4,unknown,auto,low
+Kia,K5,D,auto,high
+Kia,K7,D,auto,low
+Kia,K9,F,auto,high
+Kia,Niro,SUV-C,manual,
+Kia,Opirus,F,auto,high
+Kia,Optima,D,auto,high
+Kia,Optima Sportswagon,D,auto,low
+Kia,Picanto,A,auto,high
+Kia,Picanto X-Line,A,manual,
+Kia,Pro cee'd,C,auto,high
+Kia,Rio,B,auto,low
+Kia,Rondo,MPV,auto,high
+Kia,Seltos,SUV-C,auto,low
+Kia,Shuma,D,auto,high
+Kia,Sorento,SUV-D,auto,high
+Kia,Soul,SUV-B,auto,high
+Kia,Sportage,SUV-C,manual,
+Kia,Stinger,E,manual,
+Kia,Stonic,SUV-B,manual,
+Kia,Stonic GT-Line,SUV-B,manual,
+Kia,Syros,B,auto,high
+Kia,Tasman,SUV-F,auto,high
+Kia,Telluride,SUV-E,auto,high
+Kia,Venga,MPV,auto,high
+Kia,XCeed,C,auto,high
+Kia,cee'd,C,auto,high
+Kia,e-Niro,SUV-C,manual,
+Kia,pro_cee’d GT,C,auto,high
+Koenigsegg,Agera,SUPER,auto,high
+Koenigsegg,CC8S,SUPER,auto,high
+Koenigsegg,CCR,SUPER,auto,high
+Koenigsegg,CCX,SUPER,auto,high
+Koenigsegg,CCXR,SUPER,auto,high
+Koenigsegg,Gemera,SUPER,auto,high
+Koenigsegg,Jesko,SUPER,auto,high
+Koenigsegg,One:1,SUPER,auto,high
+Koenigsegg,Regera,SUPER,auto,high
+Koenigsegg,Sadairs Spear,SUPER,auto,high
+Lada,110,C,auto,low
+Lada,111,C,auto,low
+Lada,112,C,auto,high
+Lada,Kalina,B,auto,high
+Lada,Niva,C,auto,high
+Lada,Nova,C,auto,low
+Lada,Priora,C,auto,low
+Lada,Samara,C,auto,high
+Lamborghini,Aventador,SUPER,auto,high
+Lamborghini,Centenario,SUPER,auto,high
+Lamborghini,Countach,SUPER,auto,high
+Lamborghini,Diablo,SUPER,auto,high
+Lamborghini,Gallardo,SUPER,auto,high
+Lamborghini,Huracan,SUPER,auto,high
+Lamborghini,LM 002,SUV-F,auto,high
+Lamborghini,Murcielago,SUPER,auto,high
+Lamborghini,Reventon,SUPER,auto,high
+Lamborghini,Revuelto,SUPER,auto,high
+Lamborghini,Sian,SUPER,auto,high
+Lamborghini,Temerario,SUPER,auto,high
+Lamborghini,Urus,SUV-F,auto,high
+Lamborghini,Veneno,SUPER,auto,high
+Lancia,Dedra,C,auto,high
+Lancia,Delta,C,auto,high
+Lancia,Delta HPE,C,auto,high
+Lancia,Flavia,D,auto,low
+Lancia,Kappa,D,auto,high
+Lancia,Lybra,C,auto,high
+Lancia,Musa,C,auto,high
+Lancia,Phedra,A,auto,high
+Lancia,Prisma,C,auto,high
+Lancia,Thema,F,auto,high
+Lancia,Thesis,F,auto,low
+Lancia,Voyager,SUV-F,auto,high
+Lancia,Ypsilon,B,auto,high
+Lancia,Zeta,SUV-D,auto,high
+Land Rover,Defender 110,SUV-E,auto,high
+Land Rover,Defender 130,SUV-F,auto,high
+Land Rover,Defender 90,SUV-C,auto,high
+Land Rover,Defender Octa,SUV-E,auto,high
+Land Rover,Discovery,SUV-E,auto,low
+Land Rover,Discovery SVX,SUV-E,auto,low
+Land Rover,Discovery Sport,SUV-C,auto,low
+Land Rover,Freelander,SUV-C,auto,low
+Land Rover,Range Rover,SUV-E,auto,high
+Land Rover,Range Rover Evoque,SUV-C,auto,low
+Land Rover,Range Rover L,SUV-F,auto,high
+Land Rover,Range Rover PHEV,SUV-E,auto,high
+Land Rover,Range Rover Sport,SUV-E,auto,low
+Land Rover,Range Rover Sport PHEV,SUV-D,auto,low
+Land Rover,Range Rover Sport SVR,SUV-D,auto,low
+Land Rover,Range Rover Velar,SUV-D,auto,high
+Lexus,CT,C,auto,high
+Lexus,ES,E,auto,high
+Lexus,GS,E,auto,high
+Lexus,GS F,E,auto,high
+Lexus,GX,unknown,auto,low
+Lexus,HS,E,auto,low
+Lexus,IS,D,auto,high
+Lexus,LBX,SUV-B,auto,high
+Lexus,LC,GT,auto,high
+Lexus,LFA,SUPER,auto,high
+Lexus,LM,SUV-E,auto,low
+Lexus,LS,F,auto,high
+Lexus,LX,SUV-E,auto,low
+Lexus,NX,SUV-C,auto,low
+Lexus,RC,D,auto,high
+Lexus,RC F,D,auto,low
+Lexus,RX,SUV-D,auto,low
+Lexus,RZ,SUV-D,auto,high
+Lexus,SC,D,auto,high
+Lexus,TX,SUV-F,auto,low
+Lexus,UX,SUV-C,auto,high
+Lotus,2 Eleven,SPORTS,auto,high
+Lotus,3 Eleven,unknown,auto,low
+Lotus,Elan,SPORTS,auto,high
+Lotus,Eletre,F,auto,low
+Lotus,Elise,SPORTS,auto,high
+Lotus,Emeya,unknown,auto,low
+Lotus,Emira,SUPER,auto,high
+Lotus,Esprit,SPORTS,auto,high
+Lotus,Europa,SPORTS,auto,high
+Lotus,Evija,SUPER,auto,high
+Lotus,Evora,SUPER,auto,high
+Lotus,Excel,SPORTS,auto,high
+Lotus,Exige,unknown,auto,low
+MG,F/ TF,SPORTS,auto,high
+MG,GS,SUV-C,auto,high
+MG,HS,SUV-C,auto,high
+MG,IM5,D,auto,high
+MG,IM6,unknown,auto,low
+MG,MG 3,SUV-B,auto,high
+MG,MG 4,SUV-B,auto,high
+MG,MG 5,unknown,auto,low
+MG,MG 6,D,auto,high
+MG,Marvel,SUV-D,auto,low
+MG,S5 EV,SUV-C,auto,high
+MG,U9,SUV-F,auto,high
+MG,XPower,SPORTS,auto,high
+MG,ZR,C,auto,high
+MG,ZS,SUV-B,auto,low
+MG,ZT,D,auto,high
+MG,ZT-T,D,auto,high
+Maserati,3200,GT,manual,
+Maserati,4200,GT,manual,
+Maserati,Biturbo,D,manual,
+Maserati,Coupe,GT,manual,
+Maserati,GT2 Stradale,SUPER,auto,high
+Maserati,Ghibli,E,manual,
+Maserati,GranCabrio,GT,manual,
+Maserati,GranSport,GT,manual,
+Maserati,GranTurismo,GT,manual,
+Maserati,Grecale,SUV-D,manual,
+Maserati,Grecale Trofeo,SUV-D,auto,low
+Maserati,Levante,SUV-E,manual,
+Maserati,MC 12,SUPER,auto,high
+Maserati,MC20,SUPER,manual,
+Maserati,MCPura,SUPER,auto,high
+Maserati,MCPura Cielo,SUPER,auto,high
+Maserati,Merak,SPORTS,manual,
+Maserati,Quattroporte,F,manual,
+Maserati,Quattroporte Sport GT,F,auto,high
+Maserati,Spyder,SPORTS,manual,
+Maybach,57,F,manual,
+Maybach,62,F,manual,
+Maybach,Landaulet,SUV-F,auto,high
+Mazda,121,C,auto,low
+Mazda,2,B,auto,low
+Mazda,3,C,auto,low
+Mazda,3 MPS,C,auto,high
+Mazda,323,C,auto,low
+Mazda,5,MPV,auto,high
+Mazda,6,D,auto,high
+Mazda,626,D,auto,low
+Mazda,6e,D,auto,high
+Mazda,B Series,PICKUP,auto,high
+Mazda,BT-50,PICKUP,auto,high
+Mazda,Biante,MPV,auto,high
+Mazda,CX-3,SUV-B,auto,low
+Mazda,CX-30,SUV-C,auto,low
+Mazda,CX-5,SUV-D,auto,low
+Mazda,CX-50,SUV-D,auto,high
+Mazda,CX-60,SUV-D,auto,high
+Mazda,CX-7,SUV-D,auto,high
+Mazda,CX-70,unknown,auto,low
+Mazda,CX-8,SUV-E,auto,low
+Mazda,CX-80,SUV-E,auto,high
+Mazda,CX-9,SUV-F,auto,low
+Mazda,CX-90,SUV-E,auto,low
+Mazda,Flair,A,auto,high
+Mazda,Flairwagon,A,auto,high
+Mazda,MX-3,SPORTS,auto,high
+Mazda,MX-30,SUV-C,auto,low
+Mazda,MX-5,SPORTS,auto,high
+Mazda,MX-6,GT,auto,high
+Mazda,RX-7,SPORTS,auto,high
+Mazda,RX-8,SPORTS,auto,high
+Mazda,Tribute,SUV-C,auto,high
+Mazda,Verisa,C,auto,low
+Mazda,Xedos 6,D,auto,high
+Mazda,Xedos 9,F,auto,high
+McLaren,12C GT Sprint,SUPER,auto,high
+McLaren,540C,SUPER,auto,high
+McLaren,570GT,SUPER,auto,high
+McLaren,570S,SUPER,auto,high
+McLaren,600LT,unknown,auto,low
+McLaren,620R,SUPER,auto,high
+McLaren,650S,SUPER,auto,high
+McLaren,675LT,SUPER,auto,high
+McLaren,720S,SUPER,auto,high
+McLaren,750S,SUPER,auto,high
+McLaren,765LT,SUPER,auto,high
+McLaren,Artura,SUPER,auto,high
+McLaren,Elva,unknown,auto,low
+McLaren,F1,SUPER,auto,high
+McLaren,GT,SUPER,auto,high
+McLaren,GTS,SUPER,auto,high
+McLaren,MP4-12C,SUPER,auto,high
+McLaren,P1,SUPER,auto,high
+McLaren,Senna,unknown,auto,low
+McLaren,Speedtail,SUPER,auto,high
+Mercedes-Benz,A-Class,C,manual,
+Mercedes-Benz,AMG GT,SPORTS,manual,
+Mercedes-Benz,AMG ONE,GT,auto,high
+Mercedes-Benz,B-Class,MPV,manual,
+Mercedes-Benz,C-Class,D,manual,
+Mercedes-Benz,CL,F,auto,high
+Mercedes-Benz,CLA,C,manual,
+Mercedes-Benz,CLE,D,manual,
+Mercedes-Benz,CLK,D,manual,
+Mercedes-Benz,CLS,E,manual,
+Mercedes-Benz,Citan,VAN,manual,
+Mercedes-Benz,E-Class,E,manual,
+Mercedes-Benz,EQA,SUV-C,manual,
+Mercedes-Benz,EQB,SUV-C,manual,
+Mercedes-Benz,EQC,SUV-D,auto,high
+Mercedes-Benz,EQE,E,manual,
+Mercedes-Benz,EQE SUV,SUV-E,manual,
+Mercedes-Benz,EQS,F,manual,
+Mercedes-Benz,EQS SUV,SUV-F,manual,
+Mercedes-Benz,EQT,MPV,manual,
+Mercedes-Benz,EQV,MPV,manual,
+Mercedes-Benz,G-Class,SUV-F,manual,
+Mercedes-Benz,GL,SUV-F,manual,
+Mercedes-Benz,GLA,SUV-C,manual,
+Mercedes-Benz,GLB,SUV-C,manual,
+Mercedes-Benz,GLC,SUV-D,manual,
+Mercedes-Benz,GLE,SUV-E,manual,
+Mercedes-Benz,GLK,SUV-D,manual,
+Mercedes-Benz,GLS,SUV-F,manual,
+Mercedes-Benz,M-Class,SUV-E,auto,low
+Mercedes-Benz,Pullman,unknown,auto,low
+Mercedes-Benz,R-Class,SUV-E,auto,low
+Mercedes-Benz,S-Class,F,manual,
+Mercedes-Benz,SL,GT,manual,
+Mercedes-Benz,SLC,SPORTS,manual,
+Mercedes-Benz,SLK,SPORTS,manual,
+Mercedes-Benz,SLR,SUPER,manual,
+Mercedes-Benz,SLS,SUPER,manual,
+Mercedes-Benz,Sprinter,VAN,manual,
+Mercedes-Benz,T-Class,MPV,manual,
+Mercedes-Benz,V-Class,MPV,manual,
+Mercedes-Benz,VANEO,VAN,auto,high
+Mercedes-Benz,VIANO,VAN,auto,high
+Mercedes-Benz,Vito,VAN,manual,
+Mercedes-Benz,X-Class,PICKUP,auto,high
+Mini,Aceman,SUV-B,auto,high
+Mini,Classic,unknown,auto,low
+Mini,Clubman,C,auto,high
+Mini,Clubvan,B,auto,high
+Mini,Convertible,B,auto,high
+Mini,Countryman,SUV-B,auto,low
+Mini,Coupe,B,auto,high
+Mini,Hatch,B,auto,high
+Mini,Paceman,SUV-B,auto,high
+Mini,Roadster,B,auto,high
+Mitsubishi,3000 GT,SPORTS,manual,
+Mitsubishi,ASX,SUV-C,manual,
+Mitsubishi,Attrage,SUV-B,auto,low
+Mitsubishi,Carisma,D,manual,
+Mitsubishi,Colt,B,manual,
+Mitsubishi,Colt CZC,B,auto,high
+Mitsubishi,Eclipse,C,auto,high
+Mitsubishi,Eclipse Cross,SUV-C,manual,
+Mitsubishi,Endeavor,SUV-E,auto,high
+Mitsubishi,Galant,D,auto,low
+Mitsubishi,Grandis,MPV,manual,
+Mitsubishi,L 200,PICKUP,auto,high
+Mitsubishi,L200,PICKUP,manual,
+Mitsubishi,L300,SUV-D,auto,low
+Mitsubishi,Lancer,C,manual,
+Mitsubishi,Lancer Evo,C,manual,
+Mitsubishi,Lancer Evolution,C,auto,high
+Mitsubishi,Mirage,B,auto,high
+Mitsubishi,Mirage G4,SUV-B,auto,high
+Mitsubishi,Outlander,SUV-D,manual,
+Mitsubishi,Pajero,SUV-E,manual,
+Mitsubishi,Pajero Pinin,SUV-B,manual,
+Mitsubishi,Raider,PICKUP,auto,high
+Mitsubishi,Sigma,F,auto,low
+Mitsubishi,Space Runner,MPV,manual,
+Mitsubishi,Space Star,A,manual,
+Mitsubishi,Starion,SPORTS,manual,
+Mitsubishi,i-MiEV,B,auto,high
+Morgan,3 wheeler,SPORTS,auto,high
+Morgan,4/4 2 Seater,SPORTS,auto,high
+Morgan,4/4 4 Seater,SPORTS,auto,high
+Morgan,Aero,SPORTS,auto,high
+Morgan,Aero 8,SPORTS,auto,high
+Morgan,Aero SuperSports,SPORTS,auto,high
+Morgan,AeroMax,SPORTS,auto,high
+Morgan,Plus 4,unknown,auto,low
+Morgan,Plus 8,SPORTS,auto,high
+Morgan,Plus Six,SPORTS,auto,high
+Morgan,Roadster,SPORTS,auto,high
+NIO,EC6,SUV-D,auto,low
+NIO,EP9,SUPER,auto,high
+NIO,ES6,SUV-D,auto,low
+NIO,ES8,SUV-E,auto,high
+NIO,ET7,F,auto,low
+Nissan,100 NX,C,auto,low
+Nissan,200 SX,SPORTS,auto,high
+Nissan,300 ZX,SPORTS,auto,high
+Nissan,350Z,SPORTS,auto,high
+Nissan,370Z,SPORTS,auto,high
+Nissan,Almera,C,manual,
+Nissan,Almera Tino,MPV,auto,high
+Nissan,Altima,D,auto,high
+Nissan,Ariya,SUV-C,auto,low
+Nissan,Armada,SUV-F,auto,high
+Nissan,Bluebird,D,auto,low
+Nissan,Bluebird Traveller,D,auto,low
+Nissan,Cube,B,manual,
+Nissan,Elgrand,unknown,auto,low
+Nissan,GT-R,GT,auto,high
+Nissan,Grand Livina,MPV,auto,high
+Nissan,Juke,SUV-B,auto,high
+Nissan,Kicks,SUV-B,auto,low
+Nissan,Leaf,C,manual,
+Nissan,Liberty,SUV-D,auto,high
+Nissan,Maxima,D,auto,high
+Nissan,Micra,B,auto,high
+Nissan,Micra C+C,B,auto,high
+Nissan,Murano,SUV-D,auto,low
+Nissan,Murano CrossCabriolet,SUV-E,auto,low
+Nissan,N7,D,auto,high
+Nissan,NP300,F,auto,high
+Nissan,NV,MPV,auto,high
+Nissan,Navara,PICKUP,auto,high
+Nissan,Note,B,manual,
+Nissan,Pathfinder,SUV-E,auto,high
+Nissan,Patrol LWB,unknown,auto,low
+Nissan,Patrol SWB,SUV-C,auto,low
+Nissan,Pixo,A,auto,low
+Nissan,Platina,C,auto,high
+Nissan,Prairie,MPV,auto,high
+Nissan,Primera,D,auto,low
+Nissan,Qashqai,SUV-C,auto,high
+Nissan,Quest,SUV-F,auto,high
+Nissan,Rogue,SUV-C,auto,low
+Nissan,Sakura,A,auto,high
+Nissan,Sentra,C,auto,high
+Nissan,Serena,MPV,auto,high
+Nissan,Skyline,D,auto,high
+Nissan,Sunny,C,manual,
+Nissan,Sunny Traveller,C,auto,low
+Nissan,Teana,C,auto,high
+Nissan,Terrano,SUV-C,auto,low
+Nissan,Tiida,C,auto,low
+Nissan,Titan,PICKUP,auto,high
+Nissan,X-Trail,SUV-D,auto,low
+Nissan,XTerra,SUV-D,auto,low
+Nissan,Z,SPORTS,auto,high
+Opel,Adam,B,auto,low
+Opel,Adam Rocks,B,auto,high
+Opel,Agila,B,auto,high
+Opel,Ampera,C,manual,
+Opel,Antara,SUV-C,manual,
+Opel,Astra,C,manual,
+Opel,Calibra,SPORTS,manual,
+Opel,Cascada,D,auto,low
+Opel,Combo,VAN,auto,high
+Opel,Corsa,B,manual,
+Opel,Crossland,SUV-B,manual,
+Opel,Crossland X,SUV-B,manual,
+Opel,Frontera,SUV-D,manual,
+Opel,GT,SPORTS,auto,high
+Opel,Grandland,SUV-C,auto,high
+Opel,Grandland X,SUV-C,manual,
+Opel,Insignia,D,manual,
+Opel,Kadett,C,auto,high
+Opel,Karl,A,manual,
+Opel,Meriva,MPV,manual,
+Opel,Mokka,SUV-B,manual,
+Opel,Mokka X,SUV-B,manual,
+Opel,Monterey,SUV-D,auto,low
+Opel,Omega,F,auto,high
+Opel,Rocks-e,A,manual,
+Opel,Senator,F,auto,high
+Opel,Signum,D,auto,low
+Opel,Sintra,MPV,auto,high
+Opel,Speedster,SPORTS,auto,high
+Opel,Tigra,B,manual,
+Opel,Vectra,D,manual,
+Opel,Zafira,MPV,manual,
+Opel,Zafira Life,VAN,manual,
+Opel,Zafira Tourer,MPV,manual,
+Pagani,Huayra,SUPER,auto,high
+Pagani,Imola,SUPER,auto,high
+Pagani,Utopia,SUPER,auto,high
+Pagani,Zonda,SUPER,auto,high
+Pagani,Zonda Cinque,SUPER,auto,high
+Pagani,Zonda F,SUPER,auto,high
+Peugeot,1007,B,auto,high
+Peugeot,106,B,auto,high
+Peugeot,107,A,auto,high
+Peugeot,108,A,auto,high
+Peugeot,2008,SUV-B,auto,low
+Peugeot,205,B,manual,
+Peugeot,206,B,auto,high
+Peugeot,206 CC,B,auto,low
+Peugeot,206+,B,auto,high
+Peugeot,207,B,manual,
+Peugeot,207 CC,B,manual,
+Peugeot,208,B,auto,high
+Peugeot,208 XY,B,auto,high
+Peugeot,3008,SUV-C,auto,high
+Peugeot,301,C,auto,low
+Peugeot,306,C,auto,high
+Peugeot,307,C,manual,
+Peugeot,307 CC,C,auto,low
+Peugeot,308,C,auto,high
+Peugeot,308 CC,C,auto,low
+Peugeot,4007,SUV-D,auto,high
+Peugeot,4008,SUV-C,auto,low
+Peugeot,405,D,auto,low
+Peugeot,406,D,auto,low
+Peugeot,407,D,auto,high
+Peugeot,408,C,auto,high
+Peugeot,5008,SUV-C,auto,low
+Peugeot,505,D,auto,low
+Peugeot,508,D,auto,low
+Peugeot,508 RXH,D,auto,high
+Peugeot,605,F,auto,low
+Peugeot,607,F,auto,low
+Peugeot,806,MPV,auto,high
+Peugeot,807,MPV,auto,high
+Peugeot,Hoggar,PICKUP,auto,high
+Peugeot,Landtrek,PICKUP,auto,high
+Peugeot,Partner,VAN,manual,
+Peugeot,Pick Up,unknown,auto,low
+Peugeot,RCZ,SPORTS,auto,high
+Peugeot,RIFTER,VAN,auto,high
+Peugeot,Tepee,MPV,auto,high
+Peugeot,Traveller,VAN,manual,
+Peugeot,iOn,A,auto,high
+Polestar,1,GT,auto,high
+Polestar,2,D,auto,high
+Polestar,3,unknown,auto,low
+Polestar,4,E,auto,low
+Polestar,5,unknown,auto,low
+Porsche,356,SPORTS,manual,
+Porsche,718 Boxster/Cayman,SPORTS,manual,
+Porsche,911,SPORTS,manual,
+Porsche,918,SUPER,manual,
+Porsche,928,GT,manual,
+Porsche,944,SPORTS,manual,
+Porsche,968,SPORTS,auto,high
+Porsche,Carrera GT,SUPER,manual,
+Porsche,Cayenne,SUV-E,manual,
+Porsche,Macan,SUV-D,manual,
+Porsche,Panamera,GT,manual,
+Porsche,Taycan,GT,manual,
+Proton,Arena,C,auto,high
+Proton,Ertiga,MPV,auto,high
+Proton,Exora,SUV-D,auto,low
+Proton,Gen-2,C,auto,low
+Proton,Inspira,C,auto,high
+Proton,Iriz,B,auto,high
+Proton,Perdana,D,auto,low
+Proton,Persona,SUV-C,auto,high
+Proton,Preve,SUV-C,auto,low
+Proton,Saga,SUV-C,auto,low
+Proton,Satria Neo,B,auto,low
+Proton,Savvy,B,auto,high
+Proton,Suprima,SUV-C,auto,high
+Proton,Waja,C,auto,high
+Renault,19,C,auto,low
+Renault,21,D,auto,high
+Renault,25,F,auto,low
+Renault,4 E-Tech,SUV-B,auto,high
+Renault,5 E-Tech,B,auto,high
+Renault,Alaskan,PICKUP,auto,high
+Renault,Alpine,SPORTS,auto,high
+Renault,Arkana,SUV-C,manual,
+Renault,Austral,SUV-C,manual,
+Renault,Avantime,MPV,auto,high
+Renault,Boreal,SUV-C,auto,high
+Renault,Captur,SUV-B,manual,
+Renault,City K-ZE,B,auto,low
+Renault,Clio,B,manual,
+Renault,Clio Symbol,C,auto,high
+Renault,Duster OROCH,SUV-D,auto,high
+Renault,Espace,MPV,manual,
+Renault,Fluence,C,manual,
+Renault,Grand Kangoo,VAN,auto,high
+Renault,Grand Modus,MPV,auto,high
+Renault,Grand Scenic,MPV,manual,
+Renault,Kadjar,SUV-C,manual,
+Renault,Kangoo,VAN,manual,
+Renault,Kardian,SUV-B,auto,high
+Renault,Kiger,B,auto,high
+Renault,Koleos,SUV-D,manual,
+Renault,Kwid,B,auto,low
+Renault,Laguna,D,auto,low
+Renault,Latitude,D,auto,low
+Renault,Logan,B,manual,
+Renault,Master,VAN,manual,
+Renault,Megane,C,manual,
+Renault,Megane E-Tech,C,manual,
+Renault,Modus,MPV,auto,high
+Renault,Pulse,B,auto,high
+Renault,Rafale,SUV-D,manual,
+Renault,SCENIC,MPV,auto,high
+Renault,Safrane,D,auto,low
+Renault,Sandero,B,manual,
+Renault,Sandero GT,B,manual,
+Renault,Scala,B,manual,
+Renault,Scenic,MPV,manual,
+Renault,Spider,SPORTS,auto,high
+Renault,Symbioz,SUV-B,manual,
+Renault,Talisman,D,manual,
+Renault,Trafic,VAN,manual,
+Renault,Triber,B,auto,high
+Renault,Twingo,A,manual,
+Renault,Twizy,A,auto,high
+Renault,Vel Satis,E,manual,
+Renault,Wind,SPORTS,manual,
+Renault,ZOE,B,manual,
+Rimac,Nevera,SUPER,auto,high
+Rolls-Royce,Arcadia,unknown,auto,low
+Rolls-Royce,Corniche,GT,manual,
+Rolls-Royce,Cullinan,SUV-F,manual,
+Rolls-Royce,Dawn,GT,manual,
+Rolls-Royce,Flying Spur,F,auto,high
+Rolls-Royce,Ghost,F,manual,
+Rolls-Royce,La Rose Noire,unknown,auto,low
+Rolls-Royce,Park Ward,F,auto,high
+Rolls-Royce,Phantom,F,manual,
+Rolls-Royce,Phantom Drophead,GT,manual,
+Rolls-Royce,Silver Dawn,F,auto,high
+Rolls-Royce,Silver Seraph,F,manual,
+Rolls-Royce,Silver Shadow,F,manual,
+Rolls-Royce,Silver Spirit,F,manual,
+Rolls-Royce,Silver Spur,F,manual,
+Rolls-Royce,Silver Wraith II,F,manual,
+Rolls-Royce,Spectre,GT,manual,
+Rolls-Royce,Wraith,GT,manual,
+Rover,100,B,auto,high
+Saab,9-2X,C,auto,high
+Saab,9-3,D,auto,low
+Saab,9-3 Aero,C,auto,high
+Saab,9-3 Sport,D,auto,low
+Saab,9-3 SportCombi,D,auto,low
+Saab,9-3X,SUV-D,auto,high
+Saab,9-5,D,auto,low
+Saab,9-5 SportCombi,D,auto,low
+Saab,9-7X,SUV-E,auto,high
+Saab,900,D,auto,high
+Saab,9000,F,auto,low
+Seat,Alhambra,MPV,auto,high
+Seat,Altea,MPV,manual,
+Seat,Arona,SUV-B,auto,high
+Seat,Arosa,B,auto,high
+Seat,Ateca,SUV-C,auto,low
+Seat,Cordoba,C,auto,high
+Seat,Cordoba SX,C,auto,high
+Seat,Cordoba Vario,C,auto,high
+Seat,Exeo,D,auto,low
+Seat,Ibiza,B,manual,
+Seat,Leon,C,auto,high
+Seat,Malaga,C,auto,high
+Seat,Marbella,B,auto,high
+Seat,Mii,A,auto,high
+Seat,Tarraco,SUV-D,auto,high
+Seat,Toledo,C,auto,low
+Skoda,Citigo,A,auto,high
+Skoda,Elroq,SUV-C,auto,high
+Skoda,Enyaq,SUV-D,auto,low
+Skoda,Fabia,B,auto,high
+Skoda,Favorit,C,auto,high
+Skoda,Felicia,C,auto,low
+Skoda,Kamiq,SUV-B,auto,high
+Skoda,Karoq,SUV-C,auto,low
+Skoda,Kodiaq,SUV-D,auto,high
+Skoda,Kushaq,SUV-B,auto,high
+Skoda,Kylaq,B,auto,high
+Skoda,Octavia,C,auto,high
+Skoda,Rapid,C,auto,low
+Skoda,Roomster,MPV,auto,high
+Skoda,Scala,C,auto,high
+Skoda,Slavia,C,auto,low
+Skoda,Superb,D,auto,high
+Skoda,Yeti,SUV-C,manual,
+SsangYong,Actyon,SUV-C,manual,
+SsangYong,Chairman,F,auto,high
+SsangYong,Korando,SUV-C,manual,
+SsangYong,Kyron,SUV-D,manual,
+SsangYong,Musso,PICKUP,manual,
+SsangYong,Musso Sports,PICKUP,auto,high
+SsangYong,Rexton,SUV-E,manual,
+SsangYong,Rodius,MPV,manual,
+SsangYong,Tivoli,SUV-B,manual,
+SsangYong,Tivoli XLV,SUV-C,auto,high
+SsangYong,Torres,SUV-D,manual,
+SsangYong,XLV,SUV-B,manual,
+Subaru,Ascent,SUV-E,auto,high
+Subaru,BRZ,SPORTS,auto,high
+Subaru,Baja,SUV-E,auto,high
+Subaru,Crosstrek,SUV-C,auto,high
+Subaru,Exiga Liberty,SUV-D,auto,low
+Subaru,Forester,SUV-C,auto,low
+Subaru,Impreza,C,auto,low
+Subaru,Impreza WRX STi,C,auto,high
+Subaru,Justy,B,auto,high
+Subaru,Legacy,D,auto,low
+Subaru,Levorg,D,auto,high
+Subaru,Liberty,D,auto,high
+Subaru,Mini Jumbo,A,auto,high
+Subaru,Outback,SUV-D,auto,low
+Subaru,Outback Wilderness,unknown,auto,low
+Subaru,R1,A,auto,high
+Subaru,R2,A,auto,high
+Subaru,SVX,GT,auto,high
+Subaru,Solterra,SUV-D,auto,low
+Subaru,Stella,A,auto,high
+Subaru,Trezia,B,auto,low
+Subaru,Tribeca,SUV-E,auto,high
+Subaru,Uncharted,SUV-C,auto,high
+Subaru,Vivio,A,auto,high
+Subaru,WRX,C,auto,high
+Subaru,XV,SUV-C,auto,high
+Suzuki,APV,MPV,auto,high
+Suzuki,Across,SUV-D,manual,
+Suzuki,Alto,A,manual,
+Suzuki,Baleno,B,manual,
+Suzuki,Celerio,A,manual,
+Suzuki,Equator,SUV-F,auto,high
+Suzuki,Ertiga,MPV,auto,high
+Suzuki,Forenza,C,auto,high
+Suzuki,Grand Vitara,SUV-C,manual,
+Suzuki,Ignis,A,manual,
+Suzuki,Jimny,SUV-B,manual,
+Suzuki,Kizashi,D,manual,
+Suzuki,Liana,C,manual,
+Suzuki,R,B,auto,low
+Suzuki,Reno,C,auto,low
+Suzuki,S-Cross,SUV-C,manual,
+Suzuki,SX4,SUV-B,manual,
+Suzuki,SX4 Crossover,SUV-B,auto,low
+Suzuki,Samurai,SUV-B,manual,
+Suzuki,Santana,SUV-B,manual,
+Suzuki,Splash,B,manual,
+Suzuki,Swace,C,manual,
+Suzuki,Swift,B,manual,
+Suzuki,Verona,D,auto,high
+Suzuki,Vitara,SUV-B,manual,
+Suzuki,Wagon R+,A,manual,
+Suzuki,X90,B,auto,high
+Suzuki,XL-7,SUV-D,manual,
+Suzuki,XL7,SUV-E,auto,low
+TVR,Cerbera,SUPER,auto,high
+TVR,Chimaera,SPORTS,auto,high
+TVR,Griffith,SPORTS,auto,high
+TVR,Sagaris,SPORTS,auto,high
+TVR,T350,SPORTS,auto,high
+TVR,Tamora,SPORTS,auto,high
+TVR,Tuscan,SUPER,auto,high
+TVR,Tuscan R/ T 440R/T 400R/ Typhon,SUPER,auto,high
+Tesla,Cybertruck,F,auto,high
+Tesla,Model,E,auto,low
+Tesla,Model 3,D,manual,
+Tesla,Model S,E,manual,
+Tesla,Model X,SUV-E,manual,
+Tesla,Model Y,SUV-D,manual,
+Tesla,Roadster,SUPER,auto,high
+Toyota,4Runner,unknown,auto,low
+Toyota,Agya,A,auto,low
+Toyota,Alphard,SUV-E,auto,high
+Toyota,Aqua,B,auto,low
+Toyota,Aurion,D,auto,high
+Toyota,Auris,C,auto,high
+Toyota,Avalon,D,auto,high
+Toyota,Avensis,D,auto,low
+Toyota,Avensis Verso,MPV,auto,high
+Toyota,Aygo,A,auto,high
+Toyota,Aygo X,B,auto,low
+Toyota,C-HR,SUV-C,auto,low
+Toyota,Camry,D,auto,high
+Toyota,Celica,SPORTS,auto,high
+Toyota,Century,F,auto,high
+Toyota,Corolla,C,auto,high
+Toyota,Corolla Cross,SUV-C,auto,high
+Toyota,Corolla Verso,MPV,auto,high
+Toyota,Crown,E,manual,
+Toyota,Cruiser,SUV-B,auto,high
+Toyota,Etios,B,manual,
+Toyota,Etios Liva,B,auto,high
+Toyota,FJ Cruiser,SUV-D,auto,high
+Toyota,Fortuner,SUV-D,auto,high
+Toyota,GT 86,SPORTS,auto,high
+Toyota,Grand Highlander,SUV-E,auto,low
+Toyota,Harrier,SUV-D,auto,high
+Toyota,Highlander,SUV-E,auto,low
+Toyota,Hilux,PICKUP,auto,high
+Toyota,Innova,MPV,auto,high
+Toyota,Land Cruiser,SUV-D,auto,low
+Toyota,Land Cruiser V8,SUV-E,auto,high
+Toyota,MR2,SPORTS,auto,high
+Toyota,Matrix,MPV,auto,high
+Toyota,Mirai,D,auto,high
+Toyota,Paseo,SPORTS,auto,high
+Toyota,Picnic,MPV,auto,high
+Toyota,Previa,MPV,auto,high
+Toyota,Prius,C,auto,high
+Toyota,Prius C,B,auto,high
+Toyota,Prius Prime,C,auto,low
+Toyota,Prius+,MPV,auto,high
+Toyota,RAV4,SUV-C,auto,low
+Toyota,Rukus,SUV-C,auto,low
+Toyota,Sequoia,SUV-F,auto,high
+Toyota,Sienna,MPV,auto,high
+Toyota,Solara,D,manual,
+Toyota,Starlet,B,auto,low
+Toyota,Supra,SPORTS,auto,high
+Toyota,Tacoma,PICKUP,auto,high
+Toyota,Tundra,PICKUP,auto,high
+Toyota,VERSO-S,MPV,auto,high
+Toyota,Venza,SUV-D,auto,low
+Toyota,Verso,MPV,auto,high
+Toyota,Vios,C,auto,low
+Toyota,Yaris,B,auto,high
+Toyota,Yaris Cross,SUV-B,auto,high
+Toyota,Yaris TS,B,auto,high
+Toyota,Yaris Verso,MPV,auto,high
+Toyota,bZ4X,SUV-D,auto,low
+Toyota,iQ,A,auto,high
+Volkswagen,Amarok,PICKUP,auto,high
+Volkswagen,Ameo,B,auto,high
+Volkswagen,Arteon,D,manual,
+Volkswagen,Atlas,SUV-E,auto,high
+Volkswagen,Atlas Cross Sport,SUV-E,auto,high
+Volkswagen,Beetle,C,manual,
+Volkswagen,Bora,C,manual,
+Volkswagen,CC,D,manual,
+Volkswagen,Caddy,VAN,manual,
+Volkswagen,Corrado,SPORTS,auto,high
+Volkswagen,Eos,C,manual,
+Volkswagen,Fox,A,manual,
+Volkswagen,Gol,B,auto,high
+Volkswagen,Golf,C,manual,
+Volkswagen,ID. Buzz,MPV,auto,high
+Volkswagen,ID.3,C,manual,
+Volkswagen,ID.4,SUV-C,auto,high
+Volkswagen,ID.5,SUV-C,auto,low
+Volkswagen,ID.7,D,auto,high
+Volkswagen,Jetta,C,manual,
+Volkswagen,Lavida,D,auto,high
+Volkswagen,Lupo,A,manual,
+Volkswagen,Multivan,VAN,auto,high
+Volkswagen,Nivus,C,auto,high
+Volkswagen,Passat,D,manual,
+Volkswagen,Passat CC,D,manual,
+Volkswagen,Phaeton,F,manual,
+Volkswagen,Pointer,C,auto,high
+Volkswagen,Polo,B,manual,
+Volkswagen,Routan,SUV-F,auto,high
+Volkswagen,Scirocco,C,manual,
+Volkswagen,Sharan,MPV,manual,
+Volkswagen,T-Cross,SUV-B,manual,
+Volkswagen,T-Roc,SUV-C,manual,
+Volkswagen,Taigo,SUV-B,manual,
+Volkswagen,Taos,SUV-C,auto,high
+Volkswagen,Tayron,SUV-D,auto,high
+Volkswagen,Tiguan,SUV-C,manual,
+Volkswagen,Touareg,SUV-E,manual,
+Volkswagen,Touran,MPV,manual,
+Volkswagen,Transporter,VAN,manual,
+Volkswagen,Vento,C,auto,low
+Volkswagen,XL1,SPORTS,auto,high
+Volkswagen,up!,A,manual,
+Volvo,244,F,auto,high
+Volvo,245,F,auto,high
+Volvo,440,C,manual,
+Volvo,460,D,auto,high
+Volvo,480,D,auto,high
+Volvo,760,F,auto,high
+Volvo,780,F,auto,high
+Volvo,850,E,auto,low
+Volvo,940,F,auto,high
+Volvo,960,F,auto,high
+Volvo,C30,C,manual,
+Volvo,C40,SUV-C,auto,high
+Volvo,C70,D,manual,
+Volvo,EM90,unknown,auto,low
+Volvo,ES90,E,auto,low
+Volvo,EX30,SUV-B,manual,
+Volvo,EX40,SUV-C,manual,
+Volvo,EX90,SUV-E,auto,high
+Volvo,S40,C,manual,
+Volvo,S60,D,manual,
+Volvo,S60 Polestar,D,auto,high
+Volvo,S70,D,manual,
+Volvo,S80,E,manual,
+Volvo,S90,E,manual,
+Volvo,V40,C,manual,
+Volvo,V50,C,manual,
+Volvo,V60,D,manual,
+Volvo,V60 Polestar,D,auto,high
+Volvo,V70,D,manual,
+Volvo,V90,E,manual,
+Volvo,XC40,SUV-C,manual,
+Volvo,XC60,SUV-D,manual,
+Volvo,XC60 Polestar,SUV-D,auto,low
+Volvo,XC70,D,manual,
+Volvo,XC90,SUV-E,manual,
+Wiesmann,GT MF4,SUPER,auto,high
+Wiesmann,GT MF4-S,SUPER,auto,high
+Wiesmann,GT MF5,SUPER,auto,high
+Wiesmann,MF4,SUPER,auto,high
+Wiesmann,MF4-S,SUPER,auto,high
+Wiesmann,MF5,SUPER,auto,high
+XPeng,G3,SUV-C,auto,high
+XPeng,G6,SUV-D,auto,high
+XPeng,G9,SUV-D,auto,low
+XPeng,P5,D,auto,low
+XPeng,P7,D,auto,high
+Zeekr,001,E,auto,high
+Zeekr,7X,SUV-D,auto,high
+Zeekr,X,SUV-C,auto,high
+Zenvo,Aurora,SUPER,auto,high
+Zenvo,ST1,SUPER,auto,high
+Zenvo,TS1,SUPER,auto,high
+Zenvo,TSR-S,SUPER,auto,high
+smart,#1,SUV-B,manual,
+smart,#3,SUV-C,manual,
+smart,#5,SUV-D,manual,
+smart,1,SUV-B,auto,high
+smart,3,SUV-C,auto,low
+smart,5,SUV-D,auto,low
+smart,Electric Drive,A,auto,high
+smart,Roadster,SPORTS,auto,high
+smart,brabus,A,manual,
+smart,crossblade,A,auto,high
+smart,forFour,A,manual,
+smart,forTwo,A,manual,
+smart,forfour,A,auto,high
+smart,forfour Brabus,B,auto,high
+smart,fortwo,A,auto,high
+smart,fortwo Brabus,A,auto,high
+smart,roadster,SPORTS,manual,

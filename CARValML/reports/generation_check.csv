@@ -38,7 +38,7 @@ Audi,A6,C8,2018,confirmed,"catalog phase starts: [1994, 1997, 1998, 1999, 2000, 
 Audi,A6,C9,2025,confirmed,"catalog phase starts: [1994, 1997, 1998, 1999, 2000, 2001, 2002, 2004, 2005, 2006, 2008, 2011, 2012, 2013, 2014, 2018, 2019, 2022, 2024, 2025]"
 Audi,A6,(catalog phase),1999,catalog only,not near any drafted generation or facelift
 Audi,A6,(catalog phase),2006,catalog only,not near any drafted generation or facelift
-Audi,A6 e-tron,PPE,2024,line not in catalog,
+Audi,A6 e-tron,PPE,2024,confirmed,catalog phase starts: [2024]
 Audi,A7,4G,2010,confirmed,"catalog phase starts: [2010, 2011, 2013, 2014, 2017, 2019, 2022]"
 Audi,A7,4K,2018,confirmed,"catalog phase starts: [2010, 2011, 2013, 2014, 2017, 2019, 2022]"
 Audi,A8,D2,1994,confirmed,"catalog phase starts: [1994, 1996, 1999, 2003, 2005, 2006, 2010, 2012, 2013, 2015, 2017, 2019, 2021]"
@@ -159,9 +159,9 @@ BMW,X7,G07,2019,confirmed,"catalog phase starts: [2018, 2022]"
 BMW,XM,G09,2023,confirmed,catalog phase starts: [2022]
 BMW,Z3,E36/7,1996,confirmed,"catalog phase starts: [1996, 1997, 1998]"
 BMW,Z3,(catalog phase),1998,catalog only,not near any drafted generation or facelift
-BMW,Z4,E85,2002,confirmed,"catalog phase starts: [2002, 2006, 2009, 2013, 2024]"
-BMW,Z4,E89,2009,confirmed,"catalog phase starts: [2002, 2006, 2009, 2013, 2024]"
-BMW,Z4,G29,2018,draft only,"catalog phase starts: [2002, 2006, 2009, 2013, 2024]"
+BMW,Z4,E85,2002,confirmed,"catalog phase starts: [2002, 2006, 2009, 2013, 2018, 2024]"
+BMW,Z4,E89,2009,confirmed,"catalog phase starts: [2002, 2006, 2009, 2013, 2018, 2024]"
+BMW,Z4,G29,2018,confirmed,"catalog phase starts: [2002, 2006, 2009, 2013, 2018, 2024]"
 BMW,Z4,(catalog phase),2024,catalog only,not near any drafted generation or facelift
 BMW,Z8,E52,2000,confirmed,catalog phase starts: [2000]
 BMW,i3,I01,2013,confirmed,"catalog phase starts: [2013, 2017]"
@@ -173,7 +173,7 @@ BMW,iX,I20,2021,confirmed,"catalog phase starts: [2021, 2022, 2025]"
 BMW,iX1,U11,2022,confirmed,catalog phase starts: [2022]
 BMW,iX2,U10,2024,confirmed,catalog phase starts: [2023]
 BMW,iX3,G08,2020,confirmed,"catalog phase starts: [2020, 2025]"
-BMW,iX3,(catalog phase),2025,catalog only,not near any drafted generation or facelift
+BMW,iX3,NA5,2025,confirmed,"catalog phase starts: [2020, 2025]"
 Mercedes-Benz,A-Class,W168,1997,confirmed,"catalog phase starts: [1997, 2001, 2004, 2008, 2012, 2013, 2015, 2018, 2019, 2022]"
 Mercedes-Benz,A-Class,W169,2004,confirmed,"catalog phase starts: [1997, 2001, 2004, 2008, 2012, 2013, 2015, 2018, 2019, 2022]"
 Mercedes-Benz,A-Class,W176,2012,confirmed,"catalog phase starts: [1997, 2001, 2004, 2008, 2012, 2013, 2015, 2018, 2019, 2022]"
@@ -209,8 +209,8 @@ Mercedes-Benz,CLS,C219,2004,confirmed,"catalog phase starts: [2004, 2006, 2008, 
 Mercedes-Benz,CLS,C218,2011,confirmed,"catalog phase starts: [2004, 2006, 2008, 2010, 2011, 2012, 2014, 2018, 2021]"
 Mercedes-Benz,CLS,C257,2018,confirmed,"catalog phase starts: [2004, 2006, 2008, 2010, 2011, 2012, 2014, 2018, 2021]"
 Mercedes-Benz,CLS,(catalog phase),2006,catalog only,not near any drafted generation or facelift
-Mercedes-Benz,Citan,W415,2012,draft only,catalog phase starts: [2021]
-Mercedes-Benz,Citan,W420,2021,confirmed,catalog phase starts: [2021]
+Mercedes-Benz,Citan,W415,2012,confirmed,"catalog phase starts: [2012, 2021]"
+Mercedes-Benz,Citan,W420,2021,confirmed,"catalog phase starts: [2012, 2021]"
 Mercedes-Benz,E-Class,W124,1984,before 1990,"catalog phase starts: [1991, 1992, 1993, 1995, 1996, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2006, 2009, 2010, 2013, 2016, 2017, 2018, 2020, 2023, 2024]"
 Mercedes-Benz,E-Class,W210,1995,confirmed,"catalog phase starts: [1991, 1992, 1993, 1995, 1996, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2006, 2009, 2010, 2013, 2016, 2017, 2018, 2020, 2023, 2024]"
 Mercedes-Benz,E-Class,W211,2002,confirmed,"catalog phase starts: [1991, 1992, 1993, 1995, 1996, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2006, 2009, 2010, 2013, 2016, 2017, 2018, 2020, 2023, 2024]"
@@ -292,16 +292,17 @@ Mercedes-Benz,SLR,(catalog phase),2009,catalog only,not near any drafted generat
 Mercedes-Benz,SLS,C197,2010,confirmed,"catalog phase starts: [2010, 2011, 2012, 2013]"
 Mercedes-Benz,SLS,(catalog phase),2012,catalog only,not near any drafted generation or facelift
 Mercedes-Benz,SLS,(catalog phase),2013,catalog only,not near any drafted generation or facelift
-Mercedes-Benz,Sprinter,T1N,1995,line not in catalog,
-Mercedes-Benz,Sprinter,NCV3,2006,line not in catalog,
-Mercedes-Benz,Sprinter,VS30,2018,line not in catalog,
+Mercedes-Benz,Sprinter,T1N,1995,confirmed,"catalog phase starts: [1995, 2006, 2018]"
+Mercedes-Benz,Sprinter,NCV3,2006,confirmed,"catalog phase starts: [1995, 2006, 2018]"
+Mercedes-Benz,Sprinter,VS30,2018,confirmed,"catalog phase starts: [1995, 2006, 2018]"
 Mercedes-Benz,T-Class,W420,2022,confirmed,catalog phase starts: [2022]
-Mercedes-Benz,V-Class,W638,1996,confirmed,"catalog phase starts: [1996, 2014, 2019]"
-Mercedes-Benz,V-Class,W639,2003,draft only,"catalog phase starts: [1996, 2014, 2019]"
-Mercedes-Benz,V-Class,W447,2014,confirmed,"catalog phase starts: [1996, 2014, 2019]"
-Mercedes-Benz,Vito,W638,1996,draft only,catalog phase starts: [2020]
-Mercedes-Benz,Vito,W639,2003,draft only,catalog phase starts: [2020]
-Mercedes-Benz,Vito,W447,2014,draft only,catalog phase starts: [2020]
+Mercedes-Benz,V-Class,W638,1996,confirmed,"catalog phase starts: [1996, 2014, 2019, 2024]"
+Mercedes-Benz,V-Class,W639,2003,draft only,"catalog phase starts: [1996, 2014, 2019, 2024]"
+Mercedes-Benz,V-Class,W447,2014,confirmed,"catalog phase starts: [1996, 2014, 2019, 2024]"
+Mercedes-Benz,V-Class,(catalog phase),2024,catalog only,not near any drafted generation or facelift
+Mercedes-Benz,Vito,W638,1996,confirmed,"catalog phase starts: [1996, 2003, 2014, 2020]"
+Mercedes-Benz,Vito,W639,2003,confirmed,"catalog phase starts: [1996, 2003, 2014, 2020]"
+Mercedes-Benz,Vito,W447,2014,confirmed,"catalog phase starts: [1996, 2003, 2014, 2020]"
 Mercedes-Benz,X-Class,W470,2017,confirmed,catalog phase starts: [2017]
 Porsche,718 Boxster/Cayman,986,1996,confirmed,"catalog phase starts: [1996, 1999, 2002, 2004, 2005, 2006, 2008, 2009, 2010, 2012, 2015, 2016, 2017, 2018, 2019, 2021, 2023]"
 Porsche,718 Boxster/Cayman,987,2005,confirmed,"catalog phase starts: [1996, 1999, 2002, 2004, 2005, 2006, 2008, 2009, 2010, 2012, 2015, 2016, 2017, 2018, 2019, 2021, 2023]"

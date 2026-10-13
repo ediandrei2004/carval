@@ -279,6 +279,7 @@ _RULES = {
     "Suzuki": lambda model, mv: (("S-Cross" if model.strip() == "SX4 S-Cross" else model.strip()),
                                  1 if _has(_norm(model, mv), r" swift sport | sport ") and model.strip() == "Swift" else 0),
     "Maserati": _generic([(2, r" trofeo "), (1, r" gts | s ")]),
+    "Aston Martin": lambda model, mv: ({"V8": "Vantage"}.get(model.strip(), model.strip()), 0),  # V8 Vantage
     "Tesla": _generic([(2, r" plaid "), (1, r" performance ")]),
     "Kia": _generic([(1, r" gt ")]),
     "Mitsubishi": _generic([(2, r" evo | evolution ")]),

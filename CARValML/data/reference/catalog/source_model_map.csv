@@ -285,7 +285,7 @@ Chery,TIGGO 9,TIGGO 9,2025
 Chevrolet,Agile,Agile,2009
 Chevrolet,Astro,Astro,1994
 Chevrolet,Avalanche,Avalanche,2001
-Chevrolet,Aveo / Kalos,Aveo / Kalos,2002
+Chevrolet,Aveo / Kalos,Aveo,2002
 Chevrolet,Blazer,Blazer,1995
 Chevrolet,Bolt,Bolt,2016
 Chevrolet,Camaro,Camaro,1982
@@ -307,11 +307,11 @@ Chevrolet,Evanda,Evanda,2004
 Chevrolet,Express,Express,1995
 Chevrolet,HHR,HHR,2005
 Chevrolet,Impala,Impala,1999
+Chevrolet,Nubira / Lacetti,Lacetti,2002
 Chevrolet,Malibu,Malibu,1996
 Chevrolet,Malibu Maxx,Malibu Maxx,2003
-Chevrolet,Matiz / Spark,Matiz / Spark,2000
+Chevrolet,Matiz / Spark,Matiz,2000
 Chevrolet,Monte Carlo,Monte Carlo,2005
-Chevrolet,Nubira / Lacetti,Nubira / Lacetti,2002
 Chevrolet,Onix,Onix,2012
 Chevrolet,Orlando,Orlando,2010
 Chevrolet,Prisma,Prisma,2013
@@ -353,49 +353,49 @@ Chrysler,Saratoga,Saratoga,1989
 Chrysler,Sebring,Sebring,2000
 Chrysler,Town & Country,Town & Country,2000
 Chrysler,Voyager,Voyager,2000
-Citroen,CITROEN 2CV,CITROEN 2CV,1949
-Citroen,CITROEN AMI,CITROEN AMI,2020
-Citroen,CITROEN AX,CITROEN AX,1986
-Citroen,CITROEN BX,CITROEN BX,1989
-Citroen,CITROEN BX Break,CITROEN BX,1989
-Citroen,CITROEN Berlingo,CITROEN Berlingo,1996
-Citroen,CITROEN C-Crosser,CITROEN C-Crosser,2007
-Citroen,CITROEN C-Elysee,CITROEN C-Elysee,2013
-Citroen,CITROEN C-Zero,CITROEN C-Zero,2010
-Citroen,CITROEN C1,CITROEN C1,2005
-Citroen,CITROEN C2,CITROEN C2,2003
-Citroen,CITROEN C3,CITROEN C3,2002
-Citroen,CITROEN C3 Aircross,CITROEN C3 Aircross,2017
-Citroen,CITROEN C3 Picasso,CITROEN C3 Picasso,2008
-Citroen,CITROEN C3 Pluriel,CITROEN C3 Pluriel,2003
-Citroen,CITROEN C4,CITROEN C4,2004
-Citroen,CITROEN C4 Aircross,CITROEN C4 Aircross,2012
-Citroen,CITROEN C4 Cactus,CITROEN C4 Cactus,2014
-Citroen,CITROEN C4 Picasso,CITROEN C4 Picasso,2007
-Citroen,CITROEN C5,CITROEN C5,2001
-Citroen,CITROEN C5 Aircross,CITROEN C5 Aircross,2018
-Citroen,CITROEN C5 Crosstourer,CITROEN C5 Crosstourer,2014
-Citroen,CITROEN C5 X,CITROEN C5 X,2021
-Citroen,CITROEN C6,CITROEN C6,2005
-Citroen,CITROEN C8,CITROEN C8,2002
-Citroen,CITROEN CX Break,CITROEN CX,1985
-Citroen,CITROEN DS3,CITROEN DS3,2009
-Citroen,CITROEN DS4,CITROEN DS4,2010
-Citroen,CITROEN DS5,CITROEN DS5,2011
-Citroen,CITROEN E-Mehari,CITROEN E-Mehari,2016
-Citroen,CITROEN Evasion,CITROEN Evasion,1994
-Citroen,CITROEN Grand C4 Picasso,CITROEN Grand C4 Picasso,2006
-Citroen,CITROEN Nemo,CITROEN Nemo,2008
-Citroen,CITROEN Saxo,CITROEN Saxo,1996
-Citroen,CITROEN XM,CITROEN XM,1989
-Citroen,CITROEN XM Break,CITROEN XM,1992
-Citroen,CITROEN Xantia,CITROEN Xantia,1993
-Citroen,CITROEN Xantia Break,CITROEN Xantia,1995
-Citroen,CITROEN Xsara,CITROEN Xsara,1997
-Citroen,CITROEN Xsara Break,CITROEN Xsara,2000
-Citroen,CITROEN Xsara Picasso,CITROEN Xsara Picasso,1999
-Citroen,CITROEN ZX,CITROEN ZX,1991
-Citroen,CITROEN ZX Break,CITROEN ZX,1994
+Citroen,CITROEN 2CV,2CV,1949
+Citroen,CITROEN AMI,AMI,2020
+Citroen,CITROEN AX,AX,1986
+Citroen,CITROEN BX,BX,1989
+Citroen,CITROEN BX Break,BX,1989
+Citroen,CITROEN Berlingo,Berlingo,1996
+Citroen,CITROEN C-Crosser,C-Crosser,2007
+Citroen,CITROEN C-Elysee,C-Elysee,2013
+Citroen,CITROEN C-Zero,C-Zero,2010
+Citroen,CITROEN C1,C1,2005
+Citroen,CITROEN C2,C2,2003
+Citroen,CITROEN C3,C3,2002
+Citroen,CITROEN C3 Aircross,C3 Aircross,2017
+Citroen,CITROEN C3 Picasso,C3 Picasso,2008
+Citroen,CITROEN C3 Pluriel,C3 Pluriel,2003
+Citroen,CITROEN C4,C4,2004
+Citroen,CITROEN C4 Aircross,C4 Aircross,2012
+Citroen,CITROEN C4 Cactus,C4 Cactus,2014
+Citroen,CITROEN C4 Picasso,C4 Picasso,2007
+Citroen,CITROEN C5,C5,2001
+Citroen,CITROEN C5 Aircross,C5 Aircross,2018
+Citroen,CITROEN C5 Crosstourer,C5 Crosstourer,2014
+Citroen,CITROEN C5 X,C5 X,2021
+Citroen,CITROEN C6,C6,2005
+Citroen,CITROEN C8,C8,2002
+Citroen,CITROEN CX Break,CX,1985
+Citroen,CITROEN DS3,DS3,2009
+Citroen,CITROEN DS4,DS4,2010
+Citroen,CITROEN DS5,DS5,2011
+Citroen,CITROEN E-Mehari,E-Mehari,2016
+Citroen,CITROEN Evasion,Evasion,1994
+Citroen,CITROEN Grand C4 Picasso,Grand C4 Picasso,2006
+Citroen,CITROEN Nemo,Nemo,2008
+Citroen,CITROEN Saxo,Saxo,1996
+Citroen,CITROEN XM,XM,1989
+Citroen,CITROEN XM Break,XM,1992
+Citroen,CITROEN Xantia,Xantia,1993
+Citroen,CITROEN Xantia Break,Xantia,1995
+Citroen,CITROEN Xsara,Xsara,1997
+Citroen,CITROEN Xsara Break,Xsara,2000
+Citroen,CITROEN Xsara Picasso,Xsara Picasso,1999
+Citroen,CITROEN ZX,ZX,1991
+Citroen,CITROEN ZX Break,ZX,1994
 Cupra,Ateca,Ateca,2018
 Cupra,Born,Born,2021
 Cupra,Formentor,Formentor,2020
@@ -553,7 +553,7 @@ Fiat,500L Urban,500L,2017
 Fiat,500X,500X,2015
 Fiat,500e,500e,2013
 Fiat,600,600,2005
-Fiat,Albea / Siena,Albea / Siena,2002
+Fiat,Albea / Siena,Albea,2002
 Fiat,Barchetta,Barchetta,1995
 Fiat,Brava,Brava,1995
 Fiat,Bravo,Bravo,1995
@@ -564,7 +564,7 @@ Fiat,Doblo,Doblo,2001
 Fiat,Freemont,Freemont,2011
 Fiat,Fullback,Fullback,2016
 Fiat,Grande Panda,Grande Panda,2024
-Fiat,Grande Punto / Punto Evo,Grande Punto / Punto Evo,2005
+Fiat,Grande Punto / Punto Evo,Grande Punto,2005
 Fiat,Idea,Idea,2003
 Fiat,Linea,Linea,2006
 Fiat,Marea,Marea,1996
@@ -574,8 +574,8 @@ Fiat,Multipla,Multipla,1998
 Fiat,Palio,Palio,2011
 Fiat,Palio Weekend,Palio,2012
 Fiat,Panda,Panda,1986
+Fiat,Panda 4X4,Panda,1986
 Fiat,Panda City Cross,Panda,2017
-Fiat,Panda 4X4,Panda 4X4,1986
 Fiat,Panda Cross,Panda Cross,2014
 Fiat,Punto,Punto,1994
 Fiat,Punto Cabrio,Punto,1994
@@ -599,7 +599,6 @@ Ford,B-Max,B-Max,2012
 Ford,Bronco,Bronco,1987
 Ford,C-Max,C-Max,2003
 Ford,Capri SUV,Capri,2024
-Ford,Contour/Mondeo,Contour/Mondeo,1997
 Ford,Cougar,Cougar,1998
 Ford,Crown Victoria,Crown Victoria,1998
 Ford,E-Tourneo,E-Tourneo,2023
@@ -645,6 +644,7 @@ Ford,Kuga,Kuga,2008
 Ford,Maverick,Maverick,2021
 Ford,Maverick LWB,Maverick LWB,1993
 Ford,Maverick SWB,Maverick SWB,1993
+Ford,Contour/Mondeo,Mondeo,1997
 Ford,Mondeo,Mondeo,1993
 Ford,Mustang,Mustang,1978
 Ford,Mustang MACH-E,Mustang MACH-E,2020
@@ -695,21 +695,21 @@ Honda,CR-Z,CR-Z,2010
 Honda,CRX Del Sol,CRX Del Sol,1992
 Honda,Civic,Civic,1987
 Honda,Civic Tourer,Civic,2013
+Honda,Civic Type-R,Civic,2001
 Honda,Civic Aero Deck,Civic Aero Deck,1998
 Honda,Civic CRX,Civic CRX,1988
 Honda,Civic Shuttle,Civic Shuttle,1987
 Honda,Civic Si Sedan US,Civic Si US,2024
-Honda,Civic Type-R,Civic Type-R,2001
 Honda,Clarity,Clarity,2007
 Honda,Concerto,Concerto,1990
 Honda,Element,Element,2003
-Honda,FR-V / Edix,FR-V / Edix,2004
+Honda,FR-V / Edix,FR-V,2004
 Honda,Fit EV,Fit EV,2012
 Honda,HR-V,HR-V,1999
 Honda,Insight,Insight,1999
-Honda,Jazz / Fit,Jazz / Fit,2002
+Honda,Jazz / Fit,Jazz,2002
 Honda,Legend,Legend,1987
-Honda,Logo / Fit,Logo / Fit,1996
+Honda,Logo / Fit,Logo,1996
 Honda,MDX,MDX,2003
 Honda,Mobilio,Mobilio,2001
 Honda,NSX,NSX,1991
@@ -732,6 +732,7 @@ Hyundai,Atos,Atos,2003
 Hyundai,Atos Multi,Atos Multi,1998
 Hyundai,Atos Spirit,Atos Spirit,1999
 Hyundai,Bayon,Bayon,2021
+Hyundai,Coupe / Tiburon,Coupe,1996
 Hyundai,Elantra,Elantra,2000
 Hyundai,Elantra N,Elantra,2020
 Hyundai,Elantra GT,Elantra GT,2012
@@ -739,7 +740,8 @@ Hyundai,Equus,Equus,2010
 Hyundai,Excel,Excel,1989
 Hyundai,Genesis,Genesis,2008
 Hyundai,Getz,Getz,2002
-Hyundai,Grandeur / Azera,Grandeur / Azera,2005
+Hyundai,Grandeur / Azera,Grandeur,2005
+Hyundai,i800 / H-1,H-1,2008
 Hyundai,Ioniq,Ioniq,2016
 Hyundai,Ioniq 5,Ioniq 5,2023
 Hyundai,Ioniq 6,Ioniq 6,2022
@@ -761,7 +763,6 @@ Hyundai,Sonata,Sonata,1989
 Hyundai,Sonata Hybrid,Sonata Hybrid,2010
 Hyundai,Staria,Staria,2021
 Hyundai,Terracan,Terracan,2001
-Hyundai,Coupe / Tiburon,Tiburon,1996
 Hyundai,Trajet,Trajet,2000
 Hyundai,Veloster,Veloster,2011
 Hyundai,Venue,Venue,2019
@@ -773,10 +774,9 @@ Hyundai,i20 Active,i20 Active,2015
 Hyundai,i30,i30,2007
 Hyundai,i30 N,i30,2017
 Hyundai,i40,i40,2011
-Hyundai,i800 / H-1,i800 / H-1,2008
 Hyundai,ix20,ix20,2010
-Hyundai,ix35 / Tucson,ix35 / Tucson,2004
-Hyundai,ix55 / Veracruz,ix55 / Veracruz,2009
+Hyundai,ix35 / Tucson,ix35,2004
+Hyundai,ix55 / Veracruz,ix55,2009
 Ineos,Grenadier,Grenadier,2022
 Infiniti,EX,EX,2007
 Infiniti,FX,FX,2002
@@ -803,9 +803,9 @@ Isuzu,Amigo,Amigo,1997
 Isuzu,Amigo Cabrio,Amigo,1998
 Isuzu,Ascender,Ascender,2001
 Isuzu,Axiom,Axiom,2001
+Isuzu,Rodeo / D-Max,D-Max,2002
 Isuzu,Hombre,Hombre,1995
 Isuzu,MU-7,MU-7,2004
-Isuzu,Rodeo / D-Max,Rodeo / D-Max,2002
 Isuzu,Trooper,Trooper,1998
 Isuzu,i-Series,i-Series,2005
 Jaguar,E-Pace,E-Pace,2017
@@ -829,7 +829,7 @@ Jaguar,XK,XK,1996
 Jaguar,XKR,XKR,1998
 Jeep,Avenger,Avenger,2022
 Jeep,Cherokee,Cherokee,2013
-Jeep,Cherokee/Liberty,Cherokee/Liberty,1984
+Jeep,Cherokee/Liberty,Cherokee,1984
 Jeep,Commander,Commander,2005
 Jeep,Compass,Compass,2006
 Jeep,Gladiator,Gladiator,2020
@@ -841,12 +841,12 @@ Jeep,Wagoneer,Wagoneer,1962
 Jeep,Wrangler,Wrangler,1986
 Jeep,Wrangler Rubicon,Wrangler Rubicon,2023
 Jeep,Wrangler Unlimited,Wrangler Unlimited,2004
-Kia,Borrego / Mohave,Borrego / Mohave,2009
+Kia,Borrego / Mohave,Borrego,2009
 Kia,Carens,Carens,2000
-Kia,Carnival / Sedona,Carnival / Sedona,2002
+Kia,Carnival / Sedona,Carnival,2002
 Kia,Ceed,Ceed,2018
-Kia,Cerato / Spectra,Cerato / Spectra,2004
-Kia,Cerato/Forte,Cerato/Forte,2013
+Kia,Cerato / Spectra,Cerato,2004
+Kia,Cerato/Forte,Cerato,2013
 Kia,EV3,EV3,2024
 Kia,EV4,EV4,2025
 Kia,EV5,EV5,2023
@@ -858,11 +858,11 @@ Kia,Forte Koup,Forte Koup,2009
 Kia,Joice,Joice,1999
 Kia,K4,K4,2024
 Kia,K5,K5,2019
-Kia,K7 / Cadenza,K7 / Cadenza,2013
+Kia,K7 / Cadenza,K7,2013
 Kia,K9,K9,2012
 Kia,Niro,Niro,2016
-Kia,Opirus / Amanti,Opirus / Amanti,2003
-Kia,Optima / Magentis,Optima / Magentis,2001
+Kia,Opirus / Amanti,Opirus,2003
+Kia,Optima / Magentis,Optima,2001
 Kia,Optima Sportswagon,Optima Sportswagon,2016
 Kia,Picanto,Picanto,2004
 Kia,Picanto X-Line,Picanto X-Line,2017
@@ -901,7 +901,7 @@ Lada,112,112,1999
 Lada,Kalina,Kalina,2006
 Lada,Niva,Niva,1976
 Lada,Nova,Nova,1981
-Lada,Nova Combi,Nova Combi,1985
+Lada,Nova Combi,Nova,1985
 Lada,Priora,Priora,2008
 Lada,Samara,Samara,1984
 Lamborghini,Aventador,Aventador,2011
@@ -1022,18 +1022,18 @@ Maybach,57,57,2002
 Maybach,62,62,2002
 Maybach,Landaulet,Landaulet,2008
 Mazda,121,121,1987
-Mazda,2 / Demio,2 / Demio,2002
-Mazda,3 / Axela,3 / Axela,2004
-Mazda,3 MPS / MAZDASPEED 3,3 MPS / MAZDASPEED 3,2006
+Mazda,2 / Demio,2,2002
+Mazda,3 / Axela,3,2004
+Mazda,3 MPS / MAZDASPEED 3,3 MPS,2006
 Mazda,323,323,1989
 Mazda,323 Station,323,1986
-Mazda,5 / Premacy,5 / Premacy,2005
-Mazda,6 / Atenza,6 / Atenza,2002
+Mazda,5 / Premacy,5,2005
+Mazda,6 / Atenza,6,2002
 Mazda,626,626,1988
 Mazda,626 Station,626,1988
 Mazda,6e,6e,2025
-Mazda,B Series / Bravo Dual Cab,B Series / Bravo Dual Cab,1999
-Mazda,B Series / Bravo Freestyle Cab,B Series / Bravo Freestyle Cab,1999
+Mazda,B Series / Bravo Dual Cab,B Series,1999
+Mazda,B Series / Bravo Freestyle Cab,B Series,1999
 Mazda,BT-50,BT-50,2006
 Mazda,Biante,Biante,2008
 Mazda,CX-3,CX-3,2015
@@ -1051,7 +1051,7 @@ Mazda,Flair,Flair,2012
 Mazda,Flairwagon,Flairwagon,2012
 Mazda,MX-3,MX-3,1991
 Mazda,MX-30,MX-30,2019
-Mazda,MX-5 / Miata,MX-5 / Miata,1989
+Mazda,MX-5 / Miata,MX-5,1989
 Mazda,MX-6,MX-6,1992
 Mazda,RX-7,RX-7,1985
 Mazda,RX-8,RX-8,2003
@@ -1200,7 +1200,7 @@ Mini,Hatch,Hatch,1997
 Mini,Paceman,Paceman,2013
 Mini,Roadster,Roadster,2011
 Mitsubishi,3000 GT,3000 GT,1990
-Mitsubishi,ASX / RVR / Outlander Sport,ASX / RVR / Outlander Sport,2010
+Mitsubishi,ASX / RVR / Outlander Sport,ASX,2010
 Mitsubishi,Attrage,Attrage,2013
 Mitsubishi,Carisma,Carisma,1995
 Mitsubishi,Colt,Colt,1988
@@ -1214,13 +1214,13 @@ Mitsubishi,Grandis,Grandis,2005
 Mitsubishi,L 200,L 200,1995
 Mitsubishi,L300,L300,1986
 Mitsubishi,Lancer,Lancer,1988
-Mitsubishi,Lancer Combi,Lancer Combi,1988
+Mitsubishi,Lancer Combi,Lancer,1988
 Mitsubishi,Lancer Evolution,Lancer Evolution,1992
 Mitsubishi,Mirage,Mirage,2012
 Mitsubishi,Mirage G4,Mirage G4,2013
-Mitsubishi,Outlander / Airtrek,Outlander / Airtrek,2003
+Mitsubishi,Outlander / Airtrek,Outlander,2003
 Mitsubishi,Pajero,Pajero,1982
-Mitsubishi,Pajero Pinin / Shogun Pinin / Montero iO,Pajero Pinin / Shogun Pinin / Montero iO,1998
+Mitsubishi,Pajero Pinin / Shogun Pinin / Montero iO,Pajero Pinin,1998
 Mitsubishi,Raider,Raider,2005
 Mitsubishi,Sigma,Sigma,1991
 Mitsubishi,Space Runner,Space Runner,1991
@@ -1249,7 +1249,7 @@ Nissan,300 ZX,300 ZX,1990
 Nissan,350Z,350Z,2002
 Nissan,370Z,370Z,2008
 Nissan,370Z Nismo,370Z,2009
-Nissan,Almera / Pulsar,Almera / Pulsar,1995
+Nissan,Almera / Pulsar,Almera,1995
 Nissan,Almera Tino,Almera Tino,2000
 Nissan,Altima,Altima,1998
 Nissan,Ariya,Ariya,2020
@@ -1274,7 +1274,7 @@ Nissan,Murano CrossCabriolet,Murano CrossCabriolet,2011
 Nissan,N7,N7,2024
 Nissan,NP300,NP300,2008
 Nissan,NV,NV,2009
-Nissan,Navara / Frontier,Navara / Frontier,2005
+Nissan,Navara / Frontier,Navara,2005
 Nissan,Note,Note,2005
 Nissan,Pathfinder,Pathfinder,2001
 Nissan,Patrol LWB,Patrol LWB,1988
@@ -1295,7 +1295,7 @@ Nissan,Sunny,Sunny,1993
 Nissan,Sunny Traveller,Sunny Traveller,1993
 Nissan,Teana,Teana,2003
 Nissan,Terrano,Terrano,1988
-Nissan,Tiida / Versa,Tiida / Versa,2006
+Nissan,Tiida / Versa,Tiida,2006
 Nissan,Titan,Titan,2004
 Nissan,X-Trail,X-Trail,2001
 Nissan,XTerra,XTerra,2002
@@ -1396,7 +1396,7 @@ Peugeot,806,806,1994
 Peugeot,807,807,2002
 Peugeot,Hoggar,Hoggar,2010
 Peugeot,Landtrek,Landtrek,2020
-Peugeot,Partner Combi,Partner Combi,2002
+Peugeot,Partner Combi,Partner,2002
 Peugeot,Pick Up,Pick Up,2017
 Peugeot,RCZ,RCZ,2009
 Peugeot,RCZ R,RCZ,2013
@@ -1502,7 +1502,7 @@ Porsche,Taycan GTS,Taycan,2021
 Porsche,Taycan GTS Sport Turismo,Taycan,2021
 Porsche,Taycan Sport Turismo,Taycan,2024
 Porsche,Taycan Turbo,Taycan,2019
-Proton,Arena / Jumbuck,Arena / Jumbuck,2002
+Proton,Arena / Jumbuck,Arena,2002
 Proton,Ertiga,Ertiga,2016
 Proton,Exora,Exora,2009
 Proton,Gen-2,Gen-2,2004
@@ -1515,7 +1515,7 @@ Proton,Saga,Saga,2011
 Proton,Satria Neo,Satria Neo,2006
 Proton,Savvy,Savvy,2005
 Proton,Suprima S,Suprima,2013
-Proton,Waja / Impian,Waja / Impian,2001
+Proton,Waja / Impian,Waja,2001
 Renault,19,19,1988
 Renault,21,21,1989
 Renault,25,25,1988
@@ -1531,7 +1531,7 @@ Renault,Captur,Captur,2013
 Renault,City K-ZE,City K-ZE,2019
 Renault,Clio,Clio,1990
 Renault,Clio RS,Clio,2013
-Renault,Clio Symbol / Thalia,Clio Symbol / Thalia,2000
+Renault,Clio Symbol / Thalia,Clio Symbol,2000
 Renault,Duster OROCH,Duster OROCH,2015
 Renault,Espace,Espace,1985
 Renault,Fluence,Fluence,2009
@@ -1609,56 +1609,56 @@ Seat,Cordoba Vario,Cordoba Vario,1996
 Seat,Exeo,Exeo,2008
 Seat,Exeo ST,Exeo,2009
 Seat,Ibiza,Ibiza,1993
+Seat,Ibiza Bocanegra,Ibiza,2009
 Seat,Ibiza Cupra,Ibiza,1996
+Seat,Ibiza FR,Ibiza,2009
 Seat,Ibiza ST,Ibiza,2010
-Seat,Ibiza Bocanegra,Ibiza Bocanegra,2009
-Seat,Ibiza FR,Ibiza FR,2009
 Seat,Leon,Leon,2000
 Seat,Leon Cupra,Leon,2001
 Seat,Leon Cupra R,Leon,2002
+Seat,Leon FR / Topsport,Leon,2002
+Seat,Leon SC,Leon,2013
 Seat,Leon ST,Leon,2013
 Seat,Leon ST Cupra,Leon,2015
-Seat,Leon FR / Topsport,Leon FR / Topsport,2002
-Seat,Leon SC,Leon SC,2013
-Seat,Leon X-Perience,Leon X-Perience,2014
+Seat,Leon X-Perience,Leon,2014
 Seat,Malaga,Malaga,1985
 Seat,Marbella,Marbella,1986
 Seat,Mii,Mii,2011
 Seat,Tarraco,Tarraco,2018
 Seat,Toledo,Toledo,1991
-Skoda,SKODA Citigo,SKODA Citigo,2011
-Skoda,SKODA Elroq,SKODA Elroq,2024
-Skoda,SKODA Elroq RS,SKODA Elroq,2025
-Skoda,SKODA Enyaq,SKODA Enyaq,2020
-Skoda,SKODA Enyaq Coupe RS,SKODA Enyaq,2025
-Skoda,SKODA Enyaq RS,SKODA Enyaq,2025
-Skoda,SKODA Fabia,SKODA Fabia,2000
-Skoda,SKODA Fabia RS,SKODA Fabia,2003
-Skoda,SKODA Fabia Combi,SKODA Fabia Combi,2000
-Skoda,SKODA Fabia Combi RS,SKODA Fabia Combi,2010
-Skoda,SKODA Favorit,SKODA Favorit,1989
-Skoda,SKODA Felicia,SKODA Felicia,1995
-Skoda,SKODA Felicia Combi,SKODA Felicia Combi,1995
-Skoda,SKODA Kamiq,SKODA Kamiq,2018
-Skoda,SKODA Karoq,SKODA Karoq,2017
-Skoda,SKODA Kodiaq,SKODA Kodiaq,2016
-Skoda,SKODA Kodiaq RS,SKODA Kodiaq,2018
-Skoda,SKODA Kushaq,SKODA Kushaq,2021
-Skoda,SKODA Kylaq,SKODA Kylaq,2024
-Skoda,SKODA Octavia,SKODA Octavia,1997
-Skoda,SKODA Octavia RS,SKODA Octavia,2001
-Skoda,SKODA Octavia Combi,SKODA Octavia Combi,1997
-Skoda,SKODA Octavia Combi RS,SKODA Octavia Combi,2002
-Skoda,SKODA Octavia Combi 4x4,SKODA Octavia Combi 4x4,2009
-Skoda,SKODA Octavia Scout,SKODA Octavia Scout,2006
-Skoda,SKODA Rapid,SKODA Rapid,2011
-Skoda,SKODA Rapid Spaceback,SKODA Rapid Spaceback,2013
-Skoda,SKODA Roomster,SKODA Roomster,2006
-Skoda,SKODA Scala,SKODA Scala,2018
-Skoda,SKODA Slavia,SKODA Slavia,2021
-Skoda,SKODA Superb,SKODA Superb,2002
-Skoda,SKODA Superb Combi / Scout,SKODA Superb Combi / Scout,2009
-Skoda,SKODA Yeti,SKODA Yeti,2009
+Skoda,SKODA Citigo,Citigo,2011
+Skoda,SKODA Elroq,Elroq,2024
+Skoda,SKODA Elroq RS,Elroq,2025
+Skoda,SKODA Enyaq,Enyaq,2020
+Skoda,SKODA Enyaq Coupe RS,Enyaq,2025
+Skoda,SKODA Enyaq RS,Enyaq,2025
+Skoda,SKODA Fabia,Fabia,2000
+Skoda,SKODA Fabia Combi,Fabia,2000
+Skoda,SKODA Fabia Combi RS,Fabia,2010
+Skoda,SKODA Fabia RS,Fabia,2003
+Skoda,SKODA Favorit,Favorit,1989
+Skoda,SKODA Felicia,Felicia,1995
+Skoda,SKODA Felicia Combi,Felicia,1995
+Skoda,SKODA Kamiq,Kamiq,2018
+Skoda,SKODA Karoq,Karoq,2017
+Skoda,SKODA Kodiaq,Kodiaq,2016
+Skoda,SKODA Kodiaq RS,Kodiaq,2018
+Skoda,SKODA Kushaq,Kushaq,2021
+Skoda,SKODA Kylaq,Kylaq,2024
+Skoda,SKODA Octavia,Octavia,1997
+Skoda,SKODA Octavia Combi,Octavia,1997
+Skoda,SKODA Octavia Combi 4x4,Octavia,2009
+Skoda,SKODA Octavia Combi RS,Octavia,2002
+Skoda,SKODA Octavia RS,Octavia,2001
+Skoda,SKODA Octavia Scout,Octavia,2006
+Skoda,SKODA Rapid,Rapid,2011
+Skoda,SKODA Rapid Spaceback,Rapid,2013
+Skoda,SKODA Roomster,Roomster,2006
+Skoda,SKODA Scala,Scala,2018
+Skoda,SKODA Slavia,Slavia,2021
+Skoda,SKODA Superb,Superb,2002
+Skoda,SKODA Superb Combi / Scout,Superb,2009
+Skoda,SKODA Yeti,Yeti,2009
 SsangYong,Actyon,Actyon,2006
 SsangYong,Chairman,Chairman,2004
 SsangYong,Korando,Korando,1997
@@ -1698,17 +1698,16 @@ Subaru,WRX,WRX,2014
 Subaru,XV,XV,2012
 Suzuki,APV,APV,2004
 Suzuki,Across,Across,2020
-Suzuki,Aerio / Liana,Aerio / Liana,2001
 Suzuki,Alto,Alto,2002
 Suzuki,Baleno,Baleno,2016
 Suzuki,Equator,Equator,2009
 Suzuki,Ertiga,Ertiga,2012
-Suzuki,Escudo / Grand Vitara,Escudo / Grand Vitara,1991
-Suzuki,Escudo / Vitara,Escudo / Vitara,1989
 Suzuki,Forenza,Forenza,2004
+Suzuki,Escudo / Grand Vitara,Grand Vitara,1991
 Suzuki,Ignis,Ignis,2000
 Suzuki,Jimny,Jimny,2005
 Suzuki,Kizashi,Kizashi,2009
+Suzuki,Aerio / Liana,Liana,2001
 Suzuki,Wagon R,R,1997
 Suzuki,Reno,Reno,2004
 Suzuki,S-Cross,S-Cross,2021
@@ -1718,6 +1717,7 @@ Suzuki,Splash,Splash,2007
 Suzuki,Swace,Swace,2020
 Suzuki,Swift,Swift,1991
 Suzuki,Verona,Verona,2004
+Suzuki,Escudo / Vitara,Vitara,1989
 Suzuki,Vitara,Vitara,2014
 Suzuki,X90,X90,1996
 Suzuki,XL7,XL7,2004
@@ -1767,22 +1767,22 @@ Toyota,GR 86,GT 86,2021
 Toyota,GT 86,GT 86,2012
 Toyota,Grand Highlander,Grand Highlander,2023
 Toyota,Harrier,Harrier,2014
-Toyota,Highlander / Kluger,Highlander / Kluger,2001
+Toyota,Highlander / Kluger,Highlander,2001
 Toyota,Hilux,Hilux,2005
 Toyota,Hilux Extra Cab,Hilux,2011
 Toyota,Innova,Innova,2011
-Toyota,Land Cruiser / Prado,Land Cruiser / Prado,1996
+Toyota,Land Cruiser / Prado,Land Cruiser,1996
 Toyota,Land Cruiser V8 and predecessors,Land Cruiser V8,1984
 Toyota,MR2,MR2,1985
 Toyota,Matrix,Matrix,2003
 Toyota,Mirai,Mirai,2015
 Toyota,Paseo,Paseo,1996
 Toyota,Picnic,Picnic,1996
-Toyota,Previa / Estima,Previa / Estima,1992
+Toyota,Previa / Estima,Previa,1992
 Toyota,Prius,Prius,1997
 Toyota,Prius C,Prius C,2012
 Toyota,Prius Prime,Prius Prime,2016
-Toyota,Prius v/Prius+,Prius v/Prius+,2011
+Toyota,Prius v/Prius+,Prius+,2011
 Toyota,RAV4,RAV4,2000
 Toyota,Rukus,Rukus,2007
 Toyota,Sequoia,Sequoia,2000
@@ -1841,8 +1841,8 @@ Volkswagen,ID.7,ID.7,2023
 Volkswagen,ID.7 GTX,ID.7,2024
 Volkswagen,ID.7 GTX Tourer,ID.7,2024
 Volkswagen,ID.7 Tourer,ID.7,2024
+Volkswagen,Jetta / Vento / Bora,Jetta,1992
 Volkswagen,Jetta GLI,Jetta,2021
-Volkswagen,Jetta / Vento / Bora,Jetta / Vento / Bora,1992
 Volkswagen,Lavida,Lavida,2008
 Volkswagen,Lupo,Lupo,1998
 Volkswagen,Multivan,Multivan,2003
