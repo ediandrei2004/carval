@@ -12,7 +12,7 @@ test are each scored twice: with every form field filled, and with only
 make/model/year/mileage (what the API sees when the user skips the rest).
 
 Usage:
-    python -m src.train_eu              # default: eu_v3
+    python -m src.train_eu              # default: eu_v4
     python -m src.train_eu eu_v1
 """
 from pathlib import Path
@@ -28,12 +28,12 @@ from sklearn.compose import TransformedTargetRegressor
 from xgboost import XGBRegressor
 
 from .config import CONFIGS
-from .data_loading_eu import load_eu_data
+from .data_loading_eu import load_eu_enriched
 from .evaluation import assign_split, price_metrics, mask_to_form, field_dropout
 from .preprocessing import build_preprocessor
 
 MODELS_DIR = Path("models")
-DEFAULT_CONFIG = "eu_v3"
+DEFAULT_CONFIG = "eu_v4"
 
 
 def _build_eu_model(cfg):
@@ -81,7 +81,7 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     version_tag = cfg.version_tag or datetime.now().strftime("eu_%Y%m%d_%H%M%S")
 
     print(f"[{version_tag}] Loading AutoScout24 data ...")
-    df = load_eu_data()
+    df = load_eu_enriched()
     df["split"] = assign_split(df["id"])
 
     feature_cols = cfg.numeric_features + cfg.categorical_features

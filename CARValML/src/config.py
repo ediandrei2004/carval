@@ -126,8 +126,31 @@ EU_V3_CONFIG = replace(
     version_tag="eu_v3",
 )
 
+# The car's identity as the planned form gives it (make → model line → variant,
+# plus year). Taxonomy (src/taxonomy.py) and generations (src/generations.py)
+# follow from it, so they count as known even in the minimal-form scenario.
+IDENTITY_FEATURES = [
+    "brand_tier", "variant_tier", "segment", "model_line",
+    "gen_code", "gen_index", "gen_start", "design_age", "facelift",
+]
+FORM_REQUIRED_FEATURES += IDENTITY_FEATURES
+FORM_FEATURES = FORM_REQUIRED_FEATURES + FORM_OPTIONAL_FEATURES
+
+# eu_v4 — eu_v3 + what the car IS: brand tier, segment, model line, variant
+# tier (taxonomy), and real generations instead of the old lookup's numbering.
+# Needs the form's variant step before it can go live.
+EU_V4_CONFIG = replace(
+    EU_V3_CONFIG,
+    numeric_features=[c for c in EU_V3_CONFIG.numeric_features if c != "generation_id"]
+                     + ["brand_tier", "variant_tier", "gen_index", "gen_start", "design_age", "facelift"],
+    categorical_features=[c for c in EU_V3_CONFIG.categorical_features if c != "model_gen"]
+                         + ["segment", "model_line", "gen_code"],
+    version_tag="eu_v4",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
     "eu_v3": EU_V3_CONFIG,
+    "eu_v4": EU_V4_CONFIG,
 }

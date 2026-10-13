@@ -192,3 +192,11 @@ if __name__ == "__main__":
           f"p95 ${frame['price'].quantile(0.95):,.0f}   max ${frame['price'].max():,.0f}")
     print(f"options median {frame['total_options'].median():.0f}   "
           f"max {frame['total_options'].max():.0f}")
+
+
+def load_eu_enriched(**kwargs) -> pd.DataFrame:
+    """load_eu_data + what each car IS: taxonomy (brand tier, model line, segment,
+    variant tier) and real generations. Needed by eu_v4 and later."""
+    from .generations import assign_generations
+    from .taxonomy import apply_taxonomy
+    return assign_generations(apply_taxonomy(load_eu_data(**kwargs)))

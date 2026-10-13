@@ -64,13 +64,14 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 
 ```powershell
 cd CARValML
-.venv\Scripts\python.exe -m src.train_eu [eu_v3|eu_v2|eu_v1] # train (default eu_v3): val report, refit train+val, test score
+.venv\Scripts\python.exe -m src.train_eu [eu_v4|eu_v3|...]  # train (default eu_v4): val report, refit train+val, test score
 .venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
 .venv\Scripts\python.exe -m src.audit_data                    # data audit measurements (~40s) -> reports/data_audit_measured.json; findings in reports/data_audit.md
 .venv\Scripts\python.exe -m src.experiment_taxonomy           # taxonomy value test -> reports/taxonomy_experiment.md
 .venv\Scripts\python.exe -m src.catalog                       # car catalog -> data/reference/catalog/*.csv (downloads source once)
 .venv\Scripts\python.exe -m src.check_generations           # draft generations vs catalog phases -> reports/generation_check.csv
 .venv\Scripts\python.exe -m src.experiment_generations      # old vs new generation features -> reports/generation_experiment.md
+.venv\Scripts\python.exe -m src.evaluate_all                  # every version side by side + breakdowns + unseen-model test (~2 min) -> reports/full_evaluation.md
 .venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
 .venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> data/processed/eu_valuation_lookup_ui.json
 #   then copy that file to carvalfrontend/lib/valuation_lookup_ui.json
@@ -89,6 +90,8 @@ There are no tests and no linter configured.
 **Config-driven training.** `src/config.py` holds the `TrainingConfig` dataclass, `EU_CONFIG` (`eu_v1`, all 32 listing features), `EU_V2_CONFIG` (`eu_v2`, only the 15 `FORM_FEATURES`), and `EU_V3_CONFIG` (`eu_v3` = eu_v2 + `native_missing` + `field_dropout=0.75`; **the live model** since 2026-10-12): feature lists, XGBoost hyperparameters, `version_tag`. The loader `src/data_loading_eu.py` produces every engineered column (year from registration_date, engine_liters from cc, equipment-list counts, car_age, km_per_year), so the model pipeline is just `ColumnTransformer → XGBRegressor`. With `native_missing` (eu_v3) numeric features pass through with NaN intact (XGBoost routes missing values) and blank categoricals become `"unknown"`, the same token the loader uses for missing descriptive values. Older configs impute median/most-frequent, which turned a blank drivetrain into "4WD". `field_dropout` adds a training-only copy with optional form-field groups blanked (`evaluation.field_dropout`). The whole thing is wrapped in `TransformedTargetRegressor` with `log1p`/`expm1` (models predict log-price internally). Prices are EUR; price cap 500k because the dataset is premium-heavy.
 
 **Evaluation protocol** (`src/evaluation.py`, used by every model incl. future NN/baselines): a 70/15/15 train/val/test split assigned by md5 of the listing `id`, which stays stable when the dataset grows. Metrics are MAE/RMSE/R²/MAPE/MdAPE/within ±10%/±20%, plus segment tables (price band, make, age, generation known). **Tune on val, report on test.** `mask_to_form` reproduces what the API sends (`FORM_FEATURES` in `config.py` must mirror `_build_row`).
+
+**Model versions** (test MAE, full form / minimal form): eu_v1 as served 8,384 / 18,044 · eu_v2 5,869 / 14,887 · eu_v3 (**live**) 5,989 / 8,899 · **eu_v4** 5,514 / 6,766 (eu_v3 + taxonomy + real generations, via `load_eu_enriched()`; `IDENTITY_FEATURES` in config count as known in the minimal form, because the planned form asks make → line → variant). eu_v4 is best or tied in nearly every breakdown, but it can't go live until the form has a variant step. Unseen-model test (leave one model line out, 25 lines): median MdAPE 16.6% for both v3 and v4. v4 wins when a car fits its class (i3, V40, X6, A5) and loses when it doesn't (Q8 e-tron prices like an ICE big SUV, Citan like a V-Class, i10, XM). Next levers: a new-price estimate per variant, splitting VAN into small/large, EV-specific depreciation.
 
 **Model registry.** Training writes `models/model_<version_tag>.pkl` and updates `models/model_registry.json`. Entries for deleted old versions (US v1–v4) were kept as metrics history; their .pkl files are in `_trash/`.
 
