@@ -1,0 +1,64 @@
+// Form dropdown data, one JSON per brand under /public/lookup
+// (built by CARValML/scripts/build_eu_ui_lookup.py). Loaded on demand and cached.
+
+export type EngineOption = {
+  label: string // "4.2L V8 petrol · 450 HP" — the API parses liters and hp from it
+  fuel: string | null // already in the model's vocabulary (Gasoline, Diesel, Electric/Gasoline …)
+  hp: number
+  liters: number | null
+  from: number // first and last model year the engine was available
+  to: number
+}
+
+export type Variant = {
+  name: string // "RS 5", "M340i", "C 63 AMG", "911 Turbo S"
+  tier: number // 0 standard · 1 sport · 2 performance · 3 halo
+  level: string
+  listings: number // listings of this version in the market data
+  years: number[] // every year it was built (catalog)
+  data_years: number[] // years the price model has actually seen
+  transmissions: string[]
+  drivetrains: string[]
+  engines: EngineOption[]
+}
+
+export type ModelLine = {
+  line: string
+  segment: string
+  listings: number
+  has_data: boolean
+  exterior_colors: string[]
+  interior_colors: string[]
+  variants: Variant[]
+}
+
+export type MakeIndexEntry = { name: string; slug: string; tier: number | null; has_data: boolean; lines: number }
+
+let indexCache: Promise<MakeIndexEntry[]> | null = null
+const makeCache = new Map<string, Promise<ModelLine[]>>()
+
+export function loadMakes(): Promise<MakeIndexEntry[]> {
+  indexCache ??= fetch("/lookup/index.json")
+    .then((r) => r.json())
+    .then((d: { makes: MakeIndexEntry[] }) => d.makes)
+  return indexCache
+}
+
+export function loadLines(slug: string): Promise<ModelLine[]> {
+  let p = makeCache.get(slug)
+  if (!p) {
+    p = fetch(`/lookup/${slug}.json`)
+      .then((r) => r.json())
+      .then((d: { lines: ModelLine[] }) => d.lines)
+    makeCache.set(slug, p)
+  }
+  return p
+}
+
+/** Engines available in a given model year (all of them when no year is picked yet). */
+export function enginesForYear(variant: Variant | null, year: string): EngineOption[] {
+  if (!variant) return []
+  if (!year) return variant.engines
+  const y = Number(year)
+  return variant.engines.filter((e) => e.from <= y && y <= e.to)
+}

@@ -1,0 +1,571 @@
+{
+ "makes": [
+  {
+   "name": "Alfa Romeo",
+   "slug": "alfa-romeo",
+   "tier": 4,
+   "has_data": true,
+   "lines": 31
+  },
+  {
+   "name": "Alpine",
+   "slug": "alpine",
+   "tier": 4,
+   "has_data": false,
+   "lines": 4
+  },
+  {
+   "name": "Aro",
+   "slug": "aro",
+   "tier": 1,
+   "has_data": false,
+   "lines": 2
+  },
+  {
+   "name": "Aston Martin",
+   "slug": "aston-martin",
+   "tier": 5,
+   "has_data": true,
+   "lines": 35
+  },
+  {
+   "name": "Audi",
+   "slug": "audi",
+   "tier": 4,
+   "has_data": true,
+   "lines": 30
+  },
+  {
+   "name": "BMW",
+   "slug": "bmw",
+   "tier": 4,
+   "has_data": true,
+   "lines": 32
+  },
+  {
+   "name": "BYD",
+   "slug": "byd",
+   "tier": 3,
+   "has_data": true,
+   "lines": 10
+  },
+  {
+   "name": "Bentley",
+   "slug": "bentley",
+   "tier": 5,
+   "has_data": false,
+   "lines": 12
+  },
+  {
+   "name": "Borgward",
+   "slug": "borgward",
+   "tier": 2,
+   "has_data": false,
+   "lines": 1
+  },
+  {
+   "name": "Bugatti",
+   "slug": "bugatti",
+   "tier": 6,
+   "has_data": false,
+   "lines": 10
+  },
+  {
+   "name": "Cadillac",
+   "slug": "cadillac",
+   "tier": 4,
+   "has_data": false,
+   "lines": 38
+  },
+  {
+   "name": "Caterham",
+   "slug": "caterham",
+   "tier": 4,
+   "has_data": false,
+   "lines": 8
+  },
+  {
+   "name": "Chery",
+   "slug": "chery",
+   "tier": 1,
+   "has_data": false,
+   "lines": 3
+  },
+  {
+   "name": "Chevrolet",
+   "slug": "chevrolet",
+   "tier": 2,
+   "has_data": false,
+   "lines": 53
+  },
+  {
+   "name": "Chrysler",
+   "slug": "chrysler",
+   "tier": 2,
+   "has_data": false,
+   "lines": 16
+  },
+  {
+   "name": "Citroen",
+   "slug": "citroen",
+   "tier": 2,
+   "has_data": false,
+   "lines": 36
+  },
+  {
+   "name": "Cupra",
+   "slug": "cupra",
+   "tier": 3,
+   "has_data": false,
+   "lines": 7
+  },
+  {
+   "name": "DS",
+   "slug": "ds",
+   "tier": 3,
+   "has_data": false,
+   "lines": 8
+  },
+  {
+   "name": "Dacia",
+   "slug": "dacia",
+   "tier": 1,
+   "has_data": false,
+   "lines": 15
+  },
+  {
+   "name": "Daewoo",
+   "slug": "daewoo",
+   "tier": 1,
+   "has_data": false,
+   "lines": 16
+  },
+  {
+   "name": "Daihatsu",
+   "slug": "daihatsu",
+   "tier": 2,
+   "has_data": false,
+   "lines": 17
+  },
+  {
+   "name": "Dodge",
+   "slug": "dodge",
+   "tier": 2,
+   "has_data": false,
+   "lines": 23
+  },
+  {
+   "name": "Dongfeng",
+   "slug": "dongfeng",
+   "tier": 1,
+   "has_data": true,
+   "lines": 1
+  },
+  {
+   "name": "Donkervoort",
+   "slug": "donkervoort",
+   "tier": 5,
+   "has_data": false,
+   "lines": 1
+  },
+  {
+   "name": "Ferrari",
+   "slug": "ferrari",
+   "tier": 5,
+   "has_data": false,
+   "lines": 48
+  },
+  {
+   "name": "Fiat",
+   "slug": "fiat",
+   "tier": 2,
+   "has_data": false,
+   "lines": 39
+  },
+  {
+   "name": "Fisker",
+   "slug": "fisker",
+   "tier": 4,
+   "has_data": false,
+   "lines": 2
+  },
+  {
+   "name": "Ford",
+   "slug": "ford",
+   "tier": 2,
+   "has_data": true,
+   "lines": 83
+  },
+  {
+   "name": "Genesis",
+   "slug": "genesis",
+   "tier": 4,
+   "has_data": false,
+   "lines": 6
+  },
+  {
+   "name": "Honda",
+   "slug": "honda",
+   "tier": 2,
+   "has_data": true,
+   "lines": 41
+  },
+  {
+   "name": "Hyundai",
+   "slug": "hyundai",
+   "tier": 2,
+   "has_data": true,
+   "lines": 47
+  },
+  {
+   "name": "Ineos",
+   "slug": "ineos",
+   "tier": 4,
+   "has_data": false,
+   "lines": 1
+  },
+  {
+   "name": "Infiniti",
+   "slug": "infiniti",
+   "tier": 4,
+   "has_data": false,
+   "lines": 21
+  },
+  {
+   "name": "Isuzu",
+   "slug": "isuzu",
+   "tier": 2,
+   "has_data": false,
+   "lines": 8
+  },
+  {
+   "name": "Jaguar",
+   "slug": "jaguar",
+   "tier": 4,
+   "has_data": false,
+   "lines": 18
+  },
+  {
+   "name": "Jeep",
+   "slug": "jeep",
+   "tier": 3,
+   "has_data": false,
+   "lines": 13
+  },
+  {
+   "name": "Kia",
+   "slug": "kia",
+   "tier": 2,
+   "has_data": false,
+   "lines": 45
+  },
+  {
+   "name": "Koenigsegg",
+   "slug": "koenigsegg",
+   "tier": 6,
+   "has_data": false,
+   "lines": 10
+  },
+  {
+   "name": "Lada",
+   "slug": "lada",
+   "tier": 1,
+   "has_data": false,
+   "lines": 8
+  },
+  {
+   "name": "Lamborghini",
+   "slug": "lamborghini",
+   "tier": 5,
+   "has_data": false,
+   "lines": 14
+  },
+  {
+   "name": "Lancia",
+   "slug": "lancia",
+   "tier": 3,
+   "has_data": false,
+   "lines": 14
+  },
+  {
+   "name": "Land Rover",
+   "slug": "land-rover",
+   "tier": 4,
+   "has_data": false,
+   "lines": 16
+  },
+  {
+   "name": "Lexus",
+   "slug": "lexus",
+   "tier": 4,
+   "has_data": false,
+   "lines": 21
+  },
+  {
+   "name": "Lotus",
+   "slug": "lotus",
+   "tier": 4,
+   "has_data": false,
+   "lines": 13
+  },
+  {
+   "name": "MG",
+   "slug": "mg",
+   "tier": 1,
+   "has_data": false,
+   "lines": 16
+  },
+  {
+   "name": "Maserati",
+   "slug": "maserati",
+   "tier": 4,
+   "has_data": true,
+   "lines": 19
+  },
+  {
+   "name": "Maybach",
+   "slug": "maybach",
+   "tier": 5,
+   "has_data": true,
+   "lines": 3
+  },
+  {
+   "name": "Mazda",
+   "slug": "mazda",
+   "tier": 2,
+   "has_data": false,
+   "lines": 35
+  },
+  {
+   "name": "McLaren",
+   "slug": "mclaren",
+   "tier": 5,
+   "has_data": false,
+   "lines": 20
+  },
+  {
+   "name": "Mercedes-Benz",
+   "slug": "mercedes-benz",
+   "tier": 4,
+   "has_data": true,
+   "lines": 45
+  },
+  {
+   "name": "Mini",
+   "slug": "mini",
+   "tier": 3,
+   "has_data": false,
+   "lines": 10
+  },
+  {
+   "name": "Mitsubishi",
+   "slug": "mitsubishi",
+   "tier": 2,
+   "has_data": true,
+   "lines": 28
+  },
+  {
+   "name": "Morgan",
+   "slug": "morgan",
+   "tier": 4,
+   "has_data": false,
+   "lines": 10
+  },
+  {
+   "name": "NIO",
+   "slug": "nio",
+   "tier": 4,
+   "has_data": false,
+   "lines": 5
+  },
+  {
+   "name": "Nissan",
+   "slug": "nissan",
+   "tier": 2,
+   "has_data": false,
+   "lines": 51
+  },
+  {
+   "name": "Opel",
+   "slug": "opel",
+   "tier": 2,
+   "has_data": true,
+   "lines": 34
+  },
+  {
+   "name": "Pagani",
+   "slug": "pagani",
+   "tier": 6,
+   "has_data": false,
+   "lines": 6
+  },
+  {
+   "name": "Peugeot",
+   "slug": "peugeot",
+   "tier": 2,
+   "has_data": false,
+   "lines": 43
+  },
+  {
+   "name": "Polestar",
+   "slug": "polestar",
+   "tier": 4,
+   "has_data": false,
+   "lines": 5
+  },
+  {
+   "name": "Porsche",
+   "slug": "porsche",
+   "tier": 5,
+   "has_data": true,
+   "lines": 12
+  },
+  {
+   "name": "Proton",
+   "slug": "proton",
+   "tier": 1,
+   "has_data": false,
+   "lines": 14
+  },
+  {
+   "name": "Renault",
+   "slug": "renault",
+   "tier": 2,
+   "has_data": true,
+   "lines": 51
+  },
+  {
+   "name": "Rimac",
+   "slug": "rimac",
+   "tier": 6,
+   "has_data": false,
+   "lines": 1
+  },
+  {
+   "name": "Rolls-Royce",
+   "slug": "rolls-royce",
+   "tier": 5,
+   "has_data": true,
+   "lines": 14
+  },
+  {
+   "name": "Rover",
+   "slug": "rover",
+   "tier": 2,
+   "has_data": false,
+   "lines": 1
+  },
+  {
+   "name": "Saab",
+   "slug": "saab",
+   "tier": 3,
+   "has_data": false,
+   "lines": 11
+  },
+  {
+   "name": "Seat",
+   "slug": "seat",
+   "tier": 2,
+   "has_data": false,
+   "lines": 16
+  },
+  {
+   "name": "Skoda",
+   "slug": "skoda",
+   "tier": 2,
+   "has_data": false,
+   "lines": 18
+  },
+  {
+   "name": "SsangYong",
+   "slug": "ssangyong",
+   "tier": 1,
+   "has_data": true,
+   "lines": 12
+  },
+  {
+   "name": "Subaru",
+   "slug": "subaru",
+   "tier": 2,
+   "has_data": false,
+   "lines": 26
+  },
+  {
+   "name": "Suzuki",
+   "slug": "suzuki",
+   "tier": 2,
+   "has_data": true,
+   "lines": 29
+  },
+  {
+   "name": "TVR",
+   "slug": "tvr",
+   "tier": 4,
+   "has_data": false,
+   "lines": 8
+  },
+  {
+   "name": "Tesla",
+   "slug": "tesla",
+   "tier": 4,
+   "has_data": true,
+   "lines": 7
+  },
+  {
+   "name": "Toyota",
+   "slug": "toyota",
+   "tier": 3,
+   "has_data": false,
+   "lines": 60
+  },
+  {
+   "name": "Volkswagen",
+   "slug": "volkswagen",
+   "tier": 3,
+   "has_data": true,
+   "lines": 44
+  },
+  {
+   "name": "Volvo",
+   "slug": "volvo",
+   "tier": 4,
+   "has_data": true,
+   "lines": 34
+  },
+  {
+   "name": "Wiesmann",
+   "slug": "wiesmann",
+   "tier": 5,
+   "has_data": false,
+   "lines": 6
+  },
+  {
+   "name": "XPeng",
+   "slug": "xpeng",
+   "tier": 3,
+   "has_data": false,
+   "lines": 5
+  },
+  {
+   "name": "Zeekr",
+   "slug": "zeekr",
+   "tier": 4,
+   "has_data": false,
+   "lines": 3
+  },
+  {
+   "name": "Zenvo",
+   "slug": "zenvo",
+   "tier": 6,
+   "has_data": false,
+   "lines": 4
+  },
+  {
+   "name": "smart",
+   "slug": "smart",
+   "tier": 2,
+   "has_data": true,
+   "lines": 15
+  }
+ ]
+}

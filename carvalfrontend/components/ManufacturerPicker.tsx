@@ -17,11 +17,11 @@ const TOP_MANUFACTURERS = [
   "Audi",
   "BMW",
   "Mercedes-Benz",
-  "Toyota",
   "Volkswagen",
   "Porsche",
-  "Lexus",
-  "Honda",
+  "Dacia",
+  "Renault",
+  "Skoda",
 ]
 
 export default function ManufacturerPicker({

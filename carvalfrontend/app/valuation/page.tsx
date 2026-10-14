@@ -75,6 +75,11 @@ export default function ValuationPage() {
         }
       }
 
+      if (name === "year" && value !== prev.year) {
+        // engine options depend on the year (a 2012 RS 5 is a V8, a 2019 one a V6)
+        return { ...prev, year: value, engine: "" }
+      }
+
       if (name === "variant" && value !== prev.variant) {
         // years, engines, gearboxes and drivetrains differ per version
         return {

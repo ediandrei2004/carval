@@ -5,28 +5,7 @@ import FormSelect from "./FormSelect"
 import ManufacturerPicker from "./ManufacturerPicker"
 import MileagePicker from "./MileagePicker"
 import ModelPicker from "./ModelPicker"
-import VariantPicker, { VariantOption } from "./VariantPicker"
-import lookup from "../lib/valuation_lookup_ui.json"
-
-// make → model line → variants (built by CARValML/scripts/build_eu_ui_lookup.py)
-type VariantEntry = VariantOption & {
-  years: number[]
-  data_years: number[]
-  engines: string[]
-  transmissions: string[]
-  drivetrains: string[]
-}
-
-type LineEntry = {
-  segment: string
-  exterior_colors: string[]
-  interior_colors: string[]
-  variants: VariantEntry[]
-}
-
-type LookupType = Record<string, Record<string, LineEntry>>
-
-const typedLookup = lookup as LookupType
+import { enginesForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
 
 type FormData = {
   manufacturer: string
@@ -50,6 +29,8 @@ type Props = {
   loading: boolean
 }
 
+const FUELS = ["Gasoline", "Diesel", "Electric/Gasoline", "Electric", "Electric/Diesel", "LPG"]
+
 export default function CarForm({
   formData,
   onCustomChange,
@@ -57,47 +38,59 @@ export default function CarForm({
   loading,
 }: Props) {
   const [showAdvanced, setShowAdvanced] = useState(false)
+  const [makes, setMakes] = useState<MakeIndexEntry[]>([])
+  const [lines, setLines] = useState<ModelLine[]>([])
+  const [linesFor, setLinesFor] = useState("")
 
-  const manufacturers = useMemo(
-    () => Object.keys(typedLookup).sort((a, b) => a.localeCompare(b)),
-    []
-  )
-
-  const models = useMemo(() => {
-    if (!formData.manufacturer || !typedLookup[formData.manufacturer]) return []
-    return Object.keys(typedLookup[formData.manufacturer]).sort((a, b) => a.localeCompare(b))
-  }, [formData.manufacturer])
-
-  const selectedLine = useMemo(() => {
-    if (!formData.manufacturer || !formData.model) return null
-    return typedLookup[formData.manufacturer]?.[formData.model] ?? null
-  }, [formData.manufacturer, formData.model])
-
-  const variants = useMemo(() => selectedLine?.variants ?? [], [selectedLine])
-
-  const selectedVariant = useMemo(
-    () => variants.find((v) => v.name === formData.variant) ?? null,
-    [variants, formData.variant]
-  )
-
-  // a new model line starts on its standard version, so a quick valuation never stalls here
   useEffect(() => {
-    if (formData.model && !formData.variant && variants.length > 0) {
-      onCustomChange("variant", variants[0].name)
-      onCustomChange("variant_tier", String(variants[0].tier))
-    }
-  }, [formData.model, formData.variant, variants, onCustomChange])
+    loadMakes().then(setMakes).catch(() => setMakes([]))
+  }, [])
 
-  const years = useMemo(
-    () => (selectedVariant ? selectedVariant.years.map(String) : []),
-    [selectedVariant]
+  const selectedMake = useMemo(
+    () => makes.find((m) => m.name === formData.manufacturer) ?? null,
+    [makes, formData.manufacturer]
   )
 
-  const engines = selectedVariant?.engines ?? []
-  const transmissions = selectedVariant?.transmissions ?? []
-  const drivetrains = selectedVariant?.drivetrains ?? []
-  const exteriorColors = selectedLine?.exterior_colors ?? []
-  const interiorColors = selectedLine?.interior_colors ?? []
+  useEffect(() => {
+    if (!selectedMake) return
+    let live = true
+    loadLines(selectedMake.slug)
+      .then((l) => {
+        if (live) {
+          setLines(l)
+          setLinesFor(selectedMake.name)
+        }
+      })
+      .catch(() => live && setLines([]))
+    return () => {
+      live = false
+    }
+  }, [selectedMake])
+
+  const currentLines = useMemo(
+    () => (linesFor === formData.manufacturer ? lines : []),
+    [lines, linesFor, formData.manufacturer]
+  )
+  const linesLoading = Boolean(selectedMake) && linesFor !== formData.manufacturer
+
+  const selectedLine = useMemo(
+    () => currentLines.find((l) => l.line === formData.model) ?? null,
+    [currentLines, formData.model]
+  )
+  const selectedVariant = useMemo(
+    () => selectedLine?.variants.find((v) => v.name === formData.variant) ?? null,
+    [selectedLine, formData.variant]
+  )
+
+  const years = useMemo(() => (selectedVariant ? selectedVariant.years.map(String) : []), [selectedVariant])
+  // engines that actually existed in the chosen year (a 2012 RS 5 is a 4.2 V8, a 2019 one a 2.9 V6)
+  const engines = useMemo(() => enginesForYear(selectedVariant, formData.year), [selectedVariant, formData.year])
+  const engineLabels = useMemo(
+    () => engines.map((e) => (formData.year ? e.label : `${e.label} (${e.from}–${e.to})`)),
+    [engines, formData.year]
+  )
+
+  const engineValue = engineLabels[engines.findIndex((e) => e.label === formData.engine)] ?? ""
 
   const yearOutsideData =
     selectedVariant && formData.year && !selectedVariant.data_years.includes(Number(formData.year))
@@ -109,30 +102,30 @@ export default function CarForm({
           label="Manufacturer"
           name="manufacturer"
           value={formData.manufacturer}
-          options={manufacturers}
-          placeholder="Select manufacturer"
+          options={makes.map((m) => m.name)}
+          placeholder={makes.length ? "Select manufacturer" : "Loading brands…"}
           description="Pick the brand first — it opens the rest of the flow."
           onChange={onCustomChange}
         />
 
+        {selectedMake && !selectedMake.has_data ? (
+          <p className="border border-line bg-panel px-6 py-4 text-sm leading-7 text-ink3">
+            We have no {selectedMake.name} listings in our market data yet. The estimate will come from
+            similar cars (class, brand level, engine, age) and is a rough guide only.
+          </p>
+        ) : null}
+
         <ModelPicker
           label="Model"
-          name="model"
           manufacturer={formData.manufacturer}
-          value={formData.model}
-          options={models}
-          placeholder={formData.manufacturer ? "Select model" : "Select manufacturer first"}
-          description="The model line — sport and performance versions come next."
-          onChange={onCustomChange}
-          disabled={!formData.manufacturer}
-        />
-
-        <VariantPicker
-          modelLine={formData.model}
-          value={formData.variant}
-          options={variants}
-          disabled={!formData.model}
-          onSelect={(v) => {
+          lines={currentLines}
+          loading={linesLoading}
+          line={formData.model}
+          variant={formData.variant}
+          description="Pick the model or straight away its sport version — A5 · S5 · RS 5."
+          disabled={!formData.manufacturer || linesLoading}
+          onSelect={(l, v) => {
+            onCustomChange("model", l.line)
             onCustomChange("variant", v.name)
             onCustomChange("variant_tier", String(v.tier))
           }}
@@ -197,20 +190,27 @@ export default function CarForm({
             <div className="overflow-hidden">
               <div className="grid gap-4 md:grid-cols-2">
                 <FormSelect
-                  label="Engine"
+                  label={formData.year ? `Engine (${formData.year})` : "Engine"}
                   name="engine"
-                  value={formData.engine}
-                  options={engines}
-                  placeholder={formData.variant ? "Select engine" : "Select model first"}
-                  onChange={onCustomChange}
-                  disabled={!formData.variant}
+                  value={engineValue}
+                  options={engineLabels}
+                  placeholder={
+                    !formData.variant ? "Select model first" : engines.length ? "Select engine" : "No engine data for this year"
+                  }
+                  onChange={(name, label) => {
+                    // the label may carry a year range suffix when no year is picked yet
+                    const engine = engines[engineLabels.indexOf(label)]
+                    onCustomChange(name, engine ? engine.label : "")
+                    if (engine?.fuel) onCustomChange("fuel_type", engine.fuel)
+                  }}
+                  disabled={!formData.variant || engines.length === 0}
                 />
 
                 <FormSelect
                   label="Fuel type"
                   name="fuel_type"
                   value={formData.fuel_type}
-                  options={["Gasoline", "Diesel", "Electric/Gasoline", "Electric", "Electric/Diesel", "LPG"]}
+                  options={FUELS}
                   placeholder="Select fuel type"
                   onChange={onCustomChange}
                   disabled={false}
@@ -220,7 +220,7 @@ export default function CarForm({
                   label="Transmission"
                   name="transmission"
                   value={formData.transmission}
-                  options={transmissions}
+                  options={selectedVariant?.transmissions ?? []}
                   placeholder={formData.variant ? "Select transmission" : "Select model first"}
                   onChange={onCustomChange}
                   disabled={!formData.variant}
@@ -230,7 +230,7 @@ export default function CarForm({
                   label="Drivetrain"
                   name="drivetrain"
                   value={formData.drivetrain}
-                  options={drivetrains}
+                  options={selectedVariant?.drivetrains ?? []}
                   placeholder={formData.variant ? "Select drivetrain" : "Select model first"}
                   onChange={onCustomChange}
                   disabled={!formData.variant}
@@ -240,7 +240,7 @@ export default function CarForm({
                   label="Exterior color"
                   name="exterior_color"
                   value={formData.exterior_color}
-                  options={exteriorColors}
+                  options={selectedLine?.exterior_colors ?? []}
                   placeholder={formData.model ? "Select exterior color" : "Select model first"}
                   onChange={onCustomChange}
                   disabled={!formData.model}
@@ -250,7 +250,7 @@ export default function CarForm({
                   label="Interior color"
                   name="interior_color"
                   value={formData.interior_color}
-                  options={interiorColors}
+                  options={selectedLine?.interior_colors ?? []}
                   placeholder={formData.model ? "Select interior color" : "Select model first"}
                   onChange={onCustomChange}
                   disabled={!formData.model}
