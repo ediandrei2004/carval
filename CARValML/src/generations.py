@@ -40,8 +40,9 @@ def _pick(cands: list, is_ev: bool):
     return max(cands, key=lambda c: c["gen_start"])
 
 
-def assign_generations(df: pd.DataFrame) -> pd.DataFrame:
-    gens = load_generations()
+def assign_generations(df: pd.DataFrame, gens: pd.DataFrame | None = None) -> pd.DataFrame:
+    """gens: a preloaded load_generations() table (the API passes one to avoid re-reading the CSV)."""
+    gens = load_generations() if gens is None else gens
     by_line = {}
     for r in gens.to_dict("records"):
         by_line.setdefault((r["make"], r["model_line"]), []).append(r)

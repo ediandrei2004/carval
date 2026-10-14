@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter } from "next/navigation"
-import { useState } from "react"
+import { useCallback, useState } from "react"
 import CarForm from "../../components/CarForm"
 import Topbar from "../../components/Topbar"
 import { predictCar, PredictionRequest } from "../../lib/api"
@@ -9,6 +9,8 @@ import { predictCar, PredictionRequest } from "../../lib/api"
 type FormData = {
   manufacturer: string
   model: string
+  variant: string
+  variant_tier: string
   year: string
   mileage: string
   engine: string
@@ -25,6 +27,8 @@ export default function ValuationPage() {
   const [formData, setFormData] = useState<FormData>({
     manufacturer: "",
     model: "",
+    variant: "",
+    variant_tier: "",
     year: "",
     mileage: "",
     engine: "",
@@ -38,13 +42,15 @@ export default function ValuationPage() {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
 
-  function handleCustomChange(name: string, value: string) {
+  const handleCustomChange = useCallback((name: string, value: string) => {
     setFormData((prev) => {
       if (name === "manufacturer") {
         return {
           ...prev,
           manufacturer: value,
           model: "",
+          variant: "",
+          variant_tier: "",
           year: "",
           engine: "",
           transmission: "",
@@ -58,6 +64,8 @@ export default function ValuationPage() {
         return {
           ...prev,
           model: value,
+          variant: "",
+          variant_tier: "",
           year: "",
           engine: "",
           transmission: "",
@@ -67,12 +75,24 @@ export default function ValuationPage() {
         }
       }
 
+      if (name === "variant" && value !== prev.variant) {
+        // years, engines, gearboxes and drivetrains differ per version
+        return {
+          ...prev,
+          variant: value,
+          year: "",
+          engine: "",
+          transmission: "",
+          drivetrain: "",
+        }
+      }
+
       return {
         ...prev,
         [name]: value,
       }
     })
-  }
+  }, [])
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault()
@@ -84,6 +104,7 @@ export default function ValuationPage() {
         ...formData,
         year: Number(formData.year),
         mileage: Number(formData.mileage),
+        variant_tier: formData.variant_tier === "" ? undefined : Number(formData.variant_tier),
       }
 
       const prediction = await predictCar(payload)
@@ -118,7 +139,7 @@ export default function ValuationPage() {
               TELL US ABOUT <span className="text-accent">THE CAR.</span>
             </h1>
             <p className="mt-5 max-w-[52ch] leading-8 text-ink2">
-              Make, model, year, mileage — that&apos;s enough for a number. Everything
+              Make, model, version, year, mileage — that&apos;s enough for a number. Everything
               in the spec section makes it sharper.
             </p>
           </div>

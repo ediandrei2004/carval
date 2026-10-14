@@ -1,6 +1,8 @@
 export type PredictionRequest = {
   manufacturer: string
   model: string
+  variant?: string
+  variant_tier?: number
   year: number
   mileage: number
   engine?: string

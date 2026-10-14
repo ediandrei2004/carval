@@ -1,28 +1,38 @@
 "use client"
 
-import { useMemo, useState } from "react"
+import { useEffect, useMemo, useState } from "react"
 import FormSelect from "./FormSelect"
 import ManufacturerPicker from "./ManufacturerPicker"
 import MileagePicker from "./MileagePicker"
 import ModelPicker from "./ModelPicker"
+import VariantPicker, { VariantOption } from "./VariantPicker"
 import lookup from "../lib/valuation_lookup_ui.json"
 
-type LookupEntry = {
+// make → model line → variants (built by CARValML/scripts/build_eu_ui_lookup.py)
+type VariantEntry = VariantOption & {
   years: number[]
+  data_years: number[]
   engines: string[]
   transmissions: string[]
   drivetrains: string[]
-  exterior_colors: string[]
-  interior_colors: string[]
 }
 
-type LookupType = Record<string, Record<string, LookupEntry>>
+type LineEntry = {
+  segment: string
+  exterior_colors: string[]
+  interior_colors: string[]
+  variants: VariantEntry[]
+}
+
+type LookupType = Record<string, Record<string, LineEntry>>
 
 const typedLookup = lookup as LookupType
 
 type FormData = {
   manufacturer: string
   model: string
+  variant: string
+  variant_tier: string
   year: string
   mileage: string
   engine: string
@@ -58,21 +68,39 @@ export default function CarForm({
     return Object.keys(typedLookup[formData.manufacturer]).sort((a, b) => a.localeCompare(b))
   }, [formData.manufacturer])
 
-  const selectedModelEntry = useMemo(() => {
+  const selectedLine = useMemo(() => {
     if (!formData.manufacturer || !formData.model) return null
     return typedLookup[formData.manufacturer]?.[formData.model] ?? null
   }, [formData.manufacturer, formData.model])
 
-  const years = useMemo(
-    () => (selectedModelEntry ? selectedModelEntry.years.map(String) : []),
-    [selectedModelEntry]
+  const variants = useMemo(() => selectedLine?.variants ?? [], [selectedLine])
+
+  const selectedVariant = useMemo(
+    () => variants.find((v) => v.name === formData.variant) ?? null,
+    [variants, formData.variant]
   )
 
-  const engines = selectedModelEntry?.engines ?? []
-  const transmissions = selectedModelEntry?.transmissions ?? []
-  const drivetrains = selectedModelEntry?.drivetrains ?? []
-  const exteriorColors = selectedModelEntry?.exterior_colors ?? []
-  const interiorColors = selectedModelEntry?.interior_colors ?? []
+  // a new model line starts on its standard version, so a quick valuation never stalls here
+  useEffect(() => {
+    if (formData.model && !formData.variant && variants.length > 0) {
+      onCustomChange("variant", variants[0].name)
+      onCustomChange("variant_tier", String(variants[0].tier))
+    }
+  }, [formData.model, formData.variant, variants, onCustomChange])
+
+  const years = useMemo(
+    () => (selectedVariant ? selectedVariant.years.map(String) : []),
+    [selectedVariant]
+  )
+
+  const engines = selectedVariant?.engines ?? []
+  const transmissions = selectedVariant?.transmissions ?? []
+  const drivetrains = selectedVariant?.drivetrains ?? []
+  const exteriorColors = selectedLine?.exterior_colors ?? []
+  const interiorColors = selectedLine?.interior_colors ?? []
+
+  const yearOutsideData =
+    selectedVariant && formData.year && !selectedVariant.data_years.includes(Number(formData.year))
 
   return (
     <section>
@@ -93,10 +121,21 @@ export default function CarForm({
           manufacturer={formData.manufacturer}
           value={formData.model}
           options={models}
-          placeholder={formData.manufacturer ? "Select model family" : "Select manufacturer first"}
-          description="Model family, not trim — the model handles engine and spec separately."
+          placeholder={formData.manufacturer ? "Select model" : "Select manufacturer first"}
+          description="The model line — sport and performance versions come next."
           onChange={onCustomChange}
           disabled={!formData.manufacturer}
+        />
+
+        <VariantPicker
+          modelLine={formData.model}
+          value={formData.variant}
+          options={variants}
+          disabled={!formData.model}
+          onSelect={(v) => {
+            onCustomChange("variant", v.name)
+            onCustomChange("variant_tier", String(v.tier))
+          }}
         />
 
         <div className="grid gap-5 xl:grid-cols-[minmax(240px,0.4fr)_minmax(320px,0.6fr)]">
@@ -112,11 +151,18 @@ export default function CarForm({
                 name="year"
                 value={formData.year}
                 options={years}
-                placeholder={formData.model ? "Select year" : "Select model first"}
+                placeholder={formData.variant ? "Select year" : "Select model first"}
                 onChange={onCustomChange}
-                disabled={!formData.model}
+                disabled={!formData.variant}
               />
             </div>
+
+            {yearOutsideData ? (
+              <p className="mt-3 text-xs leading-6 text-ink3">
+                Our data has no listings of this version from {formData.year}, so this estimate
+                leans on similar cars and is less certain.
+              </p>
+            ) : null}
           </section>
 
           <MileagePicker
@@ -155,9 +201,9 @@ export default function CarForm({
                   name="engine"
                   value={formData.engine}
                   options={engines}
-                  placeholder={formData.model ? "Select engine" : "Select model first"}
+                  placeholder={formData.variant ? "Select engine" : "Select model first"}
                   onChange={onCustomChange}
-                  disabled={!formData.model}
+                  disabled={!formData.variant}
                 />
 
                 <FormSelect
@@ -175,9 +221,9 @@ export default function CarForm({
                   name="transmission"
                   value={formData.transmission}
                   options={transmissions}
-                  placeholder={formData.model ? "Select transmission" : "Select model first"}
+                  placeholder={formData.variant ? "Select transmission" : "Select model first"}
                   onChange={onCustomChange}
-                  disabled={!formData.model}
+                  disabled={!formData.variant}
                 />
 
                 <FormSelect
@@ -185,9 +231,9 @@ export default function CarForm({
                   name="drivetrain"
                   value={formData.drivetrain}
                   options={drivetrains}
-                  placeholder={formData.model ? "Select drivetrain" : "Select model first"}
+                  placeholder={formData.variant ? "Select drivetrain" : "Select model first"}
                   onChange={onCustomChange}
-                  disabled={!formData.model}
+                  disabled={!formData.variant}
                 />
 
                 <FormSelect
@@ -216,7 +262,7 @@ export default function CarForm({
 
         <button
           type="submit"
-          disabled={loading || !formData.manufacturer || !formData.model || !formData.year || !formData.mileage}
+          disabled={loading || !formData.manufacturer || !formData.model || !formData.variant || !formData.year || !formData.mileage}
           className="btn-primary w-full"
         >
           {loading ? "Running the model…" : "Get the number"}

@@ -184,7 +184,7 @@ export default function ValuationResultPage() {
               <h1 className="font-display mt-3 text-[clamp(28px,2.4vw,40px)] font-bold leading-[1.05]">
                 {base.manufacturer}
                 <br />
-                {base.model}
+                {base.variant && base.variant !== base.model ? base.variant : base.model}
               </h1>
               {base.engine ? <p className="mt-2 text-sm text-ink2">{base.engine}</p> : null}
             </div>

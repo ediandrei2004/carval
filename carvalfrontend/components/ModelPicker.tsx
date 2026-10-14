@@ -14,13 +14,14 @@ type Props = {
   disabled?: boolean
 }
 
+// performance versions (M3, RS 5, C 63 AMG) are picked in the next step, so only model lines here
 const FEATURED_MODEL_FAMILIES: Record<string, string[]> = {
-  Audi: ["A4", "A5", "A6", "A8", "Q5", "Q7", "Q8", "TT"],
-  BMW: ["3 Series", "5 Series", "7 Series", "X3", "X5", "X7", "M3", "M5"],
+  Audi: ["A3", "A4", "A5", "A6", "Q3", "Q5", "Q7", "Q8"],
+  BMW: ["1 Series", "3 Series", "5 Series", "X1", "X3", "X5", "4 Series", "7 Series"],
   "Mercedes-Benz": ["A-Class", "C-Class", "E-Class", "S-Class", "GLC", "GLE", "G-Class", "CLA"],
   Toyota: ["Corolla", "Camry", "RAV4", "Land Cruiser", "Yaris", "Prius", "Hilux", "Supra"],
   Volkswagen: ["Golf", "Passat", "Arteon", "Tiguan", "Touareg", "Polo", "Jetta", "ID.4"],
-  Porsche: ["911", "Cayenne", "Macan", "Panamera", "Taycan", "718 Boxster", "718 Cayman"],
+  Porsche: ["911", "Cayenne", "Macan", "Panamera", "Taycan", "718 Boxster/Cayman"],
 }
 
 export default function ModelPicker({
@@ -29,7 +30,7 @@ export default function ModelPicker({
   manufacturer,
   value,
   options,
-  placeholder = "Select model family",
+  placeholder = "Select model",
   description,
   onChange,
   disabled = false,
@@ -100,7 +101,7 @@ export default function ModelPicker({
         <div className="overflow-hidden">
           <div className="border-t border-line px-6 py-6 md:px-8">
             <p className="microlabel">
-              {manufacturer ? `${manufacturer} families` : "Model families"}
+              {manufacturer ? `${manufacturer} models` : "Models"}
             </p>
 
             <div className="mt-4 flex flex-wrap gap-2">
@@ -124,7 +125,7 @@ export default function ModelPicker({
               })}
             </div>
 
-            <p className="microlabel mt-8">Browse all families</p>
+            <p className="microlabel mt-8">Browse all models</p>
             <div className="mt-5 space-y-5">
               {alphabeticalGroups.map(([letter, families]) => (
                 <div

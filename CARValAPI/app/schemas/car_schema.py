@@ -4,9 +4,14 @@ from typing import List, Optional
 
 class CarInput(BaseModel):
     manufacturer: str = Field(..., example="Audi")
-    model: str = Field(..., example="A6")
+    model: str = Field(..., example="A5")              # model line (old form: model family)
     year: int = Field(..., ge=1980, le=2035, example=2015)
     mileage: int = Field(..., ge=0, example=145000)
+
+    # performance variant from the form's variant step; both optional so the old
+    # form keeps working (the taxonomy rules then infer it from `model`)
+    variant: Optional[str] = Field(None, example="RS 5")
+    variant_tier: Optional[int] = Field(None, ge=0, le=3, example=2)
 
     engine: Optional[str] = Field(None, example="3.0L Diesel")
     transmission: Optional[str] = Field(None, example="Automatic")
