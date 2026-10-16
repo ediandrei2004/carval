@@ -55,7 +55,7 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
     const plotH = h - PAD.t - PAD.b
     const kmMax = points[points.length - 1].mileage
 
-    const rawMax = Math.max(...points.map((p) => p.price)) * 1.08
+    const rawMax = Math.max(...points.map((p) => p.high ?? p.price)) * 1.08
     const yMax = Math.ceil(rawMax / 5000) * 5000
 
     const X = (km: number) => PAD.l + (km / kmMax) * plotW
@@ -91,18 +91,30 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
       ctx.fillText(km === 0 ? "0 km" : `${km / 1000}k`, X(km), h - 10)
     }
 
-    // area fill under the curve
-    const grad = ctx.createLinearGradient(0, PAD.t, 0, PAD.t + plotH)
-    grad.addColorStop(0, "rgba(255,74,31,0.14)")
-    grad.addColorStop(1, "rgba(255,74,31,0)")
-    ctx.beginPath()
-    ctx.moveTo(X(points[0].mileage), Y(points[0].price))
-    points.forEach((p) => ctx.lineTo(X(p.mileage), Y(p.price)))
-    ctx.lineTo(X(kmMax), PAD.t + plotH)
-    ctx.lineTo(X(points[0].mileage), PAD.t + plotH)
-    ctx.closePath()
-    ctx.fillStyle = grad
-    ctx.fill()
+    const hasBand = points.every((p) => p.low !== undefined && p.high !== undefined)
+    if (hasBand) {
+      // the calibrated 80% band: 8 in 10 comparable cars are listed inside it
+      ctx.beginPath()
+      ctx.moveTo(X(points[0].mileage), Y(points[0].low as number))
+      points.forEach((p) => ctx.lineTo(X(p.mileage), Y(p.low as number)))
+      for (let i = points.length - 1; i >= 0; i--) ctx.lineTo(X(points[i].mileage), Y(points[i].high as number))
+      ctx.closePath()
+      ctx.fillStyle = "rgba(255,74,31,0.12)"
+      ctx.fill()
+    } else {
+      // area fill under the curve
+      const grad = ctx.createLinearGradient(0, PAD.t, 0, PAD.t + plotH)
+      grad.addColorStop(0, "rgba(255,74,31,0.14)")
+      grad.addColorStop(1, "rgba(255,74,31,0)")
+      ctx.beginPath()
+      ctx.moveTo(X(points[0].mileage), Y(points[0].price))
+      points.forEach((p) => ctx.lineTo(X(p.mileage), Y(p.price)))
+      ctx.lineTo(X(kmMax), PAD.t + plotH)
+      ctx.lineTo(X(points[0].mileage), PAD.t + plotH)
+      ctx.closePath()
+      ctx.fillStyle = grad
+      ctx.fill()
+    }
 
     // the curve itself — the real model, steps and all
     ctx.beginPath()
@@ -177,7 +189,7 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
     }
 
     const price = interpolate(points, km)
-    const rawMax = Math.max(...points.map((p) => p.price)) * 1.08
+    const rawMax = Math.max(...points.map((p) => p.high ?? p.price)) * 1.08
     const yMax = Math.ceil(rawMax / 5000) * 5000
 
     setHoverKm(km)

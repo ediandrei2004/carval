@@ -52,18 +52,22 @@ export default function ValuationResultPage() {
   const [curve, setCurve] = useState<CurvePoint[]>([])
   const [olderPrice, setOlderPrice] = useState<number | null>(null)
   const [rangeIn, setRangeIn] = useState(false)
+  const [askingText, setAskingText] = useState("")
+  const [asking, setAsking] = useState<number | null>(null)
+  const [dealLoading, setDealLoading] = useState(false)
 
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const abortRef = useRef<AbortController | null>(null)
 
-  // one request object for the current car at a given km/year
+  // one request object for the current car at a given km/year (plus the asking price, once entered)
   const carAt = useCallback(
     (mileage: number, regYear: number): PredictionRequest => ({
       ...(base as PredictionRequest),
       mileage,
       year: regYear,
+      asking_price: asking ?? undefined,
     }),
-    [base]
+    [base, asking]
   )
 
   // fetch curve + year-over-year price whenever the registration year changes
@@ -144,8 +148,29 @@ export default function ValuationResultPage() {
       ? result.predicted_price
       : interpolate(curve, km)
 
-  const low = price * 0.93
-  const high = price * 1.07
+  // calibrated bands from the API, scaled to the displayed price while the slider moves
+  const scale = (v: number) => (price * v) / result.predicted_price
+  const low = scale(result.price_range_low)
+  const high = scale(result.price_range_high)
+  const typicalLow = scale(result.typical_low)
+  const typicalHigh = scale(result.typical_high)
+  const pos = (v: number) => Math.min(Math.max(((v - low) / (high - low)) * 100, 0), 100)
+  const deal = asking !== null ? result.deal : null
+
+  function checkDeal(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    const n = Number(askingText.replace(/[^\d.]/g, ""))
+    if (!n) return
+    setAsking(n)
+    setDealLoading(true)
+    predictCar({ ...carAt(km, year), asking_price: n })
+      .then((r) => {
+        setResult(r)
+        setServerKm(km)
+      })
+      .catch(() => {})
+      .finally(() => setDealLoading(false))
+  }
 
   const perYear = olderPrice !== null ? Math.max(price - olderPrice, 0) : null
   const perMonth = perYear !== null ? perYear / 12 : null
@@ -239,8 +264,13 @@ export default function ValuationResultPage() {
                 />
               </div>
               <p className="mt-4 max-w-[52ch] text-sm leading-7 text-ink2">
-                Grounded in <strong className="text-ink">107,951 European listings</strong>.
-                The range below is where cars like this one actually change hands.
+                {result.support.comparable_listings > 0 ? (
+                  <>
+                    Based on <strong className="text-ink">{fmt(result.support.comparable_listings)} comparable listings</strong>{" "}
+                    (same model and version, within two model years).{" "}
+                  </>
+                ) : null}
+                {result.support.note}
               </p>
             </div>
 
@@ -249,15 +279,26 @@ export default function ValuationResultPage() {
                 <span className="font-display text-[15px] font-semibold tabular-nums text-ink2">
                   EUR {fmt(low)}
                 </span>
-                <span className="microlabel self-center">market range</span>
+                <span className="microlabel self-center">8 in 10 similar cars</span>
                 <span className="font-display text-[15px] font-semibold tabular-nums text-ink2">
                   EUR {fmt(high)}
                 </span>
               </div>
               <div className="rangebar-track">
                 <div className={`rangebar-fill ${rangeIn ? "in" : ""}`} />
-                <div className="rangebar-pin" />
+                <div
+                  className="rangebar-typical"
+                  style={{ left: `${pos(typicalLow)}%`, width: `${pos(typicalHigh) - pos(typicalLow)}%` }}
+                />
+                <div className="rangebar-pin" style={{ left: `${pos(price)}%` }} />
+                {asking !== null ? (
+                  <div className="rangebar-ask" style={{ left: `${pos(asking)}%` }} title={`Asking EUR ${fmt(asking)}`} />
+                ) : null}
               </div>
+              <p className="text-xs leading-6 text-ink3">
+                Typical: EUR {fmt(typicalLow)} – {fmt(typicalHigh)} (the middle half of the market)
+                {asking !== null ? ` · white marker = asking price EUR ${fmt(asking)}` : ""}
+              </p>
             </div>
           </div>
 
@@ -286,6 +327,56 @@ export default function ValuationResultPage() {
                 <p className="mt-1 text-xs text-ink3">market range spread</p>
               </div>
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ============ DEAL CHECK ============ */}
+      <div className="px-5 lg:px-12">
+        <div className="grid gap-6 border border-t-0 border-line bg-panel p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:p-10">
+          <form onSubmit={checkDeal} className="flex flex-col gap-3">
+            <p className="eyebrow">Deal check</p>
+            <label htmlFor="asking-price" className="text-sm leading-7 text-ink2">
+              Found one for sale? Enter the asking price to see how it compares.
+            </label>
+            <div className="flex gap-2">
+              <input
+                id="asking-price"
+                inputMode="numeric"
+                value={askingText}
+                onChange={(e) => setAskingText(e.target.value)}
+                placeholder={`e.g. ${fmt(price)}`}
+                className="field"
+                autoComplete="off"
+              />
+              <button type="submit" className="btn-primary !px-6 !py-3 shrink-0" disabled={dealLoading || !askingText}>
+                {dealLoading ? "Checking…" : "Check"}
+              </button>
+            </div>
+          </form>
+
+          <div className="flex min-w-0 flex-col justify-center border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
+            {deal ? (
+              <>
+                <p
+                  className={`font-display text-[clamp(28px,2.6vw,44px)] font-bold uppercase leading-none ${
+                    deal.verdict === "good deal" || deal.verdict === "fair" ? "text-ink" : "text-accent"
+                  }`}
+                >
+                  {deal.verdict}
+                </p>
+                <p className="mt-3 text-[15px] tabular-nums text-ink2">
+                  EUR {fmt(asking ?? 0)} is {Math.abs(deal.difference_pct).toFixed(1)}%{" "}
+                  {deal.difference_pct >= 0 ? "above" : "below"} the estimate of EUR {fmt(result.predicted_price)}.
+                </p>
+                <p className="mt-1 text-sm leading-7 text-ink3">{deal.note}</p>
+              </>
+            ) : (
+              <p className="text-sm leading-7 text-ink3">
+                Good deal · fair · overpriced, judged against the range of comparable cars, not just the
+                single estimate. It updates when you move the mileage or year below.
+              </p>
+            )}
           </div>
         </div>
       </div>

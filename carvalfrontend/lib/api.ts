@@ -11,19 +11,37 @@ export type PredictionRequest = {
   fuel_type?: string
   exterior_color?: string
   interior_color?: string
+  asking_price?: number // deal check
+}
+
+export type Support = {
+  comparable_listings: number // listings of the same model/version within ±2 model years
+  level: string // 200+ · 50-199 · 10-49 · 1-9 · 0 · unseen line · unseen brand
+  note: string
+}
+
+export type Deal = {
+  verdict: "suspiciously low" | "good deal" | "fair" | "overpriced" | "far above market"
+  difference_pct: number
+  note: string
 }
 
 export type PredictionResponse = {
-  predicted_price: number
-  price_range_low: number
+  predicted_price: number // median of the market for this car
+  price_range_low: number // calibrated 80% band: 8 in 10 comparable cars are listed inside it
   price_range_high: number
-  confidence: number
+  typical_low: number // calibrated 50% band: the middle half of the market
+  typical_high: number
+  support: Support
   explanations: string[]
+  deal: Deal | null
 }
 
 export type CurvePoint = {
   mileage: number
   price: number
+  low?: number // 80% band at this mileage
+  high?: number
 }
 
 export type CurveResponse = {

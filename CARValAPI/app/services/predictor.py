@@ -13,18 +13,31 @@ if str(_ML_DIR) not in sys.path:
 
 import json
 
+from src import ranges as R
 from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
 from src.generations import assign_generations, load_generations
 from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, load_model_lines
 
-# Which trained model the API serves. Older versions (eu_v1 … eu_v3) are kept on
+# Which trained model the API serves. Older versions (eu_v1 … eu_v4) are kept on
 # disk; switch back by changing this name.
-ACTIVE_CONFIG = "eu_v4"
+ACTIVE_CONFIG = "eu_v5"
 _CFG = CONFIGS[ACTIVE_CONFIG]
 
 _MODEL_PATH = _ML_DIR / "models" / f"model_{_CFG.version_tag}.pkl"
 model = joblib.load(_MODEL_PATH)
+# trained on the GPU, served on the CPU: a web server shouldn't need a graphics card
+_xgb = model.regressor_.named_steps["regressor"] if hasattr(model, "regressor_") else model.named_steps["regressor"]
+_xgb.set_params(device="cpu")
+_xgb.get_booster().set_param({"device": "cpu"})
+
+# price ranges (range models only): conformal calibration + training support table
+_RANGES = None
+if _CFG.quantiles:
+    _RANGES = json.loads((_ML_DIR / "models" / f"model_{_CFG.version_tag}.ranges.json").read_text(encoding="utf-8"))
+    _SUPPORT = _RANGES["support_table"]
+    _KNOWN_BRANDS, _KNOWN_LINES = R.known_sets(_SUPPORT)
+    _CALIB = _RANGES["calibration"]
 
 # _build_row produces every EU column; the model only receives its own features.
 _FEATURE_COLS = _CFG.numeric_features + _CFG.categorical_features
@@ -133,13 +146,39 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
     }
 
 
+_SUPPORT_NOTES = {
+    "200+": "Many comparable cars in our data, so this range is tight.",
+    "50-199": "Plenty of comparable cars in our data.",
+    "10-49": "A fair number of comparable cars in our data.",
+    "1-9": "Only a few comparable cars in our data, so the range is wider.",
+    "0": "We have this model, but not this version in these years, so the range is wide.",
+    "unseen line": "We have no listings of this model; the estimate comes from similar cars and the range is wide.",
+    "unseen brand": "We have no listings of this brand; the estimate comes from similar cars and the range is wide.",
+}
+
+
+def _calibrated(rows: list[dict], car_data) -> tuple[np.ndarray, str, int]:
+    """Calibrated quantiles [q10, q25, q50, q75, q90] per row + the car's support."""
+    df = pd.DataFrame(rows)[_FEATURE_COLS]
+    raw = np.asarray(model.predict(df))
+    if _RANGES is None:                            # single-value model: a ±7% placeholder band
+        p = raw.reshape(-1)
+        return np.column_stack([p * 0.93, p * 0.965, p, p * 1.035, p * 1.07]), "unknown", 0
+    q = R.sort_quantiles(raw)
+    r = rows[0]
+    bucket = R.support_bucket(_SUPPORT, _KNOWN_BRANDS, _KNOWN_LINES,
+                              car_data.manufacturer, r["model_line"], r["variant_tier"], car_data.year)
+    n = R.support_count(_SUPPORT, car_data.manufacturer, r["model_line"], r["variant_tier"], car_data.year)
+    scen = "minimal form" if np.isnan(r["engine_hp"]) else "full form"
+    cal = R.widen(q, _CALIB[f"80|{scen}|{bucket}"], _CALIB[f"50|{scen}|{bucket}"])
+    return cal, bucket, n
+
+
 def predict_car_price(car_data):
     row = _build_row(car_data)
-    df = pd.DataFrame([row])[_FEATURE_COLS]
-    predicted_price = float(model.predict(df)[0])
-
-    low = predicted_price * 0.93
-    high = predicted_price * 1.07
+    cal, bucket, n_support = _calibrated([row], car_data)
+    q10, q25, q50, q75, q90 = (float(x) for x in cal[0])
+    predicted_price, low, high = q50, q10, q90
 
     engine_hp = row["engine_hp"]
     engine_liters = row["engine_liters"]
@@ -177,13 +216,21 @@ def predict_car_price(car_data):
         "Estimate in EUR, grounded in 107,951 European market listings."
     )
 
-    return {
+    result = {
         "predicted_price": round(predicted_price, 2),
-        "price_range_low": round(low, 2),
+        "price_range_low": round(low, 2),          # 80% of comparable cars are listed in this band
         "price_range_high": round(high, 2),
-        "confidence": 0.82,
+        "typical_low": round(q25, 2),              # the middle half of the market
+        "typical_high": round(q75, 2),
+        "support": {"comparable_listings": int(n_support), "level": bucket,
+                    "note": _SUPPORT_NOTES.get(bucket, "")},
         "explanations": explanations,
+        "deal": None,
     }
+    asking = getattr(car_data, "asking_price", None)
+    if asking:
+        result["deal"] = R.deal_verdict(float(asking), cal[0])
+    return result
 
 
 def predict_curve(car_data, mileages: list[int]):
@@ -195,11 +242,10 @@ def predict_curve(car_data, mileages: list[int]):
     base = _build_row(car_data)                    # identity and generation computed once
     safe_age = base["car_age"] if base["car_age"] > 0 else 1
     rows = [{**base, "mileage": m, "km_per_year": m / safe_age} for m in mileages]
-    df = pd.DataFrame(rows)[_FEATURE_COLS]
-    prices = model.predict(df)
+    cal, _, _ = _calibrated(rows, car_data)
     return {
         "points": [
-            {"mileage": m, "price": round(float(p), 2)}
-            for m, p in zip(mileages, prices)
+            {"mileage": m, "price": round(float(q[2]), 2), "low": round(float(q[0]), 2), "high": round(float(q[4]), 2)}
+            for m, q in zip(mileages, cal)
         ]
     }

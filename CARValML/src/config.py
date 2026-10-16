@@ -2,6 +2,13 @@
 
 from dataclasses import dataclass, replace
 from typing import List, Dict, Optional
+import os
+import shutil
+
+# Train on the GPU when there is one (RTX 5060 Ti here: ~3.6x faster than the CPU
+# for these models, and it keeps the CPU free). Override with CARVAL_DEVICE=cpu.
+# CPU and GPU results differ slightly, so report every thesis number from one device.
+DEVICE = os.environ.get("CARVAL_DEVICE") or ("cuda" if shutil.which("nvidia-smi") else "cpu")
 
 
 @dataclass
@@ -25,6 +32,9 @@ class TrainingConfig:
     # train on an extra copy of the training rows with optional form fields
     # blanked, each group independently with this probability (None = off)
     field_dropout: Optional[float] = None
+    # price-range model: XGBoost learns these quantiles of the log price at once
+    # (src/ranges.py calibrates the bands); None = ordinary single-value model
+    quantiles: Optional[List[float]] = None
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -85,6 +95,7 @@ EU_CONFIG = TrainingConfig(
         "reg_lambda": 1.5,
         "n_jobs": -1,
         "tree_method": "hist",
+        "device": DEVICE,
     },
 
     version_tag="eu_v1",
@@ -148,9 +159,20 @@ EU_V4_CONFIG = replace(
     version_tag="eu_v4",
 )
 
+# eu_v5 — eu_v4 as a range model: q10/q25/q50/q75/q90 in one XGBoost model, the
+# median is the price, and the 80% / 50% bands are conformally calibrated per
+# data-support level (reports/ranges_experiment.md). Median accuracy matched
+# eu_v4 in the experiment (val MAE 5,569 vs 5,582).
+EU_V5_CONFIG = replace(
+    EU_V4_CONFIG,
+    quantiles=[0.1, 0.25, 0.5, 0.75, 0.9],
+    version_tag="eu_v5",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
     "eu_v3": EU_V3_CONFIG,
     "eu_v4": EU_V4_CONFIG,
+    "eu_v5": EU_V5_CONFIG,
 }

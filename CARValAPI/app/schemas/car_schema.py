@@ -20,13 +20,31 @@ class CarInput(BaseModel):
     exterior_color: Optional[str] = Field(None, example="Black")
     interior_color: Optional[str] = Field(None, example="Beige")
 
+    # deal check: the price a seller is asking for this car
+    asking_price: Optional[float] = Field(None, gt=0, example=42500)
+
+
+class Support(BaseModel):
+    comparable_listings: int        # training listings, same model/version, model year within ±2
+    level: str                      # 200+ · 50-199 · 10-49 · 1-9 · 0 · unseen line · unseen brand
+    note: str
+
+
+class Deal(BaseModel):
+    verdict: str                    # suspiciously low · good deal · fair · overpriced · far above market
+    difference_pct: float           # asking price vs the estimate
+    note: str
+
 
 class PredictionResponse(BaseModel):
-    predicted_price: float
-    price_range_low: float
+    predicted_price: float          # median of the market for this car
+    price_range_low: float          # calibrated 80% band: 8 in 10 comparable cars are listed inside it
     price_range_high: float
-    confidence: float
+    typical_low: float              # calibrated 50% band: the middle half of the market
+    typical_high: float
+    support: Support
     explanations: List[str]
+    deal: Optional[Deal] = None
 
 
 class CurveInput(BaseModel):
@@ -37,6 +55,8 @@ class CurveInput(BaseModel):
 class CurvePoint(BaseModel):
     mileage: int
     price: float
+    low: Optional[float] = None     # 80% band at this mileage
+    high: Optional[float] = None
 
 
 class CurveResponse(BaseModel):

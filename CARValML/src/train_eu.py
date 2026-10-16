@@ -11,14 +11,22 @@ decisions use) → refit on train+val → score test once for the record. Val an
 test are each scored twice: with every form field filled, and with only
 make/model/year/mileage (what the API sees when the user skips the rest).
 
+Range models (config.quantiles set, e.g. eu_v5) also: calibrate the 80% / 50%
+bands on val with the train-only model (src/ranges.py, conformal per support
+bucket and form completeness), get the unseen-line / unseen-brand widening from
+leave-one-line-out and leave-one-brand-out fits, then report band coverage on
+test with the final train+val model. The calibration and the support table are
+saved next to the model as model_<tag>.ranges.json (the API needs it).
+
 Usage:
-    python -m src.train_eu              # default: eu_v4
-    python -m src.train_eu eu_v1
+    python -m src.train_eu              # default: eu_v5
+    python -m src.train_eu eu_v4
 """
 from pathlib import Path
 from datetime import datetime
 import json
 import sys
+import time
 
 import numpy as np
 import joblib
@@ -27,20 +35,26 @@ from sklearn.pipeline import Pipeline
 from sklearn.compose import TransformedTargetRegressor
 from xgboost import XGBRegressor
 
+from . import ranges as R
 from .config import CONFIGS
 from .data_loading_eu import load_eu_enriched
 from .evaluation import assign_split, price_metrics, mask_to_form, field_dropout
 from .preprocessing import build_preprocessor
 
 MODELS_DIR = Path("models")
-DEFAULT_CONFIG = "eu_v4"
+DEFAULT_CONFIG = "eu_v5"
+LOLO_LINES = 25
+LOBO_BRANDS = ["Volvo", "Suzuki", "Honda", "Hyundai", "Maserati", "Rolls-Royce", "Ford"]
 
 
 def _build_eu_model(cfg):
     """Preprocess -> XGBoost, wrapped in log-target. No FeatureEngineer."""
+    params = dict(cfg.model_params)
+    if cfg.quantiles:
+        params.update(objective="reg:quantileerror", quantile_alpha=np.array(cfg.quantiles))
     pipeline = Pipeline(steps=[
         ("preprocess", build_preprocessor(cfg)),
-        ("regressor", XGBRegressor(**cfg.model_params)),
+        ("regressor", XGBRegressor(**params)),
     ])
     if cfg.log_target:
         return TransformedTargetRegressor(
@@ -60,12 +74,20 @@ def fit_eu_model(cfg, frame: pd.DataFrame):
     return _build_eu_model(cfg).fit(frame[feature_cols], frame["price"])
 
 
+def predict_point(model, X) -> np.ndarray:
+    """The price: the prediction itself, or the median column of a range model."""
+    p = np.asarray(model.predict(X))
+    if p.ndim == 1:
+        return p
+    return R.sort_quantiles(p)[:, p.shape[1] // 2]
+
+
 def _score(model, part: pd.DataFrame, feature_cols) -> dict:
     """Metrics for one split under both form scenarios."""
     X = part[feature_cols]
     return {
-        "form_all_fields": price_metrics(part["price"], model.predict(mask_to_form(X, True))),
-        "form_minimal": price_metrics(part["price"], model.predict(mask_to_form(X, False))),
+        "form_all_fields": price_metrics(part["price"], predict_point(model, mask_to_form(X, True))),
+        "form_minimal": price_metrics(part["price"], predict_point(model, mask_to_form(X, False))),
     }
 
 
@@ -76,11 +98,65 @@ def _print_scores(title: str, scores: dict):
               f"MdAPE {m['mdape']:5.1f}%   R2 {m['r2']:.3f}   within10 {m['within_10']:4.1f}%")
 
 
+# ── price ranges ──────────────────────────────────────────────────────────────
+
+def _quantiles_by_scenario(model, part, feature_cols) -> dict:
+    X = part[feature_cols]
+    return {"full form": R.sort_quantiles(model.predict(mask_to_form(X, True))),
+            "minimal form": R.sort_quantiles(model.predict(mask_to_form(X, False)))}
+
+
+def _buckets(table, part) -> np.ndarray:
+    brands, lines = R.known_sets(table)
+    return np.array([R.support_bucket(table, brands, lines, *r) for r in
+                     zip(part["manufacturer"], part["model_line"], part["variant_tier"], part["year"])])
+
+
+def _unseen_scores(cfg, df, train, feature_cols) -> dict:
+    """Band scores for cars a model never saw: whole model lines / brands left out."""
+    sizes = df.groupby(["manufacturer", "model_line"]).size()
+    mid = sizes[(sizes >= 100) & (sizes <= 2000)].sort_values()
+    lines = list(mid.index[::max(len(mid) // LOLO_LINES, 1)][:LOLO_LINES])
+    out = {band: {"unseen line": [], "unseen brand": []} for band in R.BANDS}
+    jobs = [("unseen line", g) for g in lines] + [("unseen brand", b) for b in LOBO_BRANDS]
+    for i, (kind, g) in enumerate(jobs, 1):
+        if kind == "unseen line":
+            mask_all = (df["manufacturer"] == g[0]) & (df["model_line"] == g[1])
+            mask_tr = (train["manufacturer"] == g[0]) & (train["model_line"] == g[1])
+        else:
+            mask_all, mask_tr = df["manufacturer"] == g, train["manufacturer"] == g
+        held = df[mask_all]
+        if held.empty:
+            continue
+        q = R.sort_quantiles(fit_eu_model(cfg, train[~mask_tr]).predict(held[feature_cols]))
+        for band in R.BANDS:
+            out[band][kind].append(R.band_scores(q, held["price"].to_numpy(), band))
+        print(f"    [{i}/{len(jobs)}] {kind}: {g if isinstance(g, str) else ' '.join(g)} (n={len(held)})")
+    return out
+
+
+def _range_report(q_by_scen, y, buckets, calib) -> list:
+    rows = []
+    for scen in R.SCENARIOS:
+        Q80 = np.array([calib[f"80|{scen}|{b}"] for b in buckets])
+        Q50 = np.array([calib[f"50|{scen}|{b}"] for b in buckets])
+        cal = R.widen(q_by_scen[scen], Q80, Q50)
+        for bk in ["ALL"] + R.BUCKETS:
+            m = np.ones(len(y), bool) if bk == "ALL" else buckets == bk
+            row = {"scenario": scen, "bucket": bk}
+            for band in R.BANDS:
+                st = R.band_coverage(cal[m], y[m], band)
+                row.update({"n": st["n"], f"cov{band}": st["coverage"], f"width{band}": st["median_width_pct"]})
+            rows.append(row)
+    return rows
+
+
 def train_eu(config_name: str = DEFAULT_CONFIG):
     cfg = CONFIGS[config_name]
     version_tag = cfg.version_tag or datetime.now().strftime("eu_%Y%m%d_%H%M%S")
+    t0 = time.time()
 
-    print(f"[{version_tag}] Loading AutoScout24 data ...")
+    print(f"[{version_tag}] Loading AutoScout24 data ... (device: {cfg.model_params.get('device', 'cpu')})")
     df = load_eu_enriched()
     df["split"] = assign_split(df["id"])
 
@@ -99,6 +175,16 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     model = fit_eu_model(cfg, train)
     val_scores = _score(model, val, feature_cols)
 
+    calib, range_rows = None, None
+    if cfg.quantiles:
+        print(f"[{version_tag}] Calibrating price ranges on val ...")
+        table_train = R.support_table(train)
+        val_q = _quantiles_by_scenario(model, val, feature_cols)
+        val_b = _buckets(table_train, val)
+        print(f"[{version_tag}] Unseen-car widening (leave-one-line-out / leave-one-brand-out) ...")
+        unseen = _unseen_scores(cfg, df, train, feature_cols)
+        calib = R.calibrate(val_q, val["price"].to_numpy(), {s: val_b for s in R.SCENARIOS}, unseen)
+
     print(f"[{version_tag}] Refitting on train+val for the final model ...")
     train_val = pd.concat([train, val])
     model = fit_eu_model(cfg, train_val)
@@ -107,9 +193,23 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     print(f"\n{'=' * 72}\n  {version_tag}  (as served by the API)")
     _print_scores("VAL  (fit on train; use these for decisions)", val_scores)
     _print_scores("TEST (fit on train+val; record only)", test_scores)
-    print("=" * 72)
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
+    if cfg.quantiles:
+        table_tv = R.support_table(train_val)
+        test_q = _quantiles_by_scenario(model, test, feature_cols)
+        range_rows = _range_report(test_q, test["price"].to_numpy(), _buckets(table_tv, test), calib)
+        print("\n  TEST price ranges (target: 80% band covers 80%, 50% band covers 50%)")
+        print(pd.DataFrame(range_rows).round(1).to_string(index=False))
+        ranges_path = MODELS_DIR / f"model_{version_tag}.ranges.json"
+        ranges_path.write_text(json.dumps({
+            "quantiles": cfg.quantiles, "bands": {k: v[2] for k, v in R.BANDS.items()},
+            "calibration": calib, "support_table": table_tv,
+            "test_coverage": range_rows, "generated": datetime.now().isoformat(timespec="seconds"),
+        }, indent=1), encoding="utf-8")
+        print(f"[{version_tag}] Saved range calibration to {ranges_path}")
+    print("=" * 72)
+
     model_path = MODELS_DIR / f"model_{version_tag}.pkl"
     joblib.dump(model, model_path)
     print(f"[{version_tag}] Saved model to {model_path}")
@@ -123,6 +223,7 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
         "currency": "EUR",
         "n_rows": int(len(df)),
         "split": "md5(id) 70/15/15; final fit on train+val",
+        "device": cfg.model_params.get("device", "cpu"),
         "timestamp": datetime.now().isoformat(),
         "metrics": {
             # headline = test, as served with every form field filled
@@ -131,11 +232,12 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
             "r2": test_scores["form_all_fields"]["r2"],
             "val": val_scores,
             "test": test_scores,
+            **({"ranges_test": range_rows} if range_rows else {}),
         },
         "path": str(model_path),
     }
     registry_path.write_text(json.dumps(registry, indent=2), encoding="utf-8")
-    print(f"[{version_tag}] Updated registry at {registry_path}")
+    print(f"[{version_tag}] Updated registry at {registry_path} ({time.time() - t0:.0f}s)")
 
     return version_tag, registry[version_tag]
 
