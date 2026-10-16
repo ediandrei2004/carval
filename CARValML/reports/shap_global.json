@@ -1,0 +1,127 @@
+{
+  "full form": [
+    {
+      "factor": "Mileage",
+      "mean_abs_log": 0.2599625473880552,
+      "mean_abs_pct": 29.68815141561057,
+      "share_pct": 23.6355457407324
+    },
+    {
+      "factor": "Model",
+      "mean_abs_log": 0.2415404561701722,
+      "mean_abs_pct": 27.320896303408247,
+      "share_pct": 21.960626857243167
+    },
+    {
+      "factor": "Engine",
+      "mean_abs_log": 0.19373123302171646,
+      "mean_abs_pct": 21.377001781352995,
+      "share_pct": 17.613858094174304
+    },
+    {
+      "factor": "Age",
+      "mean_abs_log": 0.1631571926013142,
+      "mean_abs_pct": 17.722172569032562,
+      "share_pct": 14.83409563186577
+    },
+    {
+      "factor": "Generation",
+      "mean_abs_log": 0.1336911429546776,
+      "mean_abs_pct": 14.303972924676398,
+      "share_pct": 12.15507062915197
+    },
+    {
+      "factor": "Version",
+      "mean_abs_log": 0.07281066710959375,
+      "mean_abs_pct": 7.5526885022460215,
+      "share_pct": 6.619876094355876
+    },
+    {
+      "factor": "Gearbox",
+      "mean_abs_log": 0.015082552013895384,
+      "mean_abs_pct": 1.5196867702543726,
+      "share_pct": 1.3712911786452964
+    },
+    {
+      "factor": "Drivetrain",
+      "mean_abs_log": 0.00924046227031649,
+      "mean_abs_pct": 0.9283287147385157,
+      "share_pct": 0.8401339764129908
+    },
+    {
+      "factor": "Colours",
+      "mean_abs_log": 0.007513959601507292,
+      "mean_abs_pct": 0.754226023481891,
+      "share_pct": 0.6831620079116105
+    },
+    {
+      "factor": "Fuel",
+      "mean_abs_log": 0.003149392948876226,
+      "mean_abs_pct": 0.3154357497252545,
+      "share_pct": 0.28633978950663413
+    }
+  ],
+  "minimal form": [
+    {
+      "factor": "Model",
+      "mean_abs_log": 0.31058510479812995,
+      "mean_abs_pct": 36.42230941365465,
+      "share_pct": 28.63285765830104
+    },
+    {
+      "factor": "Mileage",
+      "mean_abs_log": 0.27467916475246923,
+      "mean_abs_pct": 31.610835317413375,
+      "share_pct": 25.322687097857976
+    },
+    {
+      "factor": "Age",
+      "mean_abs_log": 0.16983085432329134,
+      "mean_abs_pct": 18.510437908416684,
+      "share_pct": 15.65671567214108
+    },
+    {
+      "factor": "Generation",
+      "mean_abs_log": 0.16246186772801502,
+      "mean_abs_pct": 17.64034586567434,
+      "share_pct": 14.97736839820914
+    },
+    {
+      "factor": "Version",
+      "mean_abs_log": 0.11437298457189769,
+      "mean_abs_pct": 12.117022610346142,
+      "share_pct": 10.54405165157787
+    },
+    {
+      "factor": "Engine",
+      "mean_abs_log": 0.041157653345092374,
+      "mean_abs_pct": 4.201636996308756,
+      "share_pct": 3.794326294384557
+    },
+    {
+      "factor": "Gearbox",
+      "mean_abs_log": 0.005011748825906501,
+      "mean_abs_pct": 0.5024328645906172,
+      "share_pct": 0.462033396110895
+    },
+    {
+      "factor": "Drivetrain",
+      "mean_abs_log": 0.004634322385597005,
+      "mean_abs_pct": 0.46450774653344895,
+      "share_pct": 0.4272384321061494
+    },
+    {
+      "factor": "Colours",
+      "mean_abs_log": 0.0013084085419551715,
+      "mean_abs_pct": 0.1309264881851588,
+      "share_pct": 0.12062225445440358
+    },
+    {
+      "factor": "Fuel",
+      "mean_abs_log": 0.0006735991790764821,
+      "mean_abs_pct": 0.06738260979514375,
+      "share_pct": 0.06209914485687041
+    }
+  ],
+  "max_reconstruction_error": 2.811785259027033e-05
+}

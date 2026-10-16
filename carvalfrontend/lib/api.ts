@@ -26,8 +26,17 @@ export type Deal = {
   note: string
 }
 
+export type Driver = {
+  factor: string // Model, Version, Generation, Age, Mileage, Engine, Gearbox …
+  detail: string // what it is for this car ("80,000 km", "RS 5")
+  effect_eur: number // SHAP share of (price − baseline); all drivers add up exactly
+  effect_pct: number
+}
+
 export type PredictionResponse = {
   predicted_price: number // median of the market for this car
+  baseline_price: number // the model's price for the average listing
+  drivers: Driver[] // SHAP explanation, largest effect first
   price_range_low: number // calibrated 80% band: 8 in 10 comparable cars are listed inside it
   price_range_high: number
   typical_low: number // calibrated 50% band: the middle half of the market

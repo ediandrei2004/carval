@@ -13,3 +13,6 @@ joblib==1.5.2
 fastapi==0.139.0
 uvicorn==0.51.0
 pydantic==2.13.4
+
+# Reports / thesis figures
+matplotlib==3.10.9

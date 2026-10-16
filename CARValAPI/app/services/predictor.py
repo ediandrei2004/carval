@@ -39,6 +39,10 @@ if _CFG.quantiles:
     _KNOWN_BRANDS, _KNOWN_LINES = R.known_sets(_SUPPORT)
     _CALIB = _RANGES["calibration"]
 
+# SHAP explanations (TreeSHAP on the price output, grouped into readable factors)
+from src.explain import Explainer
+_EXPLAINER = Explainer(model, _CFG)
+
 # _build_row produces every EU column; the model only receives its own features.
 _FEATURE_COLS = _CFG.numeric_features + _CFG.categorical_features
 
@@ -174,6 +178,38 @@ def _calibrated(rows: list[dict], car_data) -> tuple[np.ndarray, str, int]:
     return cal, bucket, n
 
 
+def _driver_detail(factor: str, row: dict, car_data) -> str:
+    """What the factor is for this car, in words."""
+    blank = "not specified"
+    def has(v):
+        return v is not None and not (isinstance(v, float) and np.isnan(v)) and v != ""
+    if factor == "Model":
+        return f"{car_data.manufacturer} {row['model_line']}"
+    if factor == "Version":
+        v = getattr(car_data, "variant", None)
+        return v if v and v != row["model_line"] else f"standard {row['model_line']}"
+    if factor == "Generation":
+        if row["gen_code"] == "unknown":
+            return "generation not known"
+        return f"{row['gen_code']}" + (", facelift" if row["facelift"] == 1 else "")
+    if factor == "Age":
+        return f"first registered {car_data.year}"
+    if factor == "Mileage":
+        return f"{int(row['mileage']):,} km"
+    if factor == "Engine":
+        return car_data.engine if has(car_data.engine) else blank
+    if factor == "Gearbox":
+        return car_data.transmission if has(car_data.transmission) else blank
+    if factor == "Drivetrain":
+        return car_data.drivetrain if has(car_data.drivetrain) else blank
+    if factor == "Fuel":
+        return car_data.fuel_type if has(car_data.fuel_type) else blank
+    if factor == "Colours":
+        parts = [p for p in [car_data.exterior_color, car_data.interior_color] if has(p)]
+        return " / ".join(parts) if parts else blank
+    return ""
+
+
 def predict_car_price(car_data):
     row = _build_row(car_data)
     cal, bucket, n_support = _calibrated([row], car_data)
@@ -216,8 +252,25 @@ def predict_car_price(car_data):
         "Estimate in EUR, grounded in 107,951 European market listings."
     )
 
+    shap = _EXPLAINER.explain_row(pd.DataFrame([row])[_FEATURE_COLS])
+    if row["gen_code"] == "unknown":
+        # "generation unknown" mostly marks brands without curated generations (cheaper non-German
+        # cars), i.e. a model effect: show it under Model, not as a penalty for missing info
+        by = {d["factor"]: d for d in shap["drivers"]}
+        if "Generation" in by and "Model" in by:
+            g, m = by.pop("Generation"), by["Model"]
+            m["eur"] += g["eur"]
+            m["log"] += g["log"]
+            m["pct"] = float(np.expm1(m["log"]) * 100)
+            shap["drivers"] = sorted(by.values(), key=lambda d: -abs(d["eur"]))
+    drivers = [{"factor": d["factor"], "detail": _driver_detail(d["factor"], row, car_data),
+                "effect_eur": round(d["eur"], 0), "effect_pct": round(d["pct"], 1)}
+               for d in shap["drivers"]]
+
     result = {
         "predicted_price": round(predicted_price, 2),
+        "baseline_price": round(shap["baseline"], 0),   # the model's price for the average listing
+        "drivers": drivers,                              # SHAP: what moved the price from the baseline
         "price_range_low": round(low, 2),          # 80% of comparable cars are listed in this band
         "price_range_high": round(high, 2),
         "typical_low": round(q25, 2),              # the middle half of the market

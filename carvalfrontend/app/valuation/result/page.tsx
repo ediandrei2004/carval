@@ -5,6 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import Topbar from "../../../components/Topbar"
 import Odometer from "../../../components/Odometer"
 import DepreciationCurve, { interpolate } from "../../../components/DepreciationCurve"
+import PriceDrivers from "../../../components/PriceDrivers"
 import {
   CurvePoint,
   PredictionRequest,
@@ -468,10 +469,19 @@ export default function ValuationResultPage() {
       <div className="px-5 lg:px-12">
         <div className="border border-t-0 border-line bg-panel p-7 md:p-10">
           <p className="eyebrow">Why this estimate</p>
-          <div className="mt-5 grid gap-4 md:grid-cols-2">
+          <p className="mt-3 max-w-[64ch] text-sm leading-7 text-ink3">
+            Starting from the average listing in our data, this is how much each factor moved the price
+            for this car. The amounts add up exactly to the estimate.
+          </p>
+          {result.drivers?.length ? (
+            <div className="mt-6">
+              <PriceDrivers baseline={result.baseline_price} price={result.predicted_price} drivers={result.drivers} />
+            </div>
+          ) : null}
+          <div className="mt-8 grid gap-4 md:grid-cols-2">
             {result.explanations.map((explanation) => (
               <div key={explanation} className="border-l-2 border-accent/50 pl-4">
-                <p className="text-[15px] leading-7 text-ink2">{explanation}</p>
+                <p className="text-[14px] leading-7 text-ink2">{explanation}</p>
               </div>
             ))}
           </div>

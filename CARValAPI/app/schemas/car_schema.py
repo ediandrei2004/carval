@@ -36,8 +36,17 @@ class Deal(BaseModel):
     note: str
 
 
+class Driver(BaseModel):
+    factor: str                     # Model, Version, Generation, Age, Mileage, Engine, Gearbox, …
+    detail: str                     # what it is for this car ("80,000 km", "RS 5")
+    effect_eur: float               # SHAP share of (price − baseline); all drivers add up exactly
+    effect_pct: float               # the factor's multiplicative effect on its own
+
+
 class PredictionResponse(BaseModel):
     predicted_price: float          # median of the market for this car
+    baseline_price: float           # the model's price for the average listing
+    drivers: List[Driver]           # SHAP explanation, largest effect first
     price_range_low: float          # calibrated 80% band: 8 in 10 comparable cars are listed inside it
     price_range_high: float
     typical_low: float              # calibrated 50% band: the middle half of the market
