@@ -204,8 +204,8 @@ BMW,iX M,iX,2022
 BMW,iX1,iX1,2022
 BMW,iX2,iX2,2023
 BMW,iX3,iX3,2020
-BYD,ATTO 2,ATTO 2,2025
 BYD,ATTO 3,ATTO 3,2022
+BYD,ATTO 2,Atto 2,2025
 BYD,DOLPHIN,DOLPHIN,2025
 BYD,Sealion 7,Sealion 7,2024
 Bentley,Arnage,Arnage,1999
@@ -764,6 +764,7 @@ Hyundai,Sonata Hybrid,Sonata Hybrid,2010
 Hyundai,Staria,Staria,2021
 Hyundai,Terracan,Terracan,2001
 Hyundai,Trajet,Trajet,2000
+Hyundai,ix35 / Tucson,Tucson,2004
 Hyundai,Veloster,Veloster,2011
 Hyundai,Venue,Venue,2019
 Hyundai,XG,XG,1999
@@ -775,7 +776,6 @@ Hyundai,i30,i30,2007
 Hyundai,i30 N,i30,2017
 Hyundai,i40,i40,2011
 Hyundai,ix20,ix20,2010
-Hyundai,ix35 / Tucson,ix35,2004
 Hyundai,ix55 / Veracruz,ix55,2009
 Ineos,Grenadier,Grenadier,2022
 Infiniti,EX,EX,2007
@@ -1552,11 +1552,11 @@ Renault,Megane E-Tech,Megane E-Tech,2021
 Renault,Modus,Modus,2005
 Renault,Pulse,Pulse,2011
 Renault,Rafale,Rafale,2023
-Renault,SCENIC XMOD,SCENIC,2013
 Renault,Safrane,Safrane,1992
 Renault,Sandero,Sandero,2007
 Renault,Sandero GT,Sandero GT,2012
 Renault,Scala,Scala,2012
+Renault,SCENIC XMOD,Scenic,2013
 Renault,Scenic,Scenic,1995
 Renault,Spider,Spider,1996
 Renault,Symbioz,Symbioz,2024
@@ -1708,7 +1708,6 @@ Suzuki,Ignis,Ignis,2000
 Suzuki,Jimny,Jimny,2005
 Suzuki,Kizashi,Kizashi,2009
 Suzuki,Aerio / Liana,Liana,2001
-Suzuki,Wagon R,R,1997
 Suzuki,Reno,Reno,2004
 Suzuki,S-Cross,S-Cross,2021
 Suzuki,SX4,SX4,2006
@@ -1719,6 +1718,7 @@ Suzuki,Swift,Swift,1991
 Suzuki,Verona,Verona,2004
 Suzuki,Escudo / Vitara,Vitara,1989
 Suzuki,Vitara,Vitara,2014
+Suzuki,Wagon R,Wagon R+,1997
 Suzuki,X90,X90,1996
 Suzuki,XL7,XL7,2004
 TVR,Cerbera,Cerbera,1996
@@ -1731,8 +1731,8 @@ TVR,Tuscan,Tuscan,2001
 TVR,Tuscan S,Tuscan,2001
 TVR,Tuscan R/ T 440R/T 400R/ Typhon,Tuscan R/ T 440R/T 400R/ Typhon,2000
 Tesla,Cybertruck,Cybertruck,2021
-Tesla,Model S,Model,2012
 Tesla,Model 3,Model 3,2017
+Tesla,Model S,Model S,2012
 Tesla,Model X,Model X,2015
 Tesla,Model Y,Model Y,2019
 Tesla,Roadster,Roadster,2008
@@ -1938,9 +1938,9 @@ Zenvo,Aurora,Aurora,2023
 Zenvo,ST1,ST1,2009
 Zenvo,TS1,TS1,2017
 Zenvo,TSR-S,TSR-S,2018
-smart,1,1,2022
-smart,3,3,2023
-smart,5,5,2024
+smart,1,#1,2022
+smart,3,#3,2023
+smart,5,#5,2024
 smart,Electric Drive,Electric Drive,2012
 smart,Roadster,Roadster,2002
 smart,crossblade,crossblade,2002

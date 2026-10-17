@@ -73,6 +73,7 @@ Audi,A3,1996,,18,240,90.0,400.0,C,A3 | A3 allstreet | RS 3 | S3
 Audi,A4,1994,2025.0,18,387,75.0,450.0,D,A4 | A4 Allroad | A4 Avant | A4 DTM Edition | RS 4 | RS 4 Avant | S4 | S4 Avant
 Audi,A5,2007,,12,173,136.0,450.0,D,A5 | A5 Avant | RS 5 | S5 | S5 Avant
 Audi,A6,1994,,20,292,90.0,630.0,E,A6 | A6 Allroad SUV | A6 Avant | A6 allroad | RS6 | RS6 Avant | S6 | S6 Avant
+Audi,A6 e-tron,2024,,1,0,,,E,(added by hand)
 Audi,A7,2010,,7,37,190.0,630.0,E,A7 | RS7 | S7
 Audi,A8,1994,,13,92,150.0,605.0,F,A8 | S8 | S8 Plus
 Audi,Cabriolet,1991,2000.0,1,10,90.0,174.0,D,Cabriolet
@@ -86,7 +87,7 @@ Audi,Q6 e-tron,2024,,1,6,292.0,517.0,SUV-D,Q6 | SQ6
 Audi,Q7,2006,2026.0,6,38,204.0,507.0,SUV-E,Q7 | SQ7
 Audi,Q8,2018,,3,13,231.0,600.0,SUV-E,Q8 | RS Q8 | SQ8
 Audi,Q8 e-tron,2019,,4,9,312.0,679.0,SUV-E,Q8 e-tron | SQ8 e-tron | e-tron
-Audi,Quattro,1980,1991.0,1,3,200.0,220.0,E,Quattro
+Audi,Quattro,1980,1991.0,1,3,200.0,220.0,GT,Quattro
 Audi,R8,2007,2024.0,11,28,420.0,620.0,SUPER,R8 | R8 GT
 Audi,S2,1990,1996.0,1,2,220.0,230.0,D,Coupe S2
 Audi,TT,1998,2023.0,14,63,150.0,400.0,SPORTS,TT | TT RS
@@ -123,10 +124,14 @@ BMW,iX,2021,,3,7,326.0,659.0,SUV-E,iX | iX M
 BMW,iX1,2022,,1,2,204.0,313.0,SUV-C,iX1
 BMW,iX2,2023,,1,2,204.0,313.0,SUV-C,iX2
 BMW,iX3,2020,,2,2,286.0,469.0,SUV-D,iX3
-BYD,ATTO 2,2025,,1,5,166.0,212.0,SUV-B,ATTO 2
 BYD,ATTO 3,2022,,2,4,204.0,449.0,SUV-C,ATTO 3
-BYD,DOLPHIN,2025,,1,3,88.0,156.0,B,DOLPHIN
+BYD,Atto 2,2025,,1,5,166.0,212.0,SUV-B,ATTO 2
+BYD,DOLPHIN,2025,,1,3,88.0,156.0,C,DOLPHIN
+BYD,Dolphin Surf,2025,,1,0,,,B,(added by hand)
+BYD,Seal,2023,,1,0,,,D,(added by hand)
+BYD,Seal U,2024,,1,0,,,SUV-D,(added by hand)
 BYD,Sealion 7,2024,,2,3,313.0,530.0,SUV-D,Sealion 7
+BYD,Tang,2022,,1,0,,,SUV-E,(added by hand)
 Bentley,Arnage,1999,2009.0,3,5,405.0,507.0,F,Arnage
 Bentley,Azure,1995,2011.0,3,6,390.0,507.0,F,Azure
 Bentley,Batur,2024,,1,1,750.0,750.0,unknown,Batur
@@ -395,6 +400,7 @@ Dodge,Nitro,2006,2012.0,1,6,163.0,258.0,SUV-D,Nitro
 Dodge,Ram,1993,2013.0,2,10,160.0,390.0,SUV-F,Ram
 Dodge,Stratus,1994,2005.0,2,9,130.0,203.0,F,Stratus
 Dodge,Viper,1991,2017.0,6,8,455.0,650.0,SUPER,Viper
+Dongfeng,Box,2024,,1,0,,,B,(added by hand)
 Donkervoort,D8,1993,2012.0,1,6,140.0,270.0,SPORTS,D8
 Ferrari,12Cilindri,2024,,1,1,830.0,830.0,GT,12Cilindri
 Ferrari,288 GTO/F40/F50/Enzo/LaFerrari,1987,2015.0,4,4,478.0,963.0,SUPER,288 GTO/F40/F50/Enzo/LaFerrari
@@ -643,6 +649,7 @@ Hyundai,Sonata Hybrid,2010,2019.0,3,4,193.0,206.0,D,Sonata Hybrid
 Hyundai,Staria,2021,,1,6,177.0,272.0,VAN,Staria
 Hyundai,Terracan,2001,2007.0,2,6,150.0,194.0,SUV-E,Terracan
 Hyundai,Trajet,2000,2008.0,2,10,112.0,170.0,MPV,Trajet
+Hyundai,Tucson,2004,,6,47,112.0,261.0,SUV-C,ix35 / Tucson
 Hyundai,Veloster,2011,2021.0,2,10,140.0,275.0,C,Veloster
 Hyundai,Venue,2019,,1,6,83.0,121.0,SUV-B,Venue
 Hyundai,XG,1999,2005.0,2,5,163.0,197.0,F,XG
@@ -652,7 +659,7 @@ Hyundai,i20 Active,2015,2020.0,2,8,75.0,120.0,B,i20 Active
 Hyundai,i30,2007,,9,91,90.0,280.0,C,i30 | i30 N
 Hyundai,i40,2011,2020.0,3,21,115.0,178.0,D,i40
 Hyundai,ix20,2010,2019.0,2,11,77.0,128.0,MPV,ix20
-Hyundai,ix35,2004,,8,61,112.0,261.0,SUV-C,ix35 / Tucson
+Hyundai,ix35,2009,2015.0,2,14,117.0,182.0,SUV-C,ix35 / Tucson
 Hyundai,ix55,2009,2012.0,1,3,239.0,264.0,SUV-E,ix55 / Veracruz
 Ineos,Grenadier,2022,,1,2,249.0,286.0,SUV-D,Grenadier
 Infiniti,EX,2007,2014.0,2,8,238.0,325.0,SUV-D,EX
@@ -982,6 +989,7 @@ Mercedes-Benz,SLC,2016,2020.0,1,7,156.0,367.0,SPORTS,MERCEDES BENZ SLC-Class | S
 Mercedes-Benz,SLK,1996,2016.0,7,26,136.0,421.0,SPORTS,MERCEDES BENZ SLK AMG | MERCEDES BENZ SLK-Klasse
 Mercedes-Benz,SLR,2003,2009.0,4,4,626.0,650.0,SUPER,MERCEDES BENZ SLR McLaren
 Mercedes-Benz,SLS,2010,2015.0,4,7,571.0,631.0,SUPER,MERCEDES BENZ SLS AMG
+Mercedes-Benz,Sprinter,1995,,3,0,,,VAN,(added by hand)
 Mercedes-Benz,T-Class,2022,,1,7,95.0,131.0,MPV,MERCEDES BENZ T-Class
 Mercedes-Benz,V-Class,1996,,4,16,98.0,239.0,MPV,MERCEDES BENZ V-Class and predecessors
 Mercedes-Benz,VANEO,2002,2006.0,1,5,75.0,125.0,VAN,MERCEDES BENZ VANEO
@@ -1236,12 +1244,11 @@ Renault,Megane E-Tech,2021,2026.0,1,2,130.0,218.0,C,Megane E-Tech
 Renault,Modus,2005,2012.0,2,15,65.0,113.0,MPV,Modus
 Renault,Pulse,2011,2017.0,1,2,64.0,76.0,B,Pulse
 Renault,Rafale,2023,,1,2,200.0,200.0,SUV-D,Rafale
-Renault,SCENIC,2013,2016.0,1,6,110.0,130.0,MPV,SCENIC XMOD
 Renault,Safrane,1992,2000.0,2,13,90.0,268.0,D,Safrane
 Renault,Sandero,2007,2025.0,2,5,75.0,115.0,B,Sandero
 Renault,Sandero GT,2012,2015.0,1,1,106.0,106.0,B,Sandero GT
 Renault,Scala,2012,2017.0,1,3,86.0,99.0,B,Scala
-Renault,Scenic,1995,,8,59,64.0,220.0,MPV,Scenic
+Renault,Scenic,1995,,9,65,64.0,220.0,MPV,SCENIC XMOD | Scenic
 Renault,Spider,1996,1998.0,1,1,150.0,150.0,SPORTS,Spider
 Renault,Symbioz,2024,,1,1,94.0,94.0,SUV-B,Symbioz
 Renault,Talisman,2016,2022.0,2,26,110.0,225.0,D,Talisman
@@ -1354,6 +1361,7 @@ Suzuki,APV,2004,2009.0,1,2,91.0,92.0,MPV,APV
 Suzuki,Across,2020,2026.0,1,1,185.0,185.0,SUV-D,Across
 Suzuki,Alto,2002,2013.0,2,3,63.0,68.0,A,Alto
 Suzuki,Baleno,2016,2019.0,1,4,90.0,111.0,B,Baleno
+Suzuki,Celerio,2014,2021.0,1,0,,,A,(added by hand)
 Suzuki,Equator,2009,2012.0,1,4,152.0,261.0,SUV-F,Equator
 Suzuki,Ertiga,2012,2015.0,1,3,90.0,95.0,MPV,Ertiga
 Suzuki,Forenza,2004,2008.0,1,2,127.0,127.0,C,Forenza
@@ -1362,7 +1370,6 @@ Suzuki,Ignis,2000,2024.0,4,21,69.0,109.0,A,Ignis
 Suzuki,Jimny,2005,,4,13,65.0,101.0,SUV-B,Jimny
 Suzuki,Kizashi,2009,2016.0,1,5,178.0,185.0,D,Kizashi
 Suzuki,Liana,2001,2007.0,1,9,90.0,155.0,C,Aerio / Liana
-Suzuki,R,1997,2007.0,3,8,53.0,94.0,B,Wagon R
 Suzuki,Reno,2004,2008.0,1,2,127.0,127.0,C,Reno
 Suzuki,S-Cross,2021,,1,6,116.0,129.0,SUV-C,S-Cross
 Suzuki,SX4,2006,2014.0,1,6,112.0,152.0,SUV-B,SX4
@@ -1372,6 +1379,7 @@ Suzuki,Swace,2020,,1,1,102.0,102.0,C,Swace
 Suzuki,Swift,1991,,9,42,53.0,160.0,B,Swift
 Suzuki,Verona,2004,2006.0,1,3,116.0,156.0,D,Verona
 Suzuki,Vitara,1989,,4,21,80.0,140.0,SUV-B,Escudo / Vitara | Vitara
+Suzuki,Wagon R+,1997,2007.0,3,8,53.0,94.0,A,Wagon R
 Suzuki,X90,1996,1997.0,1,2,97.0,97.0,B,X90
 Suzuki,XL7,2004,2009.0,2,6,109.0,252.0,SUV-E,XL7
 TVR,Cerbera,1996,2004.0,2,8,350.0,440.0,SUPER,Cerbera
@@ -1383,8 +1391,8 @@ TVR,Tamora,2002,2006.0,1,1,350.0,350.0,SPORTS,Tamora
 TVR,Tuscan,2001,2006.0,2,7,350.0,400.0,SUPER,Tuscan | Tuscan S
 TVR,Tuscan R/ T 440R/T 400R/ Typhon,2000,2006.0,1,2,400.0,440.0,SUPER,Tuscan R/ T 440R/T 400R/ Typhon
 Tesla,Cybertruck,2021,,1,3,600.0,845.0,F,Cybertruck
-Tesla,Model,2012,,4,16,315.0,1020.0,E,Model S
 Tesla,Model 3,2017,,2,8,279.0,450.0,D,Model 3
+Tesla,Model S,2012,,4,16,315.0,1020.0,E,Model S
 Tesla,Model X,2015,,3,9,333.0,1020.0,SUV-E,Model X
 Tesla,Model Y,2019,,2,4,204.0,514.0,SUV-D,Model Y
 Tesla,Roadster,2008,,3,4,248.0,772.0,SUPER,Roadster
@@ -1543,9 +1551,9 @@ Zenvo,Aurora,2023,,1,2,1471.0,1876.0,SUPER,Aurora
 Zenvo,ST1,2009,2017.0,1,1,1104.0,1104.0,SUPER,ST1
 Zenvo,TS1,2017,2017.0,1,1,1118.0,1118.0,SUPER,TS1
 Zenvo,TSR-S,2018,,1,1,1177.0,1177.0,SUPER,TSR-S
-smart,1,2022,,1,1,272.0,272.0,SUV-B,1
-smart,3,2023,,1,2,272.0,428.0,SUV-C,3
-smart,5,2024,,1,3,340.0,587.0,SUV-D,5
+smart,#1,2022,,1,1,272.0,272.0,SUV-B,1
+smart,#3,2023,,1,2,272.0,428.0,SUV-C,3
+smart,#5,2024,,1,3,340.0,587.0,SUV-D,5
 smart,Electric Drive,2012,2021.0,2,3,75.0,81.0,A,Electric Drive
 smart,Roadster,2002,2006.0,2,5,60.0,170.0,SPORTS,Roadster
 smart,crossblade,2002,2003.0,1,1,70.0,70.0,A,crossblade

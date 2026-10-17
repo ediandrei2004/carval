@@ -432,7 +432,7 @@
    "slug": "renault",
    "tier": 2,
    "has_data": true,
-   "lines": 51
+   "lines": 50
   },
   {
    "name": "Rimac",
@@ -495,7 +495,7 @@
    "slug": "suzuki",
    "tier": 2,
    "has_data": true,
-   "lines": 29
+   "lines": 28
   },
   {
    "name": "TVR",
@@ -509,7 +509,7 @@
    "slug": "tesla",
    "tier": 4,
    "has_data": true,
-   "lines": 7
+   "lines": 6
   },
   {
    "name": "Toyota",
@@ -565,7 +565,7 @@
    "slug": "smart",
    "tier": 2,
    "has_data": true,
-   "lines": 15
+   "lines": 12
   }
  ]
 }

@@ -3951,15 +3951,15 @@ BMW,iX2,iX2,base,0,2023,eDrive20 66.5 KWh FWD (204 HP),Electric,,,204.0,,1-speed
 BMW,iX2,iX2,base,0,2023,xDrive30 66.5 KWh AWD (313 HP),Electric,,,313.0,,1-speed automatic,All Wheel Drive,4554.0,1844.0,1560.0,2095.0,False,iX2
 BMW,iX3,iX3,base,0,2020,80 KWh (286 HP),Electric,,,286.0,400.0,"Automatic transmission, single-speed",Rear Wheel Drive,4735.0,1890.0,1669.0,2260.0,False,iX3
 BMW,iX3,iX3,base,0,2025,50 xDrive AWD (469 HP),Electric,,,469.0,,1-speed automatic,All Wheel Drive,4783.0,1895.0,1636.0,,False,iX3
-BYD,ATTO 2,ATTO 2,base,0,2025,DM-i 1.5L 7.8 kWh PHEV FWD (166 HP),Plug-in Hybrid,4.0,1498.0,166.0,,e-CVT,Front Wheel Drive,4310.0,1829.0,1674.0,1510.0,True,ATTO 2
-BYD,ATTO 2,ATTO 2,base,0,2025,45.12 KWh FWD (177 HP),Electric,,,177.0,,1-speed automatic,Front Wheel Drive,4310.0,1829.0,1674.0,1570.0,False,ATTO 2
-BYD,ATTO 2,ATTO 2,base,0,2025,51.1 KWh FWD (177 HP),Electric,,,177.0,,1-speed automatic,Front Wheel Drive,4310.0,1829.0,1674.0,1590.0,False,ATTO 2
-BYD,ATTO 2,ATTO 2,base,0,2025,64.8 KWh FWD (204 HP),Electric,,,204.0,,1-speed automatic,Front Wheel Drive,4310.0,1829.0,1674.0,1680.0,False,ATTO 2
-BYD,ATTO 2,ATTO 2,base,0,2025,DM-i 1.5L 18 kWh PHEV FWD (212 HP),Plug-in Hybrid,4.0,1498.0,212.0,,e-CVT,Front Wheel Drive,4310.0,1829.0,1674.0,1620.0,True,ATTO 2
 BYD,ATTO 3,ATTO 3,base,0,2022,Extended Range 60.48 kWh FWD (204 HP),Electric,,,204.0,,1-speed automatic,Front Wheel Drive,4455.0,1875.0,1615.0,1750.0,False,ATTO 3
 BYD,ATTO 3,ATTO 3,base,0,2022,Standard Range 49.92 kWh FWD (204 HP),Electric,,,204.0,,1-speed automatic,Front Wheel Drive,4455.0,1875.0,1615.0,1680.0,False,ATTO 3
 BYD,ATTO 3,ATTO 3,base,0,2025,74.8 KWh RWD (313 HP),Electric,,,313.0,,1-speed automatic,Rear Wheel Drive,4455.0,1875.0,1615.0,1880.0,False,ATTO 3
 BYD,ATTO 3,ATTO 3,base,0,2025,74.8 KWh AWD (449 HP),Electric,,,449.0,,1-speed automatic,All Wheel Drive,4455.0,1875.0,1615.0,1990.0,False,ATTO 3
+BYD,Atto 2,ATTO 2,base,0,2025,DM-i 1.5L 7.8 kWh PHEV FWD (166 HP),Plug-in Hybrid,4.0,1498.0,166.0,,e-CVT,Front Wheel Drive,4310.0,1829.0,1674.0,1510.0,True,ATTO 2
+BYD,Atto 2,ATTO 2,base,0,2025,45.12 KWh FWD (177 HP),Electric,,,177.0,,1-speed automatic,Front Wheel Drive,4310.0,1829.0,1674.0,1570.0,False,ATTO 2
+BYD,Atto 2,ATTO 2,base,0,2025,51.1 KWh FWD (177 HP),Electric,,,177.0,,1-speed automatic,Front Wheel Drive,4310.0,1829.0,1674.0,1590.0,False,ATTO 2
+BYD,Atto 2,ATTO 2,base,0,2025,64.8 KWh FWD (204 HP),Electric,,,204.0,,1-speed automatic,Front Wheel Drive,4310.0,1829.0,1674.0,1680.0,False,ATTO 2
+BYD,Atto 2,ATTO 2,base,0,2025,DM-i 1.5L 18 kWh PHEV FWD (212 HP),Plug-in Hybrid,4.0,1498.0,212.0,,e-CVT,Front Wheel Drive,4310.0,1829.0,1674.0,1620.0,True,ATTO 2
 BYD,DOLPHIN,DOLPHIN,base,0,2025,30 KWh FWD (88 HP),Electric,,,88.0,,1-speed automatic,Front Wheel Drive,3990.0,1720.0,1590.0,1294.0,False,DOLPHIN
 BYD,DOLPHIN,DOLPHIN,base,0,2025,43.2 KWh FWD (88 HP),Electric,,,88.0,,1-speed automatic,Front Wheel Drive,3990.0,1720.0,1590.0,1370.0,False,DOLPHIN
 BYD,DOLPHIN,DOLPHIN,base,0,2025,43.2 KWh FWD (156 HP),Electric,,,156.0,,1-speed automatic,Front Wheel Drive,3990.0,1720.0,1590.0,1390.0,False,DOLPHIN
@@ -9204,6 +9204,53 @@ Hyundai,Trajet,Trajet,base,0,2004,2.0L CRDi 5MT FWD (112 HP),Diesel,4.0,1991.0,1
 Hyundai,Trajet,Trajet,base,0,2004,2.0i 4AT FWD (140 HP),Gasoline,4.0,1975.0,140.0,184.0,4-Speed automatic,Front Wheel Drive,4699.0,1839.0,1760.0,,False,Trajet
 Hyundai,Trajet,Trajet,base,0,2004,2.0i 5MT FWD (140 HP),Gasoline,4.0,1975.0,140.0,184.0,5-Speed manual,Front Wheel Drive,4699.0,1839.0,1760.0,1712.0,False,Trajet
 Hyundai,Trajet,Trajet,base,0,2004,2.7i V6 4AT FWD (170 HP),Gasoline,6.0,2656.0,170.0,245.0,4-Speed automatic,Front Wheel Drive,4699.0,1839.0,1760.0,1752.0,False,Trajet
+Hyundai,Tucson,ix35,base,0,2004,2.0L CRDi FWD (112 HP),Diesel,4.0,1991.0,112.0,245.0,4-Speed automatic,Front Wheel Drive,4326.0,1796.0,1679.0,1528.0,True,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.0L 4AT FWD (140 HP),Gasoline,4.0,1975.0,140.0,184.0,4-speed automatic w/ SHIFTRONIC,Front Wheel Drive,4326.0,1796.0,1679.0,1481.0,True,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.0L 5MT FWD (140 HP),Gasoline,4.0,1975.0,140.0,184.0,5-Speed manual,Front Wheel Drive,4326.0,1796.0,1679.0,1470.0,True,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.0L CRDi AWD 6MT (140 HP),Diesel,4.0,1991.0,140.0,305.0,6-speed manual,All Wheel Drive,4326.0,1796.0,1679.0,1858.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.0L CRDi FWD 6MT (140 HP),Diesel,4.0,1991.0,140.0,305.0,6-speed manual,Front Wheel Drive,4326.0,1796.0,1679.0,1671.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.0L CRDi FWD 6MT (150 HP),Diesel,4.0,1991.0,150.0,305.0,6-speed manual,Front Wheel Drive,4326.0,1796.0,1679.0,1703.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.7L V6 5AT AWD (175 HP),Gasoline,6.0,2656.0,175.0,241.0,4-Speed automatic,All Wheel Drive,4326.0,1796.0,1679.0,1609.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2004,2.7L V6 5AT FWD (175 HP),Gasoline,6.0,2656.0,175.0,241.0,4-Speed automatic,Front Wheel Drive,4326.0,1796.0,1679.0,1529.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,1.7L CRDi 6MT 2WD (116 HP),Diesel,4.0,1685.0,116.0,280.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1651.0,1580.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,1.6L GDi 6MT 2WD (132 HP),Gasoline,4.0,1591.0,132.0,161.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1651.0,1464.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,0.95 KWh 1AT (134 HP),Ethanol,,,134.0,300.0,1-speed automatic,Front Wheel Drive,4475.0,1849.0,1651.0,1860.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,2.0L CRDi 6AT 4WD (136 HP),Diesel,4.0,1995.0,136.0,373.0,6-speed automatic,All Wheel Drive,4475.0,1849.0,1651.0,1779.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,2.0L CRDi 6MT 2WD (136 HP),Diesel,4.0,1995.0,136.0,373.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1651.0,1695.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,2.0L CRDi 6MT 4WD (136 HP),Diesel,4.0,1995.0,136.0,373.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1651.0,1751.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,1.6L T-GDi 6MT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1651.0,1669.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,1.6L T-GDi 7AT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,7-speed automatic (DCT),All Wheel Drive,4475.0,1849.0,1651.0,1695.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,2.0L CRDi 6AT 4WD (185 HP),Diesel,4.0,1995.0,185.0,400.0,6-speed automatic,All Wheel Drive,4475.0,1849.0,1651.0,1779.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2016,2.0L CRDi 6MT 4WD (185 HP),Diesel,4.0,1995.0,185.0,400.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1651.0,1751.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L CRDI 6MT FWD (115 HP),Diesel,4.0,1598.0,115.0,280.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1664.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L GDI 6MT FWD (132 HP),Gasoline,4.0,1591.0,132.0,161.0,6-Speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1572.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L CRDI 6MT 4WD (136 HP),Diesel,4.0,1598.0,136.0,320.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1646.0,1735.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L CRDI 6MT FWD (136 HP),Diesel,4.0,1598.0,136.0,320.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1664.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L CRDI 7AT 4WD (136 HP),Diesel,4.0,1598.0,136.0,320.0,7-automatic speed DCT,All Wheel Drive,4475.0,1849.0,1646.0,1758.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L CRDI 7AT FWD (136 HP),Diesel,4.0,1598.0,136.0,320.0,7-automatic speed DCT,Front Wheel Drive,4475.0,1849.0,1646.0,1682.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,2.0L 6AT FWD (164 HP),Gasoline,4.0,1999.0,164.0,205.0,6-Speed automatic (Shiftronic),Front Wheel Drive,4475.0,1849.0,1646.0,1497.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L T-GDI 6MT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,6-Speed manual,All Wheel Drive,4475.0,1849.0,1646.0,1697.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L T-GDI 6MT FWD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,6-Speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1636.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L T-GDI 7AT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,7-automatic speed,All Wheel Drive,4475.0,1849.0,1646.0,1727.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,1.6L T-GDI 7AT FWD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,7-automatic speed,Front Wheel Drive,4475.0,1849.0,1646.0,1668.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,2.4L 7AT FWD (181 HP),Gasoline,4.0,2359.0,181.0,237.0,7-speed automatic,Front Wheel Drive,4475.0,1849.0,1646.0,1584.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,2.0L CRDI 6MT AWD (185 HP),Diesel,4.0,1995.0,185.0,400.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1646.0,1774.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,2.0L CRDI 8AT AWD (185 HP),Diesel,4.0,1995.0,185.0,400.0,8-automatic speed,All Wheel Drive,4475.0,1849.0,1646.0,1842.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2018,2.0L CRDI 48V 6MT AWD (185 HP),Hybrid,4.0,1995.0,185.0,400.0,8-automatic speed,All Wheel Drive,4475.0,1849.0,1646.0,1842.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2020,1.6L T-GDI 48V 6MT FWD (150 HP),Hybrid Gasoline,4.0,1598.0,150.0,250.0,6-speed manual,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2020,1.6L T-GDI 48V 7AT FWD (150 HP),Hybrid Gasoline,4.0,1598.0,150.0,250.0,7-speed automatic DCT,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2020,1.6L T-GDI 48V 6MT AWD (180 HP),Hybrid Gasoline,4.0,1598.0,180.0,250.0,6-speed manual,All Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2020,1.6L T-GDI 48V 6MT FWD (180 HP),Hybrid Gasoline,4.0,1598.0,180.0,250.0,6-speed manual,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2020,1.6L T-GDI 6AT AWD (230 HP),Hybrid,4.0,1598.0,230.0,265.0,6-speed automatic,All Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2020,1.6L T-GDI 6AT FWD (230 HP),Hybrid,4.0,1598.0,230.0,265.0,6-speed automatic,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2021,2.5L Smartstream MPI 8AT FWD (187 HP),Gasoline,4.0,2497.0,187.0,,8-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2021,1.6L T-GDI 6AT FWD (227 HP),Hybrid Gasoline,4.0,1598.0,227.0,264.0,6-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,,True,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2021,1.6L T-GDI PHEV 6AT FWD (261 HP),Hybrid Gasoline,4.0,1598.0,261.0,264.0,6-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,,True,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2023,1.6L CRDi MHEV 7AT AWD (136 HP),Mild Hybrid Diesel,4.0,1598.0,136.0,320.0,7-speed automatic DCT,All Wheel Drive,4511.0,1864.0,1651.0,1715.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2023,1.6L CRDi MHEV 7AT FWD (136 HP),Mild Hybrid Diesel,4.0,1598.0,136.0,320.0,7-speed automatic DCT,Front Wheel Drive,4511.0,1864.0,1651.0,1688.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2023,2.5L 8AT FWD (190 HP),Gasoline,4.0,2497.0,190.0,230.0,8-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,1518.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2023,1.6T FHEV 6AT AWD (215 HP),Hybrid Gasoline,4.0,1598.0,215.0,,6-speed automatic,All Wheel Drive,4511.0,1864.0,1651.0,1771.0,False,ix35 / Tucson
+Hyundai,Tucson,ix35,base,0,2023,1.6T FHEV 6AT FWD (215 HP),Hybrid Gasoline,4.0,1598.0,215.0,,6-speed automatic,Front Wheel Drive,4511.0,1864.0,1651.0,1701.0,False,ix35 / Tucson
 Hyundai,Veloster,Veloster,base,0,2011,1.6L 6AT FWD (140 HP),Gasoline,4.0,1591.0,140.0,167.0,6-speed automatic (DCT),Front Wheel Drive,4219.0,1791.0,1400.0,1295.0,False,Veloster
 Hyundai,Veloster,Veloster,base,0,2011,1.6L 6MT FWD (140 HP),Gasoline,4.0,1591.0,140.0,167.0,6-speed manual,Front Wheel Drive,4219.0,1791.0,1400.0,1260.0,False,Veloster
 Hyundai,Veloster,Veloster,base,0,2011,1.6L Blue 6MT FWD (140 HP),Gasoline,4.0,1591.0,140.0,167.0,6-speed manual,Front Wheel Drive,4219.0,1791.0,1400.0,1260.0,False,Veloster
@@ -9430,14 +9477,6 @@ Hyundai,ix20,ix20,base,0,2015,1.6d 6MT FWD (116 HP),Diesel,4.0,1582.0,116.0,260.
 Hyundai,ix20,ix20,base,0,2015,1.6L 6AT FWD (125 HP),Gasoline,4.0,1591.0,125.0,156.0,6-speed automatic,Front Wheel Drive,4115.0,1765.0,1600.0,1180.0,False,ix20
 Hyundai,ix20,ix20,base,0,2015,1.6L 6MT FWD (125 HP),Gasoline,4.0,1591.0,125.0,156.0,6-Speed manual,Front Wheel Drive,4115.0,1765.0,1600.0,1180.0,False,ix20
 Hyundai,ix20,ix20,base,0,2015,1.6d 6MT FWD (128 HP),Diesel,4.0,1582.0,128.0,260.0,6-Speed manual,Front Wheel Drive,4115.0,1765.0,1600.0,1281.0,False,ix20
-Hyundai,ix35,ix35,base,0,2004,2.0L CRDi FWD (112 HP),Diesel,4.0,1991.0,112.0,245.0,4-Speed automatic,Front Wheel Drive,4326.0,1796.0,1679.0,1528.0,True,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.0L 4AT FWD (140 HP),Gasoline,4.0,1975.0,140.0,184.0,4-speed automatic w/ SHIFTRONIC,Front Wheel Drive,4326.0,1796.0,1679.0,1481.0,True,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.0L 5MT FWD (140 HP),Gasoline,4.0,1975.0,140.0,184.0,5-Speed manual,Front Wheel Drive,4326.0,1796.0,1679.0,1470.0,True,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.0L CRDi AWD 6MT (140 HP),Diesel,4.0,1991.0,140.0,305.0,6-speed manual,All Wheel Drive,4326.0,1796.0,1679.0,1858.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.0L CRDi FWD 6MT (140 HP),Diesel,4.0,1991.0,140.0,305.0,6-speed manual,Front Wheel Drive,4326.0,1796.0,1679.0,1671.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.0L CRDi FWD 6MT (150 HP),Diesel,4.0,1991.0,150.0,305.0,6-speed manual,Front Wheel Drive,4326.0,1796.0,1679.0,1703.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.7L V6 5AT AWD (175 HP),Gasoline,6.0,2656.0,175.0,241.0,4-Speed automatic,All Wheel Drive,4326.0,1796.0,1679.0,1609.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2004,2.7L V6 5AT FWD (175 HP),Gasoline,6.0,2656.0,175.0,241.0,4-Speed automatic,Front Wheel Drive,4326.0,1796.0,1679.0,1529.0,False,ix35 / Tucson
 Hyundai,ix35,ix35,base,0,2009,1.7L CRDI 6MT FWD (117 HP),Diesel,4.0,1685.0,117.0,260.0,6-speed manual,Front Wheel Drive,4409.0,1821.0,1656.0,1610.0,False,ix35 / Tucson
 Hyundai,ix35,ix35,base,0,2009,2.0L CRDi 6AT AWD (134 HP),Diesel,4.0,1995.0,134.0,320.0,6-speed automatic,All Wheel Drive,4409.0,1821.0,1656.0,1712.0,True,ix35 / Tucson
 Hyundai,ix35,ix35,base,0,2009,2.0L CRDi 6MT AWD (134 HP),Diesel,4.0,1995.0,134.0,320.0,6-speed manual,All Wheel Drive,4409.0,1821.0,1656.0,1679.0,True,ix35 / Tucson
@@ -9452,45 +9491,6 @@ Hyundai,ix35,ix35,base,0,2013,2.0L GDI 6AT AWD (164 HP),Gasoline,4.0,1998.0,164.
 Hyundai,ix35,ix35,base,0,2013,2.0L GDI 6AT FWD (164 HP),Gasoline,4.0,1998.0,164.0,205.0,"6-speed automatic with OD lock-up torque converter, gate type, electronic shift lock system",Front Wheel Drive,4399.0,1821.0,1656.0,1466.0,True,ix35 / Tucson
 Hyundai,ix35,ix35,base,0,2013,2.4L 6AT AWD (182 HP),Gasoline,4.0,2359.0,182.0,240.0,"6-speed automatic with OD lock-up torque converter, gate type, electronic shift lock system",All Wheel Drive,4399.0,1821.0,1656.0,1560.0,False,ix35 / Tucson
 Hyundai,ix35,ix35,base,0,2013,2.4L 6AT FWD (182 HP),Gasoline,4.0,2359.0,182.0,240.0,"6-speed automatic with OD lock-up torque converter, gate type, electronic shift lock system",Front Wheel Drive,4399.0,1821.0,1656.0,1494.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,1.7L CRDi 6MT 2WD (116 HP),Diesel,4.0,1685.0,116.0,280.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1651.0,1580.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,1.6L GDi 6MT 2WD (132 HP),Gasoline,4.0,1591.0,132.0,161.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1651.0,1464.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,0.95 KWh 1AT (134 HP),Ethanol,,,134.0,300.0,1-speed automatic,Front Wheel Drive,4475.0,1849.0,1651.0,1860.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,2.0L CRDi 6AT 4WD (136 HP),Diesel,4.0,1995.0,136.0,373.0,6-speed automatic,All Wheel Drive,4475.0,1849.0,1651.0,1779.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,2.0L CRDi 6MT 2WD (136 HP),Diesel,4.0,1995.0,136.0,373.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1651.0,1695.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,2.0L CRDi 6MT 4WD (136 HP),Diesel,4.0,1995.0,136.0,373.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1651.0,1751.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,1.6L T-GDi 6MT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1651.0,1669.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,1.6L T-GDi 7AT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,7-speed automatic (DCT),All Wheel Drive,4475.0,1849.0,1651.0,1695.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,2.0L CRDi 6AT 4WD (185 HP),Diesel,4.0,1995.0,185.0,400.0,6-speed automatic,All Wheel Drive,4475.0,1849.0,1651.0,1779.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2016,2.0L CRDi 6MT 4WD (185 HP),Diesel,4.0,1995.0,185.0,400.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1651.0,1751.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L CRDI 6MT FWD (115 HP),Diesel,4.0,1598.0,115.0,280.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1664.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L GDI 6MT FWD (132 HP),Gasoline,4.0,1591.0,132.0,161.0,6-Speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1572.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L CRDI 6MT 4WD (136 HP),Diesel,4.0,1598.0,136.0,320.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1646.0,1735.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L CRDI 6MT FWD (136 HP),Diesel,4.0,1598.0,136.0,320.0,6-speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1664.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L CRDI 7AT 4WD (136 HP),Diesel,4.0,1598.0,136.0,320.0,7-automatic speed DCT,All Wheel Drive,4475.0,1849.0,1646.0,1758.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L CRDI 7AT FWD (136 HP),Diesel,4.0,1598.0,136.0,320.0,7-automatic speed DCT,Front Wheel Drive,4475.0,1849.0,1646.0,1682.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,2.0L 6AT FWD (164 HP),Gasoline,4.0,1999.0,164.0,205.0,6-Speed automatic (Shiftronic),Front Wheel Drive,4475.0,1849.0,1646.0,1497.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L T-GDI 6MT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,6-Speed manual,All Wheel Drive,4475.0,1849.0,1646.0,1697.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L T-GDI 6MT FWD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,6-Speed manual,Front Wheel Drive,4475.0,1849.0,1646.0,1636.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L T-GDI 7AT 4WD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,7-automatic speed,All Wheel Drive,4475.0,1849.0,1646.0,1727.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,1.6L T-GDI 7AT FWD (177 HP),Gasoline,4.0,1591.0,177.0,265.0,7-automatic speed,Front Wheel Drive,4475.0,1849.0,1646.0,1668.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,2.4L 7AT FWD (181 HP),Gasoline,4.0,2359.0,181.0,237.0,7-speed automatic,Front Wheel Drive,4475.0,1849.0,1646.0,1584.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,2.0L CRDI 6MT AWD (185 HP),Diesel,4.0,1995.0,185.0,400.0,6-speed manual,All Wheel Drive,4475.0,1849.0,1646.0,1774.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,2.0L CRDI 8AT AWD (185 HP),Diesel,4.0,1995.0,185.0,400.0,8-automatic speed,All Wheel Drive,4475.0,1849.0,1646.0,1842.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2018,2.0L CRDI 48V 6MT AWD (185 HP),Hybrid,4.0,1995.0,185.0,400.0,8-automatic speed,All Wheel Drive,4475.0,1849.0,1646.0,1842.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2020,1.6L T-GDI 48V 6MT FWD (150 HP),Hybrid Gasoline,4.0,1598.0,150.0,250.0,6-speed manual,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2020,1.6L T-GDI 48V 7AT FWD (150 HP),Hybrid Gasoline,4.0,1598.0,150.0,250.0,7-speed automatic DCT,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2020,1.6L T-GDI 48V 6MT AWD (180 HP),Hybrid Gasoline,4.0,1598.0,180.0,250.0,6-speed manual,All Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2020,1.6L T-GDI 48V 6MT FWD (180 HP),Hybrid Gasoline,4.0,1598.0,180.0,250.0,6-speed manual,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2020,1.6L T-GDI 6AT AWD (230 HP),Hybrid,4.0,1598.0,230.0,265.0,6-speed automatic,All Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2020,1.6L T-GDI 6AT FWD (230 HP),Hybrid,4.0,1598.0,230.0,265.0,6-speed automatic,Front Wheel Drive,4501.0,1864.0,1651.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2021,2.5L Smartstream MPI 8AT FWD (187 HP),Gasoline,4.0,2497.0,187.0,,8-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2021,1.6L T-GDI 6AT FWD (227 HP),Hybrid Gasoline,4.0,1598.0,227.0,264.0,6-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,,True,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2021,1.6L T-GDI PHEV 6AT FWD (261 HP),Hybrid Gasoline,4.0,1598.0,261.0,264.0,6-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,,True,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2023,1.6L CRDi MHEV 7AT AWD (136 HP),Mild Hybrid Diesel,4.0,1598.0,136.0,320.0,7-speed automatic DCT,All Wheel Drive,4511.0,1864.0,1651.0,1715.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2023,1.6L CRDi MHEV 7AT FWD (136 HP),Mild Hybrid Diesel,4.0,1598.0,136.0,320.0,7-speed automatic DCT,Front Wheel Drive,4511.0,1864.0,1651.0,1688.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2023,2.5L 8AT FWD (190 HP),Gasoline,4.0,2497.0,190.0,230.0,8-speed automatic,Front Wheel Drive,4630.0,1864.0,1666.0,1518.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2023,1.6T FHEV 6AT AWD (215 HP),Hybrid Gasoline,4.0,1598.0,215.0,,6-speed automatic,All Wheel Drive,4511.0,1864.0,1651.0,1771.0,False,ix35 / Tucson
-Hyundai,ix35,ix35,base,0,2023,1.6T FHEV 6AT FWD (215 HP),Hybrid Gasoline,4.0,1598.0,215.0,,6-speed automatic,Front Wheel Drive,4511.0,1864.0,1651.0,1701.0,False,ix35 / Tucson
 Hyundai,ix55,ix55,base,0,2009,3.0L V6 CRDi 6AT AWD (239 HP),Diesel,6.0,2959.0,239.0,451.0,6-speed automatic,All Wheel Drive,4839.0,1943.0,1806.0,2261.0,False,ix55 / Veracruz
 Hyundai,ix55,ix55,base,0,2009,3.0L V6 CRDi 6AT AWD (250 HP),Diesel,6.0,2959.0,250.0,470.0,6-speed automatic,All Wheel Drive,4839.0,1943.0,1806.0,2261.0,False,ix55 / Veracruz
 Hyundai,ix55,ix55,base,0,2009,3.8L V6 DOHC 6AT AWD (264 HP),Gasoline,6.0,3778.0,264.0,348.0,6-speed automatic,All Wheel Drive,4839.0,1943.0,1806.0,2261.0,False,ix55 / Veracruz
@@ -18183,12 +18183,6 @@ Renault,Pulse,Pulse,base,0,2011,1.5L 5MT (64 HP),Diesel,3.0,1461.0,64.0,160.0,5-
 Renault,Pulse,Pulse,base,0,2011,1.2L 5MT (76 HP),Gasoline,3.0,1198.0,76.0,104.0,5-speed manual,Front Wheel Drive,3805.0,1666.0,1529.0,1070.0,False,Pulse
 Renault,Rafale,Rafale,base,0,2023,1.2L E-Tech 200 FWD Multi-Mode (200 HP),Hybrid Gasoline,3.0,1199.0,200.0,205.0,automatic transmission Multimode,Front Wheel Drive,4709.0,1859.0,1613.0,1644.0,True,Rafale
 Renault,Rafale,Rafale,base,0,2023,1.2L E-Tech 200 PHEV AWD Multi-Mode (200 HP),Plug-in Hybrid,3.0,1199.0,200.0,230.0,automatic transmission Multimode,All Wheel Drive,4709.0,1859.0,1610.0,1934.0,True,Rafale
-Renault,SCENIC,SCENIC,base,0,2013,1.5L dCi 6MT FWD (110 HP),Diesel,4.0,1461.0,110.0,240.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1479.0,False,SCENIC XMOD
-Renault,SCENIC,SCENIC,base,0,2013,1.5L dCi ECO 6MT FWD (110 HP),Diesel,4.0,1461.0,110.0,260.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1446.0,False,SCENIC XMOD
-Renault,SCENIC,SCENIC,base,0,2013,1.5L dCi ECO Energy 6MT FWD (110 HP),Diesel,4.0,1461.0,110.0,260.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1457.0,False,SCENIC XMOD
-Renault,SCENIC,SCENIC,base,0,2013,1.2L TCE 6MT FWD (115 HP),Gasoline,4.0,1196.0,115.0,190.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1424.0,True,SCENIC XMOD
-Renault,SCENIC,SCENIC,base,0,2013,1.2L TCe 6MT FWD (130 HP),Gasoline,4.0,1196.0,130.0,205.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1494.0,True,SCENIC XMOD
-Renault,SCENIC,SCENIC,base,0,2013,1.6L dCi 6MT FWD (130 HP),Diesel,4.0,1598.0,130.0,320.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1511.0,True,SCENIC XMOD
 Renault,Safrane,Safrane,base,0,1992,2.1 dT 5MT FWD (90 HP),Diesel,4.0,2068.0,90.0,187.0,5-Speed manual,Front Wheel Drive,4729.0,1821.0,1440.0,1416.0,False,Safrane
 Renault,Safrane,Safrane,base,0,1992,2.0i 5MT FWD (107 HP),Gasoline,4.0,1995.0,107.0,155.0,5-Speed manual,Front Wheel Drive,4729.0,1821.0,1440.0,1370.0,False,Safrane
 Renault,Safrane,Safrane,base,0,1992,2.2i 5MT FWD (110 HP),Gasoline,4.0,2165.0,110.0,175.0,5-Speed manual,Front Wheel Drive,4729.0,1821.0,1440.0,1349.0,False,Safrane
@@ -18211,6 +18205,12 @@ Renault,Sandero GT,Sandero GT,base,0,2012,1.6L 8v 5MT (106 HP),Gasoline,4.0,1598
 Renault,Scala,Scala,base,0,2012,1.5L dCI FWD (86 HP),Diesel,4.0,1461.0,86.0,201.0,5-speed manual,Front Wheel Drive,4425.0,1694.0,1506.0,1080.0,False,Scala
 Renault,Scala,Scala,base,0,2012,1.5L 5MT FWD (99 HP),Gasoline,4.0,1498.0,99.0,134.0,5-speed manual,Front Wheel Drive,4425.0,1694.0,1506.0,1005.0,False,Scala
 Renault,Scala,Scala,base,0,2012,1.5L CVT FWD (99 HP),Gasoline,4.0,1498.0,99.0,134.0,Continuously Variable Transmission,Front Wheel Drive,4425.0,1694.0,1506.0,,False,Scala
+Renault,Scenic,SCENIC,base,0,2013,1.5L dCi 6MT FWD (110 HP),Diesel,4.0,1461.0,110.0,240.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1479.0,False,SCENIC XMOD
+Renault,Scenic,SCENIC,base,0,2013,1.5L dCi ECO 6MT FWD (110 HP),Diesel,4.0,1461.0,110.0,260.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1446.0,False,SCENIC XMOD
+Renault,Scenic,SCENIC,base,0,2013,1.5L dCi ECO Energy 6MT FWD (110 HP),Diesel,4.0,1461.0,110.0,260.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1457.0,False,SCENIC XMOD
+Renault,Scenic,SCENIC,base,0,2013,1.2L TCE 6MT FWD (115 HP),Gasoline,4.0,1196.0,115.0,190.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1424.0,True,SCENIC XMOD
+Renault,Scenic,SCENIC,base,0,2013,1.2L TCe 6MT FWD (130 HP),Gasoline,4.0,1196.0,130.0,205.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1494.0,True,SCENIC XMOD
+Renault,Scenic,SCENIC,base,0,2013,1.6L dCi 6MT FWD (130 HP),Diesel,4.0,1598.0,130.0,320.0,6-speed manual,Front Wheel Drive,4371.0,1844.0,1656.0,1511.0,True,SCENIC XMOD
 Renault,Scenic,Scenic,base,0,1995,1.9d 5MT FWD (65 HP),Diesel,4.0,1870.0,65.0,120.0,5-Speed manual,Front Wheel Drive,4130.0,1720.0,1600.0,1250.0,False,Scenic
 Renault,Scenic,Scenic,base,0,1995,1.4L 5MT FWD (75 HP),Gasoline,4.0,1390.0,75.0,107.0,5-Speed manual,Front Wheel Drive,4130.0,1720.0,1600.0,1190.0,False,Scenic
 Renault,Scenic,Scenic,base,0,1995,1.6L 5MT FWD (90 HP),Gasoline,4.0,1598.0,90.0,137.0,5-Speed manual,Front Wheel Drive,4130.0,1720.0,1600.0,1195.0,False,Scenic
@@ -20147,14 +20147,6 @@ Suzuki,Liana,Liana,base,0,2001,2.3L 5MT FWD (155 HP),Gasoline,4.0,2290.0,155.0,2
 Suzuki,Liana,Liana,base,0,2001,2.3L AWD 4AT (155 HP),Gasoline,4.0,2290.0,155.0,206.0,4-speed automatic,All Wheel Drive,4351.0,1720.0,1544.0,1304.0,True,Aerio / Liana
 Suzuki,Liana,Liana,base,0,2001,2.3L FWD 4AT (155 HP),Gasoline,4.0,2290.0,155.0,206.0,4-speed automatic,Front Wheel Drive,4351.0,1720.0,1544.0,1239.0,True,Aerio / Liana
 Suzuki,Liana,Liana,base,0,2001,2.3L FWD 5MT (155 HP),Gasoline,4.0,2290.0,155.0,206.0,5-speed manual,Front Wheel Drive,4351.0,1720.0,1544.0,1214.0,True,Aerio / Liana
-Suzuki,R,R,base,0,1997,1.0L 5MT FWD (65 HP),Gasoline,4.0,996.0,65.0,81.0,5-Speed manual,Front Wheel Drive,3399.0,1580.0,1699.0,820.0,False,Wagon R
-Suzuki,R,R,base,0,1997,1.2L 5MT FWD (69 HP),Gasoline,4.0,1171.0,69.0,95.0,5-Speed manual,Front Wheel Drive,3399.0,1580.0,1699.0,830.0,False,Wagon R
-Suzuki,R,R,base,0,2000,1.0L 5MT FWD (53 HP),Gasoline,3.0,993.0,53.0,76.0,5-Speed manual,Front Wheel Drive,3500.0,1600.0,1699.0,900.0,False,Wagon R
-Suzuki,R,R,base,0,2000,1.3L 5MT FWD (73 HP),Gasoline,4.0,1298.0,73.0,115.0,5-Speed manual,Front Wheel Drive,3500.0,1600.0,1699.0,905.0,True,Wagon R
-Suzuki,R,R,base,0,2003,1.0L 5MT FWD (60 HP),Gasoline,3.0,998.0,60.0,88.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,940.0,False,Wagon R
-Suzuki,R,R,base,0,2003,1.3L DDiS 5MT FWD (70 HP),Diesel,4.0,1248.0,70.0,169.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,1055.0,True,Wagon R
-Suzuki,R,R,base,0,2003,1.2L 16V 5MT FWD (80 HP),Gasoline,4.0,1229.0,80.0,110.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,980.0,False,Wagon R
-Suzuki,R,R,base,0,2003,1.3L 16V 5MT FWD (94 HP),Gasoline,4.0,1328.0,94.0,118.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,975.0,False,Wagon R
 Suzuki,Reno,Reno,base,0,2004,2.0L 4AT FWD (127 HP),Gasoline,4.0,1995.0,127.0,178.0,4-Speed automatic,Front Wheel Drive,4295.0,1725.0,1445.0,,True,Reno
 Suzuki,Reno,Reno,base,0,2004,2.0L 5MT FWD (127 HP),Gasoline,4.0,1995.0,127.0,178.0,5-Speed manual,Front Wheel Drive,4295.0,1725.0,1445.0,1242.0,True,Reno
 Suzuki,S-Cross,S-Cross,base,0,2021,1.5L FHEV AGS 6AT AWD (116 HP),Hybrid Gasoline,4.0,1462.0,116.0,,6-automatic speed,All Wheel Drive,4300.0,1786.0,1585.0,1378.0,False,S-Cross
@@ -20271,6 +20263,14 @@ Suzuki,Vitara,Vitara,base,0,2018,1.4L Boosterjet 6AT AWD (140 HP),Gasoline,4.0,1
 Suzuki,Vitara,Vitara,base,0,2018,1.4L Boosterjet 6AT FWD (140 HP),Gasoline,4.0,1373.0,140.0,220.0,6-speed automatic,Front Wheel Drive,4176.0,1775.0,1610.0,,False,Vitara
 Suzuki,Vitara,Vitara,base,0,2018,1.4L Boosterjet 6MT AWD (140 HP),Gasoline,4.0,1373.0,140.0,220.0,6-Speed manual,All Wheel Drive,4176.0,1775.0,1610.0,,False,Vitara
 Suzuki,Vitara,Vitara,base,0,2018,1.4L Boosterjet 6MT FWD (140 HP),Gasoline,4.0,1373.0,140.0,220.0,6-Speed manual,Front Wheel Drive,4176.0,1775.0,1610.0,,False,Vitara
+Suzuki,Wagon R+,Wagon R+,base,0,1997,1.0L 5MT FWD (65 HP),Gasoline,4.0,996.0,65.0,81.0,5-Speed manual,Front Wheel Drive,3399.0,1580.0,1699.0,820.0,False,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,1997,1.2L 5MT FWD (69 HP),Gasoline,4.0,1171.0,69.0,95.0,5-Speed manual,Front Wheel Drive,3399.0,1580.0,1699.0,830.0,False,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,2000,1.0L 5MT FWD (53 HP),Gasoline,3.0,993.0,53.0,76.0,5-Speed manual,Front Wheel Drive,3500.0,1600.0,1699.0,900.0,False,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,2000,1.3L 5MT FWD (73 HP),Gasoline,4.0,1298.0,73.0,115.0,5-Speed manual,Front Wheel Drive,3500.0,1600.0,1699.0,905.0,True,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,2003,1.0L 5MT FWD (60 HP),Gasoline,3.0,998.0,60.0,88.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,940.0,False,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,2003,1.3L DDiS 5MT FWD (70 HP),Diesel,4.0,1248.0,70.0,169.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,1055.0,True,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,2003,1.2L 16V 5MT FWD (80 HP),Gasoline,4.0,1229.0,80.0,110.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,980.0,False,Wagon R
+Suzuki,Wagon R+,Wagon R+,base,0,2003,1.3L 16V 5MT FWD (94 HP),Gasoline,4.0,1328.0,94.0,118.0,5-Speed manual,Front Wheel Drive,3541.0,1621.0,1694.0,975.0,False,Wagon R
 Suzuki,X90,X90,base,0,1996,1.6L 4AT AWD (97 HP),Gasoline,4.0,1590.0,97.0,132.0,4-Speed automatic,All Wheel Drive,3711.0,1699.0,1560.0,1100.0,False,X90
 Suzuki,X90,X90,base,0,1996,1.6L 5MT AWD (97 HP),Gasoline,4.0,1590.0,97.0,132.0,5-Speed manual,All Wheel Drive,3711.0,1699.0,1560.0,1050.0,False,X90
 Suzuki,XL7,XL7,base,0,2004,2.0L TD 5MT AWD (109 HP),Diesel,4.0,1997.0,109.0,270.0,5-speed manual,All Wheel Drive,4760.0,1781.0,1740.0,1700.0,False,XL7
@@ -20315,22 +20315,6 @@ TVR,Tuscan R/ T 440R/T 400R/ Typhon,Tuscan R/ T 440R/T 400R/ Typhon,base,0,2000,
 Tesla,Cybertruck,Cybertruck,base,0,2021,123 KWh Dual Motor AWD (600 HP),Electric,,,600.0,,1-speed automatic,All Wheel Drive,5682.0,2032.0,1791.0,,False,Cybertruck
 Tesla,Cybertruck,Cybertruck,base,0,2021,Cyberbeast Tri Motor 123 KWh AWD (845 HP),Electric,,,845.0,,1-speed automatic,All Wheel Drive,5682.0,2032.0,1791.0,,False,Cybertruck
 Tesla,Cybertruck,Cybertruck,base,0,2021,Single Motor RWD,Electric,,,,,1-speed automatic,Rear Wheel Drive,5682.0,2027.0,1791.0,,False,Cybertruck
-Tesla,Model,Model,base,0,2012,85D RWD (376 HP),Electric,,,376.0,441.0,single gear,Rear Wheel Drive,4978.0,1963.0,1435.0,2108.0,True,Model S
-Tesla,Model,Model,base,0,2012,60 RWD (380 HP),Electric,,,380.0,441.0,1-Speed automatic,Rear Wheel Drive,4978.0,1963.0,1445.0,2108.0,True,Model S
-Tesla,Model,Model,base,0,2012,85 RWD (380 HP),Electric,,,380.0,441.0,single gear,Rear Wheel Drive,4978.0,1963.0,1445.0,2108.0,True,Model S
-Tesla,Model,Model,base,0,2012,70 RWD (387 HP),Electric,,,387.0,441.0,single gear,Rear Wheel Drive,4976.0,1963.0,1435.0,2239.0,True,Model S
-Tesla,Model,Model,base,0,2012,70D RWD (525 HP),Electric,,,525.0,525.0,single gear,Rear Wheel Drive,4976.0,1963.0,1435.0,2239.0,False,Model S
-Tesla,Model,Model,base,0,2012,90D AWD (525 HP),Electric,,,525.0,658.0,single gear,All Wheel Drive,4976.0,1963.0,1435.0,2239.0,False,Model S
-Tesla,Model,Model,base,0,2012,P85D AWD (691 HP),Electric,,,691.0,,single gear,All Wheel Drive,4976.0,1963.0,1435.0,2239.0,True,Model S
-Tesla,Model,Model,base,0,2012,P90D AWD (762 HP),Electric,,,762.0,967.0,single gear,All Wheel Drive,4976.0,1963.0,1435.0,2239.0,False,Model S
-Tesla,Model,Model,base,0,2016,70 AWD (315 HP),Electric,,,315.0,441.0,single gear,Rear Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
-Tesla,Model,Model,base,0,2016,70D AWD (328 HP),Electric,,,328.0,525.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
-Tesla,Model,Model,base,0,2016,90D AWD (417 HP),Electric,,,417.0,658.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
-Tesla,Model,Model,base,0,2016,P90D AWD (532 HP),Electric,,,532.0,967.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
-Tesla,Model,Model,base,0,2016,P100D AWD (613 HP),Electric,,,613.0,1074.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,False,Model S
-Tesla,Model,Model,base,0,2016,100D,Electric,,,,0.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,False,Model S
-Tesla,Model,Model,base,0,2021,Long Range 100 KWh Dual Motor AWD (670 HP),Electric,,,670.0,,1-speed automatic,All Wheel Drive,5022.0,1986.0,1430.0,2069.0,False,Model S
-Tesla,Model,Model S,performance,2,2019,Plaid 100 KWh Tri Motor AWD (1020 HP),Electric,,,1020.0,,1-speed automatic,All Wheel Drive,5022.0,1986.0,1430.0,2162.0,False,Model S
 Tesla,Model 3,Model 3,base,0,2017,Long Range 75 KWh RWD (283 HP),Electric,,,283.0,450.0,,Rear Wheel Drive,4694.0,1849.0,1443.0,1726.0,False,Model 3
 Tesla,Model 3,Model 3,base,0,2017,Mid Range 62 KWh RWD (283 HP),Electric,,,283.0,450.0,,Rear Wheel Drive,4694.0,1849.0,1443.0,1672.0,False,Model 3
 Tesla,Model 3,Model 3,base,0,2017,Standard Range 50 KWh RWD (283 HP),Electric,,,283.0,450.0,,Rear Wheel Drive,4694.0,1849.0,1443.0,1611.0,False,Model 3
@@ -20339,6 +20323,22 @@ Tesla,Model 3,Model 3,base,0,2017,Long Range 75 KWh AWD (346 HP),Electric,,,346.
 Tesla,Model 3,Model 3,base,0,2023,Dual Motor Standard Range RWD (279 HP),Electric,,,279.0,,,Rear Wheel Drive,4719.0,1933.0,1440.0,,False,Model 3
 Tesla,Model 3,Model 3,base,0,2023,Dual Motor Standard Range AWD (444 HP),Electric,,,444.0,,,All Wheel Drive,4719.0,1933.0,1440.0,,False,Model 3
 Tesla,Model 3,Model 3,sport,1,2017,Performance 75 KWh AWD (450 HP),Electric,,,450.0,639.0,,All Wheel Drive,4694.0,1849.0,1443.0,1847.0,False,Model 3
+Tesla,Model S,Model S,base,0,2012,85D RWD (376 HP),Electric,,,376.0,441.0,single gear,Rear Wheel Drive,4978.0,1963.0,1435.0,2108.0,True,Model S
+Tesla,Model S,Model S,base,0,2012,60 RWD (380 HP),Electric,,,380.0,441.0,1-Speed automatic,Rear Wheel Drive,4978.0,1963.0,1445.0,2108.0,True,Model S
+Tesla,Model S,Model S,base,0,2012,85 RWD (380 HP),Electric,,,380.0,441.0,single gear,Rear Wheel Drive,4978.0,1963.0,1445.0,2108.0,True,Model S
+Tesla,Model S,Model S,base,0,2012,70 RWD (387 HP),Electric,,,387.0,441.0,single gear,Rear Wheel Drive,4976.0,1963.0,1435.0,2239.0,True,Model S
+Tesla,Model S,Model S,base,0,2012,70D RWD (525 HP),Electric,,,525.0,525.0,single gear,Rear Wheel Drive,4976.0,1963.0,1435.0,2239.0,False,Model S
+Tesla,Model S,Model S,base,0,2012,90D AWD (525 HP),Electric,,,525.0,658.0,single gear,All Wheel Drive,4976.0,1963.0,1435.0,2239.0,False,Model S
+Tesla,Model S,Model S,base,0,2012,P85D AWD (691 HP),Electric,,,691.0,,single gear,All Wheel Drive,4976.0,1963.0,1435.0,2239.0,True,Model S
+Tesla,Model S,Model S,base,0,2012,P90D AWD (762 HP),Electric,,,762.0,967.0,single gear,All Wheel Drive,4976.0,1963.0,1435.0,2239.0,False,Model S
+Tesla,Model S,Model S,base,0,2016,70 AWD (315 HP),Electric,,,315.0,441.0,single gear,Rear Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
+Tesla,Model S,Model S,base,0,2016,70D AWD (328 HP),Electric,,,328.0,525.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
+Tesla,Model S,Model S,base,0,2016,90D AWD (417 HP),Electric,,,417.0,658.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
+Tesla,Model S,Model S,base,0,2016,P90D AWD (532 HP),Electric,,,532.0,967.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,True,Model S
+Tesla,Model S,Model S,base,0,2016,P100D AWD (613 HP),Electric,,,613.0,1074.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,False,Model S
+Tesla,Model S,Model S,base,0,2016,100D,Electric,,,,0.0,single gear,All Wheel Drive,4978.0,1963.0,1445.0,2110.0,False,Model S
+Tesla,Model S,Model S,base,0,2021,Long Range 100 KWh Dual Motor AWD (670 HP),Electric,,,670.0,,1-speed automatic,All Wheel Drive,5022.0,1986.0,1430.0,2069.0,False,Model S
+Tesla,Model S,Model S,performance,2,2019,Plaid 100 KWh Tri Motor AWD (1020 HP),Electric,,,1020.0,,1-speed automatic,All Wheel Drive,5022.0,1986.0,1430.0,2162.0,False,Model S
 Tesla,Model X,Model X,base,0,2015,75D AWD (333 HP),Electric,,,333.0,,single gear,All Wheel Drive,5037.0,2271.0,,2390.0,False,Model X
 Tesla,Model X,Model X,base,0,2015,90D AWD (525 HP),Electric,,,525.0,,single gear,All Wheel Drive,5037.0,2271.0,1684.0,2390.0,False,Model X
 Tesla,Model X,Model X,base,0,2015,P100D AWD (613 HP),Electric,,,613.0,,single gear,All Wheel Drive,5037.0,2271.0,,2390.0,False,Model X
@@ -23465,12 +23465,12 @@ Zenvo,Aurora,Aurora,base,0,2023,6.6L V12 7AT AWD (1876 HP),Mild Hybrid,12.0,,187
 Zenvo,ST1,ST1,base,0,2009,6.8 V8 7AT (1104 HP),Gasoline,8.0,6800.0,1104.0,1430.0,7-speed automatic,Rear Wheel Drive,4666.0,2042.0,1199.0,1688.0,False,ST1
 Zenvo,TS1,TS1,base,0,2017,5.8 V8 7AT (1118 HP),,8.0,5800.0,1118.0,1139.0,7-speed automatic,Rear Wheel Drive,4681.0,2154.0,1199.0,1580.0,False,TS1
 Zenvo,TSR-S,TSR-S,base,0,2018,5.8L V8 7AT (1177 HP),Gasoline,8.0,5800.0,1177.0,1139.0,7-speed automatic,All Wheel Drive,4816.0,2037.0,1199.0,1495.0,True,TSR-S
-smart,1,1,base,0,2022,66 kWh RWD (272 Hp),Electric,,,272.0,,1-Speed automatic,Rear Wheel Drive,4270.0,1821.0,1636.0,1820.0,False,1
-smart,3,3,base,0,2023,66 KWh RWD (272 HP),Electric,,,272.0,,1-speed automatic,Rear Wheel Drive,4399.0,1844.0,1557.0,,False,3
-smart,3,3,base,0,2023,66 KWh AWD (428 HP),Electric,,,428.0,,1-speed automatic,All Wheel Drive,4399.0,1844.0,1557.0,1910.0,False,3
-smart,5,5,base,0,2024,76 KWh RWD (340 HP),Electric,,,340.0,,1-speed automatic,Rear Wheel Drive,4694.0,1920.0,1704.0,2200.0,False,5
-smart,5,5,base,0,2024,100 KWh RWD (363 HP),Electric,,,363.0,,1-speed automatic,Rear Wheel Drive,4694.0,1920.0,1704.0,2260.0,False,5
-smart,5,5,base,0,2024,100 KWh AWD (587 HP),Electric,,,587.0,,1-speed automatic,All Wheel Drive,4694.0,1920.0,1704.0,,False,5
+smart,#1,1,base,0,2022,66 kWh RWD (272 Hp),Electric,,,272.0,,1-Speed automatic,Rear Wheel Drive,4270.0,1821.0,1636.0,1820.0,False,1
+smart,#3,3,base,0,2023,66 KWh RWD (272 HP),Electric,,,272.0,,1-speed automatic,Rear Wheel Drive,4399.0,1844.0,1557.0,,False,3
+smart,#3,3,base,0,2023,66 KWh AWD (428 HP),Electric,,,428.0,,1-speed automatic,All Wheel Drive,4399.0,1844.0,1557.0,1910.0,False,3
+smart,#5,5,base,0,2024,76 KWh RWD (340 HP),Electric,,,340.0,,1-speed automatic,Rear Wheel Drive,4694.0,1920.0,1704.0,2200.0,False,5
+smart,#5,5,base,0,2024,100 KWh RWD (363 HP),Electric,,,363.0,,1-speed automatic,Rear Wheel Drive,4694.0,1920.0,1704.0,2260.0,False,5
+smart,#5,5,base,0,2024,100 KWh AWD (587 HP),Electric,,,587.0,,1-speed automatic,All Wheel Drive,4694.0,1920.0,1704.0,,False,5
 smart,Electric Drive,Electric Drive,base,0,2012,Electric drive (75 HP),Electric,,,75.0,130.0,single gear,Rear Wheel Drive,2695.0,1560.0,1554.0,890.0,False,Electric Drive
 smart,Electric Drive,Electric Drive,base,0,2016,17.6 kWh (81 HP),Electric,,,81.0,160.0,single gear,Rear Wheel Drive,2690.0,1661.0,1549.0,,True,Electric Drive
 smart,Electric Drive,Electric Drive,base,0,2016,17.6 kWh RWD (81 HP),Electric,,,81.0,160.0,single gear,Rear Wheel Drive,3490.0,1661.0,1549.0,,True,Electric Drive

@@ -29,7 +29,7 @@ import urllib.request
 import numpy as np
 import pandas as pd
 
-from .taxonomy import line_and_variant, REF_DIR
+from .taxonomy import line_and_variant, segment_lookup, segment_of, REF_DIR
 
 SOURCE_URL = "https://github.com/gor3a/vehicle-makes-models/releases/download/v1.0.2/vehicles.sqlite"
 RAW_PATH = Path(__file__).resolve().parents[1] / "data" / "raw" / "vehicle-makes-models" / "vehicles.sqlite"
@@ -167,6 +167,12 @@ def map_model(make: str, source_model: str) -> tuple[str, str, str]:
 
     if make == "Volkswagen" and clean.lower() in {"cross up!", "e-up!"}:
         return "up!", "up!", clean
+    if make == "Tesla" and tokens[0] == "Model" and len(tokens) > 1:
+        return " ".join(tokens[:2]), " ".join(tokens[:2]), clean    # the "S" in Model S is no badge
+    if make == "Suzuki" and source_model.startswith("Wagon R"):
+        return "Wagon R+", "Wagon R+", clean                         # "Wagon" isn't a body style here
+    if make == "smart" and re.fullmatch(r"#?\d", source_model.strip()):
+        return "#" + source_model.strip().lstrip("#"), source_model, clean   # source drops the "#"
     base = " ".join(_strip_versions(tokens)).rstrip("/")
     if make == "Honda":
         base = re.sub(r"\s+Type[- ]R$", "", base)  # "Civic Type R" / "Civic Type-R" → Civic
@@ -266,6 +272,9 @@ def build():
     g["model_line"] = [mapped[k][0] for k in zip(g["make"], g["source_model"])]
     g["model_tok"] = [mapped[k][1] for k in zip(g["make"], g["source_model"])]
     g["clean_model"] = [mapped[k][2] for k in zip(g["make"], g["source_model"])]
+    # the source files every Tucson under "ix35 / Tucson"; Europe only called it ix35 in 2009-2015
+    tucson = (g["make"] == "Hyundai") & (g["model_line"] == "ix35") & ~g["year_start"].between(2009, 2014)
+    g.loc[tucson, ["model_line", "model_tok"]] = "Tucson"
 
     # engines: label "(NNN HP)" wins over a disagreeing power_hp field
     e = eng.merge(g[["gen_id", "source_make", "source_model", "make", "model_line", "model_tok",
@@ -302,20 +311,31 @@ def build():
                          hp_min=np.nan, hp_max=np.nan)
         ph = pd.concat([ph, add[ph.columns]], ignore_index=True)
         print(f"[catalog] {len(add)} hand-added phases from catalog_additions.csv")
-    ph = ph.sort_values(["make", "model_line", "phase_start"])
+    # one spelling per line: "ATTO 2" (source) and "Atto 2" (added by hand) are the same car;
+    # the spelling that isn't all caps wins
+    canon = {}
+    for _, names in ph.groupby([ph["make"], ph["model_line"].str.lower()])["model_line"]:
+        pick = sorted(set(names), key=lambda s: (s.isupper(), s))[0]
+        canon.update({n: pick for n in set(names)})
+    for frame in (ph, e, g):
+        frame["model_line"] = frame["model_line"].map(lambda n: canon.get(n, n))
+    ph = (ph.sort_values("engines", ascending=False)
+            .drop_duplicates(subset=["make", "model_line", "phase_start"])
+            .sort_values(["make", "model_line", "phase_start"]))
 
-    seg = pd.read_csv(REF_DIR / "model_lines.csv")
-    seg_map = {(b, l): s for b, l, s in zip(seg["brand"], seg["model_line"], seg["segment"])}
+    seg_lookup = segment_lookup()
     lines = (ph.groupby(["make", "model_line"])
                .agg(year_start=("phase_start", "min"),
                     year_end=("phase_end", lambda s: None if s.isna().any() else int(s.max())),
                     phases=("phase_start", "size"), engines=("engines", "sum"),
                     hp_min=("hp_min", "min"), hp_max=("hp_max", "max"))
                .reset_index())
-    lines["segment"] = [seg_map.get((m, l), "") for m, l in zip(lines["make"], lines["model_line"])]
+    lines["segment"] = [segment_of(seg_lookup, m, l, "") for m, l in zip(lines["make"], lines["model_line"])]
     src_models = (g.groupby(["make", "model_line"])["source_model"]
                     .agg(lambda s: " | ".join(sorted(set(s)))).rename("source_models"))
-    lines = lines.merge(src_models, on=["make", "model_line"])
+    # left join: hand-added lines (Sprinter, A6 e-tron, BYD Seal...) have no source names
+    lines = lines.merge(src_models, on=["make", "model_line"], how="left")
+    lines["source_models"] = lines["source_models"].fillna("(added by hand)")
 
     model_map = (g.groupby(["make", "source_model"])
                    .agg(model_line=("model_line", "first"), year_start=("year_start", "min"))

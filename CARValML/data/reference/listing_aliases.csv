@@ -1,0 +1,31 @@
+make,pattern,model_line,note
+Opel,Grandland X,Grandland,the X was dropped in 2021
+Opel,Crossland X,Crossland,the X was dropped in 2020
+Opel,Mokka X,Mokka,2016-2019 name of the first Mokka
+Opel,Combo Life,Combo,passenger Combo
+Fiat,500C.*,500,cabrio body of the 500
+Ford,Ka/Ka\+,Ka,listing site groups both
+Ford,Fusion,Fusion European,
+Ford,Tourneo (Custom|Connect),Tourneo,
+Mercedes-Benz,ML.*,M-Class,ML = M-Class (renamed GLE in 2015)
+Volkswagen,Passat CC,CC,first CC was sold as Passat CC
+Land Rover,Defender,Defender 110,"listing site doesn't say 90/110/130; 110 is the common one"
+Mini,.*Cabrio.*,Convertible,first match wins: body styles before the hatch
+Mini,.*Countryman.*,Countryman,
+Mini,.*Clubman.*,Clubman,
+Mini,.*Paceman.*,Paceman,
+Mini,.*Coupe.*,Coupe,
+Mini,.*Roadster.*,Roadster,
+Mini,(One|Cooper|John Cooper Works).*,Hatch,"One / Cooper / Cooper S / JCW are engines of the hatch"
+Volkswagen,T\d(\.\d)? Multivan,Multivan,T5 / T6 / T6.1 / T7 generations
+Volkswagen,T\d(\.\d)?( (Caravelle|Kombi|Transporter))?,Transporter,"bare T4 / T5 = Transporter; the California camper is left out on purpose (priced like no Multivan)"
+Volkswagen,Bora,Jetta,Bora = the 1998-2005 Jetta in Europe
+Mercedes-Benz,R( .*)?,R-Class,R 350 etc.
+Mercedes-Benz,X( .*)?,X-Class,X 250 d etc.
+Mercedes-Benz,CLC( .*)?,C-Class,CLC = C-Class sports coupe 2008-2011
+Fiat,124 Spider,124,
+Fiat,Punto Evo,Punto,
+Opel,Corsa-e,Corsa,electric Corsa; the fuel type says it
+Opel,Mokka-e,Mokka,
+Citroen,C4 SpaceTourer,C4 Picasso,renamed in 2018
+Citroen,Grand C4 SpaceTourer,Grand C4 Picasso,renamed in 2018

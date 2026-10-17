@@ -312,6 +312,19 @@ def load_model_lines() -> pd.DataFrame:
     return pd.read_csv(path) if path.exists() else pd.DataFrame(columns=["brand", "model_line", "segment"])
 
 
+def segment_lookup() -> dict:
+    """(brand, line) → segment, ignoring capitalisation ("SCENIC" = "Scenic").
+    Hand-set rows win over drafted ones when both spellings are listed."""
+    seg = load_model_lines()
+    if "segment_source" in seg.columns:
+        seg = seg.assign(_manual=seg["segment_source"].eq("manual")).sort_values("_manual", kind="stable")
+    return {(str(b).lower(), str(l).lower()): s for b, l, s in zip(seg["brand"], seg["model_line"], seg["segment"])}
+
+
+def segment_of(lookup: dict, brand, line, default="unknown") -> str:
+    return lookup.get((str(brand).lower(), str(line).lower()), default)
+
+
 def apply_taxonomy(df: pd.DataFrame) -> pd.DataFrame:
     """Adds brand_tier, model_line, segment, variant_tier (needs manufacturer, model, model_version)."""
     out = df.copy()
@@ -321,9 +334,8 @@ def apply_taxonomy(df: pd.DataFrame) -> pd.DataFrame:
     out["variant_tier"] = [x[1] for x in lv]
     tiers = load_brand_tiers().set_index("brand")["tier"]
     out["brand_tier"] = out["manufacturer"].map(tiers).astype(float)
-    seg = load_model_lines()
-    seg_map = {(b, l): s for b, l, s in zip(seg["brand"], seg["model_line"], seg["segment"])}
-    out["segment"] = [seg_map.get((b, l), "unknown") for b, l in zip(out["manufacturer"], out["model_line"])]
+    seg = segment_lookup()
+    out["segment"] = [segment_of(seg, b, l) for b, l in zip(out["manufacturer"], out["model_line"])]
     return out
 
 

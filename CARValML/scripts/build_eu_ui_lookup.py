@@ -38,7 +38,7 @@ import numpy as np
 import pandas as pd
 
 from src.data_loading_eu import load_eu_enriched
-from src.taxonomy import REF_DIR, VARIANT_NAMES, load_brand_tiers, load_model_lines
+from src.taxonomy import REF_DIR, VARIANT_NAMES, load_brand_tiers, segment_lookup
 
 FRONTEND_DIR = ROOT.parent / "carvalfrontend" / "public" / "lookup"
 FAMILY_MAP_JSON = ROOT / "data" / "processed" / "line_variant_family.json"
@@ -143,7 +143,7 @@ def main() -> None:
     df["key"] = df["manufacturer"].str.lower() + "|" + df["model_line"].str.lower()
     eng = _catalog_engines()
     lines_cat = pd.read_csv(REF_DIR / "catalog" / "lines.csv")
-    seg = {(b.lower(), l.lower()): s for b, l, s in load_model_lines()[["brand", "model_line", "segment"]].itertuples(index=False)}
+    seg = segment_lookup()      # case-insensitive; hand-set segments win
     tiers = load_brand_tiers().set_index("brand")["tier"].to_dict()
     makes_scope = sorted(set(pd.read_csv(REF_DIR / "eu_makes.csv")["make"]))
     common_ext = _values(df["exterior_color"], MAX_COLORS)

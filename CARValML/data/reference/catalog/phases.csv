@@ -480,10 +480,9 @@ BMW,iX1,2022,,iX1 (2022),,2,204.0,313.0
 BMW,iX2,2023,,iX2 (2023),,2,204.0,313.0
 BMW,iX3,2020,2025.0,iX3 (2020),,1,286.0,286.0
 BMW,iX3,2025,,iX3 (2025),,1,469.0,469.0
-BYD,ATTO 2,2025,,ATTO 2 (2025),,5,166.0,212.0
 BYD,ATTO 3,2022,2025.0,ATTO 3 (2022),,2,204.0,204.0
 BYD,ATTO 3,2025,,ATTO 3 (2025),,2,313.0,449.0
-BYD,Atto 2,2025,,(added by hand) ,,0,,
+BYD,Atto 2,2025,,ATTO 2 (2025),,5,166.0,212.0
 BYD,DOLPHIN,2025,,DOLPHIN (2025),,3,88.0,156.0
 BYD,Dolphin Surf,2025,,(added by hand) ,,0,,
 BYD,Seal,2023,,(added by hand) ,,0,,
@@ -1729,6 +1728,12 @@ Hyundai,Terracan,2001,2004.0,Terracan (2001),,4,150.0,194.0
 Hyundai,Terracan,2004,2007.0,Terracan (2004),,2,163.0,194.0
 Hyundai,Trajet,2000,2004.0,Trajet (2000),,5,112.0,170.0
 Hyundai,Trajet,2004,2008.0,Trajet (2004),,5,112.0,170.0
+Hyundai,Tucson,2004,2009.0,ix35 / Tucson (2004),,8,112.0,175.0
+Hyundai,Tucson,2016,2018.0,ix35 / Tucson (2016),,10,116.0,185.0
+Hyundai,Tucson,2018,2020.0,ix35 / Tucson (2018),,15,115.0,185.0
+Hyundai,Tucson,2020,2023.0,ix35 / Tucson (2020),,6,150.0,230.0
+Hyundai,Tucson,2021,2023.0,ix35 / Tucson (2021),,3,187.0,261.0
+Hyundai,Tucson,2023,,ix35 / Tucson (2023),,5,136.0,215.0
 Hyundai,Veloster,2011,2018.0,Veloster (2011),,5,140.0,204.0
 Hyundai,Veloster,2018,2021.0,Veloster (2018),,5,147.0,275.0
 Hyundai,Venue,2019,,Venue (2019),,6,83.0,121.0
@@ -1762,14 +1767,8 @@ Hyundai,i40,2012,2018.0,i40 wagon (2012),,9,116.0,177.0
 Hyundai,i40,2018,2020.0,i40 wagon (2018),,4,115.0,136.0
 Hyundai,ix20,2010,2015.0,ix20 (2010),,4,90.0,125.0
 Hyundai,ix20,2015,2019.0,ix20 (2015),,7,77.0,128.0
-Hyundai,ix35,2004,2009.0,ix35 / Tucson (2004),,8,112.0,175.0
 Hyundai,ix35,2009,2013.0,ix35 / Tucson (2009),,10,117.0,176.0
 Hyundai,ix35,2013,2015.0,ix35 / Tucson (2013),,4,164.0,182.0
-Hyundai,ix35,2016,2018.0,ix35 / Tucson (2016),,10,116.0,185.0
-Hyundai,ix35,2018,2020.0,ix35 / Tucson (2018),,15,115.0,185.0
-Hyundai,ix35,2020,2023.0,ix35 / Tucson (2020),,6,150.0,230.0
-Hyundai,ix35,2021,2023.0,ix35 / Tucson (2021),,3,187.0,261.0
-Hyundai,ix35,2023,,ix35 / Tucson (2023),,5,136.0,215.0
 Hyundai,ix55,2009,2012.0,ix55 / Veracruz (2009),,3,239.0,264.0
 Ineos,Grenadier,2022,,Grenadier (2022),,2,249.0,286.0
 Infiniti,EX,2007,2013.0,EX (2007),,6,238.0,320.0
@@ -3513,7 +3512,6 @@ Renault,Modus,2005,2008.0,Modus (2005),,9,65.0,113.0
 Renault,Modus,2008,2012.0,Modus (2008),,6,65.0,110.0
 Renault,Pulse,2011,2017.0,Pulse (2011),,2,64.0,76.0
 Renault,Rafale,2023,,Rafale (2023),,2,200.0,200.0
-Renault,SCENIC,2013,2016.0,SCENIC XMOD (2013),,6,110.0,130.0
 Renault,Safrane,1992,1996.0,Safrane (1992),,8,90.0,268.0
 Renault,Safrane,1996,2000.0,Safrane (1996),,5,115.0,194.0
 Renault,Sandero,2007,2012.0,Sandero (2007),,2,75.0,90.0
@@ -3526,6 +3524,7 @@ Renault,Scenic,2000,2003.0,Scenic (2000),,2,102.0,140.0
 Renault,Scenic,2003,2009.0,Scenic (2003),,9,82.0,163.0
 Renault,Scenic,2009,2013.0,Scenic (2009),,14,85.0,160.0
 Renault,Scenic,2012,2016.0,Scenic (2012),,6,110.0,140.0
+Renault,Scenic,2013,2016.0,SCENIC XMOD (2013),,6,110.0,130.0
 Renault,Scenic,2016,2022.0,Scenic (2016),,11,95.0,160.0
 Renault,Scenic,2023,,Scenic (2023),,2,170.0,220.0
 Renault,Spider,1996,1998.0,Spider (1996),,1,150.0,150.0
@@ -3858,9 +3857,6 @@ Suzuki,Jimny,2018,2022.0,Jimny (2018),,2,101.0,101.0
 Suzuki,Jimny,2023,,Jimny (2023),,2,,
 Suzuki,Kizashi,2009,2016.0,Kizashi (2009),,5,178.0,185.0
 Suzuki,Liana,2001,2007.0,Aerio / Liana Hatchback (2001) | Aerio / Liana Sedan (2001),,9,90.0,155.0
-Suzuki,R,1997,2000.0,Wagon R (1997),,2,65.0,69.0
-Suzuki,R,2000,2003.0,Wagon R (2000),,2,53.0,73.0
-Suzuki,R,2003,2007.0,Wagon R (2003),,4,60.0,94.0
 Suzuki,Reno,2004,2008.0,Reno (2004),,2,127.0,127.0
 Suzuki,S-Cross,2021,,S-Cross (2021),,6,116.0,129.0
 Suzuki,SX4,2006,2014.0,SX4 Sedan (2006),,6,112.0,152.0
@@ -3884,7 +3880,9 @@ Suzuki,Vitara,1989,1998.0,Escudo / Vitara 3 Doors (1989),,3,80.0,132.0
 Suzuki,Vitara,2005,2008.0,Escudo / Vitara 3 Doors (2005),,2,106.0,129.0
 Suzuki,Vitara,2014,2018.0,Vitara (2014),,6,120.0,120.0
 Suzuki,Vitara,2018,,Vitara (2018),,10,112.0,140.0
-Suzuki,Wagon R+,2000,2008.0,(added by hand) ,,0,,
+Suzuki,Wagon R+,1997,2000.0,Wagon R (1997),,2,65.0,69.0
+Suzuki,Wagon R+,2000,2003.0,Wagon R (2000),,2,53.0,73.0
+Suzuki,Wagon R+,2003,2007.0,Wagon R (2003),,4,60.0,94.0
 Suzuki,X90,1996,1997.0,X90 (1996),,2,97.0,97.0
 Suzuki,XL7,2004,2006.0,XL7 (2004),,4,109.0,185.0
 Suzuki,XL7,2007,2009.0,XL7 (2007),,2,252.0,252.0
@@ -3900,12 +3898,12 @@ TVR,Tuscan,2001,2005.0,Tuscan (2001) | Tuscan S (2001),,2,350.0,394.0
 TVR,Tuscan,2005,2006.0,Tuscan S (2005) | Tuscan S Convertible (2005),,5,360.0,400.0
 TVR,Tuscan R/ T 440R/T 400R/ Typhon,2000,2006.0,Tuscan R/ T 440R/T 400R/ Typhon (2000),,2,400.0,440.0
 Tesla,Cybertruck,2021,,Cybertruck (2021),,3,600.0,845.0
-Tesla,Model,2012,2016.0,Model S (2012),,8,376.0,762.0
-Tesla,Model,2016,2019.0,Model S (2016),,6,315.0,613.0
-Tesla,Model,2019,2021.0,Model S (2019),,1,1020.0,1020.0
-Tesla,Model,2021,,Model S (2021),,1,670.0,670.0
 Tesla,Model 3,2017,2023.0,Model 3 (2017),,6,283.0,450.0
 Tesla,Model 3,2023,,Model 3 (2023),,2,279.0,444.0
+Tesla,Model S,2012,2016.0,Model S (2012),,8,376.0,762.0
+Tesla,Model S,2016,2019.0,Model S (2016),,6,315.0,613.0
+Tesla,Model S,2019,2021.0,Model S (2019),,1,1020.0,1020.0
+Tesla,Model S,2021,,Model S (2021),,1,670.0,670.0
 Tesla,Model X,2015,2021.0,Model X (2015),,5,333.0,762.0
 Tesla,Model X,2021,2023.0,Model X (2021),,2,670.0,1020.0
 Tesla,Model X,2023,,Model X (2023),,2,670.0,1020.0
@@ -4419,12 +4417,9 @@ Zenvo,Aurora,2023,,Aurora (2023),,2,1471.0,1876.0
 Zenvo,ST1,2009,2017.0,ST1 (2009),,1,1104.0,1104.0
 Zenvo,TS1,2017,2017.0,TS1 (2017),,1,1118.0,1118.0
 Zenvo,TSR-S,2018,,TSR-S (2018),,1,1177.0,1177.0
-smart,#1,2023,,(added by hand) ,,0,,
-smart,#3,2024,,(added by hand) ,,0,,
-smart,#5,2025,,(added by hand) ,,0,,
-smart,1,2022,,1 (2022),,1,272.0,272.0
-smart,3,2023,,3 (2023),,2,272.0,428.0
-smart,5,2024,,5 (2024),,3,340.0,587.0
+smart,#1,2022,,1 (2022),,1,272.0,272.0
+smart,#3,2023,,3 (2023),,2,272.0,428.0
+smart,#5,2024,,5 (2024),,3,340.0,587.0
 smart,Electric Drive,2012,2017.0,Electric Drive (2012),,1,75.0,75.0
 smart,Electric Drive,2016,2021.0,Electric Drive (2016),,2,81.0,81.0
 smart,Roadster,2002,2005.0,Roadster (2002),,2,60.0,80.0
