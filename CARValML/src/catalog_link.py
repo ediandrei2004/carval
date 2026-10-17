@@ -65,46 +65,57 @@ def _squash(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "", str(s).lower())
 
 
+class LineResolver:
+    """(make, taxonomy line, listing model name) → the catalog's spelling of the line.
+    Order: hand aliases (data/reference/listing_aliases.csv, first match wins) →
+    exact → spacing/punctuation-insensitive → the catalog's own name cleaner.
+    Unresolvable names keep the taxonomy line. Training and the API share it."""
+
+    def __init__(self):
+        lines = pd.read_csv(CAT_DIR / "lines.csv", usecols=["make", "model_line"])
+        self.exact = set(zip(lines["make"], lines["model_line"]))
+        self.squashed = {(m, _squash(l)): l for m, l in zip(lines["make"], lines["model_line"])}
+        aliases = pd.read_csv(REF_DIR / "listing_aliases.csv")
+        self.aliases = [(m, re.compile(p, re.I), l) for m, p, l in
+                        zip(aliases["make"], aliases["pattern"], aliases["model_line"])]
+        self.cache = {}
+
+    def _find(self, make, name):
+        if (make, name) in self.exact:
+            return name
+        return self.squashed.get((make, _squash(name)))
+
+    def __call__(self, make, line, model) -> str:
+        key = (make, line, model)
+        if key not in self.cache:
+            self.cache[key] = self._resolve(make, line, model)
+        return self.cache[key]
+
+    def _resolve(self, make, line, model):
+        from .catalog import map_model
+        hit = next((l for m, p, l in self.aliases if m == make and p.fullmatch(str(model).strip())), None)
+        if hit is not None:
+            return hit
+        for cand in (line, model):
+            hit = self._find(make, cand)
+            if hit is None:
+                try:
+                    hit = self._find(make, map_model(make, str(cand))[0])
+                except Exception:
+                    hit = None
+            if hit is not None:
+                return hit
+        return line
+
+
 def resolve_lines(df: pd.DataFrame) -> pd.DataFrame:
     """Rename model lines to the catalog's spelling where the taxonomy name isn't in
     the catalog ('RAV 4' → 'RAV4', 'Rapid/Spaceback' → 'Rapid'). The form sends catalog
     names, so training data must use them too. Segments are re-read afterwards."""
-    from .catalog import map_model
     from .taxonomy import segment_lookup, segment_of
-
-    lines = pd.read_csv(CAT_DIR / "lines.csv", usecols=["make", "model_line"])
-    exact = set(zip(lines["make"], lines["model_line"]))
-    squashed = {(m, _squash(l)): l for m, l in zip(lines["make"], lines["model_line"])}
-
-    def find(make, name):
-        if (make, name) in exact:
-            return name
-        return squashed.get((make, _squash(name)))
-
-    # hand-kept listing names → catalog lines (data/reference/listing_aliases.csv), first match wins
-    aliases = pd.read_csv(REF_DIR / "listing_aliases.csv")
-    alias_rules = [(m, re.compile(p, re.I), l) for m, p, l in
-                   zip(aliases["make"], aliases["pattern"], aliases["model_line"])]
-
-    resolved = {}
-    for make, line, model in df[["manufacturer", "model_line", "model"]].drop_duplicates().itertuples(index=False):
-        hit = next((l for m, p, l in alias_rules if m == make and p.fullmatch(str(model).strip())), None)
-        if hit is not None:
-            resolved[(make, line, model)] = hit
-            continue
-        for cand in (line, model):
-            hit = find(make, cand)
-            if hit is None:
-                try:
-                    hit = find(make, map_model(make, str(cand))[0])
-                except Exception:
-                    hit = None
-            if hit is not None:
-                break
-        resolved[(make, line, model)] = hit or line
-
+    resolve = LineResolver()
     out = df.copy()
-    out["model_line"] = [resolved[t] for t in zip(out["manufacturer"], out["model_line"], out["model"])]
+    out["model_line"] = [resolve(*t) for t in zip(out["manufacturer"], out["model_line"], out["model"])]
     seg = segment_lookup()
     out["segment"] = [segment_of(seg, b, l) for b, l in zip(out["manufacturer"], out["model_line"])]
     return out

@@ -22,8 +22,8 @@ src/taxonomy.py. Catalog values are translated to the model's vocabulary
 Also writes data/processed/line_variant_family.json: (make, line, tier) → the
 most common old-style model_family in training data (eu_v4 still uses it).
 
-Usage (from CARValML/):
-    .venv\\Scripts\\python.exe scripts\\build_eu_ui_lookup.py
+Usage (from CARValML/), with the config the API serves (its listings count as "market data"):
+    .venv\\Scripts\\python.exe scripts\\build_eu_ui_lookup.py [eu_v6|eu_v5]
 """
 import sys
 import json
@@ -37,7 +37,9 @@ sys.path.insert(0, str(ROOT))
 import numpy as np
 import pandas as pd
 
+from src.config import CONFIGS
 from src.data_loading_eu import load_eu_enriched
+from src.data_sources import load_training_frame
 from src.taxonomy import REF_DIR, VARIANT_NAMES, load_brand_tiers, segment_lookup
 
 FRONTEND_DIR = ROOT.parent / "carvalfrontend" / "public" / "lookup"
@@ -136,9 +138,10 @@ def _engine_options(eng: pd.DataFrame) -> list[dict]:
     return list(merged.values())
 
 
-def main() -> None:
-    print("[LOOKUP] loading listings + taxonomy (takes a minute) ...")
-    df = load_eu_enriched()
+def main(config_name: str = "eu_v6") -> None:
+    cfg = CONFIGS[config_name]
+    print(f"[LOOKUP] loading the {config_name} training listings + taxonomy (takes a minute) ...")
+    df = load_training_frame(cfg.sources) if cfg.sources else load_eu_enriched()
     df = df[df["model_line"].notna() & (df["model_line"] != "unknown")]
     df["key"] = df["manufacturer"].str.lower() + "|" + df["model_line"].str.lower()
     eng = _catalog_engines()
@@ -219,4 +222,4 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    main(*sys.argv[1:2])

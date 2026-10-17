@@ -19,7 +19,7 @@ test with the final train+val model. The calibration and the support table are
 saved next to the model as model_<tag>.ranges.json (the API needs it).
 
 Usage:
-    python -m src.train_eu              # default: eu_v5
+    python -m src.train_eu              # default: eu_v6
     python -m src.train_eu eu_v4
 """
 from pathlib import Path
@@ -38,11 +38,12 @@ from xgboost import XGBRegressor
 from . import ranges as R
 from .config import CONFIGS
 from .data_loading_eu import load_eu_enriched
+from .data_sources import latest_market_year, load_training_frame
 from .evaluation import assign_split, price_metrics, mask_to_form, field_dropout
 from .preprocessing import build_preprocessor
 
 MODELS_DIR = Path("models")
-DEFAULT_CONFIG = "eu_v5"
+DEFAULT_CONFIG = "eu_v6"
 LOLO_LINES = 25
 LOBO_BRANDS = ["Volvo", "Suzuki", "Honda", "Hyundai", "Maserati", "Rolls-Royce", "Ford"]
 
@@ -156,8 +157,9 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     version_tag = cfg.version_tag or datetime.now().strftime("eu_%Y%m%d_%H%M%S")
     t0 = time.time()
 
-    print(f"[{version_tag}] Loading AutoScout24 data ... (device: {cfg.model_params.get('device', 'cpu')})")
-    df = load_eu_enriched()
+    sources = cfg.sources or ("as24",)
+    print(f"[{version_tag}] Loading {' + '.join(sources)} ... (device: {cfg.model_params.get('device', 'cpu')})")
+    df = load_training_frame(cfg.sources) if cfg.sources else load_eu_enriched()
     df["split"] = assign_split(df["id"])
 
     feature_cols = cfg.numeric_features + cfg.categorical_features
@@ -189,10 +191,15 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     train_val = pd.concat([train, val])
     model = fit_eu_model(cfg, train_val)
     test_scores = _score(model, test, feature_cols)
+    # per dataset: the AutoScout24 test cars are the same rows every earlier version was scored on
+    test_by_source = ({s: _score(model, part, feature_cols) for s, part in test.groupby("source")}
+                      if cfg.sources and len(cfg.sources) > 1 else {})
 
     print(f"\n{'=' * 72}\n  {version_tag}  (as served by the API)")
     _print_scores("VAL  (fit on train; use these for decisions)", val_scores)
     _print_scores("TEST (fit on train+val; record only)", test_scores)
+    for s, sc in test_by_source.items():
+        _print_scores(f"TEST, {s} only ({(test['source'] == s).sum():,} cars)", sc)
 
     MODELS_DIR.mkdir(parents=True, exist_ok=True)
     if cfg.quantiles:
@@ -206,6 +213,9 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
             "quantiles": cfg.quantiles, "bands": {k: v[2] for k, v in R.BANDS.items()},
             "calibration": calib, "support_table": table_tv,
             "test_coverage": range_rows, "generated": datetime.now().isoformat(timespec="seconds"),
+            # the market the API prices in, and how many listings the model learned from
+            "market_year": latest_market_year(cfg.sources) if cfg.sources else None,
+            "n_rows": int(len(df)),
         }, indent=1), encoding="utf-8")
         print(f"[{version_tag}] Saved range calibration to {ranges_path}")
     print("=" * 72)
@@ -219,7 +229,7 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     registry[version_tag] = {
         "version": version_tag,
         "config_name": config_name,
-        "dataset": "autoscout24",
+        "dataset": " + ".join(sources),
         "currency": "EUR",
         "n_rows": int(len(df)),
         "split": "md5(id) 70/15/15; final fit on train+val",
@@ -232,6 +242,7 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
             "r2": test_scores["form_all_fields"]["r2"],
             "val": val_scores,
             "test": test_scores,
+            **({"test_by_source": test_by_source} if test_by_source else {}),
             **({"ranges_test": range_rows} if range_rows else {}),
         },
         "path": str(model_path),

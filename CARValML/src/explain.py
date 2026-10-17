@@ -35,6 +35,7 @@ GROUPS = {
     "Drivetrain": ["drivetrain"],
     "Fuel": ["fuel_type"],
     "Colours": ["exterior_color", "interior_color"],
+    "Market": ["listing_year"],          # eu_v6+: which year's market the price is from
 }
 _FEATURE_TO_GROUP = {f: g for g, fs in GROUPS.items() for f in fs}
 

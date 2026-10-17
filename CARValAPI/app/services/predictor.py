@@ -17,7 +17,8 @@ from src import ranges as R
 from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
 from src.generations import assign_generations, load_generations
-from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, load_model_lines
+from src.catalog_link import LineResolver
+from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, segment_lookup, segment_of
 
 # Which trained model the API serves. Older versions (eu_v1 … eu_v4) are kept on
 # disk; switch back by changing this name.
@@ -39,6 +40,11 @@ if _CFG.quantiles:
     _KNOWN_BRANDS, _KNOWN_LINES = R.known_sets(_SUPPORT)
     _CALIB = _RANGES["calibration"]
 
+# multi-source models (eu_v6+) learned prices from several years' markets: they price in the
+# newest one (`listing_year`), with the car's age as of today
+_MARKET_YEAR = (_RANGES or {}).get("market_year")
+_N_LISTINGS = (_RANGES or {}).get("n_rows") or 107_951
+
 # SHAP explanations (TreeSHAP on the price output, grouped into readable factors)
 from src.explain import Explainer
 _EXPLAINER = Explainer(model, _CFG)
@@ -48,7 +54,9 @@ _FEATURE_COLS = _CFG.numeric_features + _CFG.categorical_features
 
 # what the car IS (eu_v4): reference tables loaded once
 _BRAND_TIER = load_brand_tiers().set_index("brand")["tier"].to_dict()
-_SEGMENT = {(b, l): s for b, l, s in load_model_lines()[["brand", "model_line", "segment"]].itertuples(index=False)}
+_SEGMENT = segment_lookup()
+# eu_v6+ were trained on catalog spellings of the model lines ("Model S", "Hatch", "Tucson")
+_RESOLVE = LineResolver() if _CFG.sources else None
 _GENERATIONS = load_generations()
 # (make, line, variant tier) → the old-style model_family eu_v4 still uses as a feature
 _FAMILY_MAP = json.loads((_ML_DIR / "data" / "processed" / "line_variant_family.json").read_text(encoding="utf-8"))
@@ -59,6 +67,8 @@ def _identity(car_data) -> tuple[str, int, str]:
     variant; the old form sent a model family ('RS5'), which the rules still map."""
     make, variant = car_data.manufacturer, getattr(car_data, "variant", None) or ""
     line, rule_tier = line_and_variant(make, car_data.model, variant)
+    if _RESOLVE is not None:
+        line = _RESOLVE(make, line, car_data.model)
     tier = car_data.variant_tier if getattr(car_data, "variant_tier", None) is not None else rule_tier
     family = _FAMILY_MAP.get(f"{make}|{line}|{tier}") or extract_model_family(make, car_data.model)
     return line, int(tier), family
@@ -106,7 +116,7 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
         # what the car is (eu_v4)
         "brand_tier": _BRAND_TIER.get(car_data.manufacturer, np.nan),
         "variant_tier": variant_tier,
-        "segment": _SEGMENT.get((car_data.manufacturer, model_line), "unknown"),
+        "segment": segment_of(_SEGMENT, car_data.manufacturer, model_line),
         "model_line": model_line,
         "gen_code": gen["gen_code"],
         "gen_index": gen["gen_index"],
@@ -117,6 +127,7 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
         "year": car_data.year,
         "mileage": km,                          # kilometres
         "car_age": car_age,
+        "listing_year": _MARKET_YEAR if _MARKET_YEAR is not None else np.nan,
         "km_per_year": km / safe_age,
         "engine_hp": _parse_hp(engine_text),
         "engine_liters": _parse_liters(engine_text),
@@ -204,6 +215,8 @@ def _driver_detail(factor: str, row: dict, car_data) -> str:
         return car_data.drivetrain if has(car_data.drivetrain) else blank
     if factor == "Fuel":
         return car_data.fuel_type if has(car_data.fuel_type) else blank
+    if factor == "Market":
+        return f"asking prices of the {_MARKET_YEAR} market"
     if factor == "Colours":
         parts = [p for p in [car_data.exterior_color, car_data.interior_color] if has(p)]
         return " / ".join(parts) if parts else blank
@@ -249,7 +262,7 @@ def predict_car_price(car_data):
         explanations.append(f"{car_data.transmission} transmission accounted for.")
 
     explanations.append(
-        "Estimate in EUR, grounded in 107,951 European market listings."
+        f"Estimate in EUR, grounded in {_N_LISTINGS:,} European market listings."
     )
 
     shap = _EXPLAINER.explain_row(pd.DataFrame([row])[_FEATURE_COLS])

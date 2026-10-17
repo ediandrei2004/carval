@@ -35,6 +35,9 @@ class TrainingConfig:
     # price-range model: XGBoost learns these quantiles of the log price at once
     # (src/ranges.py calibrates the bands); None = ordinary single-value model
     quantiles: Optional[List[float]] = None
+    # priced datasets to train on (src/data_sources.py); None = the original
+    # AutoScout24-only loader, age counted from the calendar year (eu_v1 … eu_v5)
+    sources: Optional[tuple] = None
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -143,6 +146,7 @@ EU_V3_CONFIG = replace(
 IDENTITY_FEATURES = [
     "brand_tier", "variant_tier", "segment", "model_line",
     "gen_code", "gen_index", "gen_start", "design_age", "facelift",
+    "listing_year",       # not identity, but always known: the API prices in the newest market
 ]
 FORM_REQUIRED_FEATURES += IDENTITY_FEATURES
 FORM_FEATURES = FORM_REQUIRED_FEATURES + FORM_OPTIONAL_FEATURES
@@ -169,10 +173,27 @@ EU_V5_CONFIG = replace(
     version_tag="eu_v5",
 )
 
+# eu_v6 — eu_v5 trained on two snapshots: AutoScout24 2025 (7 countries) +
+# Germany 2023 (reports/dataset_de2023.md). Age is counted at the listing date and
+# `listing_year` tells the model which market a price comes from; the API asks
+# for the newest market (2025) with the car's age today.
+EU_V6_CONFIG = replace(
+    EU_V5_CONFIG,
+    # 3x more (and more varied) data needs a bigger model: with eu_v5's 600 trees /
+    # depth 8 the second dataset cost 6% on the AutoScout24 cars; with 3000 / depth 10
+    # it ties the best AutoScout24-only model there and halves the error on the German
+    # cars (val, reports/sources_experiment.md)
+    model_params={**EU_V5_CONFIG.model_params, "n_estimators": 3000, "max_depth": 10},
+    numeric_features=EU_V5_CONFIG.numeric_features + ["listing_year"],
+    sources=("as24", "de2023"),
+    version_tag="eu_v6",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
     "eu_v3": EU_V3_CONFIG,
     "eu_v4": EU_V4_CONFIG,
     "eu_v5": EU_V5_CONFIG,
+    "eu_v6": EU_V6_CONFIG,
 }

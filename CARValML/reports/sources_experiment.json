@@ -1,0 +1,269 @@
+{
+  "generated": "2026-10-17T23:58:42",
+  "rows": [
+    {
+      "variant": "A  AutoScout24 only",
+      "val set": "as24",
+      "form": "full form",
+      "n": 16173,
+      "MAE": 5528.237282134721,
+      "MdAPE": 7.878344481605351,
+      "R2": 0.9424906064114245,
+      "within 10%": 60.347492734804916,
+      "fit s": 23.92909026145935
+    },
+    {
+      "variant": "A  AutoScout24 only",
+      "val set": "as24",
+      "form": "minimal form",
+      "n": 16173,
+      "MAE": 6865.684396170025,
+      "MdAPE": 9.923733922829582,
+      "R2": 0.9129214497981174,
+      "within 10%": 50.31843195449206,
+      "fit s": 23.92909026145935
+    },
+    {
+      "variant": "A  AutoScout24 only",
+      "val set": "de2023",
+      "form": "full form",
+      "n": 35350,
+      "MAE": 5961.748706814389,
+      "MdAPE": 17.33396747247482,
+      "R2": 0.764737559782915,
+      "within 10%": 28.86280056577086,
+      "fit s": 23.92909026145935
+    },
+    {
+      "variant": "A  AutoScout24 only",
+      "val set": "de2023",
+      "form": "minimal form",
+      "n": 35350,
+      "MAE": 7101.2266084481635,
+      "MdAPE": 20.86607809643845,
+      "R2": 0.6876497337657304,
+      "within 10%": 24.008486562942007,
+      "fit s": 23.92909026145935
+    },
+    {
+      "variant": "B  both, eu_v6 settings",
+      "val set": "as24",
+      "form": "full form",
+      "n": 16173,
+      "MAE": 5887.9103395026505,
+      "MdAPE": 8.322856104651164,
+      "R2": 0.9326163877213235,
+      "within 10%": 57.81240338836332,
+      "fit s": 41.96460461616516
+    },
+    {
+      "variant": "B  both, eu_v6 settings",
+      "val set": "as24",
+      "form": "minimal form",
+      "n": 16173,
+      "MAE": 7290.566669094034,
+      "MdAPE": 10.44045451536017,
+      "R2": 0.8967827619000656,
+      "within 10%": 48.22234588511717,
+      "fit s": 41.96460461616516
+    },
+    {
+      "variant": "B  both, eu_v6 settings",
+      "val set": "de2023",
+      "form": "full form",
+      "n": 35350,
+      "MAE": 3221.4170130361426,
+      "MdAPE": 8.612568258226517,
+      "R2": 0.9101597337711549,
+      "within 10%": 56.04526166902405,
+      "fit s": 41.96460461616516
+    },
+    {
+      "variant": "B  both, eu_v6 settings",
+      "val set": "de2023",
+      "form": "minimal form",
+      "n": 35350,
+      "MAE": 4276.335611915858,
+      "MdAPE": 12.276932465316555,
+      "R2": 0.8563567260434101,
+      "within 10%": 41.88967468175389,
+      "fit s": 41.96460461616516
+    },
+    {
+      "variant": "C  both, bigger model (1500 trees, depth 10)",
+      "val set": "as24",
+      "form": "full form",
+      "n": 16173,
+      "MAE": 5408.339763720845,
+      "MdAPE": 7.6880039482456874,
+      "R2": 0.9479143372401839,
+      "within 10%": 60.83596116985098,
+      "fit s": 148.1453502178192
+    },
+    {
+      "variant": "C  both, bigger model (1500 trees, depth 10)",
+      "val set": "as24",
+      "form": "minimal form",
+      "n": 16173,
+      "MAE": 6745.176009781808,
+      "MdAPE": 9.782594476744185,
+      "R2": 0.9205165549952566,
+      "within 10%": 50.99239473196068,
+      "fit s": 148.1453502178192
+    },
+    {
+      "variant": "C  both, bigger model (1500 trees, depth 10)",
+      "val set": "de2023",
+      "form": "full form",
+      "n": 35350,
+      "MAE": 2985.722461650584,
+      "MdAPE": 7.922946502811615,
+      "R2": 0.9245843399753956,
+      "within 10%": 58.91937765205092,
+      "fit s": 148.1453502178192
+    },
+    {
+      "variant": "C  both, bigger model (1500 trees, depth 10)",
+      "val set": "de2023",
+      "form": "minimal form",
+      "n": 35350,
+      "MAE": 3854.50292441793,
+      "MdAPE": 11.341541942453695,
+      "R2": 0.8975099181736,
+      "within 10%": 45.055162659123056,
+      "fit s": 148.1453502178192
+    },
+    {
+      "variant": "D  both, German rows weight 0.5",
+      "val set": "as24",
+      "form": "full form",
+      "n": 16173,
+      "MAE": 5771.022990120192,
+      "MdAPE": 8.201741634153661,
+      "R2": 0.9350960351867136,
+      "within 10%": 58.80170654795028,
+      "fit s": 41.892011404037476
+    },
+    {
+      "variant": "D  both, German rows weight 0.5",
+      "val set": "as24",
+      "form": "minimal form",
+      "n": 16173,
+      "MAE": 7113.269661139817,
+      "MdAPE": 10.22064352056612,
+      "R2": 0.9025872091732887,
+      "within 10%": 49.156000741977365,
+      "fit s": 41.892011404037476
+    },
+    {
+      "variant": "D  both, German rows weight 0.5",
+      "val set": "de2023",
+      "form": "full form",
+      "n": 35350,
+      "MAE": 3263.135019142766,
+      "MdAPE": 8.648649970436416,
+      "R2": 0.9055592875197978,
+      "within 10%": 55.7001414427157,
+      "fit s": 41.892011404037476
+    },
+    {
+      "variant": "D  both, German rows weight 0.5",
+      "val set": "de2023",
+      "form": "minimal form",
+      "n": 35350,
+      "MAE": 4365.898097070589,
+      "MdAPE": 12.495798571712843,
+      "R2": 0.8391989985527244,
+      "within 10%": 41.37765205091938,
+      "fit s": 41.892011404037476
+    },
+    {
+      "variant": "E  AutoScout24 only, bigger model",
+      "val set": "as24",
+      "form": "full form",
+      "n": 16173,
+      "MAE": 5281.450657621825,
+      "MdAPE": 7.550318030973452,
+      "R2": 0.9495844718411643,
+      "within 10%": 62.23335188276757,
+      "fit s": 61.16057372093201
+    },
+    {
+      "variant": "E  AutoScout24 only, bigger model",
+      "val set": "as24",
+      "form": "minimal form",
+      "n": 16173,
+      "MAE": 6667.21586154227,
+      "MdAPE": 9.647562741312742,
+      "R2": 0.9185574087633643,
+      "within 10%": 51.437581153774815,
+      "fit s": 61.16057372093201
+    },
+    {
+      "variant": "E  AutoScout24 only, bigger model",
+      "val set": "de2023",
+      "form": "full form",
+      "n": 35350,
+      "MAE": 5892.147352120535,
+      "MdAPE": 17.477287125311843,
+      "R2": 0.7858989135168216,
+      "within 10%": 28.31966053748232,
+      "fit s": 61.16057372093201
+    },
+    {
+      "variant": "E  AutoScout24 only, bigger model",
+      "val set": "de2023",
+      "form": "minimal form",
+      "n": 35350,
+      "MAE": 7133.7448628979455,
+      "MdAPE": 21.141646868401452,
+      "R2": 0.6932948091600248,
+      "within 10%": 23.40594059405941,
+      "fit s": 61.16057372093201
+    },
+    {
+      "variant": "F  both, biggest model (3000 trees, depth 10)",
+      "val set": "as24",
+      "form": "full form",
+      "n": 16173,
+      "MAE": 5292.298643004273,
+      "MdAPE": 7.610962301587302,
+      "R2": 0.9510387601794806,
+      "within 10%": 61.670685710752494,
+      "fit s": 243.12433743476868
+    },
+    {
+      "variant": "F  both, biggest model (3000 trees, depth 10)",
+      "val set": "as24",
+      "form": "minimal form",
+      "n": 16173,
+      "MAE": 6642.895064772668,
+      "MdAPE": 9.659891633064516,
+      "R2": 0.9245191671332355,
+      "within 10%": 51.27063624559452,
+      "fit s": 243.12433743476868
+    },
+    {
+      "variant": "F  both, biggest model (3000 trees, depth 10)",
+      "val set": "de2023",
+      "form": "full form",
+      "n": 35350,
+      "MAE": 2948.409116844598,
+      "MdAPE": 7.817255243120316,
+      "R2": 0.9278645225086274,
+      "within 10%": 59.366336633663366,
+      "fit s": 243.12433743476868
+    },
+    {
+      "variant": "F  both, biggest model (3000 trees, depth 10)",
+      "val set": "de2023",
+      "form": "minimal form",
+      "n": 35350,
+      "MAE": 3777.046601122218,
+      "MdAPE": 11.171940776823803,
+      "R2": 0.9041067164189125,
+      "within 10%": 45.67185289957567,
+      "fit s": 243.12433743476868
+    }
+  ]
+}
