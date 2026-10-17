@@ -60,7 +60,30 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 
 **Where we are (2026-10-16):** Phase 0 is done (git + GitHub, evaluation protocol, as-served evaluation, data audit, taxonomy, catalog for 81 brands, segments, German generations), and the form was reworked (all brands, mobile.de-style model picker with versions, year-aware engines). **Phase 1 is done, ahead of schedule:** eu_v5 is live with calibrated price ranges that widen where data is thin, plus the deal check on the result page. **Phase 2 (SHAP) is done the same day:** a per-car driver chart on the result page plus a global importance report and figure for the thesis. Core features 1, 3, and 4 are done; left are #2 (photo → make/model, CNN as a secondary module) and the thesis comparison (NN baseline, Phase 4). The user owes the professor a features document (still has ideas to feasibility-check first). The user takes it step by step and reviews the app by clicking through it.
 
-**2026-10-17:** the professor approved the approach and wants the car database (catalog) described in the thesis and the defense. Work moved to **adding priced datasets (Europe only; the user ruled out the UK)**, linked automatically to the catalog. First one: Germany 2023 (see "Second dataset"). Linked and measured, **not trained on yet**; next step is eu_v6 on both sources.
+**2026-10-17:** the professor approved the approach and wants the car database (catalog) described in the thesis and the defense. Work moved to **adding priced datasets (Europe only; the user ruled out the UK)**, linked automatically to the catalog. First one: Germany 2023 (see "Second dataset").
+
+**Next session (paused 2026-10-18 ~midnight): retrain eu_v6 and decide whether to switch.** The setup is done and committed:
+- `src/data_sources.py`: age counted at the listing date, `listing_year` = the market a price comes from.
+- eu_v6 config: both sources, 3000 trees, depth 10.
+- The API is ready for multi-source models (market year 2025, the car's age today, a shared `LineResolver`). It still serves eu_v5.
+
+Why the bigger model:
+- The first eu_v6 (eu_v5's 600 trees / depth 8) lost on the AutoScout24 test cars (MAE 5,767 vs 5,358).
+- `src.experiment_sources` (val) showed the cause was capacity. Results on AutoScout24 val, full form:
+  - AutoScout24-only, bigger model: 5,281
+  - both sources, 3000/10: 5,292 (a tie; minimal form slightly better)
+  - on German val: 2,948 vs 5,892
+- So the second dataset costs nothing on the old cars and adds 29 brands.
+
+To do:
+1. `train_eu eu_v6`, ~2-2.5 h on GPU (32 unseen fits), in the background.
+2. `src.compare_eu_v6`.
+3. If it wins:
+   - set `ACTIVE_CONFIG = "eu_v6"`
+   - run `scripts/build_eu_ui_lookup.py eu_v6`
+   - restart the API, then click-test.
+
+After that, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Opel), in one shared model: old cars first (worn vs collectible), then VW-group generations. Side finding: without a country field, both models price NL/AT cars 6-8% too low.
 
 ## Commands
 
