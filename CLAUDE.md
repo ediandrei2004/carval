@@ -7,7 +7,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 Car price valuation app: one XGBoost model (EU / AutoScout24) + FastAPI backend + Next.js frontend. Three top-level folders:
 
 - `CARValML/` — training pipeline, dataset, trained models
-- `CARValAPI/` — FastAPI service; `app/services/predictor.py` loads the model named by `ACTIVE_CONFIG` (currently **`eu_v5`** → `CARValML/models/model_eu_v5.pkl` + `model_eu_v5.ranges.json`, the range calibration; GPU-trained, switched to CPU for serving; the request carries `model` = model line plus optional `variant`/`variant_tier`, and `_identity()` rebuilds line, tier, and the old model_family via `data/processed/line_variant_family.json`; old-style requests like model="RS5" still work through the taxonomy rules) (imports `CARValML/src` via sys.path), reconstructs the full EU feature row at request time (NaN for unknowns → pipeline imputers), and serves `/predict` in EUR
+- `CARValAPI/` — FastAPI service; `app/services/predictor.py` loads the model named by `ACTIVE_CONFIG` (currently **`eu_v6`** → `CARValML/models/model_eu_v6.pkl` + `model_eu_v6.ranges.json`, the range calibration, which also holds the market year the API prices in; GPU-trained, switched to CPU for serving; the request carries `model` = model line plus optional `variant`/`variant_tier`, and `_identity()` rebuilds line, tier, and the old model_family via `data/processed/line_variant_family.json`; old-style requests like model="RS5" still work through the taxonomy rules) (imports `CARValML/src` via sys.path), reconstructs the full EU feature row at request time (NaN for unknowns → pipeline imputers), and serves `/predict` in EUR
 - `carvalfrontend/` — Next.js app; `components/CarForm.tsx` runs Manufacturer (all 81 catalog brands; a note appears for brands without market data) → **Model** (`ModelPicker`, mobile.de style: each model line is a row with its versions as chips, e.g. A5 · S5 · RS 5, plus search and popular models; one click sets line + variant + tier) → year (every year the version was built) → mileage → spec. **Engines are filtered by the chosen year from the catalog** (a 2012 RS 5 only offers the 4.2 V8), and picking one fills in the fuel type. Dropdown data is one JSON per brand in `public/lookup/` (`index.json` + `<slug>.json`), loaded on demand by `lib/lookup.ts`. The form calls the API via `NEXT_PUBLIC_API_URL` (`.env.local`)
 - `CARValCNN/` — make/model photo classifier (not yet wired into the API). `src/` holds the original training scripts (still hardcoded to the old `Desktop/nn` / Docker `/workspace` paths). `models/best_model_b3_local.keras` is the best checkpoint as a full model (73 softmax outputs, best val acc 69.6% at epoch 29 of 37; `outputs/training_history.json`); `model_b3_local_weights.weights.h5` holds the last-epoch weights. `models/classes.json` is the output-index → class-name list, reconstructed as the sorted training folder names (Keras `flow_from_directory` order). Model files are gitignored; the originals are in `~/Downloads/nn.zip`. Training images (73 classes, 7,276 imgs) live in WSL `~/nn_data/train`.
 
@@ -62,28 +62,9 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 
 **2026-10-17:** the professor approved the approach and wants the car database (catalog) described in the thesis and the defense. Work moved to **adding priced datasets (Europe only; the user ruled out the UK)**, linked automatically to the catalog. First one: Germany 2023 (see "Second dataset").
 
-**Next session (paused 2026-10-18 ~midnight): retrain eu_v6 and decide whether to switch.** The setup is done and committed:
-- `src/data_sources.py`: age counted at the listing date, `listing_year` = the market a price comes from.
-- eu_v6 config: both sources, 3000 trees, depth 10.
-- The API is ready for multi-source models (market year 2025, the car's age today, a shared `LineResolver`). It still serves eu_v5.
+**2026-10-18: eu_v6 is live** (AutoScout24 2025 + Germany 2023, 345,804 listings; see "Multi-source training (eu_v6)"). The form now has market data for 52 of 81 brands (was 23).
 
-Why the bigger model:
-- The first eu_v6 (eu_v5's 600 trees / depth 8) lost on the AutoScout24 test cars (MAE 5,767 vs 5,358).
-- `src.experiment_sources` (val) showed the cause was capacity. Results on AutoScout24 val, full form:
-  - AutoScout24-only, bigger model: 5,281
-  - both sources, 3000/10: 5,292 (a tie; minimal form slightly better)
-  - on German val: 2,948 vs 5,892
-- So the second dataset costs nothing on the old cars and adds 29 brands.
-
-To do:
-1. `train_eu eu_v6`, ~2-2.5 h on GPU (32 unseen fits), in the background.
-2. `src.compare_eu_v6`.
-3. If it wins:
-   - set `ACTIVE_CONFIG = "eu_v6"`
-   - run `scripts/build_eu_ui_lookup.py eu_v6`
-   - restart the API, then click-test.
-
-After that, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Opel), in one shared model: old cars first (worn vs collectible), then VW-group generations. Side finding: without a country field, both models price NL/AT cars 6-8% too low.
+Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Opel), in one shared model: old cars first (worn vs collectible), then VW-group generations. Side finding: without a country field, both models price NL/AT cars 6-8% too low.
 
 ## Commands
 
@@ -91,7 +72,9 @@ After that, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/
 
 ```powershell
 cd CARValML
-.venv\Scripts\python.exe -m src.train_eu [eu_v5|eu_v4|...]  # train (default eu_v5, ~13 min on GPU): val report, range calibration, refit train+val, test score
+.venv\Scripts\python.exe -m src.train_eu [eu_v6|eu_v5|...]  # train (default eu_v6, ~2.3 h on GPU; eu_v5 ~13 min): val report, range calibration, refit train+val, test score (per source)
+.venv\Scripts\python.exe -m src.experiment_sources            # does a second dataset help? 6 variants on val (~15 min on GPU) -> reports/sources_experiment.md
+.venv\Scripts\python.exe -m src.compare_eu_v6                 # eu_v5 vs eu_v6 on the same test cars + breakdowns (~2 min) -> reports/eu_v6_comparison.md
 .venv\Scripts\python.exe -m src.experiment_ranges             # range experiment (~7.5 min on GPU) -> reports/ranges_experiment.md
 .venv\Scripts\python.exe -m src.explain                       # global SHAP importance -> reports/shap_global.md + reports/figures/shap_global.png
 .venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
@@ -104,7 +87,7 @@ cd CARValML
 .venv\Scripts\python.exe -m src.evaluate_all                  # every version side by side + breakdowns + unseen-model test (~2 min) -> reports/full_evaluation.md
 .venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
 .venv\Scripts\python.exe -m src.report_de2023                 # Germany 2023 dataset: cleaning, catalog link rates, engine-match check, coverage, 2023-vs-2025 prices (~40s) -> reports/dataset_de2023.md
-.venv\Scripts\python.exe scripts\build_eu_ui_lookup.py        # -> writes carvalfrontend/public/lookup/*.json directly (catalog-driven, per brand)
+.venv\Scripts\python.exe scripts\build_eu_ui_lookup.py [eu_v6] # pass the config the API serves (its training listings = "market data") -> writes carvalfrontend/public/lookup/*.json directly (catalog-driven, per brand)
 #                                                               + data/processed/line_variant_family.json (the API needs it). Rerun after catalog/taxonomy changes.
 
 # API (from CARValAPI/, same venv):
@@ -142,6 +125,25 @@ There are no tests. The frontend has ESLint (`npx eslint components app lib`) an
 
 **Second dataset: Germany 2023** (2026-10-17; `src/data_loading_de2023.py`, `src/catalog_link.py`, report `reports/dataset_de2023.md`). Kaggle "Germany Used Cars Dataset 2023" (user wspirat, **CC0** public domain; cite it anyway), 251k AutoScout24 Germany listings, raw file in `data/raw/germany_2023/data.csv` (gitignored). The adapter maps it to `load_eu_data`'s columns, tags `source="de2023"`, `listing_year=2023`, `country_code="DE"`, and measures `car_age` **at the listing date** (the AutoScout24 loader still uses today's year; aligning both belongs to the eu_v6 step, along with the API's reference year). Missing in this source: engine size, body type, interior colour, equipment, owners; drivetrain is 4WD only when the description names quattro/xDrive/4MATIC/etc. 237,853 rows after cleaning. **Catalog link** (`catalog_link.py`, usable for any dataset): `resolve_lines` renames listing lines to catalog spellings (exact → spacing/punctuation-insensitive → `catalog.map_model` → hand aliases in `data/reference/listing_aliases.csv`, regex on the listing model name, first match wins: Grandland X → Grandland, ML → M-Class, Mini Cooper/One → Hatch, T6 Multivan → Multivan…), because the form sends catalog names. `link_listings` adds line/phase links and an **engine match**: same line, phase year ±1, power ±3% (min ±3 hp), same fuel family (petrol incl. hybrid/LPG/CNG, diesel, electric). It fills `cat_liters` only when every match has the same displacement. Checked on AutoScout24 (true size known): 74% matched, **97.2% correct within 0.1 L**. Germany 2023: line 97.6%, phase 96.2%, engine 70.5%; the rest is mostly commercial vans the catalog source lacks, plus the VW California camper (deliberately unlinked). Coverage: 29 brands with no listings before (Skoda 13k, Seat 11k, Toyota 7k, Peugeot, Fiat, Mini, Mazda, Dacia…), VW 349 → 32.8k, Mercedes older than 2 years 1 → 23.9k. **Same car, same age at listing: 2023 prices ≈ 2025 prices (−0.1%; middle half of cells ±8%)**, so mixing the two markets is fine once age is measured at the listing date. The catalog was fixed along the way: hand-added lines were missing from `lines.csv` (inner merge), Tesla "Model S" was "Model", Suzuki "Wagon R+" was "R", smart "#1" was "1", every Tucson was "ix35" (now ix35 only 2009-2015), and case-only duplicates (ATTO 2/Atto 2, SCENIC/Scenic) merge. `taxonomy.segment_lookup()` ignores capitalisation and lets hand-set segments win.
 
+**Multi-source training (eu_v6, live since 2026-10-18).** `src/data_sources.py` stacks the sources:
+- age counted at the listing date (AutoScout24 2025, Germany 2023)
+- `listing_year` as a feature
+- catalog line spellings via `LineResolver`, which the API shares
+- missing engine sizes filled from the catalog
+
+eu_v6 = eu_v5 + `listing_year`, both sources, **3000 trees, depth 10**. Why the bigger model (`src.experiment_sources`, val, AutoScout24 val cars, full form):
+- With eu_v5's 600 trees / depth 8, the second dataset cost 6% (5,888 vs 5,528).
+- The AutoScout24-only bigger model scores 5,281, and both sources at 3000/10 score 5,292 (a tie). So the gain on old cars comes from capacity, not from the German data.
+- On the German val cars, both sources score 2,948 vs 5,892, plus the 29 new brands.
+- Weighting the German rows at 0.5 didn't help.
+
+**Test** (`reports/eu_v6_comparison.md`, same 16,158 AutoScout24 cars): eu_v6 5,148 / 6,526 vs eu_v5 5,358 / 6,680. Better in every breakdown:
+- premium four −3.6%
+- brands with <1,000 listings before −10.9%
+- every age and price band
+
+Germany 2023 test: 2,892 (MdAPE 7.8%); brands absent from AutoScout24: MdAPE 6.6%. 80% band coverage 80.1%. SHAP has a "Market" factor (`listing_year`). One training run takes ~2.3 h on the GPU (34 fits).
+
 **Car-generation detection, legacy** (`src/generation_detection.py`): normalizes make/model into `model_family` (per-make heuristics for Audi/BMW/Mercedes naming), then assigns the old `generation_id` by year via `data/processed/generation_lookup.json`. eu_v4 still uses `model_family` as a feature but not the old generation_id/model_gen; real generations come from `src/generations.py`.
 
 ## Working style
@@ -151,7 +153,7 @@ There are no tests. The frontend has ESLint (`npx eslint components app lib`) an
 
 ## Gotchas
 
-- `car_age` and `km_per_year` are computed from `datetime.now().year` (in the EU loader at training time, in the API predictor at request time), so predictions from an old pickled model shift as calendar years pass.
+- **Age and time.** eu_v1–v5 compute `car_age` from `datetime.now().year` at training time (the old loader still does). eu_v6+ (`src/data_sources.py`) count age at the listing date, so each dataset keeps its own age. The API prices in the newest market year (`market_year` in the ranges JSON) with the car's age as of today, so a car's estimate drops as it ages. Never count ages from today across datasets collected in different years: the same 2019 car would get one age and two prices about 20% apart.
 - The frontend's fuel options must match the dataset's `fuel_category` values exactly (`Gasoline`, `Diesel`, `Electric/Gasoline`, `Electric`, `Electric/Diesel`, `LPG`) — "Hybrid" or "Petrol" would one-hot to all-zeros and silently degrade the estimate.
 - Data limits (see `reports/data_audit.md`): `had_accident` is unusable (3 True of 118k), condition fields are mostly "not stated", generations exist only for BMW/Mercedes/Audi/Porsche, and Audi families "RS", "e-tron", and "A6" wrongly merge different cars. Equipment lists are clean (149 standardized items). Prices are asking prices from 7 western-EU countries, and country matters (−8% MAE when known).
 - **Python string escapes in patch scripts:** writing `\b` inside a non-raw heredoc string once produced invisible backspace characters in regexes (catalog.py, 2026-10-13). Edit regex code with the Edit tool, or scan for control characters afterwards.
