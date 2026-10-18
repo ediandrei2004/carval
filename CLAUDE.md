@@ -66,6 +66,13 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 
 Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Opel), in one shared model: old cars first (worn vs collectible), then VW-group generations. Side finding: without a country field, both models price NL/AT cars 6-8% too low.
 
+**Known issues from the user's click-test (2026-10-18), for later:**
+- **Price vs mileage isn't monotone for thin cars.** A 2012 RS 5 is priced lower at 90k km than at 200k km, and barely above 300k km. Planned fix: XGBoost `monotone_constraints` (price non-increasing in mileage; mind `km_per_year` = mileage/age, which carries mileage too). Normal cars (e.g. a Passat) curve fine.
+- **The RS 5's 2.9 V6 shows as a 3.0** in the engine dropdown. Check the catalog displacement/rounding for that engine.
+- **The user's old Passat is valued ~€7k vs ~€4k in real life** (eu_v5 said €10k+). Part may be the market: the model learned western-EU dealer asking prices, not Romanian or private-sale prices. Part is the old/high-mileage everyday-car problem.
+- `/predict` takes ~0.6 s with eu_v6 (3000 trees × depth 10; mostly the TreeSHAP drivers). Fine for now; speed up later (e.g. SHAP only on request, or approximate contributions).
+- **Use `npm run build` + `next start` to run the frontend.** `next dev` started from Claude's background shell hit a Turbopack panic loop ("Next.js package not found", likely Windows path casing) that reloaded the page endlessly.
+
 ## Commands
 
 **Run ML commands from `CARValML/`, using the project venv** (it also has fastapi/uvicorn for the API).
