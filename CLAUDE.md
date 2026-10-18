@@ -82,6 +82,8 @@ cd CARValML
 .venv\Scripts\python.exe -m src.train_eu [eu_v6|eu_v5|...]  # train (default eu_v6, ~2.3 h on GPU; eu_v5 ~13 min): val report, range calibration, refit train+val, test score (per source)
 .venv\Scripts\python.exe -m src.experiment_sources            # does a second dataset help? 6 variants on val (~15 min on GPU) -> reports/sources_experiment.md
 .venv\Scripts\python.exe -m src.compare_eu_v6                 # eu_v5 vs eu_v6 on the same test cars + breakdowns (~2 min) -> reports/eu_v6_comparison.md
+.venv\Scripts\python.exe -m src.experiment_learning_curve     # eu_v6 on 10-100% of the data, by comparables (~16 min on GPU; --report-only redraws) -> reports/learning_curve.md + figure
+# reports/thesis_findings.md collects thesis-worthy results (numbers + source report); add to it when an experiment produces one
 .venv\Scripts\python.exe -m src.experiment_ranges             # range experiment (~7.5 min on GPU) -> reports/ranges_experiment.md
 .venv\Scripts\python.exe -m src.explain                       # global SHAP importance -> reports/shap_global.md + reports/figures/shap_global.png
 .venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
