@@ -74,6 +74,8 @@ def load_de2023_data(
         "model_raw": raw["model"].astype(str),
         "model_version": raw["offer_description"],
         "year": pd.to_numeric(raw["year"], errors="coerce"),
+        # "MM/YYYY": the month tells generations apart in a changeover year
+        "reg_month": pd.to_datetime(raw["registration_date"], format="%m/%Y", errors="coerce").dt.month,
         "price": pd.to_numeric(raw["price_in_euro"], errors="coerce"),
         "mileage": pd.to_numeric(raw["mileage_in_km"], errors="coerce"),
         "engine_hp": pd.to_numeric(raw["power_ps"], errors="coerce"),

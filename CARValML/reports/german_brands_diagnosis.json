@@ -1,0 +1,998 @@
+{
+  "generated": "2026-10-22T20:06:55",
+  "full form|overall": [
+    {
+      "index": "German brands",
+      "n": 31685.0,
+      "MdAPE": 8.091921465372527,
+      "bias": -0.10701769025367455,
+      "MAE": 4347.800651557276,
+      "share of error": 100.0
+    },
+    {
+      "index": "other brands",
+      "n": 19838.0,
+      "MdAPE": 7.246235711418189,
+      "bias": 0.06481623132723058,
+      "MAE": 2624.1831126712555,
+      "share of error": 100.0
+    }
+  ],
+  "full form|by make": [
+    {
+      "manufacturer": "Audi",
+      "n": 5147.0,
+      "MdAPE": 7.5908467256391265,
+      "bias": -0.01155242147976576,
+      "MAE": 4436.067013874132,
+      "share of error": 16.57406095522404
+    },
+    {
+      "manufacturer": "BMW",
+      "n": 8435.0,
+      "MdAPE": 8.683559079142011,
+      "bias": 0.06671321608175963,
+      "MAE": 3369.5931956980307,
+      "share of error": 20.63190002513374
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "n": 6099.0,
+      "MdAPE": 8.024942520696136,
+      "bias": 0.17926090552713433,
+      "MAE": 5269.498529231867,
+      "share of error": 23.32945461806684
+    },
+    {
+      "manufacturer": "Opel",
+      "n": 2924.0,
+      "MdAPE": 7.9112253297215,
+      "bias": -0.40393320168910274,
+      "MAE": 1477.618197064067,
+      "share of error": 3.136290368856064
+    },
+    {
+      "manufacturer": "Porsche",
+      "n": 4181.0,
+      "MdAPE": 7.026569728218966,
+      "bias": -0.6057655980138188,
+      "MAE": 9167.883047823301,
+      "share of error": 27.824405715896955
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "n": 4899.0,
+      "MdAPE": 8.798606875217846,
+      "bias": -0.13953840228873027,
+      "MAE": 2391.2965824697962,
+      "share of error": 8.50388831682236
+    }
+  ],
+  "full form|by age at listing": [
+    {
+      "age band": "0-2",
+      "n": 7176.0,
+      "MdAPE": 6.340155738800113,
+      "bias": -0.10726331346918214,
+      "MAE": 7200.661406756245,
+      "share of error": 37.50865445895224
+    },
+    {
+      "age band": "3-5",
+      "n": 8209.0,
+      "MdAPE": 7.07617934502795,
+      "bias": 0.015499197845025847,
+      "MAE": 4320.368410790557,
+      "share of error": 25.74469214508953
+    },
+    {
+      "age band": "6-10",
+      "n": 8809.0,
+      "MdAPE": 7.729317206164676,
+      "bias": -0.19765736660314343,
+      "MAE": 3380.616156089697,
+      "share of error": 21.6171849309124
+    },
+    {
+      "age band": "11-15",
+      "n": 4167.0,
+      "MdAPE": 10.98742549935567,
+      "bias": -0.21537436777456787,
+      "MAE": 2925.467300858119,
+      "share of error": 8.849024833587402
+    },
+    {
+      "age band": "16-20",
+      "n": 2244.0,
+      "MdAPE": 17.07725707762553,
+      "bias": 0.03774584831654725,
+      "MAE": 2208.529167025697,
+      "share of error": 3.5975153609042394
+    },
+    {
+      "age band": "21+",
+      "n": 1080.0,
+      "MdAPE": 21.93165342422443,
+      "bias": -0.32998470675983443,
+      "MAE": 3422.225641716851,
+      "share of error": 2.6829282705541813
+    }
+  ],
+  "full form|by make and age": [
+    {
+      "manufacturer": "Audi",
+      "age band": "0-2",
+      "n": 1410.0,
+      "MdAPE": 6.324294818852144,
+      "bias": -0.13016694375602678,
+      "MAE": 7778.908524490248,
+      "share of error": 7.961858269627625
+    },
+    {
+      "manufacturer": "Audi",
+      "age band": "3-5",
+      "n": 1822.0,
+      "MdAPE": 7.2419270267864935,
+      "bias": 0.26396485325302,
+      "MAE": 4036.015864048779,
+      "share of error": 5.33799180237642
+    },
+    {
+      "manufacturer": "Audi",
+      "age band": "6-10",
+      "n": 1094.0,
+      "MdAPE": 7.392712875484496,
+      "bias": -0.2962251012885209,
+      "MAE": 2630.9966775451326,
+      "share of error": 2.089364863143602
+    },
+    {
+      "manufacturer": "Audi",
+      "age band": "11-15",
+      "n": 551.0,
+      "MdAPE": 10.698149321196196,
+      "bias": 0.39331825657895614,
+      "MAE": 2183.3602053439768,
+      "share of error": 0.8732802826283796
+    },
+    {
+      "manufacturer": "Audi",
+      "age band": "16-20",
+      "n": 221.0,
+      "MdAPE": 18.20698702830189,
+      "bias": -1.546300088205643,
+      "MAE": 1667.2165063366092,
+      "share of error": 0.2674612933186273
+    },
+    {
+      "manufacturer": "Audi",
+      "age band": "21+",
+      "n": 49.0,
+      "MdAPE": 20.692438616071428,
+      "bias": 4.479882812500002,
+      "MAE": 1239.9655163823343,
+      "share of error": 0.04410444412938496
+    },
+    {
+      "manufacturer": "BMW",
+      "age band": "0-2",
+      "n": 752.0,
+      "MdAPE": 6.8393429031942885,
+      "bias": 0.3890800879367933,
+      "MAE": 6853.021603848072,
+      "share of error": 3.7409043737009386
+    },
+    {
+      "manufacturer": "BMW",
+      "age band": "3-5",
+      "n": 2864.0,
+      "MdAPE": 7.50468428627116,
+      "bias": 0.553136893564045,
+      "MAE": 3616.188860504321,
+      "share of error": 7.517973367959406
+    },
+    {
+      "manufacturer": "BMW",
+      "age band": "6-10",
+      "n": 3079.0,
+      "MdAPE": 8.079660442654877,
+      "bias": -0.060055460350860734,
+      "MAE": 2860.0096352686546,
+      "share of error": 6.39225145083465
+    },
+    {
+      "manufacturer": "BMW",
+      "age band": "11-15",
+      "n": 962.0,
+      "MdAPE": 12.080971311099335,
+      "bias": -0.6238882778628224,
+      "MAE": 2335.303784534986,
+      "share of error": 1.6307790380516742
+    },
+    {
+      "manufacturer": "BMW",
+      "age band": "16-20",
+      "n": 457.0,
+      "MdAPE": 18.88834021226415,
+      "bias": -1.5328918345856148,
+      "MAE": 1941.2020520099666,
+      "share of error": 0.6439669918106768
+    },
+    {
+      "manufacturer": "BMW",
+      "age band": "21+",
+      "n": 321.0,
+      "MdAPE": 27.86406104244403,
+      "bias": -1.3177294291929151,
+      "MAE": 3029.969525393667,
+      "share of error": 0.7060248027763938
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "age band": "0-2",
+      "n": 2590.0,
+      "MdAPE": 6.197278114720859,
+      "bias": 0.1717414016350871,
+      "MAE": 6520.1584172900575,
+      "share of error": 12.258422255341452
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "age band": "3-5",
+      "n": 782.0,
+      "MdAPE": 8.042167545554728,
+      "bias": -0.35095148497100304,
+      "MAE": 5423.682416130515,
+      "share of error": 3.078773003732242
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "age band": "6-10",
+      "n": 1193.0,
+      "MdAPE": 7.7683719737061425,
+      "bias": 0.11358656609194995,
+      "MAE": 4582.6709197205055,
+      "share of error": 3.9685858605083273
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "age band": "11-15",
+      "n": 755.0,
+      "MdAPE": 11.029021833395838,
+      "bias": 0.2918105014534822,
+      "MAE": 4246.328821851717,
+      "share of error": 2.3272189164845063
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "age band": "16-20",
+      "n": 518.0,
+      "MdAPE": 17.694106297348483,
+      "bias": 2.0825033432107336,
+      "MAE": 2366.0716180396357,
+      "share of error": 0.8896809900629301
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "age band": "21+",
+      "n": 261.0,
+      "MdAPE": 25.765081091772153,
+      "bias": 3.1411511337726683,
+      "MAE": 4258.282811190434,
+      "share of error": 0.8067735919373837
+    },
+    {
+      "manufacturer": "Opel",
+      "age band": "0-2",
+      "n": 579.0,
+      "MdAPE": 6.295221100278551,
+      "bias": 0.024322735428450315,
+      "MAE": 2240.696558924331,
+      "share of error": 0.9417557405927599
+    },
+    {
+      "manufacturer": "Opel",
+      "age band": "3-5",
+      "n": 847.0,
+      "MdAPE": 6.29919649730562,
+      "bias": -0.6609952367205518,
+      "MAE": 1663.0779745378911,
+      "share of error": 1.0225220627566751
+    },
+    {
+      "manufacturer": "Opel",
+      "age band": "6-10",
+      "n": 797.0,
+      "MdAPE": 7.788846409574468,
+      "bias": -0.8655810174141185,
+      "MAE": 1293.4839911754038,
+      "share of error": 0.7483349772735567
+    },
+    {
+      "manufacturer": "Opel",
+      "age band": "11-15",
+      "n": 378.0,
+      "MdAPE": 11.964383436674439,
+      "bias": 0.40111134275231664,
+      "MAE": 939.9223342168899,
+      "share of error": 0.2579053993838157
+    },
+    {
+      "manufacturer": "Opel",
+      "age band": "16-20",
+      "n": 258.0,
+      "MdAPE": 17.35114351298282,
+      "bias": 0.39948671152330556,
+      "MAE": 714.4017452269561,
+      "share of error": 0.13379469012446984
+    },
+    {
+      "manufacturer": "Opel",
+      "age band": "21+",
+      "n": 65.0,
+      "MdAPE": 21.614673755787038,
+      "bias": -6.494944589542519,
+      "MAE": 677.7265014648438,
+      "share of error": 0.0319774987247867
+    },
+    {
+      "manufacturer": "Porsche",
+      "age band": "0-2",
+      "n": 1106.0,
+      "MdAPE": 6.222251024234292,
+      "bias": -0.5193997680331698,
+      "MAE": 12562.02187641275,
+      "share of error": 10.085358432438477
+    },
+    {
+      "manufacturer": "Porsche",
+      "age band": "3-5",
+      "n": 956.0,
+      "MdAPE": 6.199888380483659,
+      "bias": -0.5839324358383544,
+      "MAE": 9895.639791448744,
+      "share of error": 6.867180074068119
+    },
+    {
+      "manufacturer": "Porsche",
+      "age band": "6-10",
+      "n": 1208.0,
+      "MdAPE": 7.147199306585572,
+      "bias": -0.4065723339856427,
+      "MAE": 7139.323209850993,
+      "share of error": 6.260379248771161
+    },
+    {
+      "manufacturer": "Porsche",
+      "age band": "11-15",
+      "n": 440.0,
+      "MdAPE": 7.706195048814826,
+      "bias": -2.617334125049918,
+      "MAE": 7832.356842595881,
+      "share of error": 2.5016226906174692
+    },
+    {
+      "manufacturer": "Porsche",
+      "age band": "16-20",
+      "n": 280.0,
+      "MdAPE": 9.62119101566386,
+      "bias": 0.3793082727253168,
+      "MAE": 5848.252961077009,
+      "share of error": 1.1886687518715024
+    },
+    {
+      "manufacturer": "Porsche",
+      "age band": "21+",
+      "n": 191.0,
+      "MdAPE": 11.063169642857144,
+      "bias": 0.11243974401595747,
+      "MAE": 6644.193244334915,
+      "share of error": 0.921196518130227
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "age band": "0-2",
+      "n": 739.0,
+      "MdAPE": 6.410256840128755,
+      "bias": -0.687510134822089,
+      "MAE": 4698.299303852335,
+      "share of error": 2.5203553872509903
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "age band": "3-5",
+      "n": 938.0,
+      "MdAPE": 6.481172625593315,
+      "bias": -0.22960371151870876,
+      "MAE": 2820.192056424074,
+      "share of error": 1.9202518341966686
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "age band": "6-10",
+      "n": 1438.0,
+      "MdAPE": 7.59110893547988,
+      "bias": -0.11051578161974843,
+      "MAE": 2067.6162038068283,
+      "share of error": 2.158268530381106
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "age band": "11-15",
+      "n": 1081.0,
+      "MdAPE": 11.683612881099515,
+      "bias": 0.14543395483193053,
+      "MAE": 1603.4436773675995,
+      "share of error": 1.2582185064215567
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "age band": "16-20",
+      "n": 510.0,
+      "MdAPE": 18.097052917536995,
+      "bias": 0.5163510556921492,
+      "MAE": 1280.203309062883,
+      "share of error": 0.473942643716033
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "age band": "21+",
+      "n": 193.0,
+      "MdAPE": 24.7839208984375,
+      "bias": -1.5107793216310839,
+      "MAE": 1233.7835187368441,
+      "share of error": 0.17285141485600514
+    }
+  ],
+  "full form|generation known vs unknown, by make": [
+    {
+      "manufacturer": "Audi",
+      "generation": "known",
+      "n": 5140.0,
+      "MdAPE": 7.585734958161093,
+      "bias": -0.007940333091145082,
+      "MAE": 4430.501138816269,
+      "share of error": 16.530752999844132
+    },
+    {
+      "manufacturer": "BMW",
+      "generation": "known",
+      "n": 8434.0,
+      "MdAPE": 8.676380726679293,
+      "bias": 0.06663853631996272,
+      "MAE": 3368.620142458399,
+      "share of error": 20.623496773921097
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "generation": "known",
+      "n": 6019.0,
+      "MdAPE": 7.986882216069747,
+      "bias": 0.1949527968497566,
+      "MAE": 5251.4028642777685,
+      "share of error": 22.944380979406333
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "generation": "unknown",
+      "n": 80.0,
+      "MdAPE": 16.757422764679248,
+      "bias": -1.3650373328269552,
+      "MAE": 6630.97112121582,
+      "share of error": 0.3850736386605098
+    },
+    {
+      "manufacturer": "Opel",
+      "generation": "unknown",
+      "n": 2924.0,
+      "MdAPE": 7.9112253297215,
+      "bias": -0.40393320168910274,
+      "MAE": 1477.618197064067,
+      "share of error": 3.136290368856064
+    },
+    {
+      "manufacturer": "Porsche",
+      "generation": "known",
+      "n": 4180.0,
+      "MdAPE": 7.024999572672064,
+      "bias": -0.5967038966051443,
+      "MAE": 9149.839428710937,
+      "share of error": 27.763001700321198
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "generation": "unknown",
+      "n": 4899.0,
+      "MdAPE": 8.798606875217846,
+      "bias": -0.13953840228873027,
+      "MAE": 2391.2965824697962,
+      "share of error": 8.50388831682236
+    }
+  ],
+  "full form|by version tier and age": [
+    {
+      "version": "base",
+      "age band": "0-2",
+      "n": 5715.0,
+      "MdAPE": 6.313740079365079,
+      "bias": -0.045504456270839544,
+      "MAE": 5581.209864562828,
+      "share of error": 23.153745383180688
+    },
+    {
+      "version": "base",
+      "age band": "3-5",
+      "n": 6747.0,
+      "MdAPE": 7.111285252848014,
+      "bias": 0.06398437499999242,
+      "MAE": 3385.606608434767,
+      "share of error": 16.581502057113816
+    },
+    {
+      "version": "base",
+      "age band": "6-10",
+      "n": 7213.0,
+      "MdAPE": 7.825499198052248,
+      "bias": -0.1812717421044385,
+      "MAE": 2737.5332632716645,
+      "share of error": 14.333491801311046
+    },
+    {
+      "version": "base",
+      "age band": "11-15",
+      "n": 3696.0,
+      "MdAPE": 11.457174711130866,
+      "bias": 0.04772214581541537,
+      "MAE": 2403.240814473206,
+      "share of error": 6.447716279522525
+    },
+    {
+      "version": "base",
+      "age band": "16-20",
+      "n": 1987.0,
+      "MdAPE": 17.80629632411859,
+      "bias": -0.08793801325120976,
+      "MAE": 1665.2898705477203,
+      "share of error": 2.4019522677595764
+    },
+    {
+      "version": "base",
+      "age band": "21+",
+      "n": 950.0,
+      "MdAPE": 23.291570847434983,
+      "bias": -0.32998470675983443,
+      "MAE": 2572.0784613358346,
+      "share of error": 1.7737176316736991
+    },
+    {
+      "version": "halo",
+      "age band": "0-2",
+      "n": 99.0,
+      "MdAPE": 8.749257020963324,
+      "bias": -0.19960593841642504,
+      "MAE": 26752.428109217173,
+      "share of error": 1.9225385882844468
+    },
+    {
+      "version": "halo",
+      "age band": "3-5",
+      "n": 34.0,
+      "MdAPE": 9.954844383196715,
+      "bias": -3.439637513370038,
+      "MAE": 26557.898897058825,
+      "share of error": 0.6554646815709755
+    },
+    {
+      "version": "halo",
+      "age band": "6-10",
+      "n": 37.0,
+      "MdAPE": 7.901502435492365,
+      "bias": -4.211189516129032,
+      "MAE": 21599.28515625,
+      "share of error": 0.580119905318163
+    },
+    {
+      "version": "performance",
+      "age band": "0-2",
+      "n": 626.0,
+      "MdAPE": 6.5600172440410445,
+      "bias": 0.24165633266253353,
+      "MAE": 15188.687353359624,
+      "share of error": 6.901940977417922
+    },
+    {
+      "version": "performance",
+      "age band": "3-5",
+      "n": 630.0,
+      "MdAPE": 7.26233480633154,
+      "bias": -0.5414128596687167,
+      "MAE": 9945.921769593255,
+      "share of error": 4.5484377322946425
+    },
+    {
+      "version": "performance",
+      "age band": "6-10",
+      "n": 632.0,
+      "MdAPE": 7.604435918554173,
+      "bias": -0.1333049224417269,
+      "MAE": 7163.452562549446,
+      "share of error": 3.286367543507568
+    },
+    {
+      "version": "performance",
+      "age band": "11-15",
+      "n": 168.0,
+      "MdAPE": 10.061802734375,
+      "bias": -1.9609896336648058,
+      "MAE": 8006.488394601004,
+      "share of error": 0.9764005726385055
+    },
+    {
+      "version": "performance",
+      "age band": "16-20",
+      "n": 86.0,
+      "MdAPE": 15.862985087832755,
+      "bias": 2.562607508071631,
+      "MAE": 9254.720504405886,
+      "share of error": 0.5777479643391187
+    },
+    {
+      "version": "performance",
+      "age band": "21+",
+      "n": 52.0,
+      "MdAPE": 15.702473478125578,
+      "bias": -0.2924126316186873,
+      "MAE": 14057.242262620191,
+      "share of error": 0.5306157519947866
+    },
+    {
+      "version": "sport",
+      "age band": "0-2",
+      "n": 736.0,
+      "MdAPE": 6.1883925491796585,
+      "bias": -0.6940475713104025,
+      "MAE": 10351.526104470959,
+      "share of error": 5.530429510069187
+    },
+    {
+      "version": "sport",
+      "age band": "3-5",
+      "n": 798.0,
+      "MdAPE": 6.5521772597110655,
+      "bias": -0.023919833104915775,
+      "MAE": 6834.983984619753,
+      "share of error": 3.9592876741100937
+    },
+    {
+      "version": "sport",
+      "age band": "6-10",
+      "n": 927.0,
+      "MdAPE": 7.111884497018657,
+      "bias": -0.17591985927930545,
+      "MAE": 5078.257519636597,
+      "share of error": 3.4172056807756257
+    },
+    {
+      "version": "sport",
+      "age band": "11-15",
+      "n": 298.0,
+      "MdAPE": 7.945203652895885,
+      "bias": -2.31520592907271,
+      "MAE": 5879.664093632026,
+      "share of error": 1.2718779692369306
+    },
+    {
+      "version": "sport",
+      "age band": "16-20",
+      "n": 165.0,
+      "MdAPE": 9.073257211538461,
+      "bias": 0.3886596526908592,
+      "MAE": 4936.872265625,
+      "share of error": 0.5913062917346447
+    },
+    {
+      "version": "sport",
+      "age band": "21+",
+      "n": 73.0,
+      "MdAPE": 11.578572443181818,
+      "bias": 1.2839417613636381,
+      "MAE": 4198.683466663099,
+      "share of error": 0.22249110878545816
+    }
+  ],
+  "full form|old worst": [
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "E-Class",
+      "gen_code": "E-Class W210",
+      "version": "base",
+      "n": 36.0,
+      "MdAPE": 52.39988649242102,
+      "bias": 9.677988522945585,
+      "MAE": 6485.413024902344,
+      "share of error": 0.1694793561498542
+    },
+    {
+      "manufacturer": "BMW",
+      "model_line": "5 Series",
+      "gen_code": "5 Series E39",
+      "version": "base",
+      "n": 35.0,
+      "MdAPE": 39.042732603904284,
+      "bias": 3.0906738281250012,
+      "MAE": 2757.6168387276784,
+      "share of error": 0.07006137105487427
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "A-Class",
+      "gen_code": "A-Class W168",
+      "version": "base",
+      "n": 35.0,
+      "MdAPE": 37.00291768604916,
+      "bias": 13.536805555555564,
+      "MAE": 762.3965541294643,
+      "share of error": 0.019369822202879562
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "model_line": "Sharan",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 15.0,
+      "MdAPE": 33.67685746173469,
+      "bias": 14.354492016143183,
+      "MAE": 1543.4761067708334,
+      "share of error": 0.016806134513187215
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "model_line": "Transporter",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 44.0,
+      "MdAPE": 30.551543216020317,
+      "bias": 10.662254709433377,
+      "MAE": 3611.998390891335,
+      "share of error": 0.11536574896570716
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "CLK",
+      "gen_code": "CLK C208",
+      "version": "base",
+      "n": 22.0,
+      "MdAPE": 30.535012864045775,
+      "bias": 7.220823046003559,
+      "MAE": 1780.4513605291193,
+      "share of error": 0.028433443550589
+    },
+    {
+      "manufacturer": "BMW",
+      "model_line": "3 Series",
+      "gen_code": "3 Series E46",
+      "version": "base",
+      "n": 235.0,
+      "MdAPE": 30.298653968098026,
+      "bias": -3.7140429687499976,
+      "MAE": 1854.3104050656582,
+      "share of error": 0.3163202263862597
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "SL",
+      "gen_code": "SL R129",
+      "version": "base",
+      "n": 19.0,
+      "MdAPE": 29.514810766228965,
+      "bias": 11.807165948275864,
+      "MAE": 13346.115953947368,
+      "share of error": 0.18407091025974132
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "S-Class",
+      "gen_code": "S-Class W220",
+      "version": "base",
+      "n": 17.0,
+      "MdAPE": 28.918576863192257,
+      "bias": 19.1733544882388,
+      "MAE": 4378.252096737132,
+      "share of error": 0.05402892803283993
+    },
+    {
+      "manufacturer": "BMW",
+      "model_line": "7 Series",
+      "gen_code": "7 Series E65",
+      "version": "base",
+      "n": 18.0,
+      "MdAPE": 27.012501506363364,
+      "bias": 14.046754082501959,
+      "MAE": 3515.7509765625,
+      "share of error": 0.04593749153701786
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "model_line": "Touareg",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 15.0,
+      "MdAPE": 24.724346769957982,
+      "bias": 5.7292546452702755,
+      "MAE": 1579.5209635416666,
+      "share of error": 0.01719860881761073
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "model_line": "Passat",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 72.0,
+      "MdAPE": 23.86213146391369,
+      "bias": -4.135289129112021,
+      "MAE": 1086.016357421875,
+      "share of error": 0.05676041057596045
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "C-Class",
+      "gen_code": "C-Class W202",
+      "version": "base",
+      "n": 17.0,
+      "MdAPE": 22.641787109375,
+      "bias": -9.295958116319447,
+      "MAE": 1409.556245691636,
+      "share of error": 0.017394341685685225
+    },
+    {
+      "manufacturer": "BMW",
+      "model_line": "3 Series",
+      "gen_code": "3 Series E90",
+      "version": "base",
+      "n": 141.0,
+      "MdAPE": 22.60996791294643,
+      "bias": 0.8653595418891769,
+      "MAE": 2024.7034470578458,
+      "share of error": 0.2072321821596101
+    },
+    {
+      "manufacturer": "Porsche",
+      "model_line": "Cayenne",
+      "gen_code": "Cayenne 955",
+      "version": "sport",
+      "n": 43.0,
+      "MdAPE": 21.978490477467812,
+      "bias": -4.364898003472217,
+      "MAE": 5491.162767986919,
+      "share of error": 0.17139945552914695
+    },
+    {
+      "manufacturer": "BMW",
+      "model_line": "5 Series",
+      "gen_code": "5 Series E60",
+      "version": "base",
+      "n": 75.0,
+      "MdAPE": 21.78318992820946,
+      "bias": -2.8746154785156297,
+      "MAE": 1824.0044108072916,
+      "share of error": 0.099303330146158
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "model_line": "Multivan",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 27.0,
+      "MdAPE": 21.075666756465516,
+      "bias": 0.03880208333333357,
+      "MAE": 2603.7142469618057,
+      "share of error": 0.05103096122932748
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "C-Class",
+      "gen_code": "C-Class W203",
+      "version": "base",
+      "n": 113.0,
+      "MdAPE": 21.061139787946427,
+      "bias": -3.0578910161838335,
+      "MAE": 1163.3350138706444,
+      "share of error": 0.09542450336443577
+    },
+    {
+      "manufacturer": "Porsche",
+      "model_line": "Cayenne",
+      "gen_code": "Cayenne 955",
+      "version": "performance",
+      "n": 20.0,
+      "MdAPE": 20.8739405036325,
+      "bias": 16.750457470696162,
+      "MAE": 4102.867944335938,
+      "share of error": 0.05956541882734523
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "C-Class",
+      "gen_code": "C-Class W204",
+      "version": "base",
+      "n": 33.0,
+      "MdAPE": 20.840123721247604,
+      "bias": 0.032163783482141994,
+      "MAE": 1785.162235144413,
+      "share of error": 0.04276301287995095
+    },
+    {
+      "manufacturer": "Mercedes-Benz",
+      "model_line": "E-Class",
+      "gen_code": "E-Class W211",
+      "version": "base",
+      "n": 100.0,
+      "MdAPE": 20.349805842190488,
+      "bias": 6.318806786806083,
+      "MAE": 1856.81376953125,
+      "share of error": 0.13478607082540633
+    },
+    {
+      "manufacturer": "Volkswagen",
+      "model_line": "Lupo",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 20.0,
+      "MdAPE": 20.181815060702238,
+      "bias": 8.71091759082338,
+      "MAE": 532.5390625,
+      "share of error": 0.007731399774522456
+    },
+    {
+      "manufacturer": "Audi",
+      "model_line": "A4",
+      "gen_code": "A4 B7",
+      "version": "base",
+      "n": 63.0,
+      "MdAPE": 20.027542372881356,
+      "bias": 0.27635585408607444,
+      "MAE": 1458.842068142361,
+      "share of error": 0.0667153076599036
+    },
+    {
+      "manufacturer": "Opel",
+      "model_line": "Zafira",
+      "gen_code": "unknown",
+      "version": "base",
+      "n": 35.0,
+      "MdAPE": 19.459017666903407,
+      "bias": -7.729245718481035,
+      "MAE": 802.6980991908482,
+      "share of error": 0.020393743098261502
+    },
+    {
+      "manufacturer": "Audi",
+      "model_line": "A6",
+      "gen_code": "A6 C6",
+      "version": "base",
+      "n": 42.0,
+      "MdAPE": 19.240303074633864,
+      "bias": 4.2482445497022585,
+      "MAE": 1426.6151355561756,
+      "share of error": 0.04349434379468757
+    }
+  ],
+  "minimal form|overall": [
+    {
+      "index": "German brands",
+      "n": 31685.0,
+      "MdAPE": 10.808867483428031,
+      "bias": 0.07660255575239196,
+      "MAE": 5423.00799810582,
+      "share of error": 100.0
+    },
+    {
+      "index": "other brands",
+      "n": 19838.0,
+      "MdAPE": 10.444609901278673,
+      "bias": -0.406632398489581,
+      "MAE": 3484.5312436866548,
+      "share of error": 100.0
+    }
+  ]
+}

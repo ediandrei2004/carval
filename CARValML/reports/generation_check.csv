@@ -304,6 +304,44 @@ Mercedes-Benz,Vito,W638,1996,confirmed,"catalog phase starts: [1996, 2003, 2014,
 Mercedes-Benz,Vito,W639,2003,confirmed,"catalog phase starts: [1996, 2003, 2014, 2020]"
 Mercedes-Benz,Vito,W447,2014,confirmed,"catalog phase starts: [1996, 2003, 2014, 2020]"
 Mercedes-Benz,X-Class,W470,2017,confirmed,catalog phase starts: [2017]
+Opel,Adam,M13,2013,confirmed,catalog phase starts: [2013]
+Opel,Astra,F,1991,confirmed,"catalog phase starts: [1991, 1992, 1993, 1994, 1995, 1998, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2015, 2019, 2021, 2022]"
+Opel,Astra,G,1998,confirmed,"catalog phase starts: [1991, 1992, 1993, 1994, 1995, 1998, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2015, 2019, 2021, 2022]"
+Opel,Astra,H,2004,confirmed,"catalog phase starts: [1991, 1992, 1993, 1994, 1995, 1998, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2015, 2019, 2021, 2022]"
+Opel,Astra,J,2009,confirmed,"catalog phase starts: [1991, 1992, 1993, 1994, 1995, 1998, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2015, 2019, 2021, 2022]"
+Opel,Astra,K,2015,confirmed,"catalog phase starts: [1991, 1992, 1993, 1994, 1995, 1998, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2015, 2019, 2021, 2022]"
+Opel,Astra,L,2021,confirmed,"catalog phase starts: [1991, 1992, 1993, 1994, 1995, 1998, 2000, 2001, 2002, 2004, 2005, 2006, 2007, 2009, 2010, 2011, 2012, 2013, 2015, 2019, 2021, 2022]"
+Opel,Astra,(catalog phase),2000,catalog only,not near any drafted generation or facelift
+Opel,Astra,(catalog phase),2001,catalog only,not near any drafted generation or facelift
+Opel,Astra,(catalog phase),2002,catalog only,not near any drafted generation or facelift
+Opel,Cascada,W13,2013,confirmed,catalog phase starts: [2013]
+Opel,Combo,C,2001,confirmed,"catalog phase starts: [2001, 2011, 2018]"
+Opel,Combo,D,2011,confirmed,"catalog phase starts: [2001, 2011, 2018]"
+Opel,Combo,E,2018,confirmed,"catalog phase starts: [2001, 2011, 2018]"
+Opel,Corsa,B,1993,confirmed,"catalog phase starts: [1993, 1997, 2000, 2003, 2006, 2007, 2010, 2014, 2015, 2019, 2023]"
+Opel,Corsa,C,2000,confirmed,"catalog phase starts: [1993, 1997, 2000, 2003, 2006, 2007, 2010, 2014, 2015, 2019, 2023]"
+Opel,Corsa,D,2006,confirmed,"catalog phase starts: [1993, 1997, 2000, 2003, 2006, 2007, 2010, 2014, 2015, 2019, 2023]"
+Opel,Corsa,E,2014,confirmed,"catalog phase starts: [1993, 1997, 2000, 2003, 2006, 2007, 2010, 2014, 2015, 2019, 2023]"
+Opel,Corsa,F,2019,confirmed,"catalog phase starts: [1993, 1997, 2000, 2003, 2006, 2007, 2010, 2014, 2015, 2019, 2023]"
+Opel,Crossland,P17,2017,confirmed,"catalog phase starts: [2017, 2020]"
+Opel,Grandland,A,2017,confirmed,"catalog phase starts: [2017, 2021, 2024]"
+Opel,Grandland,Mk2,2024,confirmed,"catalog phase starts: [2017, 2021, 2024]"
+Opel,Insignia,A,2008,confirmed,"catalog phase starts: [2008, 2009, 2013, 2017, 2019]"
+Opel,Insignia,B,2017,confirmed,"catalog phase starts: [2008, 2009, 2013, 2017, 2019]"
+Opel,Meriva,A,2003,confirmed,"catalog phase starts: [2003, 2005, 2006, 2010, 2014]"
+Opel,Meriva,B,2010,confirmed,"catalog phase starts: [2003, 2005, 2006, 2010, 2014]"
+Opel,Mokka,A,2012,confirmed,"catalog phase starts: [2012, 2016, 2020, 2024]"
+Opel,Mokka,B,2020,confirmed,"catalog phase starts: [2012, 2016, 2020, 2024]"
+Opel,Tigra,A,1994,confirmed,"catalog phase starts: [1994, 2005]"
+Opel,Tigra,B (TwinTop),2004,confirmed,"catalog phase starts: [1994, 2005]"
+Opel,Vivaro,A,2001,line not in catalog,
+Opel,Vivaro,B,2014,line not in catalog,
+Opel,Vivaro,C,2019,line not in catalog,
+Opel,Zafira,A,1999,confirmed,"catalog phase starts: [1999, 2001, 2003, 2005, 2006, 2008, 2011, 2016, 2019]"
+Opel,Zafira,B,2005,confirmed,"catalog phase starts: [1999, 2001, 2003, 2005, 2006, 2008, 2011, 2016, 2019]"
+Opel,Zafira,C (Tourer),2011,confirmed,"catalog phase starts: [1999, 2001, 2003, 2005, 2006, 2008, 2011, 2016, 2019]"
+Opel,Zafira,(catalog phase),2001,catalog only,not near any drafted generation or facelift
+Opel,Zafira,(catalog phase),2019,catalog only,not near any drafted generation or facelift
 Porsche,718 Boxster/Cayman,986,1996,confirmed,"catalog phase starts: [1996, 1999, 2002, 2004, 2005, 2006, 2008, 2009, 2010, 2012, 2015, 2016, 2017, 2018, 2019, 2021, 2023]"
 Porsche,718 Boxster/Cayman,987,2005,confirmed,"catalog phase starts: [1996, 1999, 2002, 2004, 2005, 2006, 2008, 2009, 2010, 2012, 2015, 2016, 2017, 2018, 2019, 2021, 2023]"
 Porsche,718 Boxster/Cayman,981,2012,confirmed,"catalog phase starts: [1996, 1999, 2002, 2004, 2005, 2006, 2008, 2009, 2010, 2012, 2015, 2016, 2017, 2018, 2019, 2021, 2023]"
@@ -347,3 +385,137 @@ Porsche,Panamera,(catalog phase),2011,catalog only,not near any drafted generati
 Porsche,Panamera,(catalog phase),2018,catalog only,not near any drafted generation or facelift
 Porsche,Taycan,J1,2019,confirmed,"catalog phase starts: [2019, 2021, 2024]"
 Porsche,Taycan,(catalog phase),2021,catalog only,not near any drafted generation or facelift
+Seat,Alhambra,7M,1996,confirmed,"catalog phase starts: [1996, 2000, 2010]"
+Seat,Alhambra,7N,2010,confirmed,"catalog phase starts: [1996, 2000, 2010]"
+Seat,Arona,KJ7,2017,confirmed,"catalog phase starts: [2017, 2021, 2025]"
+Seat,Arona,(catalog phase),2025,catalog only,not near any drafted generation or facelift
+Seat,Ateca,KH7,2016,confirmed,"catalog phase starts: [2016, 2020]"
+Seat,Ibiza,6K,1993,confirmed,"catalog phase starts: [1993, 1996, 1999, 2002, 2006, 2008, 2009, 2010, 2012, 2017, 2021, 2025]"
+Seat,Ibiza,6L,2002,confirmed,"catalog phase starts: [1993, 1996, 1999, 2002, 2006, 2008, 2009, 2010, 2012, 2017, 2021, 2025]"
+Seat,Ibiza,6J,2008,confirmed,"catalog phase starts: [1993, 1996, 1999, 2002, 2006, 2008, 2009, 2010, 2012, 2017, 2021, 2025]"
+Seat,Ibiza,KJ1,2017,confirmed,"catalog phase starts: [1993, 1996, 1999, 2002, 2006, 2008, 2009, 2010, 2012, 2017, 2021, 2025]"
+Seat,Ibiza,(catalog phase),1996,catalog only,not near any drafted generation or facelift
+Seat,Ibiza,(catalog phase),2010,catalog only,not near any drafted generation or facelift
+Seat,Ibiza,(catalog phase),2025,catalog only,not near any drafted generation or facelift
+Seat,Leon,1M,1999,confirmed,"catalog phase starts: [2000, 2001, 2002, 2005, 2006, 2009, 2012, 2013, 2014, 2015, 2017, 2020]"
+Seat,Leon,1P,2005,confirmed,"catalog phase starts: [2000, 2001, 2002, 2005, 2006, 2009, 2012, 2013, 2014, 2015, 2017, 2020]"
+Seat,Leon,5F,2012,confirmed,"catalog phase starts: [2000, 2001, 2002, 2005, 2006, 2009, 2012, 2013, 2014, 2015, 2017, 2020]"
+Seat,Leon,KL,2020,confirmed,"catalog phase starts: [2000, 2001, 2002, 2005, 2006, 2009, 2012, 2013, 2014, 2015, 2017, 2020]"
+Seat,Leon,(catalog phase),2001,catalog only,not near any drafted generation or facelift
+Seat,Leon,(catalog phase),2002,catalog only,not near any drafted generation or facelift
+Seat,Leon,(catalog phase),2014,catalog only,not near any drafted generation or facelift
+Seat,Leon,(catalog phase),2015,catalog only,not near any drafted generation or facelift
+Seat,Mii,KF,2011,confirmed,"catalog phase starts: [2011, 2012, 2019]"
+Seat,Tarraco,KN,2018,confirmed,catalog phase starts: [2018]
+Skoda,Citigo,NF,2012,confirmed,"catalog phase starts: [2011, 2012, 2017, 2019]"
+Skoda,Citigo,(catalog phase),2019,catalog only,not near any drafted generation or facelift
+Skoda,Enyaq,5A,2020,confirmed,"catalog phase starts: [2020, 2022, 2025]"
+Skoda,Enyaq,(catalog phase),2022,catalog only,not near any drafted generation or facelift
+Skoda,Fabia,6Y,1999,confirmed,"catalog phase starts: [2000, 2001, 2003, 2007, 2008, 2010, 2014, 2018, 2021]"
+Skoda,Fabia,5J,2007,confirmed,"catalog phase starts: [2000, 2001, 2003, 2007, 2008, 2010, 2014, 2018, 2021]"
+Skoda,Fabia,NJ,2014,confirmed,"catalog phase starts: [2000, 2001, 2003, 2007, 2008, 2010, 2014, 2018, 2021]"
+Skoda,Fabia,PJ,2021,confirmed,"catalog phase starts: [2000, 2001, 2003, 2007, 2008, 2010, 2014, 2018, 2021]"
+Skoda,Fabia,(catalog phase),2001,catalog only,not near any drafted generation or facelift
+Skoda,Kamiq,NW4,2019,confirmed,"catalog phase starts: [2018, 2019, 2023]"
+Skoda,Karoq,NU,2017,confirmed,"catalog phase starts: [2017, 2021]"
+Skoda,Kodiaq,NS,2016,confirmed,"catalog phase starts: [2016, 2018, 2021, 2023, 2025]"
+Skoda,Kodiaq,Mk2,2024,confirmed,"catalog phase starts: [2016, 2018, 2021, 2023, 2025]"
+Skoda,Kodiaq,(catalog phase),2018,catalog only,not near any drafted generation or facelift
+Skoda,Octavia,1U,1996,confirmed,"catalog phase starts: [1997, 2001, 2002, 2004, 2005, 2006, 2008, 2009, 2013, 2014, 2016, 2017, 2019, 2020, 2024, 2025]"
+Skoda,Octavia,1Z,2004,confirmed,"catalog phase starts: [1997, 2001, 2002, 2004, 2005, 2006, 2008, 2009, 2013, 2014, 2016, 2017, 2019, 2020, 2024, 2025]"
+Skoda,Octavia,5E,2013,confirmed,"catalog phase starts: [1997, 2001, 2002, 2004, 2005, 2006, 2008, 2009, 2013, 2014, 2016, 2017, 2019, 2020, 2024, 2025]"
+Skoda,Octavia,NX,2020,confirmed,"catalog phase starts: [1997, 2001, 2002, 2004, 2005, 2006, 2008, 2009, 2013, 2014, 2016, 2017, 2019, 2020, 2024, 2025]"
+Skoda,Octavia,(catalog phase),2002,catalog only,not near any drafted generation or facelift
+Skoda,Octavia,(catalog phase),2006,catalog only,not near any drafted generation or facelift
+Skoda,Rapid,NH,2012,confirmed,"catalog phase starts: [2011, 2012, 2013]"
+Skoda,Roomster,5J,2006,confirmed,"catalog phase starts: [2006, 2010]"
+Skoda,Scala,NW1,2019,confirmed,"catalog phase starts: [2018, 2023]"
+Skoda,Superb,3U,2001,confirmed,"catalog phase starts: [2002, 2006, 2008, 2009, 2013, 2015, 2019, 2023]"
+Skoda,Superb,3T,2008,confirmed,"catalog phase starts: [2002, 2006, 2008, 2009, 2013, 2015, 2019, 2023]"
+Skoda,Superb,3V,2015,confirmed,"catalog phase starts: [2002, 2006, 2008, 2009, 2013, 2015, 2019, 2023]"
+Skoda,Superb,Mk4,2024,confirmed,"catalog phase starts: [2002, 2006, 2008, 2009, 2013, 2015, 2019, 2023]"
+Skoda,Yeti,5L,2009,confirmed,"catalog phase starts: [2009, 2013]"
+Volkswagen,Amarok,2H,2010,confirmed,"catalog phase starts: [2009, 2011, 2016, 2022]"
+Volkswagen,Amarok,Mk2,2023,confirmed,"catalog phase starts: [2009, 2011, 2016, 2022]"
+Volkswagen,Arteon,3H,2017,confirmed,"catalog phase starts: [2017, 2020, 2022]"
+Volkswagen,Arteon,(catalog phase),2022,catalog only,not near any drafted generation or facelift
+Volkswagen,Beetle,New Beetle (1C),1998,confirmed,"catalog phase starts: [1998, 2001, 2003, 2005, 2011, 2013, 2016]"
+Volkswagen,Beetle,A5,2011,confirmed,"catalog phase starts: [1998, 2001, 2003, 2005, 2011, 2013, 2016]"
+Volkswagen,Beetle,(catalog phase),2001,catalog only,not near any drafted generation or facelift
+Volkswagen,Beetle,(catalog phase),2003,catalog only,not near any drafted generation or facelift
+Volkswagen,Beetle,(catalog phase),2013,catalog only,not near any drafted generation or facelift
+Volkswagen,CC,35,2008,draft only,catalog phase starts: [2012]
+Volkswagen,Caddy,9K,1995,draft only,"catalog phase starts: [2005, 2010, 2020]"
+Volkswagen,Caddy,2K,2004,confirmed,"catalog phase starts: [2005, 2010, 2020]"
+Volkswagen,Caddy,SA (Caddy 4),2015,draft only,"catalog phase starts: [2005, 2010, 2020]"
+Volkswagen,Caddy,SK (Caddy 5),2020,confirmed,"catalog phase starts: [2005, 2010, 2020]"
+Volkswagen,Crafter,2E,2006,line not in catalog,
+Volkswagen,Crafter,SY,2016,line not in catalog,
+Volkswagen,Eos,1F,2006,confirmed,"catalog phase starts: [2006, 2011]"
+Volkswagen,Fox,5Z,2005,confirmed,catalog phase starts: [2005]
+Volkswagen,Golf,Mk3,1991,confirmed,"catalog phase starts: [1991, 1992, 1993, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021, 2024, 2025]"
+Volkswagen,Golf,Mk4,1997,confirmed,"catalog phase starts: [1991, 1992, 1993, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021, 2024, 2025]"
+Volkswagen,Golf,Mk5,2003,confirmed,"catalog phase starts: [1991, 1992, 1993, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021, 2024, 2025]"
+Volkswagen,Golf,Mk6,2008,confirmed,"catalog phase starts: [1991, 1992, 1993, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021, 2024, 2025]"
+Volkswagen,Golf,Mk7,2012,confirmed,"catalog phase starts: [1991, 1992, 1993, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021, 2024, 2025]"
+Volkswagen,Golf,Mk8,2019,confirmed,"catalog phase starts: [1991, 1992, 1993, 1997, 1998, 1999, 2002, 2003, 2004, 2005, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2019, 2020, 2021, 2024, 2025]"
+Volkswagen,Golf,(catalog phase),1993,catalog only,not near any drafted generation or facelift
+Volkswagen,Golf,(catalog phase),1999,catalog only,not near any drafted generation or facelift
+Volkswagen,Golf,(catalog phase),2005,catalog only,not near any drafted generation or facelift
+Volkswagen,Golf,(catalog phase),2010,catalog only,not near any drafted generation or facelift
+Volkswagen,Golf,(catalog phase),2014,catalog only,not near any drafted generation or facelift
+Volkswagen,Golf,(catalog phase),2015,catalog only,not near any drafted generation or facelift
+Volkswagen,Golf,(catalog phase),2021,catalog only,not near any drafted generation or facelift
+Volkswagen,Jetta,Mk4 (Bora),1998,confirmed,"catalog phase starts: [1992, 1998, 1999, 2005, 2008, 2010, 2014, 2018, 2021, 2024]"
+Volkswagen,Jetta,Mk5,2005,confirmed,"catalog phase starts: [1992, 1998, 1999, 2005, 2008, 2010, 2014, 2018, 2021, 2024]"
+Volkswagen,Jetta,Mk6,2010,confirmed,"catalog phase starts: [1992, 1998, 1999, 2005, 2008, 2010, 2014, 2018, 2021, 2024]"
+Volkswagen,Jetta,(catalog phase),1992,catalog only,not near any drafted generation or facelift
+Volkswagen,Jetta,(catalog phase),2008,catalog only,not near any drafted generation or facelift
+Volkswagen,Jetta,(catalog phase),2018,catalog only,not near any drafted generation or facelift
+Volkswagen,Jetta,(catalog phase),2021,catalog only,not near any drafted generation or facelift
+Volkswagen,Jetta,(catalog phase),2024,catalog only,not near any drafted generation or facelift
+Volkswagen,Multivan,T4,1990,draft only,"catalog phase starts: [2003, 2015, 2019, 2021]"
+Volkswagen,Multivan,T5,2003,confirmed,"catalog phase starts: [2003, 2015, 2019, 2021]"
+Volkswagen,Multivan,T6,2015,confirmed,"catalog phase starts: [2003, 2015, 2019, 2021]"
+Volkswagen,Multivan,T7,2021,confirmed,"catalog phase starts: [2003, 2015, 2019, 2021]"
+Volkswagen,Passat,B4,1993,confirmed,"catalog phase starts: [1993, 1996, 1997, 2000, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2019, 2023]"
+Volkswagen,Passat,B5,1996,confirmed,"catalog phase starts: [1993, 1996, 1997, 2000, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2019, 2023]"
+Volkswagen,Passat,B6,2005,confirmed,"catalog phase starts: [1993, 1996, 1997, 2000, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2019, 2023]"
+Volkswagen,Passat,B7,2010,confirmed,"catalog phase starts: [1993, 1996, 1997, 2000, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2019, 2023]"
+Volkswagen,Passat,B8,2014,confirmed,"catalog phase starts: [1993, 1996, 1997, 2000, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2019, 2023]"
+Volkswagen,Passat,B9,2024,confirmed,"catalog phase starts: [1993, 1996, 1997, 2000, 2005, 2008, 2009, 2010, 2012, 2014, 2015, 2019, 2023]"
+Volkswagen,Passat,(catalog phase),2008,catalog only,not near any drafted generation or facelift
+Volkswagen,Passat,(catalog phase),2012,catalog only,not near any drafted generation or facelift
+Volkswagen,Polo,6N,1994,confirmed,"catalog phase starts: [1990, 1994, 1996, 1997, 1999, 2000, 2001, 2004, 2005, 2006, 2009, 2010, 2013, 2014, 2017, 2021]"
+Volkswagen,Polo,9N,2001,confirmed,"catalog phase starts: [1990, 1994, 1996, 1997, 1999, 2000, 2001, 2004, 2005, 2006, 2009, 2010, 2013, 2014, 2017, 2021]"
+Volkswagen,Polo,6R,2009,confirmed,"catalog phase starts: [1990, 1994, 1996, 1997, 1999, 2000, 2001, 2004, 2005, 2006, 2009, 2010, 2013, 2014, 2017, 2021]"
+Volkswagen,Polo,AW,2017,confirmed,"catalog phase starts: [1990, 1994, 1996, 1997, 1999, 2000, 2001, 2004, 2005, 2006, 2009, 2010, 2013, 2014, 2017, 2021]"
+Volkswagen,Polo,(catalog phase),1990,catalog only,not near any drafted generation or facelift
+Volkswagen,Polo,(catalog phase),1996,catalog only,not near any drafted generation or facelift
+Volkswagen,Polo,(catalog phase),1997,catalog only,not near any drafted generation or facelift
+Volkswagen,Scirocco,Mk3,2008,confirmed,"catalog phase starts: [2008, 2009, 2014]"
+Volkswagen,Sharan,7M,1995,confirmed,"catalog phase starts: [1996, 2000, 2010]"
+Volkswagen,Sharan,7N,2010,confirmed,"catalog phase starts: [1996, 2000, 2010]"
+Volkswagen,T-Cross,C1,2019,confirmed,"catalog phase starts: [2018, 2023]"
+Volkswagen,T-Roc,A1,2017,confirmed,"catalog phase starts: [2017, 2019, 2021, 2025]"
+Volkswagen,T-Roc,Mk2,2025,confirmed,"catalog phase starts: [2017, 2019, 2021, 2025]"
+Volkswagen,T-Roc,(catalog phase),2019,catalog only,not near any drafted generation or facelift
+Volkswagen,Taigo,CS,2021,confirmed,catalog phase starts: [2021]
+Volkswagen,Tiguan,5N,2007,confirmed,"catalog phase starts: [2008, 2011, 2016, 2017, 2020, 2021, 2023]"
+Volkswagen,Tiguan,AD,2016,confirmed,"catalog phase starts: [2008, 2011, 2016, 2017, 2020, 2021, 2023]"
+Volkswagen,Tiguan,CT,2024,confirmed,"catalog phase starts: [2008, 2011, 2016, 2017, 2020, 2021, 2023]"
+Volkswagen,Touareg,7L,2002,confirmed,"catalog phase starts: [2002, 2007, 2010, 2014, 2018, 2020, 2023]"
+Volkswagen,Touareg,7P,2010,confirmed,"catalog phase starts: [2002, 2007, 2010, 2014, 2018, 2020, 2023]"
+Volkswagen,Touareg,CR,2018,confirmed,"catalog phase starts: [2002, 2007, 2010, 2014, 2018, 2020, 2023]"
+Volkswagen,Touareg,(catalog phase),2020,catalog only,not near any drafted generation or facelift
+Volkswagen,Touran,1T,2003,confirmed,"catalog phase starts: [2003, 2006, 2007, 2010, 2011, 2015]"
+Volkswagen,Touran,5T,2015,confirmed,"catalog phase starts: [2003, 2006, 2007, 2010, 2011, 2015]"
+Volkswagen,Touran,(catalog phase),2006,catalog only,not near any drafted generation or facelift
+Volkswagen,Touran,(catalog phase),2007,catalog only,not near any drafted generation or facelift
+Volkswagen,Transporter,T4,1990,draft only,catalog phase starts: [2015]
+Volkswagen,Transporter,T5,2003,draft only,catalog phase starts: [2015]
+Volkswagen,Transporter,T6,2015,confirmed,catalog phase starts: [2015]
+Volkswagen,up!,AA,2011,confirmed,"catalog phase starts: [2012, 2013, 2016, 2018, 2019]"
+Volkswagen,up!,(catalog phase),2013,catalog only,not near any drafted generation or facelift
+Volkswagen,up!,(catalog phase),2018,catalog only,not near any drafted generation or facelift
+Volkswagen,up!,(catalog phase),2019,catalog only,not near any drafted generation or facelift

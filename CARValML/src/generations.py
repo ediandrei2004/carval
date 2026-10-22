@@ -16,6 +16,11 @@ Rules:
     says "electric" and a combustion listing avoids it (Macan 95B vs Macan EV).
   - Registration lag: a car registered up to one year after production ended,
     or one year before the generation's start, still gets that generation.
+  - Changeover years: when the listing's registration month (`reg_month`) and the
+    generation's launch month (`start_month`) are both known, a car registered
+    before the launch keeps the previous generation (a Passat from March 2010 is a
+    B6, one from December 2010 a B7). `facelift_month` works the same way. Without
+    a month, the newer generation is assumed, as before.
 """
 import numpy as np
 import pandas as pd
@@ -29,6 +34,10 @@ def load_generations() -> pd.DataFrame:
     g = g.sort_values(["make", "model_line", "gen_start"])
     g["gen_index"] = g.groupby(["make", "model_line"]).cumcount() + 1
     return g
+
+
+def _known(v) -> bool:
+    return v is not None and not pd.isna(v)
 
 
 def _pick(cands: list, is_ev: bool):
@@ -48,12 +57,19 @@ def assign_generations(df: pd.DataFrame, gens: pd.DataFrame | None = None) -> pd
         by_line.setdefault((r["make"], r["model_line"]), []).append(r)
 
     fuel = df["fuel_type"] if "fuel_type" in df.columns else pd.Series("", index=df.index)
+    month = df["reg_month"] if "reg_month" in df.columns else pd.Series(np.nan, index=df.index)
     out = {k: [] for k in ["gen_code", "gen_index", "gen_start", "design_age", "facelift"]}
-    for make, line, year, f in zip(df["manufacturer"], df["model_line"], df["year"], fuel):
+    for make, line, year, f, m in zip(df["manufacturer"], df["model_line"], df["year"], fuel, month):
         rows = by_line.get((make, line), [])
         is_ev = str(f) == "Electric"
         end = lambda r: 2026 if pd.isna(r["gen_end"]) else r["gen_end"]
-        g = _pick([r for r in rows if r["gen_start"] <= year <= end(r)], is_ev)
+        cands = [r for r in rows if r["gen_start"] <= year <= end(r)]
+        if not pd.isna(m) and len(cands) > 1:
+            # registered before a generation's launch month → not that generation yet
+            launched = [r for r in cands if not (r["gen_start"] == year and _known(r.get("start_month"))
+                                                  and m < r["start_month"])]
+            cands = launched or cands
+        g = _pick(cands, is_ev)
         if g is None:      # registration lag on either side
             g = _pick([r for r in rows if end(r) < year <= end(r) + 1 or year == r["gen_start"] - 1], is_ev)
         if g is None:
@@ -65,8 +81,9 @@ def assign_generations(df: pd.DataFrame, gens: pd.DataFrame | None = None) -> pd
         out["gen_index"].append(g["gen_index"])
         out["gen_start"].append(g["gen_start"])
         out["design_age"].append(max(year - g["gen_start"], 0))
-        fl = g["facelift_year"]
-        out["facelift"].append(float(not pd.isna(fl) and year >= fl))
+        fl, fm = g["facelift_year"], g.get("facelift_month")
+        before_fl_month = year == fl and _known(fm) and not pd.isna(m) and m < fm
+        out["facelift"].append(float(not pd.isna(fl) and year >= fl and not before_fl_month))
     res = df.copy()
     for k, v in out.items():
         res[k] = v

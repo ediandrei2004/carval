@@ -99,6 +99,8 @@ def load_eu_data(
 
     # ── derive year ─────────────────────────────────────────────────────────────
     df["year"] = _year_from_registration(df["registration_date"])
+    # month of first registration: tells generations apart in a changeover year
+    df["reg_month"] = pd.to_datetime(df["registration_date"], errors="coerce").dt.month
     # fall back to production_year where registration is missing
     df["year"] = df["year"].fillna(pd.to_numeric(df["production_year"], errors="coerce"))
 
