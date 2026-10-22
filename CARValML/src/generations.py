@@ -21,6 +21,8 @@ Rules:
     before the launch keeps the previous generation (a Passat from March 2010 is a
     B6, one from December 2010 a B7). `facelift_month` works the same way. Without
     a month, the newer generation is assumed, as before.
+  - An explicit choice wins: a `gen_choice` column (the form's generation chips,
+    e.g. "B6") picks that generation of the line when it exists.
 """
 import numpy as np
 import pandas as pd
@@ -28,8 +30,23 @@ import pandas as pd
 from .taxonomy import REF_DIR
 
 
-def load_generations() -> pd.DataFrame:
-    g = pd.read_csv(REF_DIR / "generations.csv")
+MODELS_DIR = REF_DIR.parents[1] / "models"
+
+
+def pinned_path(version_tag: str):
+    """The generation table a trained model learned from (saved by train_eu next to the
+    model), or None. Serving a model with a newer table would hand it generation values
+    it never saw (a 2010 Passat jumped from EUR 6.7k to 8.2k when VW generations were
+    added after eu_v6 was trained)."""
+    p = MODELS_DIR / f"model_{version_tag}.generations.csv"
+    return p if p.exists() else None
+
+
+def load_generations(path=None) -> pd.DataFrame:
+    g = pd.read_csv(path or REF_DIR / "generations.csv")
+    for col in ["start_month", "facelift_month"]:          # older pinned tables lack the month columns
+        if col not in g.columns:
+            g[col] = np.nan
     g["electric"] = g["note"].fillna("").str.contains("electric", case=False)
     g = g.sort_values(["make", "model_line", "gen_start"])
     g["gen_index"] = g.groupby(["make", "model_line"]).cumcount() + 1
@@ -58,12 +75,18 @@ def assign_generations(df: pd.DataFrame, gens: pd.DataFrame | None = None) -> pd
 
     fuel = df["fuel_type"] if "fuel_type" in df.columns else pd.Series("", index=df.index)
     month = df["reg_month"] if "reg_month" in df.columns else pd.Series(np.nan, index=df.index)
+    choice = df["gen_choice"] if "gen_choice" in df.columns else pd.Series(None, index=df.index)
     out = {k: [] for k in ["gen_code", "gen_index", "gen_start", "design_age", "facelift"]}
-    for make, line, year, f, m in zip(df["manufacturer"], df["model_line"], df["year"], fuel, month):
+    for make, line, year, f, m, ch in zip(df["manufacturer"], df["model_line"], df["year"], fuel, month, choice):
         rows = by_line.get((make, line), [])
         is_ev = str(f) == "Electric"
         end = lambda r: 2026 if pd.isna(r["gen_end"]) else r["gen_end"]
         cands = [r for r in rows if r["gen_start"] <= year <= end(r)]
+        # only while that generation was built (±1 year): a what-if slider can move the year past it
+        chosen = [r for r in rows if isinstance(ch, str) and r["generation"] == ch
+                  and r["gen_start"] - 1 <= year <= end(r) + 1]
+        if chosen:
+            cands = chosen
         if not pd.isna(m) and len(cands) > 1:
             # registered before a generation's launch month → not that generation yet
             launched = [r for r in cands if not (r["gen_start"] == year and _known(r.get("start_month"))

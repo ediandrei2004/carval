@@ -5,13 +5,14 @@ import FormSelect from "./FormSelect"
 import ManufacturerPicker from "./ManufacturerPicker"
 import MileagePicker from "./MileagePicker"
 import ModelPicker from "./ModelPicker"
-import { enginesForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
+import { enginesForYear, generationsForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
 
 type FormData = {
   manufacturer: string
   model: string
   variant: string
   variant_tier: string
+  generation: string
   year: string
   mileage: string
   engine: string
@@ -92,6 +93,12 @@ export default function CarForm({
 
   const engineValue = engineLabels[engines.findIndex((e) => e.label === formData.engine)] ?? ""
 
+  // a changeover year (2010 Passat: B6 until autumn, B7 after) — the year alone can't tell them apart
+  const yearGenerations = useMemo(() => generationsForYear(selectedLine, formData.year), [selectedLine, formData.year])
+  const newestGeneration = yearGenerations.length
+    ? yearGenerations.reduce((a, b) => (b.from > a.from ? b : a)).code
+    : ""
+
   const yearOutsideData =
     selectedVariant && formData.year && !selectedVariant.data_years.includes(Number(formData.year))
 
@@ -149,6 +156,43 @@ export default function CarForm({
                 disabled={!formData.variant}
               />
             </div>
+
+            {yearGenerations.length > 1 ? (
+              <div className="mt-5">
+                <p className="microlabel">Which generation?</p>
+                <p className="mt-2 text-xs leading-6 text-ink3">
+                  {formData.year} was a changeover year for the {formData.model}.
+                </p>
+                <div className="mt-3 flex flex-wrap gap-2">
+                  {yearGenerations.map((g) => {
+                    const active = formData.generation === g.code
+                    return (
+                      <button
+                        key={g.code}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => onCustomChange("generation", active ? "" : g.code)}
+                        className={`border px-3 py-1.5 text-sm transition ${
+                          active
+                            ? "border-ink bg-ink font-semibold text-ground"
+                            : "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
+                        }`}
+                      >
+                        {g.code}
+                        <span className={`ml-2 text-xs ${active ? "text-ground/70" : "text-ink3"}`}>
+                          {g.from}–{g.to ?? "today"}
+                        </span>
+                      </button>
+                    )
+                  })}
+                </div>
+                {!formData.generation ? (
+                  <p className="mt-2 text-xs leading-6 text-ink3">
+                    Not sure? Leave it and we&apos;ll assume the newer {newestGeneration}.
+                  </p>
+                ) : null}
+              </div>
+            ) : null}
 
             {yearOutsideData ? (
               <p className="mt-3 text-xs leading-6 text-ink3">

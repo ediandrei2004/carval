@@ -11,6 +11,7 @@ type FormData = {
   model: string
   variant: string
   variant_tier: string
+  generation: string
   year: string
   mileage: string
   engine: string
@@ -29,6 +30,7 @@ export default function ValuationPage() {
     model: "",
     variant: "",
     variant_tier: "",
+    generation: "",
     year: "",
     mileage: "",
     engine: "",
@@ -51,6 +53,7 @@ export default function ValuationPage() {
           model: "",
           variant: "",
           variant_tier: "",
+          generation: "",
           year: "",
           engine: "",
           transmission: "",
@@ -66,6 +69,7 @@ export default function ValuationPage() {
           model: value,
           variant: "",
           variant_tier: "",
+          generation: "",
           year: "",
           engine: "",
           transmission: "",
@@ -77,7 +81,8 @@ export default function ValuationPage() {
 
       if (name === "year" && value !== prev.year) {
         // engine options depend on the year (a 2012 RS 5 is a V8, a 2019 one a V6)
-        return { ...prev, year: value, engine: "" }
+        // and a new year may have one generation, or a different pair to choose from
+        return { ...prev, year: value, engine: "", generation: "" }
       }
 
       if (name === "variant" && value !== prev.variant) {
@@ -85,6 +90,7 @@ export default function ValuationPage() {
         return {
           ...prev,
           variant: value,
+          generation: "",
           year: "",
           engine: "",
           transmission: "",
@@ -110,6 +116,7 @@ export default function ValuationPage() {
         year: Number(formData.year),
         mileage: Number(formData.mileage),
         variant_tier: formData.variant_tier === "" ? undefined : Number(formData.variant_tier),
+        generation: formData.generation || undefined,
       }
 
       const prediction = await predictCar(payload)

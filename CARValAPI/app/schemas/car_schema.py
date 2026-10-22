@@ -12,6 +12,9 @@ class CarInput(BaseModel):
     # form keeps working (the taxonomy rules then infer it from `model`)
     variant: Optional[str] = Field(None, example="RS 5")
     variant_tier: Optional[int] = Field(None, ge=0, le=3, example=2)
+    # generation chosen in the form when the year had two (2010 Passat: "B6" or "B7");
+    # empty = the newer one is assumed
+    generation: Optional[str] = Field(None, example="B6")
 
     engine: Optional[str] = Field(None, example="3.0L Diesel")
     transmission: Optional[str] = Field(None, example="Automatic")

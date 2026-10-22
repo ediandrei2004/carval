@@ -16,7 +16,7 @@ import json
 from src import ranges as R
 from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
-from src.generations import assign_generations, load_generations
+from src.generations import assign_generations, load_generations, pinned_path
 from src.catalog_link import LineResolver
 from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, segment_lookup, segment_of
 
@@ -57,7 +57,8 @@ _BRAND_TIER = load_brand_tiers().set_index("brand")["tier"].to_dict()
 _SEGMENT = segment_lookup()
 # eu_v6+ were trained on catalog spellings of the model lines ("Model S", "Hatch", "Tucson")
 _RESOLVE = LineResolver() if _CFG.sources else None
-_GENERATIONS = load_generations()
+# the generation table this model was trained with (falls back to the live one for old models)
+_GENERATIONS = load_generations(pinned_path(_CFG.version_tag))
 # (make, line, variant tier) → the old-style model_family eu_v4 still uses as a feature
 _FAMILY_MAP = json.loads((_ML_DIR / "data" / "processed" / "line_variant_family.json").read_text(encoding="utf-8"))
 
@@ -108,6 +109,7 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
     gen = assign_generations(pd.DataFrame([{
         "manufacturer": car_data.manufacturer, "model_line": model_line,
         "year": car_data.year, "fuel_type": car_data.fuel_type or "",
+        "gen_choice": getattr(car_data, "generation", None) or None,
     }]), _GENERATIONS).iloc[0]
 
     engine_text = car_data.engine or ""

@@ -25,6 +25,7 @@ Usage:
 from pathlib import Path
 from datetime import datetime
 import json
+import shutil
 import sys
 import time
 
@@ -41,6 +42,7 @@ from .data_loading_eu import load_eu_enriched
 from .data_sources import latest_market_year, load_training_frame
 from .evaluation import assign_split, price_metrics, mask_to_form, field_dropout
 from .preprocessing import build_preprocessor
+from .taxonomy import REF_DIR
 
 MODELS_DIR = Path("models")
 DEFAULT_CONFIG = "eu_v6"
@@ -222,6 +224,9 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
 
     model_path = MODELS_DIR / f"model_{version_tag}.pkl"
     joblib.dump(model, model_path)
+    # the generation table this model learned from: the API and the form use this copy, so
+    # later edits to generations.csv never reach a model that wasn't trained on them
+    shutil.copyfile(REF_DIR / "generations.csv", MODELS_DIR / f"model_{version_tag}.generations.csv")
     print(f"[{version_tag}] Saved model to {model_path}")
 
     registry_path = MODELS_DIR / "model_registry.json"

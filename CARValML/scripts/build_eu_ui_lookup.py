@@ -10,6 +10,7 @@ Output (written straight into the frontend, loaded per brand on demand):
       { makes: [ { name, slug, tier, has_data, lines } ] }
   carvalfrontend/public/lookup/<slug>.json
       { make, lines: [ { line, segment, listings, has_data, exterior_colors, interior_colors,
+          generations: [ { code, from, to, facelift } ],
           variants: [ { name, tier, level, listings, years, data_years, transmissions,
                         drivetrains, engines: [ { label, fuel, hp, liters, from, to } ] } ] } ] }
 
@@ -40,6 +41,7 @@ import pandas as pd
 from src.config import CONFIGS
 from src.data_loading_eu import load_eu_enriched
 from src.data_sources import load_training_frame
+from src.generations import load_generations, pinned_path
 from src.taxonomy import REF_DIR, VARIANT_NAMES, load_brand_tiers, segment_lookup
 
 FRONTEND_DIR = ROOT.parent / "carvalfrontend" / "public" / "lookup"
@@ -152,6 +154,17 @@ def main(config_name: str = "eu_v6") -> None:
     common_ext = _values(df["exterior_color"], MAX_COLORS)
     common_int = _values(df["interior_color"], MAX_COLORS)
 
+    # real generations per line (generations.csv): the form offers a choice when a
+    # year had two of them (2010 Passat: B6 or B7)
+    gens_by_line = {}
+    # only the generations the served model was trained with (its pinned copy)
+    for r in load_generations(pinned_path(cfg.version_tag)).itertuples():
+        gens_by_line.setdefault(f"{r.make.lower()}|{r.model_line.lower()}", []).append({
+            "code": r.generation, "from": int(r.gen_start),
+            "to": None if pd.isna(r.gen_end) else int(r.gen_end),
+            "facelift": None if pd.isna(r.facelift_year) else int(r.facelift_year),
+        })
+
     family_map = {}
     for (mk, line, tier), g in df.groupby(["manufacturer", "model_line", "variant_tier"]):
         family_map[f"{mk}|{line}|{int(tier)}"] = g["model_family"].mode().iat[0]
@@ -204,6 +217,7 @@ def main(config_name: str = "eu_v6") -> None:
                 "exterior_colors": _values(ld["exterior_color"], MAX_COLORS) or common_ext,
                 "interior_colors": _values(ld["interior_color"], MAX_COLORS) or common_int,
                 "variants": variants,
+                "generations": gens_by_line.get(key, []),
             })
             n_lines += 1
         if not out_lines:

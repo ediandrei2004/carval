@@ -22,6 +22,13 @@ export type Variant = {
   engines: EngineOption[]
 }
 
+export type Generation = {
+  code: string // "B6", "E90", "Mk7"
+  from: number
+  to: number | null // null = still built
+  facelift: number | null
+}
+
 export type ModelLine = {
   line: string
   segment: string
@@ -30,6 +37,7 @@ export type ModelLine = {
   exterior_colors: string[]
   interior_colors: string[]
   variants: Variant[]
+  generations?: Generation[]
 }
 
 export type MakeIndexEntry = { name: string; slug: string; tier: number | null; has_data: boolean; lines: number }
@@ -53,6 +61,13 @@ export function loadLines(slug: string): Promise<ModelLine[]> {
     makeCache.set(slug, p)
   }
   return p
+}
+
+/** Generations built in a given year. Two or more = a changeover year, where the form asks which one. */
+export function generationsForYear(line: ModelLine | null, year: string): Generation[] {
+  if (!line?.generations || !year) return []
+  const y = Number(year)
+  return line.generations.filter((g) => g.from <= y && y <= (g.to ?? 9999))
 }
 
 /** Engines available in a given model year (all of them when no year is picked yet). */

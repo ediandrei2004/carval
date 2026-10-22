@@ -3,6 +3,7 @@ export type PredictionRequest = {
   model: string
   variant?: string
   variant_tier?: number
+  generation?: string // chosen in a changeover year ("B6"); empty = newer one assumed
   year: number
   mileage: number
   engine?: string
