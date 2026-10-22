@@ -85,7 +85,11 @@ export default function CarForm({
 
   const years = useMemo(() => (selectedVariant ? selectedVariant.years.map(String) : []), [selectedVariant])
   // engines that actually existed in the chosen year (a 2012 RS 5 is a 4.2 V8, a 2019 one a 2.9 V6)
-  const engines = useMemo(() => enginesForYear(selectedVariant, formData.year), [selectedVariant, formData.year])
+  // ... and, in a changeover year, to the chosen generation (a 2016 A5 F5 has none of the 8T's engines)
+  const engines = useMemo(
+    () => enginesForYear(selectedVariant, formData.year, formData.generation),
+    [selectedVariant, formData.year, formData.generation]
+  )
   const engineLabels = useMemo(
     () => engines.map((e) => (formData.year ? e.label : `${e.label} (${e.from}–${e.to})`)),
     [engines, formData.year]
@@ -171,7 +175,15 @@ export default function CarForm({
                         key={g.code}
                         type="button"
                         aria-pressed={active}
-                        onClick={() => onCustomChange("generation", active ? "" : g.code)}
+                        onClick={() => {
+                          const next = active ? "" : g.code
+                          onCustomChange("generation", next)
+                          // an engine picked earlier may not exist in the newly chosen generation
+                          const keep = enginesForYear(selectedVariant, formData.year, next)
+                          if (formData.engine && !keep.some((e) => e.label === formData.engine)) {
+                            onCustomChange("engine", "")
+                          }
+                        }}
                         className={`border px-3 py-1.5 text-sm transition ${
                           active
                             ? "border-ink bg-ink font-semibold text-ground"
@@ -246,6 +258,11 @@ export default function CarForm({
                     const engine = engines[engineLabels.indexOf(label)]
                     onCustomChange(name, engine ? engine.label : "")
                     if (engine?.fuel) onCustomChange("fuel_type", engine.fuel)
+                    // in a changeover year, an engine only one of the generations had settles the question
+                    const owners = (engine?.gens ?? []).filter((c) => yearGenerations.some((g) => g.code === c))
+                    if (!formData.generation && yearGenerations.length > 1 && owners.length === 1) {
+                      onCustomChange("generation", owners[0])
+                    }
                   }}
                   disabled={!formData.variant || engines.length === 0}
                 />

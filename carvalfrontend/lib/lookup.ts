@@ -8,6 +8,7 @@ export type EngineOption = {
   liters: number | null
   from: number // first and last model year the engine was available
   to: number
+  gens?: string[] // real generations it was offered in ("8T", "F5"); an engine can carry over
 }
 
 export type Variant = {
@@ -70,10 +71,14 @@ export function generationsForYear(line: ModelLine | null, year: string): Genera
   return line.generations.filter((g) => g.from <= y && y <= (g.to ?? 9999))
 }
 
-/** Engines available in a given model year (all of them when no year is picked yet). */
-export function enginesForYear(variant: Variant | null, year: string): EngineOption[] {
+/** Engines available in a given model year (all of them when no year is picked yet), narrowed to
+ * one generation when the user chose it in a changeover year. Engines without generation data stay. */
+export function enginesForYear(variant: Variant | null, year: string, generation = ""): EngineOption[] {
   if (!variant) return []
-  if (!year) return variant.engines
   const y = Number(year)
-  return variant.engines.filter((e) => e.from <= y && y <= e.to)
+  return variant.engines.filter(
+    (e) =>
+      (!year || (e.from <= y && y <= e.to)) &&
+      (!generation || !e.gens?.length || e.gens.includes(generation))
+  )
 }

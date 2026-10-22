@@ -119,24 +119,42 @@ def _catalog_engines() -> pd.DataFrame:
     return e
 
 
-def _engine_options(eng: pd.DataFrame) -> list[dict]:
-    """One option per distinct engine, with the years it was available."""
+def _phase_generation(phase_start: int, gens: list[dict]) -> str | None:
+    """Which real generation a catalog phase belongs to: the one launched within ±1 year
+    of the phase (catalog and draft dates can differ by a year), otherwise the latest one
+    launched before it (a facelift phase)."""
+    if not gens:
+        return None
+    near = [g for g in gens if abs(g["from"] - phase_start) <= 1]
+    if near:
+        return min(near, key=lambda g: (abs(g["from"] - phase_start), -g["from"]))["code"]
+    before = [g for g in gens if g["from"] <= phase_start]
+    return max(before, key=lambda g: g["from"])["code"] if before else None
+
+
+def _engine_options(eng: pd.DataFrame, gens: list[dict] | None = None) -> list[dict]:
+    """One option per distinct engine, with the years it was available and the real
+    generations it was offered in (an engine can carry over: the A5's 2.0 TDI 190 hp
+    was in the facelifted 8T and in the F5)."""
     if eng.empty:
         return []
-    g = (eng.assign(hp=eng["power_hp"].round())
-            .groupby(["liters", "cylinders", "fuel", "hp"], dropna=False)
-            .agg(year_from=("year_from", "min"), year_to=("year_to", "max")).reset_index())
+    eng = eng.assign(hp=eng["power_hp"].round(),
+                     gen=[_phase_generation(int(s), gens or []) for s in eng["phase_start"]])
+    g = (eng.groupby(["liters", "cylinders", "fuel", "hp"], dropna=False)
+            .agg(year_from=("year_from", "min"), year_to=("year_to", "max"),
+                 gens=("gen", lambda s: sorted({x for x in s if isinstance(x, str)}))).reset_index())
     out = []
     for r in g.sort_values(["hp", "liters"]).itertuples():
         fuel = r.fuel if isinstance(r.fuel, str) else None
         out.append({"label": _engine_label(r.liters, r.cylinders, fuel, r.hp), "fuel": fuel, "hp": int(r.hp),
                     "liters": None if pd.isna(r.liters) else float(r.liters),
-                    "from": int(r.year_from), "to": int(r.year_to)})
+                    "from": int(r.year_from), "to": int(r.year_to), "gens": list(r.gens)})
     # same label in several year spans → one entry spanning them
     merged = {}
     for o in out:
         m = merged.setdefault(o["label"], dict(o))
         m["from"], m["to"] = min(m["from"], o["from"]), max(m["to"], o["to"])
+        m["gens"] = sorted(set(m["gens"]) | set(o["gens"]))
     return list(merged.values())
 
 
@@ -205,7 +223,7 @@ def main(config_name: str = "eu_v6") -> None:
                         "listings": int(len(dt)), "years": years, "data_years": data_years,
                         "transmissions": list(dict.fromkeys(_values(dt["transmission"]) + _values(ne["trans"]))),
                         "drivetrains": list(dict.fromkeys(_values(dt["drivetrain"]) + _values(ne["drive"]))),
-                        "engines": _engine_options(ne),
+                        "engines": _engine_options(ne, gens_by_line.get(key, [])),
                     })
                     n_variants += 1
             if not variants:
