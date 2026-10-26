@@ -39,8 +39,53 @@ N_BRANDS = 10
 SEED = 21
 
 
+# Hand-picked listings shown instead of the random mix (while the listing window is designed: one
+# A5 on repeat). Each needs the listing id; title and photo are optional. Photo: the user's own
+# picture of a similar car, for local testing only (no licence for a public site).
+DEMO = [
+    {"id": "07235eef-65e1-4d57-858d-fef58c4ecaff", "title": "Audi A5 Sportback 40 TDI quattro S line",
+     "photo": "/listings/audi-a5-sportback.jpg"},
+]
+
+
+def _known(v):
+    return v if isinstance(v, str) and v and v != "unknown" else None
+
+
+def _record(r, seg, title=None, photo=None):
+    """One listing with everything the listing window shows, priced by the served model."""
+    car = CarInput(manufacturer=r.manufacturer, model=r.model_line, year=int(r.year), mileage=int(r.mileage),
+                   fuel_type=r.fuel_type, transmission=r.transmission, drivetrain=_known(r.drivetrain),
+                   exterior_color=_known(r.exterior_color), interior_color=_known(r.interior_color),
+                   engine=f"{r.engine_liters:.1f}L engine · {int(r.engine_hp)} HP", asking_price=float(r.price))
+    res = predictor.predict_car_price(car)
+    v = res["deal"]["verdict"]
+    v = "good deal" if v in ("good deal", "suspiciously low") else v if v == "fair" else "overpriced"
+    gen = next((d["detail"] for d in res["drivers"] if d["factor"] == "Generation"), "")
+    return {
+        "id": r.id, "title": title, "photo": photo,
+        "make": r.manufacturer, "model": r.model_line, "version": str(r.model_version).strip(),
+        "generation": gen if gen and "not known" not in gen else None,
+        "segment": segment_of(seg, r.manufacturer, r.model_line),
+        "year": int(r.year), "reg_month": None if pd.isna(r.reg_month) else int(r.reg_month),
+        "mileage": int(r.mileage), "fuel": r.fuel_type, "gearbox": r.transmission, "drivetrain": _known(r.drivetrain),
+        "hp": int(r.engine_hp), "liters": float(r.engine_liters),
+        "colour": _known(r.exterior_color), "interior": _known(r.interior_color), "country": _known(r.country_code),
+        "price": float(r.price), "fair_price": round(res["predicted_price"], -2),
+        "low": round(res["price_range_low"], -2), "high": round(res["price_range_high"], -2),
+        "typical_low": round(res["typical_low"], -2), "typical_high": round(res["typical_high"], -2),
+        "comparable": res["support"]["comparable_listings"],
+        "verdict": v, "difference": round(float(r.price) - res["predicted_price"], -2),
+        "drivers": [{"factor": d["factor"], "detail": d["detail"], "eur": d["effect_eur"]} for d in res["drivers"][:4]],
+    }
+
+
 def _listings(df: pd.DataFrame, seg) -> list[dict]:
-    """Real 2025 listings with complete specs, one or two per brand, priced by the model."""
+    """The DEMO listings if any, else real 2025 listings with complete specs, one or two per brand,
+    in a believable mix of verdicts."""
+    if DEMO:
+        rows = df.set_index("id", drop=False)
+        return [_record(rows.loc[d["id"]], seg, d.get("title"), d.get("photo")) for d in DEMO]
     pool = df[(df["source"] == "as24") & df["engine_hp"].notna() & df["engine_liters"].between(0.6, 7)
               & df["transmission"].isin(["Automatic", "Manual"]) & df["price"].between(4_000, 150_000)
               & df["car_age"].between(1, 14) & df["model_version"].astype(str).str.len().between(4, 40)]
@@ -50,27 +95,14 @@ def _listings(df: pd.DataFrame, seg) -> list[dict]:
     for r in pool.itertuples():
         if per_make.get(r.manufacturer, 0) >= 2:
             continue
-        car = CarInput(manufacturer=r.manufacturer, model=r.model_line, year=int(r.year), mileage=int(r.mileage),
-                       fuel_type=r.fuel_type, transmission=r.transmission,
-                       engine=f"{r.engine_liters:.1f}L engine · {int(r.engine_hp)} HP", asking_price=float(r.price))
-        res = predictor.predict_car_price(car)
-        if res["support"]["comparable_listings"] < 50:            # keep to cars the model knows well
+        rec = _record(r, seg)
+        if rec["comparable"] < 50:                                # keep to cars the model knows well
             continue
-        v = res["deal"]["verdict"]
-        v = "good deal" if v in ("good deal", "suspiciously low") else v if v == "fair" else "overpriced"
-        if verdicts.get(v, 0) >= want[v]:
+        if verdicts.get(rec["verdict"], 0) >= want[rec["verdict"]]:
             continue
-        verdicts[v] = verdicts.get(v, 0) + 1
+        verdicts[rec["verdict"]] = verdicts.get(rec["verdict"], 0) + 1
         per_make[r.manufacturer] = per_make.get(r.manufacturer, 0) + 1
-        gen = next((d["detail"] for d in res["drivers"] if d["factor"] == "Generation"), "")
-        picked.append({
-            "make": r.manufacturer, "model": r.model_line, "version": str(r.model_version).strip(),
-            "generation": gen if gen and "not known" not in gen else None,
-            "segment": segment_of(seg, r.manufacturer, r.model_line),
-            "year": int(r.year), "mileage": int(r.mileage), "fuel": r.fuel_type, "gearbox": r.transmission,
-            "hp": int(r.engine_hp), "price": float(r.price), "fair_price": round(res["predicted_price"], -2),
-            "verdict": v, "difference": round(float(r.price) - res["predicted_price"], -2),
-        })
+        picked.append(rec)
         if len(picked) >= N_LISTINGS:
             break
     order = {"good deal": 0, "fair": 1, "overpriced": 2}

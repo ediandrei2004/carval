@@ -1,54 +1,14 @@
 import Link from "next/link"
-import CarSilhouette, { kindForSegment } from "../components/CarSilhouette"
+import ListingStrip, { StripListing } from "../components/ListingStrip"
 import Topbar from "../components/Topbar"
 import home from "../data/home.json"
-import { eur, eurK, num } from "../lib/format"
+import { eurK, num } from "../lib/format"
 
 // The home page has one job: get anyone, a grandma included, to their car's value in one click.
 // Everything below the button is for browsing. All numbers come from data/home.json, built from
 // the real listings and the live model by CARValML/scripts/build_home_data.py.
 
-type Listing = (typeof home.listings)[number]
 type Brand = (typeof home.brands)[number]
-
-const FUEL: Record<string, string> = {
-  Gasoline: "Petrol",
-  Diesel: "Diesel",
-  Electric: "Electric",
-  "Electric/Gasoline": "Petrol hybrid",
-  "Electric/Diesel": "Diesel hybrid",
-  LPG: "LPG",
-}
-
-function Verdict({ v }: { v: string }) {
-  if (v === "good deal")
-    return <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">Good deal</span>
-  if (v === "fair")
-    return <span className="rounded-full bg-panel2 px-2.5 py-0.5 text-xs font-semibold text-ink2">Fair price</span>
-  return (
-    <span className="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-ink3">Above market</span>
-  )
-}
-
-function ListingCard({ l }: { l: Listing }) {
-  return (
-    <article className="w-64 shrink-0 rounded-xl border border-line bg-panel p-5">
-      <div className="flex items-start justify-between gap-3">
-        <CarSilhouette kind={kindForSegment(l.segment)} className="w-24 text-ink3" />
-        <Verdict v={l.verdict} />
-      </div>
-      <h3 className="mt-3 font-semibold leading-snug">
-        {l.year} {l.make} {l.model}
-      </h3>
-      <p className="mt-0.5 text-sm text-ink3">
-        {FUEL[l.fuel] ?? l.fuel} · {l.hp} hp · {l.gearbox}
-      </p>
-      <p className="text-sm text-ink3">{num(l.mileage)} km</p>
-      <p className="font-display mt-3 text-3xl font-bold tabular-nums">{eur(l.price)}</p>
-      <p className="text-xs text-ink3">Our fair price: {eur(l.fair_price)}</p>
-    </article>
-  )
-}
 
 function BrandTile({ b }: { b: Brand }) {
   return (
@@ -108,18 +68,12 @@ export default function HomePage() {
             See all listings
           </Link>
         </div>
-        <div className="marquee mt-8" style={{ "--marquee-duration": `${home.listings.length * 5}s` } as React.CSSProperties}>
-          <div className="marquee-track px-4">
-            {home.listings.map((l, i) => (
-              <ListingCard key={`a${i}`} l={l} />
-            ))}
-            {/* second copy for a seamless loop; hidden from screen readers and when motion is off */}
-            <div className="marquee-copy flex gap-4" aria-hidden="true">
-              {home.listings.map((l, i) => (
-                <ListingCard key={`b${i}`} l={l} />
-              ))}
-            </div>
-          </div>
+        <div className="mt-6">
+          {/* while the listing window is being designed: one A5 on repeat (see build_home_data.DEMO) */}
+          <ListingStrip
+            listings={home.listings as StripListing[]}
+            repeat={home.listings.length < 6 ? Math.ceil(8 / home.listings.length) : 1}
+          />
         </div>
       </section>
 
