@@ -1,52 +1,30 @@
 import Link from "next/link"
+import ThemeToggle from "./ThemeToggle"
 
-type Props = {
-  telemetry?: boolean
-}
-
-export default function Topbar({ telemetry = true }: Props) {
+// Shared header: wordmark, the few places you can go, and the light / dark switch.
+export default function Topbar() {
   return (
-    <>
-      <div className="redline" />
-      <header className="border-b border-line bg-ground">
-        <div className="flex w-full items-center justify-between gap-6 px-5 py-4 lg:px-12">
-          <Link
-            href="/"
-            className="font-display inline-block -skew-x-6 text-[26px] font-bold tracking-wide"
-          >
-            CAR<span className="text-accent">VAL</span>
+    <header className="sticky top-0 z-40 border-b border-line bg-ground/90 backdrop-blur">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+        <Link href="/" className="font-display text-[24px] font-bold tracking-tight">
+          Car<span className="text-accent">Val</span>
+        </Link>
+
+        <nav className="flex items-center gap-1 text-[15px] md:gap-2">
+          <Link href="/#explore" className="hidden rounded-md px-3 py-2 text-ink2 transition hover:text-ink sm:block">
+            Explore
           </Link>
-
-          {telemetry ? (
-            <div className="microlabel hidden items-center gap-8 md:flex">
-              <span className="flex items-center gap-2 text-ink2">
-                <i className="live-dot" />
-                Live
-              </span>
-              <span className="h-3.5 w-px bg-line" />
-              <span>
-                Model <b className="font-semibold text-ink2">EU_V1 · XGBoost</b>
-              </span>
-              <span className="h-3.5 w-px bg-line" />
-              <span>
-                Trained on <b className="font-semibold text-ink2">107,951 listings</b>
-              </span>
-            </div>
-          ) : null}
-
-          <nav className="flex items-center gap-6">
-            <Link href="/showroom" className="microlabel transition hover:text-ink">
-              Showroom
-            </Link>
-            <Link
-              href="/valuation"
-              className="btn-primary !px-5 !py-2.5 !text-[13px]"
-            >
-              Value your car
-            </Link>
-          </nav>
-        </div>
-      </header>
-    </>
+          <Link href="/showroom" className="hidden rounded-md px-3 py-2 text-ink2 transition hover:text-ink sm:block">
+            Showroom
+          </Link>
+          <Link href="/valuation" className="btn-primary !px-4 !py-2 !text-[14.5px]">
+            Value a car
+          </Link>
+          <span className="ml-1">
+            <ThemeToggle />
+          </span>
+        </nav>
+      </div>
+    </header>
   )
 }

@@ -83,6 +83,20 @@ export default function CarForm({
     [selectedLine, formData.variant]
   )
 
+  // a model link (/valuation?make=Skoda&model=Octavia) sets the line but no version: start with its
+  // standard version, so the year can be picked right away (the version chips can still change it)
+  useEffect(() => {
+    if (!selectedLine || formData.variant) return
+    const base =
+      selectedLine.variants.find((v) => v.name === selectedLine.line) ??
+      selectedLine.variants.find((v) => v.tier === 0) ??
+      selectedLine.variants[0]
+    if (base) {
+      onCustomChange("variant", base.name)
+      onCustomChange("variant_tier", String(base.tier))
+    }
+  }, [selectedLine, formData.variant, onCustomChange])
+
   const years = useMemo(() => (selectedVariant ? selectedVariant.years.map(String) : []), [selectedVariant])
   // engines that actually existed in the chosen year (a 2012 RS 5 is a 4.2 V8, a 2019 one a 2.9 V6)
   // ... and, in a changeover year, to the chosen generation (a 2016 A5 F5 has none of the 8T's engines)

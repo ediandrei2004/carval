@@ -1,7 +1,7 @@
 "use client"
 
-import { useRouter } from "next/navigation"
-import { useCallback, useState } from "react"
+import { useRouter, useSearchParams } from "next/navigation"
+import { Suspense, useCallback, useState } from "react"
 import CarForm from "../../components/CarForm"
 import Topbar from "../../components/Topbar"
 import { predictCar, PredictionRequest } from "../../lib/api"
@@ -23,11 +23,22 @@ type FormData = {
 }
 
 export default function ValuationPage() {
-  const router = useRouter()
+  // useSearchParams needs a Suspense boundary so the page can still be prerendered
+  return (
+    <Suspense>
+      <Valuation />
+    </Suspense>
+  )
+}
 
-  const [formData, setFormData] = useState<FormData>({
-    manufacturer: "",
-    model: "",
+function Valuation() {
+  const router = useRouter()
+  // links like /valuation?make=Skoda&model=Octavia (home page brand chips, model cards) start pre-filled
+  const params = useSearchParams()
+
+  const [formData, setFormData] = useState<FormData>(() => ({
+    manufacturer: params.get("make") ?? "",
+    model: params.get("model") ?? "",
     variant: "",
     variant_tier: "",
     generation: "",
@@ -39,7 +50,7 @@ export default function ValuationPage() {
     fuel_type: "",
     exterior_color: "",
     interior_color: "",
-  })
+  }))
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")

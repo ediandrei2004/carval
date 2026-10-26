@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { CurvePoint } from "../lib/api"
+import { watchColours } from "../lib/theme"
 
 type Props = {
   points: CurvePoint[]
@@ -11,6 +12,13 @@ type Props = {
 
 function cssVar(name: string) {
   return getComputedStyle(document.documentElement).getPropertyValue(name).trim()
+}
+
+/** "#ff5a2a" + 0.12 → "rgba(255,90,42,0.12)": the canvas can't use CSS colour-mix tints. */
+function withAlpha(hex: string, alpha: number) {
+  const h = hex.replace("#", "")
+  const n = parseInt(h.length === 3 ? h.split("").map((c) => c + c).join("") : h.slice(0, 6), 16)
+  return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`
 }
 
 export function interpolate(points: CurvePoint[], km: number): number {
@@ -99,13 +107,13 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
       points.forEach((p) => ctx.lineTo(X(p.mileage), Y(p.low as number)))
       for (let i = points.length - 1; i >= 0; i--) ctx.lineTo(X(points[i].mileage), Y(points[i].high as number))
       ctx.closePath()
-      ctx.fillStyle = "rgba(255,74,31,0.12)"
+      ctx.fillStyle = withAlpha(accent, 0.14)
       ctx.fill()
     } else {
       // area fill under the curve
       const grad = ctx.createLinearGradient(0, PAD.t, 0, PAD.t + plotH)
-      grad.addColorStop(0, "rgba(255,74,31,0.14)")
-      grad.addColorStop(1, "rgba(255,74,31,0)")
+      grad.addColorStop(0, withAlpha(accent, 0.16))
+      grad.addColorStop(1, withAlpha(accent, 0))
       ctx.beginPath()
       ctx.moveTo(X(points[0].mileage), Y(points[0].price))
       points.forEach((p) => ctx.lineTo(X(p.mileage), Y(p.price)))
@@ -169,7 +177,11 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
   useEffect(() => {
     draw()
     window.addEventListener("resize", draw)
-    return () => window.removeEventListener("resize", draw)
+    const stopWatching = watchColours(draw) // redraw in the new colours when the theme or accent changes
+    return () => {
+      window.removeEventListener("resize", draw)
+      stopWatching()
+    }
   }, [draw])
 
   function handleMove(e: React.MouseEvent<HTMLCanvasElement>) {

@@ -1,19 +1,52 @@
 @import "tailwindcss";
 
 /* ================================================================
-   CarVal design system — "Valuation Cockpit"
-   Committed single-theme dark. Two colors, one voice.
-   Ground / ink / one signal accent. Sharp corners, crisp lines.
+   CarVal colours: two themes, one accent
+   <html data-theme="dark|light" data-accent="orange|green|blue|red|yellow">
+   set before first paint by the script in app/layout.tsx (saved choice,
+   else the system setting). Every colour below is a token; components use
+   only tokens, so both themes follow automatically.
+   Contrast (WCAG): body text ≥ 7:1, muted text ≥ 4.5:1, accent vs page ≥ 4:1;
+   text on the accent is near-black in dark mode, white in light mode.
    ================================================================ */
+:root,
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ground: #0e0f11;
+  --panel: #16181b;
+  --panel-2: #1d2024;
+  --line: #2a2e33;
+  --ink: #eceae5;
+  --ink-2: #a3a8ae;
+  --ink-3: #7b8087;
+  --accent: var(--accent-dark);
+  --on-accent: #111214;
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --ground: #f6f5f1;
+  --panel: #ffffff;
+  --panel-2: #efede8;
+  --line: #dedbd3;
+  --ink: #17181a;
+  --ink-2: #4a4e54;
+  --ink-3: #666a70;
+  --accent: var(--accent-light);
+  --on-accent: #ffffff;
+}
+
+/* accent candidates: a brighter shade for dark pages, a deeper one for light pages */
+:root,
+:root[data-accent="orange"] { --accent-dark: #ff5a2a; --accent-light: #cc3b15; }
+:root[data-accent="green"]  { --accent-dark: #3dbb7c; --accent-light: #0e6b43; }
+:root[data-accent="blue"]   { --accent-dark: #4ea6e6; --accent-light: #1663a6; }
+:root[data-accent="red"]    { --accent-dark: #ff5a5f; --accent-light: #c3172d; }
+:root[data-accent="yellow"] { --accent-dark: #f5b82e; --accent-light: #9a6200; }
+
 :root {
-  --ground: #0b0c0e;
-  --panel: #121417;
-  --panel-2: #191c20;
-  --line: #26292f;
-  --ink: #ecebe7;
-  --ink-2: #9aa0a8;
-  --ink-3: #5e646b;
-  --accent: #ff4a1f;
+  --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
+  --accent-mid: color-mix(in srgb, var(--accent) 42%, transparent);
+  --accent-strong: color-mix(in srgb, var(--accent) 55%, transparent);
 }
 
 @theme inline {
@@ -36,12 +69,8 @@ html {
 
 body {
   background: var(--ground);
-  /* faint plotting grid — crisp lines, no glow */
-  background-image:
-    linear-gradient(rgba(236, 235, 231, 0.022) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(236, 235, 231, 0.022) 1px, transparent 1px);
-  background-size: 140px 140px;
   color: var(--ink);
+  transition: background-color 0.2s, color 0.2s;
   font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
 }
 
@@ -50,7 +79,7 @@ h1, h2, h3, h4 {
   letter-spacing: -0.01em;
 }
 
-::selection { background: var(--accent); color: #fff; }
+::selection { background: var(--accent); color: var(--on-accent); }
 
 /* ---------- shared primitives ---------- */
 
@@ -126,13 +155,12 @@ h1, h2, h3, h4 {
 .btn-primary {
   display: inline-block;
   background: var(--accent);
-  color: #fff;
-  font-family: var(--font-display), "Bahnschrift", sans-serif;
-  font-weight: 700;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 14px 34px;
+  color: var(--on-accent);
+  font-family: var(--font-body), "Segoe UI", sans-serif;
+  font-weight: 600;
+  font-size: 15.5px;
+  padding: 13px 28px;
+  border-radius: 6px;
   border: none;
   cursor: pointer;
   transition: filter 0.15s;
@@ -145,13 +173,12 @@ h1, h2, h3, h4 {
   display: inline-block;
   background: transparent;
   color: var(--ink);
-  font-family: var(--font-display), "Bahnschrift", sans-serif;
+  font-family: var(--font-body), "Segoe UI", sans-serif;
   font-weight: 600;
-  font-size: 15px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  padding: 13px 30px;
+  font-size: 15.5px;
+  padding: 12px 26px;
   border: 1px solid var(--line);
+  border-radius: 6px;
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -296,7 +323,7 @@ input[type="range"].cockpit-range::-moz-range-thumb {
 .rangebar-fill {
   position: absolute;
   inset: 0;
-  background: linear-gradient(90deg, transparent, rgba(255, 74, 31, 0.14) 20%, rgba(255, 74, 31, 0.42) 50%, rgba(255, 74, 31, 0.14) 80%, transparent);
+  background: linear-gradient(90deg, transparent, var(--accent-soft) 20%, var(--accent-mid) 50%, var(--accent-soft) 80%, transparent);
   transform-origin: center;
   transform: scaleX(0);
   transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
@@ -306,7 +333,7 @@ input[type="range"].cockpit-range::-moz-range-thumb {
   position: absolute;
   top: 0;
   bottom: 0;
-  background: rgba(255, 74, 31, 0.55);
+  background: var(--accent-strong);
 }
 .rangebar-ask {
   position: absolute;
@@ -344,3 +371,15 @@ input[type="range"].cockpit-range::-moz-range-thumb {
   .rangebar-fill { transition: none; }
   .live-dot { animation: none; }
 }
+
+/* TEMPORARY accent picker swatches (components/AccentPicker.tsx), each in the current theme's shade */
+[data-accent-swatch="orange"] { background: #ff5a2a; }
+[data-accent-swatch="green"]  { background: #3dbb7c; }
+[data-accent-swatch="blue"]   { background: #4ea6e6; }
+[data-accent-swatch="red"]    { background: #ff5a5f; }
+[data-accent-swatch="yellow"] { background: #f5b82e; }
+:root[data-theme="light"] [data-accent-swatch="orange"] { background: #cc3b15; }
+:root[data-theme="light"] [data-accent-swatch="green"]  { background: #0e6b43; }
+:root[data-theme="light"] [data-accent-swatch="blue"]   { background: #1663a6; }
+:root[data-theme="light"] [data-accent-swatch="red"]    { background: #c3172d; }
+:root[data-theme="light"] [data-accent-swatch="yellow"] { background: #9a6200; }

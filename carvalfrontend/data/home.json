@@ -1,0 +1,288 @@
+{
+ "generated": "2026-10-26T21:48:29",
+ "model": "eu_v7",
+ "listings": 345804,
+ "brands": 53,
+ "models": 914,
+ "examples": [
+  {
+   "make": "Volkswagen",
+   "model": "Passat",
+   "variant": null,
+   "spec": "2.0 TDI DSG",
+   "year": 2010,
+   "mileage": 190000,
+   "generation": "Passat B6",
+   "segment": "D",
+   "price": 6200.0,
+   "low": 4500.0,
+   "high": 10200.0,
+   "comparable": 552
+  },
+  {
+   "make": "Volkswagen",
+   "model": "Golf",
+   "variant": null,
+   "spec": "1.4 TSI",
+   "year": 2017,
+   "mileage": 95000,
+   "generation": "Golf Mk7, facelift",
+   "segment": "C",
+   "price": 13500.0,
+   "low": 11600.0,
+   "high": 16500.0,
+   "comparable": 2546
+  },
+  {
+   "make": "BMW",
+   "model": "3 Series",
+   "variant": "320d",
+   "spec": "320d",
+   "year": 2019,
+   "mileage": 90000,
+   "generation": "3 Series G20",
+   "segment": "D",
+   "price": 25800.0,
+   "low": 18800.0,
+   "high": 33200.0,
+   "comparable": 3073
+  },
+  {
+   "make": "Skoda",
+   "model": "Octavia",
+   "variant": null,
+   "spec": "2.0 TDI",
+   "year": 2018,
+   "mileage": 120000,
+   "generation": "Octavia 5E, facelift",
+   "segment": "C",
+   "price": 15400.0,
+   "low": 11800.0,
+   "high": 18700.0,
+   "comparable": 1425
+  },
+  {
+   "make": "Porsche",
+   "model": "911",
+   "variant": null,
+   "spec": "Carrera",
+   "year": 2014,
+   "mileage": 60000,
+   "generation": "911 991",
+   "segment": "SPORTS",
+   "price": 86600.0,
+   "low": 79700.0,
+   "high": 109700.0,
+   "comparable": 342
+  },
+  {
+   "make": "Dacia",
+   "model": "Duster",
+   "variant": null,
+   "spec": "petrol",
+   "year": 2020,
+   "mileage": 60000,
+   "generation": null,
+   "segment": "SUV-C",
+   "price": 14600.0,
+   "low": 13500.0,
+   "high": 18300.0,
+   "comparable": 585
+  }
+ ],
+ "popular": [
+  {
+   "make": "BMW",
+   "model": "3 Series",
+   "segment": "D",
+   "listings": 10955,
+   "low": 21900.0,
+   "high": 30900.0
+  },
+  {
+   "make": "Volkswagen",
+   "model": "Golf",
+   "segment": "C",
+   "listings": 10588,
+   "low": 16700.0,
+   "high": 22400.0
+  },
+  {
+   "make": "Porsche",
+   "model": "911",
+   "segment": "SPORTS",
+   "listings": 9408,
+   "low": 125000.0,
+   "high": 185000.0
+  },
+  {
+   "make": "BMW",
+   "model": "5 Series",
+   "segment": "E",
+   "listings": 8317,
+   "low": 27000.0,
+   "high": 37000.0
+  },
+  {
+   "make": "Mercedes-Benz",
+   "model": "C-Class",
+   "segment": "D",
+   "listings": 7009,
+   "low": 25300.0,
+   "high": 36000.0
+  },
+  {
+   "make": "Porsche",
+   "model": "Cayenne",
+   "segment": "SUV-E",
+   "listings": 6369,
+   "low": 59900.0,
+   "high": 79900.0
+  },
+  {
+   "make": "Audi",
+   "model": "A6",
+   "segment": "E",
+   "listings": 5980,
+   "low": 29900.0,
+   "high": 43500.0
+  },
+  {
+   "make": "Mercedes-Benz",
+   "model": "E-Class",
+   "segment": "E",
+   "listings": 5617,
+   "low": 29500.0,
+   "high": 42000.0
+  },
+  {
+   "make": "Audi",
+   "model": "A3",
+   "segment": "C",
+   "listings": 5264,
+   "low": 21000.0,
+   "high": 28000.0
+  },
+  {
+   "make": "Opel",
+   "model": "Astra",
+   "segment": "C",
+   "listings": 4204,
+   "low": 12800.0,
+   "high": 16900.0
+  },
+  {
+   "make": "Opel",
+   "model": "Corsa",
+   "segment": "B",
+   "listings": 4173,
+   "low": 10600.0,
+   "high": 13600.0
+  },
+  {
+   "make": "Seat",
+   "model": "Leon",
+   "segment": "C",
+   "listings": 3967,
+   "low": 16200.0,
+   "high": 22000.0
+  }
+ ],
+ "retention": {
+  "best": [
+   {
+    "make": "Porsche",
+    "model": "911",
+    "electric": false,
+    "segment": "SPORTS",
+    "kept_pct": 83,
+    "new": 149900.0,
+    "five": 124900.0
+   },
+   {
+    "make": "Porsche",
+    "model": "718 Boxster/Cayman",
+    "electric": false,
+    "segment": "SPORTS",
+    "kept_pct": 80,
+    "new": 79900.0,
+    "five": 63700.0
+   },
+   {
+    "make": "Volkswagen",
+    "model": "T-Cross",
+    "electric": false,
+    "segment": "SUV-B",
+    "kept_pct": 77,
+    "new": 26000.0,
+    "five": 20000.0
+   },
+   {
+    "make": "Kia",
+    "model": "Rio",
+    "electric": false,
+    "segment": "B",
+    "kept_pct": 77,
+    "new": 19300.0,
+    "five": 14900.0
+   },
+   {
+    "make": "Suzuki",
+    "model": "Ignis",
+    "electric": false,
+    "segment": "A",
+    "kept_pct": 77,
+    "new": 19000.0,
+    "five": 14600.0
+   }
+  ],
+  "worst": [
+   {
+    "make": "BMW",
+    "model": "7 Series",
+    "electric": false,
+    "segment": "F",
+    "kept_pct": 41,
+    "new": 119400.0,
+    "five": 48500.0
+   },
+   {
+    "make": "Mercedes-Benz",
+    "model": "Sprinter",
+    "electric": false,
+    "segment": "VAN",
+    "kept_pct": 41,
+    "new": 77000.0,
+    "five": 31600.0
+   },
+   {
+    "make": "Audi",
+    "model": "Q8 e-tron",
+    "electric": true,
+    "segment": "SUV-E",
+    "kept_pct": 42,
+    "new": 75600.0,
+    "five": 32000.0
+   },
+   {
+    "make": "Audi",
+    "model": "A5",
+    "electric": false,
+    "segment": "D",
+    "kept_pct": 46,
+    "new": 65000.0,
+    "five": 30000.0
+   },
+   {
+    "make": "Mercedes-Benz",
+    "model": "Vito",
+    "electric": false,
+    "segment": "VAN",
+    "kept_pct": 46,
+    "new": 62100.0,
+    "five": 28800.0
+   }
+  ],
+  "models_compared": 123
+ }
+}
