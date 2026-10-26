@@ -1,0 +1,357 @@
+make,model_line,generation,gen_start,gen_end,facelift_year,start_month,facelift_month,note
+Audi,100,C4,1990,1994,,,,renamed A6 in 1994
+Audi,80,B3/B4,1986,1996,1991,,,
+Audi,A1,8X,2010,2018,2014,,,
+Audi,A1,GB,2018,,,,,
+Audi,A2,8Z,1999,2005,,,,
+Audi,A3,8L,1996,2003,2000,,,
+Audi,A3,8P,2003,2012,2008,,,
+Audi,A3,8V,2012,2020,2016,,,
+Audi,A3,8Y,2020,,2024,,,
+Audi,A4,B5,1994,2001,1999,,,
+Audi,A4,B6,2000,2004,,,,
+Audi,A4,B7,2004,2008,,,,
+Audi,A4,B8,2008,2015,2012,,,
+Audi,A4,B9,2015,2024,2019,,,replaced by the new A5 (B10)
+Audi,A5,8T,2007,2016,2011,,,
+Audi,A5,F5,2016,2024,2019,,,
+Audi,A5,B10,2024,,,,,the former A4 renamed
+Audi,A6,C4,1994,1997,,,,
+Audi,A6,C5,1997,2004,2001,,,
+Audi,A6,C6,2004,2011,2008,,,
+Audi,A6,C7,2011,2018,2014,,,
+Audi,A6,C8,2018,2025,2023,,,
+Audi,A6,C9,2025,,,,,
+Audi,A6 e-tron,PPE,2024,,,,,electric; separate car from the A6
+Audi,A7,4G,2010,2018,2014,,,
+Audi,A7,4K,2018,,2023,,,
+Audi,A8,D2,1994,2002,1999,,,
+Audi,A8,D3,2002,2010,2005,,,
+Audi,A8,D4,2010,2017,2014,,,
+Audi,A8,D5,2017,,2021,,,
+Audi,Cabriolet,B4,1991,2000,,,,
+Audi,Coupe,B3,1988,1996,,,,
+Audi,Q2,GA,2016,,2020,,,
+Audi,Q3,8U,2011,2018,2014,,,
+Audi,Q3,F3,2018,2025,,,,
+Audi,Q3,F3N,2025,,,,,third generation
+Audi,Q4 e-tron,F4,2021,,2024,,,
+Audi,Q5,8R,2008,2016,2012,,,
+Audi,Q5,FY,2016,2024,2020,,,
+Audi,Q5,GU,2024,,,,,
+Audi,Q6 e-tron,PPE,2024,,,,,
+Audi,Q7,4L,2006,2015,2009,,,
+Audi,Q7,4M,2015,,2019,,,
+Audi,Q8,4M,2018,,2023,,,
+Audi,Q8 e-tron,GE,2019,2025,2023,,,sold as e-tron until the 2023 facelift
+Audi,R8,42,2007,2015,2012,,,
+Audi,R8,4S,2015,2024,2018,,,
+Audi,TT,8N,1998,2006,,,,
+Audi,TT,8J,2006,2014,2010,,,
+Audi,TT,8S,2014,2023,2018,,,
+Audi,e-tron GT,F8,2021,,2024,,,
+BMW,1 Series,E87,2004,2011,2007,,,"5-door; E81/E82/E88 3-door, coupe and cabrio ran to 2013"
+BMW,1 Series,F20,2011,2019,2015,,,
+BMW,1 Series,F40,2019,2024,,,,
+BMW,1 Series,F70,2024,,,,,
+BMW,2 Series,F22,2014,2021,2017,,,coupe/cabrio; F44 Gran Coupe (FWD) overlaps from 2020
+BMW,2 Series,G42,2022,,,,,
+BMW,2 Series Active Tourer,F45,2014,2021,2018,,,
+BMW,2 Series Active Tourer,U06,2022,,,,,
+BMW,2 Series Gran Tourer,F46,2015,2022,2018,,,
+BMW,3 Series,E30,1982,1994,,,,
+BMW,3 Series,E36,1990,2000,,,,
+BMW,3 Series,E46,1998,2006,2001,,,
+BMW,3 Series,E90,2005,2012,2008,,,coupe/cabrio E92/E93 ran to 2013
+BMW,3 Series,F30,2012,2019,2015,,,
+BMW,3 Series,G20,2019,,2022,,,
+BMW,4 Series,F32,2013,2020,2017,,,
+BMW,4 Series,G22,2020,,2024,,,
+BMW,5 Series,E34,1988,1996,,,,
+BMW,5 Series,E39,1995,2003,2000,,,
+BMW,5 Series,E60,2003,2010,2007,,,
+BMW,5 Series,F10,2010,2017,2013,,,
+BMW,5 Series,G30,2017,2023,2020,,,
+BMW,5 Series,G60,2023,,,,,
+BMW,6 Series,E63,2003,2010,2007,,,
+BMW,6 Series,F12,2011,2018,2015,,,coupe/cabrio/Gran Coupe F12/F13/F06
+BMW,6 Series,G32,2017,2023,2020,,,6 Series Gran Turismo
+BMW,7 Series,E32,1986,1994,,,,
+BMW,7 Series,E38,1994,2001,1998,,,
+BMW,7 Series,E65,2001,2008,2005,,,
+BMW,7 Series,F01,2008,2015,2012,,,
+BMW,7 Series,G11,2015,2022,2019,,,
+BMW,7 Series,G70,2022,,,,,
+BMW,8 Series,E31,1989,1999,,,,
+BMW,8 Series,G15,2018,,2022,,,
+BMW,X1,E84,2009,2015,2012,,,
+BMW,X1,F48,2015,2022,2019,,,
+BMW,X1,U11,2022,,,,,
+BMW,X2,F39,2018,2023,,,,
+BMW,X2,U10,2024,,,,,
+BMW,X3,E83,2004,2010,2006,,,
+BMW,X3,F25,2010,2017,2014,,,
+BMW,X3,G01,2017,2024,2021,,,
+BMW,X3,G45,2024,,,,,
+BMW,X4,F26,2014,2018,,,,
+BMW,X4,G02,2018,,2021,,,
+BMW,X5,E53,2000,2006,2003,,,
+BMW,X5,E70,2007,2013,2010,,,
+BMW,X5,F15,2013,2018,,,,
+BMW,X5,G05,2018,,2023,,,
+BMW,X6,E71,2008,2014,2012,,,
+BMW,X6,F16,2014,2019,,,,
+BMW,X6,G06,2019,,2023,,,
+BMW,X7,G07,2019,,2022,,,
+BMW,XM,G09,2023,,,,,
+BMW,Z3,E36/7,1996,2002,,,,
+BMW,Z4,E85,2002,2008,2006,,,
+BMW,Z4,E89,2009,2016,2013,,,
+BMW,Z4,G29,2018,,2022,,,
+BMW,Z8,E52,2000,2003,,,,
+BMW,i3,I01,2013,2022,2017,,,
+BMW,i4,G26,2021,,2024,,,
+BMW,i5,G60,2023,,,,,
+BMW,i7,G70,2022,,,,,
+BMW,i8,I12,2014,2020,2018,,,
+BMW,iX,I20,2021,,2025,,,
+BMW,iX1,U11,2022,,,,,
+BMW,iX2,U10,2024,,,,,
+BMW,iX3,G08,2020,2025,2021,,,
+BMW,iX3,NA5,2025,,,,,Neue Klasse
+Mercedes-Benz,A-Class,W168,1997,2004,2001,,,
+Mercedes-Benz,A-Class,W169,2004,2012,2008,,,
+Mercedes-Benz,A-Class,W176,2012,2018,2015,,,
+Mercedes-Benz,A-Class,W177,2018,,2023,,,
+Mercedes-Benz,AMG GT,C190,2015,2021,2017,,,coupe/roadster; X290 4-door overlaps from 2018
+Mercedes-Benz,AMG GT,C192,2023,,,,,
+Mercedes-Benz,B-Class,W245,2005,2011,2008,,,
+Mercedes-Benz,B-Class,W246,2011,2018,2014,,,
+Mercedes-Benz,B-Class,W247,2019,,2022,,,
+Mercedes-Benz,C-Class,W201,1982,1993,,,,190 series
+Mercedes-Benz,C-Class,W202,1993,2000,1997,,,
+Mercedes-Benz,C-Class,W203,2000,2007,2004,,,
+Mercedes-Benz,C-Class,W204,2007,2014,2011,,,
+Mercedes-Benz,C-Class,W205,2014,2021,2018,,,
+Mercedes-Benz,C-Class,W206,2021,,,,,
+Mercedes-Benz,CL,C140,1992,1998,,,,
+Mercedes-Benz,CL,C215,1999,2006,2002,,,
+Mercedes-Benz,CL,C216,2006,2014,2010,,,
+Mercedes-Benz,CLA,C117,2013,2019,2016,,,
+Mercedes-Benz,CLA,C118,2019,2025,2023,,,
+Mercedes-Benz,CLA,C174,2025,,,,,
+Mercedes-Benz,CLE,C236,2023,,,,,
+Mercedes-Benz,CLK,C208,1997,2002,1999,,,
+Mercedes-Benz,CLK,C209,2002,2009,2005,,,
+Mercedes-Benz,CLS,C219,2004,2010,2008,,,
+Mercedes-Benz,CLS,C218,2011,2018,2014,,,
+Mercedes-Benz,CLS,C257,2018,2023,2021,,,
+Mercedes-Benz,Citan,W415,2012,2021,,,,
+Mercedes-Benz,Citan,W420,2021,,,,,
+Mercedes-Benz,E-Class,W124,1984,1995,1993,,,
+Mercedes-Benz,E-Class,W210,1995,2002,1999,,,
+Mercedes-Benz,E-Class,W211,2002,2009,2006,,,
+Mercedes-Benz,E-Class,W212,2009,2016,2013,,,
+Mercedes-Benz,E-Class,W213,2016,2023,2020,,,
+Mercedes-Benz,E-Class,W214,2023,,,,,
+Mercedes-Benz,EQA,H243,2021,,2024,,,
+Mercedes-Benz,EQB,X243,2021,,2024,,,
+Mercedes-Benz,EQC,N293,2019,2023,,,,
+Mercedes-Benz,EQE,V295,2022,,,,,
+Mercedes-Benz,EQE SUV,X294,2022,,,,,
+Mercedes-Benz,EQS,V297,2021,,2024,,,
+Mercedes-Benz,EQS SUV,X296,2022,,,,,
+Mercedes-Benz,EQT,W420,2022,,,,,
+Mercedes-Benz,EQV,W447,2019,,2024,,,
+Mercedes-Benz,G-Class,W463,1990,2018,,,,"original body, updated many times"
+Mercedes-Benz,G-Class,W463A,2018,,2024,,,new body
+Mercedes-Benz,GL,X164,2006,2012,2009,,,
+Mercedes-Benz,GL,X166,2012,2016,,,,renamed GLS in 2016
+Mercedes-Benz,GLA,X156,2014,2019,2017,,,
+Mercedes-Benz,GLA,H247,2020,,2023,,,
+Mercedes-Benz,GLB,X247,2019,,2023,,,
+Mercedes-Benz,GLC,X253,2015,2022,2019,,,
+Mercedes-Benz,GLC,X254,2022,,,,,
+Mercedes-Benz,GLE,W166,2015,2018,,,,the renamed M-Class
+Mercedes-Benz,GLE,V167,2019,,2023,,,
+Mercedes-Benz,GLK,X204,2008,2015,2012,,,
+Mercedes-Benz,GLS,X166,2016,2019,,,,the renamed GL
+Mercedes-Benz,GLS,X167,2019,,2023,,,
+Mercedes-Benz,M-Class,W163,1997,2005,2001,,,
+Mercedes-Benz,M-Class,W164,2005,2011,2008,,,
+Mercedes-Benz,M-Class,W166,2011,2015,,,,renamed GLE in 2015
+Mercedes-Benz,R-Class,W251,2005,2013,2010,,,
+Mercedes-Benz,S-Class,W140,1991,1998,1994,,,
+Mercedes-Benz,S-Class,W220,1998,2005,2002,,,
+Mercedes-Benz,S-Class,W221,2005,2013,2009,,,
+Mercedes-Benz,S-Class,W222,2013,2020,2017,,,
+Mercedes-Benz,S-Class,W223,2020,,,,,
+Mercedes-Benz,SL,R129,1989,2001,,,,
+Mercedes-Benz,SL,R230,2001,2011,2008,,,
+Mercedes-Benz,SL,R231,2012,2020,2016,,,
+Mercedes-Benz,SL,R232,2022,,,,,
+Mercedes-Benz,SLC,R172,2016,2020,,,,the renamed SLK
+Mercedes-Benz,SLK,R170,1996,2004,2000,,,
+Mercedes-Benz,SLK,R171,2004,2011,2008,,,
+Mercedes-Benz,SLK,R172,2011,2016,,,,renamed SLC in 2016
+Mercedes-Benz,SLR,C199,2004,2009,,,,
+Mercedes-Benz,SLS,C197,2010,2014,,,,
+Mercedes-Benz,Sprinter,T1N,1995,2006,2000,,,
+Mercedes-Benz,Sprinter,NCV3,2006,2018,2013,,,
+Mercedes-Benz,Sprinter,VS30,2018,,,,,
+Mercedes-Benz,T-Class,W420,2022,,,,,
+Mercedes-Benz,V-Class,W638,1996,2003,,,,
+Mercedes-Benz,V-Class,W639,2003,2014,2010,,,sold as Viano
+Mercedes-Benz,V-Class,W447,2014,,2019,,,
+Mercedes-Benz,Vito,W638,1996,2003,,,,
+Mercedes-Benz,Vito,W639,2003,2014,2010,,,
+Mercedes-Benz,Vito,W447,2014,,2020,,,
+Mercedes-Benz,X-Class,W470,2017,2020,,,,
+Opel,Adam,M13,2013,2019,,1,,
+Opel,Astra,F,1991,1998,1994,,,
+Opel,Astra,G,1998,2005,,3,,coupe and cabrio to 2005
+Opel,Astra,H,2004,2011,2007,3,,estate and TwinTop to 2011
+Opel,Astra,J,2009,2015,2012,12,,
+Opel,Astra,K,2015,2021,2019,10,,
+Opel,Astra,L,2021,,,12,,
+Opel,Cascada,W13,2013,2019,,,,
+Opel,Combo,C,2001,2011,2005,,,
+Opel,Combo,D,2011,2018,,,,Fiat Doblo-based
+Opel,Combo,E,2018,,,9,,PSA-based
+Opel,Corsa,B,1993,2000,1997,,,
+Opel,Corsa,C,2000,2006,2003,10,,
+Opel,Corsa,D,2006,2014,2011,10,,
+Opel,Corsa,E,2014,2019,,12,,
+Opel,Corsa,F,2019,,2023,11,,incl. Corsa-e
+Opel,Crossland,P17,2017,2024,2020,6,,Crossland X until 2020
+Opel,Grandland,A,2017,2024,2021,10,,Grandland X until 2021
+Opel,Grandland,Mk2,2024,,,11,,
+Opel,Insignia,A,2008,2017,2013,11,,
+Opel,Insignia,B,2017,2022,2020,6,,
+Opel,Meriva,A,2003,2010,2006,,,
+Opel,Meriva,B,2010,2017,2014,6,,
+Opel,Mokka,A,2012,2019,2016,10,,sold as Mokka X after the 2016 facelift
+Opel,Mokka,B,2020,,2025,11,,incl. Mokka-e
+Opel,Tigra,A,1994,2001,,,,
+Opel,Tigra,B (TwinTop),2004,2009,,,,
+Opel,Vivaro,A,2001,2014,2006,,,
+Opel,Vivaro,B,2014,2019,,9,,
+Opel,Vivaro,C,2019,,,9,,PSA-based
+Opel,Zafira,A,1999,2005,2003,,,
+Opel,Zafira,B,2005,2014,2008,6,,Zafira Family to 2014
+Opel,Zafira,C (Tourer),2011,2019,2016,11,,
+Porsche,718 Boxster/Cayman,986,1996,2004,2002,,,Boxster only (Cayman from 2005)
+Porsche,718 Boxster/Cayman,987,2005,2012,2009,,,
+Porsche,718 Boxster/Cayman,981,2012,2016,,,,
+Porsche,718 Boxster/Cayman,982,2016,,,,,718 naming
+Porsche,911,964,1989,1994,,,,
+Porsche,911,993,1994,1998,,,,
+Porsche,911,996,1998,2005,2002,,,
+Porsche,911,997,2005,2012,2009,,,997.2 from 2009
+Porsche,911,991,2012,2019,2016,,,991.2 from 2016
+Porsche,911,992,2019,,2024,,,992.2 from 2024
+Porsche,928,928,1977,1995,,,,
+Porsche,944,944,1982,1991,,,,
+Porsche,968,968,1991,1995,,,,
+Porsche,Carrera GT,980,2003,2006,,,,
+Porsche,Cayenne,955,2002,2010,2007,,,957 from 2007
+Porsche,Cayenne,958,2010,2017,2014,,,
+Porsche,Cayenne,9YA,2018,,2023,,,
+Porsche,Macan,95B,2014,,2019,,,"combustion; facelifts 2019 and 2021, sold alongside the EV from 2024"
+Porsche,Macan,Macan EV,2024,,,,,electric; a different car on the PPE platform
+Porsche,Panamera,970,2009,2016,2013,,,
+Porsche,Panamera,971,2016,2023,2020,,,
+Porsche,Panamera,976,2023,,,,,
+Porsche,Taycan,J1,2019,,2024,,,
+Seat,Alhambra,7M,1996,2010,2000,,,
+Seat,Alhambra,7N,2010,2022,2015,9,,
+Seat,Arona,KJ7,2017,,2021,11,,
+Seat,Ateca,KH7,2016,,2020,6,,
+Seat,Ibiza,6K,1993,2002,1999,,,6K2 facelift 1999
+Seat,Ibiza,6L,2002,2008,2006,4,,
+Seat,Ibiza,6J,2008,2017,2012,6,,also facelifted 2015
+Seat,Ibiza,KJ1,2017,,2021,6,,
+Seat,Leon,1M,1999,2006,,,,
+Seat,Leon,1P,2005,2013,2009,6,,
+Seat,Leon,5F,2012,2020,2017,11,,
+Seat,Leon,KL,2020,,2024,4,,
+Seat,Mii,KF,2011,2021,2019,12,,incl. Mii electric
+Seat,Tarraco,KN,2018,,,11,,
+Skoda,Citigo,NF,2012,2021,2017,,,incl. Citigo-e iV
+Skoda,Enyaq,5A,2020,,2025,11,,electric
+Skoda,Fabia,6Y,1999,2007,2004,,,
+Skoda,Fabia,5J,2007,2014,2010,4,,
+Skoda,Fabia,NJ,2014,2021,2018,11,,
+Skoda,Fabia,PJ,2021,,,6,,
+Skoda,Kamiq,NW4,2019,,2024,9,,
+Skoda,Karoq,NU,2017,2025,2022,10,,
+Skoda,Kodiaq,NS,2016,2024,2021,,,
+Skoda,Kodiaq,Mk2,2024,,,4,,
+Skoda,Octavia,1U,1996,2004,2000,,,Octavia Tour sold alongside 1Z until 2010
+Skoda,Octavia,1Z,2004,2013,2009,6,,
+Skoda,Octavia,5E,2013,2020,2017,2,,
+Skoda,Octavia,NX,2020,,2024,3,,
+Skoda,Rapid,NH,2012,2019,2017,,,incl. Spaceback
+Skoda,Roomster,5J,2006,2015,2010,,,
+Skoda,Scala,NW1,2019,,2024,4,,
+Skoda,Superb,3U,2001,2008,2006,,,
+Skoda,Superb,3T,2008,2015,2013,7,,
+Skoda,Superb,3V,2015,2024,2019,6,,
+Skoda,Superb,Mk4,2024,,,3,,
+Skoda,Yeti,5L,2009,2018,2013,,,
+Volkswagen,Amarok,2H,2010,2020,2016,,,
+Volkswagen,Amarok,Mk2,2023,,,,,Ford Ranger-based
+Volkswagen,Arteon,3H,2017,2024,2020,6,,
+Volkswagen,Beetle,New Beetle (1C),1998,2011,2005,,,
+Volkswagen,Beetle,A5,2011,2019,2016,10,,
+Volkswagen,CC,35,2008,2017,2012,,,Passat CC until the 2012 facelift
+Volkswagen,Caddy,9K,1995,2004,,,,
+Volkswagen,Caddy,2K,2004,2015,2011,,,
+Volkswagen,Caddy,SA (Caddy 4),2015,2020,,6,,"heavy facelift of 2K, sold as Caddy 4"
+Volkswagen,Caddy,SK (Caddy 5),2020,,,11,,
+Volkswagen,Crafter,2E,2006,2016,2011,,,
+Volkswagen,Crafter,SY,2016,,,12,,market launch early 2017
+Volkswagen,Eos,1F,2006,2015,2011,,,
+Volkswagen,Fox,5Z,2005,2011,,,,
+Volkswagen,Golf,Mk3,1991,1998,,,,"Variant to 1999, Cabrio to 2002"
+Volkswagen,Golf,Mk4,1997,2004,,10,,Variant and Cabrio to 2006
+Volkswagen,Golf,Mk5,2003,2009,,10,,Variant 2007-2009
+Volkswagen,Golf,Mk6,2008,2013,,10,,Cabrio to 2016
+Volkswagen,Golf,Mk7,2012,2020,2017,11,,facelift (7.5) from Nov 2016
+Volkswagen,Golf,Mk8,2019,,2024,12,,market launch Dec 2019
+Volkswagen,Jetta,Mk4 (Bora),1998,2005,,,,sold as Bora in Europe
+Volkswagen,Jetta,Mk5,2005,2010,,,,
+Volkswagen,Jetta,Mk6,2010,2018,2014,11,,
+Volkswagen,Multivan,T4,1990,2003,,,,Caravelle/Multivan on T4
+Volkswagen,Multivan,T5,2003,2015,2009,4,,T5.1 facelift 2009
+Volkswagen,Multivan,T6,2015,2021,2019,6,,T6.1 facelift 2019
+Volkswagen,Multivan,T7,2021,,,11,,"MQB-based, plug-in hybrid available"
+Volkswagen,Passat,B4,1993,1997,,,,B3 facelift sold as a new generation; estate to 1997
+Volkswagen,Passat,B5,1996,2005,2001,11,,B5.5 facelift from late 2000
+Volkswagen,Passat,B6,2005,2010,,3,,until autumn 2010
+Volkswagen,Passat,B7,2010,2015,,11,,from Nov 2010
+Volkswagen,Passat,B8,2014,2024,2019,11,,facelift from Sept 2019
+Volkswagen,Passat,B9,2024,,,,,Variant only
+Volkswagen,Polo,6N,1994,2001,1999,,,6N2 facelift 1999
+Volkswagen,Polo,9N,2001,2009,2005,11,,9N3 facelift 2005
+Volkswagen,Polo,6R,2009,2017,2014,6,,6C facelift 2014
+Volkswagen,Polo,AW,2017,,2021,9,,
+Volkswagen,Scirocco,Mk3,2008,2017,2014,8,,
+Volkswagen,Sharan,7M,1995,2010,2000,,,also facelifted 2004
+Volkswagen,Sharan,7N,2010,2022,2015,9,,
+Volkswagen,T-Cross,C1,2019,,2024,4,,
+Volkswagen,T-Roc,A1,2017,,2022,11,,
+Volkswagen,T-Roc,Mk2,2025,,,11,,market launch late 2025
+Volkswagen,Taigo,CS,2021,,,11,,
+Volkswagen,Tiguan,5N,2007,2016,2011,11,,
+Volkswagen,Tiguan,AD,2016,2024,2020,4,,incl. Allspace
+Volkswagen,Tiguan,CT,2024,,,2,,
+Volkswagen,Touareg,7L,2002,2010,2007,10,,
+Volkswagen,Touareg,7P,2010,2018,2014,4,,
+Volkswagen,Touareg,CR,2018,,2023,6,,
+Volkswagen,Touran,1T,2003,2015,2010,,,also facelifted 2006
+Volkswagen,Touran,5T,2015,2024,,9,,
+Volkswagen,Transporter,T4,1990,2003,,,,
+Volkswagen,Transporter,T5,2003,2015,2009,4,,T5.1 facelift 2009
+Volkswagen,Transporter,T6,2015,2024,2019,6,,T6.1 facelift 2019
+Volkswagen,up!,AA,2011,2023,2016,12,,incl. e-up!

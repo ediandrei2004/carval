@@ -22,7 +22,7 @@ from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, segm
 
 # Which trained model the API serves. Older versions (eu_v1 … eu_v4) are kept on
 # disk; switch back by changing this name.
-ACTIVE_CONFIG = "eu_v6"
+ACTIVE_CONFIG = "eu_v7"
 _CFG = CONFIGS[ACTIVE_CONFIG]
 
 _MODEL_PATH = _ML_DIR / "models" / f"model_{_CFG.version_tag}.pkl"

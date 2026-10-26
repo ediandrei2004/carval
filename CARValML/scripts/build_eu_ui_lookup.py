@@ -158,7 +158,7 @@ def _engine_options(eng: pd.DataFrame, gens: list[dict] | None = None) -> list[d
     return list(merged.values())
 
 
-def main(config_name: str = "eu_v6") -> None:
+def main(config_name: str = "eu_v7") -> None:
     cfg = CONFIGS[config_name]
     print(f"[LOOKUP] loading the {config_name} training listings + taxonomy (takes a minute) ...")
     df = load_training_frame(cfg.sources) if cfg.sources else load_eu_enriched()
