@@ -55,6 +55,11 @@ def _build_eu_model(cfg):
     params = dict(cfg.model_params)
     if cfg.quantiles:
         params.update(objective="reg:quantileerror", quantile_alpha=np.array(cfg.quantiles))
+    if cfg.monotone:
+        # numeric features pass through first, in config order; XGBoost treats the
+        # remaining (one-hot) columns as unconstrained
+        assert cfg.native_missing, "monotone constraints need the passthrough preprocessor"
+        params["monotone_constraints"] = "(" + ",".join(str(cfg.monotone.get(f, 0)) for f in cfg.numeric_features) + ")"
     pipeline = Pipeline(steps=[
         ("preprocess", build_preprocessor(cfg)),
         ("regressor", XGBRegressor(**params)),

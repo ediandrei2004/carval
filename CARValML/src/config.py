@@ -38,6 +38,10 @@ class TrainingConfig:
     # priced datasets to train on (src/data_sources.py); None = the original
     # AutoScout24-only loader, age counted from the calendar year (eu_v1 … eu_v5)
     sources: Optional[tuple] = None
+    # monotone constraints on numeric features: {"mileage": -1} = the price never rises
+    # with more km, whatever the data says for a thin car (needs native_missing, so the
+    # numeric columns come first in the model input)
+    monotone: Optional[Dict[str, int]] = None
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -189,6 +193,17 @@ EU_V6_CONFIG = replace(
     version_tag="eu_v6",
 )
 
+# eu_v7 — eu_v6 + the VW / Skoda / Seat / Opel generations and registration months
+# (2026-10-22, reports/vw_generations_experiment.md). A mileage rule
+# (monotone={"mileage": -1, "km_per_year": -1}) was tested and left out: with the
+# quantile objective XGBoost re-fits leaf values after each tree, which breaks the
+# constraint (388 of 500 val price curves still rose somewhere), and it cost ~2%
+# accuracy (reports/monotone_experiment.md).
+EU_V7_CONFIG = replace(
+    EU_V6_CONFIG,
+    version_tag="eu_v7",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
@@ -196,4 +211,5 @@ CONFIGS = {
     "eu_v4": EU_V4_CONFIG,
     "eu_v5": EU_V5_CONFIG,
     "eu_v6": EU_V6_CONFIG,
+    "eu_v7": EU_V7_CONFIG,
 }

@@ -1,0 +1,133 @@
+{
+  "generated": "2026-10-26T14:04:11",
+  "rows": [
+    {
+      "model": "without rule",
+      "form": "full form",
+      "cars": "all",
+      "n": 51523,
+      "MAE": 3675.97841386736,
+      "MdAPE": 7.7919068656455215
+    },
+    {
+      "model": "without rule",
+      "form": "full form",
+      "cars": "as24",
+      "n": 16173,
+      "MAE": 5313.8101265162595,
+      "MdAPE": 7.651487672483766
+    },
+    {
+      "model": "without rule",
+      "form": "full form",
+      "cars": "de2023",
+      "n": 35350,
+      "MAE": 2926.653030878091,
+      "MdAPE": 7.85823754048591
+    },
+    {
+      "model": "without rule",
+      "form": "minimal form",
+      "cars": "all",
+      "n": 51523,
+      "MAE": 4677.800750222443,
+      "MdAPE": 10.63841155421576
+    },
+    {
+      "model": "without rule",
+      "form": "minimal form",
+      "cars": "as24",
+      "n": 16173,
+      "MAE": 6662.188119303234,
+      "MdAPE": 9.65078125
+    },
+    {
+      "model": "without rule",
+      "form": "minimal form",
+      "cars": "de2023",
+      "n": 35350,
+      "MAE": 3769.922478082595,
+      "MdAPE": 11.136711679153258
+    },
+    {
+      "model": "with rule",
+      "form": "full form",
+      "cars": "all",
+      "n": 51523,
+      "MAE": 3753.2667795219813,
+      "MdAPE": 7.870861526126408
+    },
+    {
+      "model": "with rule",
+      "form": "full form",
+      "cars": "as24",
+      "n": 16173,
+      "MAE": 5433.248589168194,
+      "MdAPE": 7.810894881331916
+    },
+    {
+      "model": "with rule",
+      "form": "full form",
+      "cars": "de2023",
+      "n": 35350,
+      "MAE": 2984.657280019628,
+      "MdAPE": 7.902806294735712
+    },
+    {
+      "model": "with rule",
+      "form": "minimal form",
+      "cars": "all",
+      "n": 51523,
+      "MAE": 4742.427836367195,
+      "MdAPE": 10.718935358084359
+    },
+    {
+      "model": "with rule",
+      "form": "minimal form",
+      "cars": "as24",
+      "n": 16173,
+      "MAE": 6835.030137618899,
+      "MdAPE": 9.9656655259366
+    },
+    {
+      "model": "with rule",
+      "form": "minimal form",
+      "cars": "de2023",
+      "n": 35350,
+      "MAE": 3785.0400847931123,
+      "MdAPE": 11.113522740312337
+    }
+  ],
+  "curves": {
+    "without rule": {
+      "curves going up > 0.5% somewhere": 471,
+      "of": 500,
+      "largest single rise %": 192.32350529046207
+    },
+    "with rule": {
+      "curves going up > 0.5% somewhere": 388,
+      "of": 500,
+      "largest single rise %": 262.8404810149979
+    }
+  },
+  "rs5": {
+    "without rule": {
+      "0": 38365.9140625,
+      "50000": 42070.59375,
+      "100000": 30687.376953125,
+      "150000": 32982.21875,
+      "200000": 25795.060546875,
+      "250000": 23477.802734375,
+      "300000": 21699.265625
+    },
+    "with rule": {
+      "0": 29861.234375,
+      "50000": 42721.9609375,
+      "100000": 32792.24609375,
+      "150000": 28656.302734375,
+      "200000": 23387.248046875,
+      "250000": 18892.33203125,
+      "300000": 16459.537109375
+    }
+  }
+}
