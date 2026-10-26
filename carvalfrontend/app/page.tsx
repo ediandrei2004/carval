@@ -4,241 +4,164 @@ import Topbar from "../components/Topbar"
 import home from "../data/home.json"
 import { eur, eurK, num } from "../lib/format"
 
-// Every number on this page comes from data/home.json, built from the real listings and the
-// live model by CARValML/scripts/build_home_data.py.
+// The home page has one job: get anyone, a grandma included, to their car's value in one click.
+// Everything below the button is for browsing. All numbers come from data/home.json, built from
+// the real listings and the live model by CARValML/scripts/build_home_data.py.
 
-type Example = (typeof home.examples)[number]
-type Popular = (typeof home.popular)[number]
-type Kept = (typeof home.retention.best)[number]
+type Listing = (typeof home.listings)[number]
+type Brand = (typeof home.brands)[number]
 
-const BRANDS = ["Volkswagen", "BMW", "Mercedes-Benz", "Audi", "Skoda", "Opel", "Ford", "Toyota", "Porsche", "Dacia"]
-
-function valuationLink(make: string, model?: string) {
-  const q = new URLSearchParams({ make, ...(model ? { model } : {}) })
-  return `/valuation?${q.toString()}`
+const FUEL: Record<string, string> = {
+  Gasoline: "Petrol",
+  Diesel: "Diesel",
+  Electric: "Electric",
+  "Electric/Gasoline": "Petrol hybrid",
+  "Electric/Diesel": "Diesel hybrid",
+  LPG: "LPG",
 }
 
-function title(e: Example) {
-  // "2010 Volkswagen Passat B6": the generation already names the model
-  return `${e.year} ${e.make} ${e.generation ?? e.model}`
-}
-
-/** Where the estimate sits inside the usual range, drawn as a simple bar. */
-function RangeBar({ low, high, price }: { low: number; high: number; price: number }) {
-  const span = high - low
-  const pos = span > 0 ? ((price - low) / span) * 100 : 50
+function Verdict({ v }: { v: string }) {
+  if (v === "good deal")
+    return <span className="rounded-full bg-accent/15 px-2.5 py-0.5 text-xs font-semibold text-accent">Good deal</span>
+  if (v === "fair")
+    return <span className="rounded-full bg-panel2 px-2.5 py-0.5 text-xs font-semibold text-ink2">Fair price</span>
   return (
-    <div className="relative mt-4 h-2 rounded-full bg-panel2" aria-hidden="true">
-      <div className="absolute inset-y-0 left-0 right-0 rounded-full bg-accent/25" />
-      <div
-        className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-panel bg-accent"
-        style={{ left: `${Math.min(96, Math.max(4, pos))}%` }}
-      />
-    </div>
+    <span className="rounded-full border border-line px-2.5 py-0.5 text-xs font-semibold text-ink3">Above market</span>
   )
 }
 
-function FeaturedCard({ e }: { e: Example }) {
+function ListingCard({ l }: { l: Listing }) {
   return (
-    <div className="rounded-xl border border-line bg-panel p-6 shadow-sm md:p-8">
-      <div className="flex items-start justify-between gap-4">
-        <div>
-          <p className="text-sm text-ink3">Example valuation</p>
-          <p className="mt-1 text-lg font-semibold text-ink">{title(e)}</p>
-          <p className="text-sm text-ink2">
-            {e.spec} · {num(e.mileage)} km
-          </p>
-        </div>
-        <CarSilhouette kind={kindForSegment(e.segment)} className="w-28 shrink-0 text-ink2" />
+    <article className="w-64 shrink-0 rounded-xl border border-line bg-panel p-5">
+      <div className="flex items-start justify-between gap-3">
+        <CarSilhouette kind={kindForSegment(l.segment)} className="w-24 text-ink3" />
+        <Verdict v={l.verdict} />
       </div>
-      <p className="font-display mt-6 text-6xl font-bold tabular-nums">{eur(e.price)}</p>
-      <RangeBar low={e.low} high={e.high} price={e.price} />
-      <p className="mt-3 text-sm leading-6 text-ink2">
-        Most cars like this are listed between <b className="text-ink">{eur(e.low)}</b> and{" "}
-        <b className="text-ink">{eur(e.high)}</b>.
+      <h3 className="mt-3 font-semibold leading-snug">
+        {l.year} {l.make} {l.model}
+      </h3>
+      <p className="mt-0.5 text-sm text-ink3">
+        {FUEL[l.fuel] ?? l.fuel} · {l.hp} hp · {l.gearbox}
       </p>
-      <p className="mt-4 border-t border-line pt-4 text-xs text-ink3">
-        Based on {num(e.comparable)} comparable listings.
-      </p>
-    </div>
+      <p className="text-sm text-ink3">{num(l.mileage)} km</p>
+      <p className="font-display mt-3 text-3xl font-bold tabular-nums">{eur(l.price)}</p>
+      <p className="text-xs text-ink3">Our fair price: {eur(l.fair_price)}</p>
+    </article>
   )
 }
 
-function ExampleCard({ e }: { e: Example }) {
-  return (
-    <div className="rounded-xl border border-line bg-panel p-5">
-      <CarSilhouette kind={kindForSegment(e.segment)} className="w-20 text-ink3" />
-      <p className="mt-3 font-semibold leading-snug">{title(e)}</p>
-      <p className="text-sm text-ink3">
-        {e.spec} · {num(e.mileage)} km
-      </p>
-      <p className="font-display mt-3 text-3xl font-bold tabular-nums">{eur(e.price)}</p>
-      <p className="text-sm text-ink2">
-        usually {eurK(e.low)} – {eurK(e.high)}
-      </p>
-    </div>
-  )
-}
-
-function PopularCard({ p }: { p: Popular }) {
+function BrandTile({ b }: { b: Brand }) {
   return (
     <Link
-      href={valuationLink(p.make, p.model)}
-      className="group rounded-xl border border-line bg-panel p-5 transition hover:border-ink3"
+      href={`/valuation?make=${encodeURIComponent(b.make)}`}
+      className="min-w-0 rounded-xl border border-line bg-panel p-4 transition hover:border-accent sm:p-5"
     >
-      <CarSilhouette kind={kindForSegment(p.segment)} className="w-20 text-ink3 transition group-hover:text-accent" />
-      <p className="mt-3 text-xs text-ink3">{p.make}</p>
-      <p className="font-semibold">{p.model}</p>
-      <p className="mt-2 text-sm text-ink2">
-        {eurK(p.low)} – {eurK(p.high)}
+      {/* min-w-0 + break-words: "Mercedes-Benz" must not push a two-column phone grid wider than the screen */}
+      <p className="font-display text-lg font-bold break-words sm:text-xl">{b.make}</p>
+      <p className="mt-1 text-sm text-ink2">{num(b.listings)} cars</p>
+      <p className="text-xs text-ink3">
+        mostly {eurK(b.low)} – {eurK(b.high)}
       </p>
-      <p className="mt-1 text-xs text-ink3">{num(p.listings)} listings</p>
     </Link>
   )
 }
 
-function KeptRow({ r, max }: { r: Kept; max: number }) {
+function Fact({ big, title, children }: { big: string; title: string; children: React.ReactNode }) {
   return (
-    <li className="py-3">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="font-medium">
-          {r.make} {r.model}
-          {r.electric ? <span className="ml-1 text-xs text-ink3">(electric)</span> : null}
-        </span>
-        <span className="font-display text-xl font-bold tabular-nums">{r.kept_pct}%</span>
-      </div>
-      <div className="mt-2 h-1.5 rounded-full bg-panel2" aria-hidden="true">
-        <div className="h-full rounded-full bg-accent" style={{ width: `${(r.kept_pct / max) * 100}%` }} />
-      </div>
-      <p className="mt-1 text-xs text-ink3">
-        {eurK(r.new)} nearly new → {eurK(r.five)} at five years
-      </p>
-    </li>
+    <div className="rounded-xl border border-line bg-panel p-6">
+      <p className="font-display text-4xl font-bold text-accent tabular-nums">{big}</p>
+      <h3 className="mt-2 font-semibold">{title}</h3>
+      <p className="mt-2 text-sm leading-6 text-ink2">{children}</p>
+    </div>
   )
 }
 
 export default function HomePage() {
-  const [featured, ...examples] = home.examples
-  const maxKept = Math.max(...home.retention.best.map((r) => r.kept_pct))
+  const f = home.factors
+  const pct = (x: number) => `${x > 0 ? "+" : "−"}${Math.abs(Math.round(x))}%`
 
   return (
     <main className="min-h-screen text-ink">
       <Topbar />
 
-      {/* hero: the one thing everyone comes for */}
-      <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 py-14 md:grid-cols-[1.1fr_0.9fr] md:px-6 md:py-20">
-        <div>
-          <h1 className="font-display text-[clamp(42px,6vw,72px)] font-bold leading-[1.02] tracking-tight">
-            What&apos;s your car worth?
-          </h1>
-          <p className="mt-5 max-w-[46ch] text-lg leading-8 text-ink2">
-            Free estimates from {num(home.listings)} real listings across Europe. You get a price, the range most
-            cars like yours are listed in, and what drives it.
-          </p>
-          <div className="mt-8 flex flex-wrap items-center gap-4">
-            <Link href="/valuation" className="btn-primary">
-              Value my car
-            </Link>
-            <a href="#explore" className="text-[15px] font-medium text-ink2 underline-offset-4 hover:text-ink hover:underline">
-              or browse popular models
-            </a>
-          </div>
-
-          <p className="mt-10 text-sm text-ink3">Start with your brand</p>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {BRANDS.map((b) => (
-              <Link
-                key={b}
-                href={valuationLink(b)}
-                className="rounded-full border border-line bg-panel px-3.5 py-1.5 text-sm text-ink2 transition hover:border-ink3 hover:text-ink"
-              >
-                {b}
-              </Link>
-            ))}
-          </div>
-        </div>
-
-        <FeaturedCard e={featured} />
+      {/* the one thing everyone comes for */}
+      <section className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center md:pt-28">
+        <h1 className="font-display text-[clamp(44px,7vw,80px)] font-bold leading-[1.02] tracking-tight">
+          What&apos;s your car worth?
+        </h1>
+        <p className="mx-auto mt-5 max-w-[40ch] text-lg leading-8 text-ink2">
+          Free, in about a minute, from {num(home.listings_total)} real car listings across Europe.
+        </p>
+        <Link href="/valuation" className="btn-primary mt-9 !px-9 !py-4 !text-lg">
+          Value my car
+        </Link>
       </section>
 
-      {/* real examples: what an answer looks like */}
-      <section className="border-t border-line bg-panel2/40">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">A few cars we&apos;ve priced</h2>
-          <p className="mt-2 text-ink2">Straight from the model, the same way your car will be.</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-            {examples.map((e) => (
-              <ExampleCard key={`${e.make}-${e.model}-${e.year}`} e={e} />
-            ))}
+      {/* browse: real listings sliding past, each with our verdict */}
+      <section className="border-t border-line py-14">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 md:px-6">
+          <div>
+            <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Browse listings</h2>
+            <p className="mt-1 text-ink2">Real cars for sale, and what we think of the price.</p>
           </div>
+          <Link href="/showroom" className="text-[15px] font-medium text-accent underline-offset-4 hover:underline">
+            See all listings
+          </Link>
         </div>
-      </section>
-
-      {/* explore: for the people who browse prices for fun */}
-      <section id="explore" className="scroll-mt-20 border-t border-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Popular models</h2>
-          <p className="mt-2 text-ink2">What they usually cost at about five years old. Tap one to value yours.</p>
-          <div className="mt-8 grid grid-cols-2 gap-4 md:grid-cols-3 lg:grid-cols-4">
-            {home.popular.map((p) => (
-              <PopularCard key={`${p.make}-${p.model}`} p={p} />
+        <div className="marquee mt-8" style={{ "--marquee-duration": `${home.listings.length * 5}s` } as React.CSSProperties}>
+          <div className="marquee-track px-4">
+            {home.listings.map((l, i) => (
+              <ListingCard key={`a${i}`} l={l} />
             ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-line bg-panel2/40">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Who keeps their value?</h2>
-          <p className="mt-2 max-w-[60ch] text-ink2">
-            How much of its price a car still asks at five years old, compared with a nearly new one. Out of{" "}
-            {home.retention.models_compared} models with enough listings.
-          </p>
-          <div className="mt-8 grid gap-6 md:grid-cols-2">
-            <div className="rounded-xl border border-line bg-panel p-6">
-              <h3 className="font-semibold">Holds its value best</h3>
-              <ul className="mt-2 divide-y divide-line">
-                {home.retention.best.map((r) => (
-                  <KeptRow key={`${r.make}-${r.model}-${r.electric}`} r={r} max={maxKept} />
-                ))}
-              </ul>
-            </div>
-            <div className="rounded-xl border border-line bg-panel p-6">
-              <h3 className="font-semibold">Drops fastest</h3>
-              <ul className="mt-2 divide-y divide-line">
-                {home.retention.worst.map((r) => (
-                  <KeptRow key={`${r.make}-${r.model}-${r.electric}`} r={r} max={maxKept} />
-                ))}
-              </ul>
+            {/* second copy for a seamless loop; hidden from screen readers and when motion is off */}
+            <div className="marquee-copy flex gap-4" aria-hidden="true">
+              {home.listings.map((l, i) => (
+                <ListingCard key={`b${i}`} l={l} />
+              ))}
             </div>
           </div>
         </div>
       </section>
 
-      {/* honest small print, in plain words */}
+      {/* brands */}
       <section className="border-t border-line">
-        <div className="mx-auto grid max-w-6xl gap-8 px-4 py-14 md:grid-cols-3 md:px-6">
-          <div>
-            <h3 className="font-semibold">Where the numbers come from</h3>
-            <p className="mt-2 text-sm leading-6 text-ink2">
-              {num(home.listings)} used-car listings from AutoScout24 in seven European countries, from 2023 and
-              2025, across {home.brands} brands and {num(home.models)} models.
-            </p>
+        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Popular brands</h2>
+          <p className="mt-1 text-ink2">Pick one to value your car.</p>
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+            {home.brands.map((b) => (
+              <BrandTile key={b.make} b={b} />
+            ))}
           </div>
-          <div>
-            <h3 className="font-semibold">What the price means</h3>
-            <p className="mt-2 text-sm leading-6 text-ink2">
-              It&apos;s what sellers ask for cars like yours in Western Europe. Final deals, private sales and other
-              markets often land lower.
-            </p>
+        </div>
+      </section>
+
+      {/* what moves a price, measured in our listings */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">What makes a car hold its value?</h2>
+          <p className="mt-1 max-w-[60ch] text-ink2">Measured on our listings, comparing otherwise identical cars.</p>
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <Fact big={pct(f.per_10k_km_pct)} title="for every 10,000 km">
+              The same car at the same age asks about this much less for every extra 10,000 km.
+            </Fact>
+            <Fact big={pct(f.per_year_pct)} title="for every year">
+              And at the same mileage, every extra year takes about this much off the price.
+            </Fact>
+            <Fact big={`${f.petrol_kept_pct}% vs ${f.diesel_kept_pct}%`} title="petrol keeps more than diesel">
+              After five years, petrol cars still ask {f.petrol_kept_pct}% of their nearly-new price, diesels{" "}
+              {f.diesel_kept_pct}%. Of {f.fuel_lines_compared} models sold with both, the diesel kept more in only{" "}
+              {f.diesel_kept_more_share_pct}%.
+            </Fact>
+            <Fact big={pct(f.automatic_premium_pct)} title="for an automatic">
+              The same model and year with an automatic gearbox is listed about {f.automatic_premium_pct}% higher than
+              with a manual.
+            </Fact>
           </div>
-          <div>
-            <h3 className="font-semibold">What the range means</h3>
-            <p className="mt-2 text-sm leading-6 text-ink2">
-              Eight in ten cars like yours are listed inside it. It gets wider when we&apos;ve seen fewer cars like
-              yours.
-            </p>
-          </div>
+          <p className="mt-6 text-xs text-ink3">
+            Asking prices in Western Europe (2023 and 2025). Private sales and other markets, Romania included, often
+            land lower.
+          </p>
         </div>
       </section>
 
@@ -252,19 +175,16 @@ export default function HomePage() {
               · a bachelor&apos;s thesis project
             </p>
             <p className="text-xs leading-5">
-              Listings: AutoScout24 snapshots (Germany 2023 dataset, CC0, via Kaggle; Europe 2025). Car catalog
-              derived from vehicle-makes-models (autoevolution data), ODbL 1.0.
+              Listings: AutoScout24 (Germany 2023 dataset, CC0, via Kaggle; Europe 2025). Car catalog derived from
+              vehicle-makes-models (autoevolution data), ODbL 1.0.
             </p>
           </div>
           <div className="flex gap-5">
             <Link href="/valuation" className="transition hover:text-ink">
               Value a car
             </Link>
-            <Link href="/#explore" className="transition hover:text-ink">
-              Explore
-            </Link>
             <Link href="/showroom" className="transition hover:text-ink">
-              Showroom
+              Listings
             </Link>
           </div>
         </div>

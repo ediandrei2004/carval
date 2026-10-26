@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
 import { Barlow, Barlow_Condensed } from "next/font/google"
-import AccentPicker from "../components/AccentPicker"
 import "./globals.css"
 
 const barlow = Barlow({
@@ -22,10 +21,10 @@ export const metadata: Metadata = {
 }
 
 // Runs before the first paint: the saved theme, else the system setting (so a dark-mode
-// visitor never sees a white flash). The accent is a palette candidate while we choose one.
+// visitor never sees a white flash).
 const themeScript = `(function(){try{var d=document.documentElement;var t=localStorage.getItem("carval-theme");
 if(t!=="light"&&t!=="dark"){t=window.matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}
-d.dataset.theme=t;d.dataset.accent=localStorage.getItem("carval-accent")||"orange"}catch(e){}})()`
+d.dataset.theme=t}catch(e){}})()`
 
 export default function RootLayout({
   children,
@@ -34,14 +33,12 @@ export default function RootLayout({
 }>) {
   return (
     // the theme attributes are set by the script above, before React hydrates
-    <html lang="en" data-theme="dark" data-accent="orange" suppressHydrationWarning>
+    <html lang="en" data-theme="dark" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${barlow.variable} ${barlowCondensed.variable}`}>
         {children}
-        {/* TEMPORARY: compare accent colours on the real pages; remove once one is chosen */}
-        <AccentPicker />
       </body>
     </html>
   )

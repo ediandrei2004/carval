@@ -11,11 +11,8 @@ export default function Topbar() {
         </Link>
 
         <nav className="flex items-center gap-1 text-[15px] md:gap-2">
-          <Link href="/#explore" className="hidden rounded-md px-3 py-2 text-ink2 transition hover:text-ink sm:block">
-            Explore
-          </Link>
           <Link href="/showroom" className="hidden rounded-md px-3 py-2 text-ink2 transition hover:text-ink sm:block">
-            Showroom
+            Listings
           </Link>
           <Link href="/valuation" className="btn-primary !px-4 !py-2 !text-[14.5px]">
             Value a car

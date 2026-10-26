@@ -2,7 +2,7 @@
 
 /* ================================================================
    CarVal colours: two themes, one accent
-   <html data-theme="dark|light" data-accent="orange|green|blue|red|yellow">
+   <html data-theme="dark|light">
    set before first paint by the script in app/layout.tsx (saved choice,
    else the system setting). Every colour below is a token; components use
    only tokens, so both themes follow automatically.
@@ -35,13 +35,8 @@
   --on-accent: #ffffff;
 }
 
-/* accent candidates: a brighter shade for dark pages, a deeper one for light pages */
-:root,
-:root[data-accent="orange"] { --accent-dark: #ff5a2a; --accent-light: #cc3b15; }
-:root[data-accent="green"]  { --accent-dark: #3dbb7c; --accent-light: #0e6b43; }
-:root[data-accent="blue"]   { --accent-dark: #4ea6e6; --accent-light: #1663a6; }
-:root[data-accent="red"]    { --accent-dark: #ff5a5f; --accent-light: #c3172d; }
-:root[data-accent="yellow"] { --accent-dark: #f5b82e; --accent-light: #9a6200; }
+/* the accent: racing green, brighter on dark pages, deeper on light ones (chosen 2026-10-26) */
+:root { --accent-dark: #3dbb7c; --accent-light: #0e6b43; }
 
 :root {
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
@@ -372,14 +367,28 @@ input[type="range"].cockpit-range::-moz-range-thumb {
   .live-dot { animation: none; }
 }
 
-/* TEMPORARY accent picker swatches (components/AccentPicker.tsx), each in the current theme's shade */
-[data-accent-swatch="orange"] { background: #ff5a2a; }
-[data-accent-swatch="green"]  { background: #3dbb7c; }
-[data-accent-swatch="blue"]   { background: #4ea6e6; }
-[data-accent-swatch="red"]    { background: #ff5a5f; }
-[data-accent-swatch="yellow"] { background: #f5b82e; }
-:root[data-theme="light"] [data-accent-swatch="orange"] { background: #cc3b15; }
-:root[data-theme="light"] [data-accent-swatch="green"]  { background: #0e6b43; }
-:root[data-theme="light"] [data-accent-swatch="blue"]   { background: #1663a6; }
-:root[data-theme="light"] [data-accent-swatch="red"]    { background: #c3172d; }
-:root[data-theme="light"] [data-accent-swatch="yellow"] { background: #9a6200; }
+
+/* listing strip on the home page: two copies of the cards slide right to left in a loop.
+   Pauses while hovered or focused; people who turn off animations get a scrollable row instead. */
+.marquee {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 16px;
+  animation: marquee var(--marquee-duration, 70s) linear infinite;
+}
+.marquee:hover .marquee-track,
+.marquee:focus-within .marquee-track { animation-play-state: paused; }
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(calc(-50% - 8px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee { overflow-x: auto; -webkit-mask-image: none; mask-image: none; }
+  .marquee-track { animation: none; }
+  .marquee-copy { display: none; }
+}
