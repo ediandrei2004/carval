@@ -68,6 +68,13 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 
 Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Opel), in one shared model: old cars first (worn vs collectible), then VW-group generations. Side finding: without a country field, both models price NL/AT cars 6-8% too low.
 
+**Frontend redesign (2026-10-26, user-directed):**
+- **Accent and themes:** green accent (`--accent-dark` #3dbb7c / `--accent-light` #0e6b43). Light/dark themes with a sun/moon toggle (`lib/theme.ts`, `components/ThemeToggle.tsx`; applied before paint in `app/layout.tsx`).
+- **Silhouettes:** hand-drawn body-type SVGs in `components/CarSilhouette.tsx`, picked from the segment.
+- **Home page:** debloated, aimed at "my grandma could use it": the question + one button, a moving strip of listings (`components/ListingStrip.tsx`; hover/tap opens a listing window with the photo, asking price top right, fair price above its mark, specs and SHAP factors), popular brands, and "what makes a car hold its value" (measured: −3%/10k km, −8%/year, petrol keeps 65% vs diesel 54% at 5 years, automatic +18%).
+- **Data:** `CARValML/scripts/build_home_data.py` → `carvalfrontend/data/home.json`. While the window is being designed, `DEMO` pins one real A5 listing on repeat, with the user's photo (`public/listings/`, local testing only, no licence for public use).
+- **Ideas for later:** a photo slider per listing once real listings with several photos exist; restyle the form and result pages to match; rethink Popular brands.
+
 **Known issues from the user's click-test (2026-10-18), for later:**
 - ~~Price vs mileage isn't monotone~~ **Fixed 2026-10-26** (`src/mileage_curve.py`, `reports/mileage_smoothing.md`). The API prices each car on a 0-600k km grid plus its own exact mileage, then fits a non-increasing curve per quantile (isotonic regression on log prices, own mileage weighted 10, chosen on val). /predict and /predict/curve read from that one curve, and the SHAP Mileage driver absorbs the smoothing change, so drivers still add up. Test cost: none (MAE 3,614 vs 3,615). 3,888 of 4,000 raw curves had risen somewhere. Including the own mileage matters: the model learned real steps at round mileages (99k vs 100k), and reading between 10k grid points cost ~7% MAE. A 2012 RS 5 now falls from €37.6k at 90k to €24.0k at 200k.
 - **The engine list needs its own cleanup project** (user, 2026-10-22: "really complicated for no good reason and it kinda breaks things"). Known problems in `catalog/engines.csv` → `build_eu_ui_lookup._engine_options`:

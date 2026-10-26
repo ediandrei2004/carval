@@ -84,22 +84,35 @@ function Picture({ l, className }: { l: StripListing; className: string }) {
 function PriceScale({ l }: { l: StripListing }) {
   const lo = Math.min(l.low, l.price) * 0.97
   const hi = Math.max(l.high, l.price) * 1.03
-  const at = (v: number) => `${((v - lo) / (hi - lo)) * 100}%`
+  const pos = (v: number) => ((v - lo) / (hi - lo)) * 100
+  const at = (v: number) => `${pos(v)}%`
+  // labels centred on a mark, but kept clear of the range-end numbers at the edges
+  const label = (v: number) => `${Math.min(80, Math.max(20, pos(v)))}%`
   return (
     <div className="mt-4">
-      <div className="relative h-2.5 rounded-full bg-panel2">
+      {/* our fair price, written right above its own mark on the bar */}
+      <div className="relative h-11">
+        <div className="absolute bottom-0 -translate-x-1/2 text-center" style={{ left: label(l.fair_price) }}>
+          <p className="text-xs text-ink3">Our fair price</p>
+          <p className="font-display text-xl font-bold leading-tight tabular-nums">{eur(l.fair_price)}</p>
+        </div>
+      </div>
+      <div className="relative mt-1.5 h-2.5 rounded-full bg-panel2">
         <div className="absolute inset-y-0 rounded-full bg-accent/20" style={{ left: at(l.low), right: `calc(100% - ${at(l.high)})` }} />
         <div className="absolute inset-y-0 rounded-full bg-accent/45" style={{ left: at(l.typical_low), right: `calc(100% - ${at(l.typical_high)})` }} />
-        <div className="absolute -top-1 h-[18px] w-0.5 -translate-x-1/2 bg-ink3" style={{ left: at(l.fair_price) }} title="Our fair price" />
+        <div className="absolute -top-1.5 h-[22px] w-0.5 -translate-x-1/2 bg-ink" style={{ left: at(l.fair_price) }} />
         <div
           className="absolute top-1/2 h-4 w-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-panel bg-ink"
           style={{ left: at(l.price) }}
-          title="Asking price"
         />
       </div>
-      <div className="mt-1.5 flex justify-between text-[11px] text-ink3 tabular-nums">
-        <span>{eurK(l.low)}</span>
-        <span>{eurK(l.high)}</span>
+      {/* the asking price dot names itself; the ends show the usual range */}
+      <div className="relative mt-1.5 h-5 text-sm tabular-nums">
+        <span className="absolute left-0 text-ink2">{eurK(l.low)}</span>
+        <span className="absolute -translate-x-1/2 text-xs text-ink3" style={{ left: label(l.price) }}>
+          asking
+        </span>
+        <span className="absolute right-0 text-ink2">{eurK(l.high)}</span>
       </div>
     </div>
   )
@@ -184,25 +197,22 @@ function Window({ l, style, onEnter, onLeave, onClose }: {
               {[l.generation, l.country ? COUNTRY[l.country] ?? l.country : null].filter(Boolean).join(" · ")}
             </p>
           </div>
-          <Verdict v={l.verdict} />
+          {/* the seller's price: top right, next to what the car is */}
+          <div className="shrink-0 text-right">
+            <p className="text-xs text-ink3">Asking price</p>
+            <p className="font-display text-3xl font-bold leading-tight tabular-nums">{eur(l.price)}</p>
+            <div className="mt-1">
+              <Verdict v={l.verdict} />
+            </div>
+          </div>
         </div>
 
-        <div className="mt-4 flex items-end justify-between gap-4">
-          <div>
-            <p className="text-xs text-ink3">Asking price</p>
-            <p className="font-display text-4xl font-bold tabular-nums">{eur(l.price)}</p>
-          </div>
-          <div className="text-right">
-            <p className="text-xs text-ink3">Our fair price</p>
-            <p className="font-display text-2xl font-bold tabular-nums text-ink2">{eur(l.fair_price)}</p>
-          </div>
-        </div>
         <PriceScale l={l} />
         <p className="mt-2 text-sm leading-6 text-ink2">
           {Math.abs(diff) < 300
             ? "Asking almost exactly what cars like this go for."
             : diff > 0
-              ? `${eur(diff)} above our fair price, still inside the usual range for cars like this.`
+              ? `${eur(diff)} above our fair price${l.price <= l.high ? ", still inside the usual range for cars like this" : ", and above the usual range"}.`
               : `${eur(-diff)} below our fair price.`}{" "}
           <span className="text-ink3">Compared with {num(l.comparable)} similar listings.</span>
         </p>
