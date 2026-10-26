@@ -1,0 +1,85 @@
+{
+  "generated": "2026-10-26T21:09:13",
+  "val_choice": {
+    "raw (no smoothing)": {
+      "MAE": 4083.3021575724283,
+      "MdAPE": 7.925822825140916,
+      "within 10%": 59.099999999999994
+    },
+    "grid only, own km not included": {
+      "MAE": 4381.651812023297,
+      "MdAPE": 8.145172396280042,
+      "within 10%": 58.166666666666664
+    },
+    "own km weight 1": {
+      "MAE": 4258.288301173497,
+      "MdAPE": 7.923415787914324,
+      "within 10%": 59.199999999999996
+    },
+    "own km weight 3": {
+      "MAE": 4175.8547786101335,
+      "MdAPE": 7.8561233132410395,
+      "within 10%": 59.266666666666666
+    },
+    "own km weight 10": {
+      "MAE": 4117.036765162428,
+      "MdAPE": 7.90020057728594,
+      "within 10%": 59.199999999999996
+    },
+    "own km weight 30": {
+      "MAE": 4095.699932146312,
+      "MdAPE": 7.906773943896725,
+      "within 10%": 59.099999999999994
+    }
+  },
+  "test": [
+    {
+      "form": "full form",
+      "price": "raw",
+      "MAE": 3614.9101815185554,
+      "MdAPE": 7.673626748664053,
+      "within 10%": 60.425,
+      "80% covers": 80.10000000000001,
+      "50% covers": 50.349999999999994
+    },
+    {
+      "form": "full form",
+      "price": "smoothed (own km weight 10)",
+      "MAE": 3614.413275710379,
+      "MdAPE": 7.717144568712385,
+      "within 10%": 60.4,
+      "80% covers": 80.125,
+      "50% covers": 50.349999999999994
+    },
+    {
+      "form": "minimal form",
+      "price": "raw",
+      "MAE": 4601.289802505493,
+      "MdAPE": 10.726403328480187,
+      "within 10%": 47.099999999999994,
+      "80% covers": 80.75,
+      "50% covers": 49.325
+    },
+    {
+      "form": "minimal form",
+      "price": "smoothed (own km weight 10)",
+      "MAE": 4608.14283234386,
+      "MdAPE": 10.734453800408758,
+      "within 10%": 46.9,
+      "80% covers": 80.7,
+      "50% covers": 49.325
+    }
+  ],
+  "curves": {
+    "full form": {
+      "raw curves rising > 0.5%": 3888,
+      "of": 4000,
+      "median price change %": 7.771561172376096e-14
+    },
+    "minimal form": {
+      "raw curves rising > 0.5%": 3653,
+      "of": 4000,
+      "median price change %": 8.881784197001252e-14
+    }
+  }
+}

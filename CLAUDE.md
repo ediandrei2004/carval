@@ -69,7 +69,7 @@ An enthusiast destination, not just a one-shot valuation tool. Explicitly NOT a 
 Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Opel), in one shared model: old cars first (worn vs collectible), then VW-group generations. Side finding: without a country field, both models price NL/AT cars 6-8% too low.
 
 **Known issues from the user's click-test (2026-10-18), for later:**
-- **Price vs mileage isn't monotone for thin cars.** A 2012 RS 5 is priced lower at 90k km than at 200k km, and barely above 300k km. Planned fix: XGBoost `monotone_constraints` (price non-increasing in mileage; mind `km_per_year` = mileage/age, which carries mileage too). Normal cars (e.g. a Passat) curve fine.
+- ~~Price vs mileage isn't monotone~~ **Fixed 2026-10-26** (`src/mileage_curve.py`, `reports/mileage_smoothing.md`). The API prices each car on a 0-600k km grid plus its own exact mileage, then fits a non-increasing curve per quantile (isotonic regression on log prices, own mileage weighted 10, chosen on val). /predict and /predict/curve read from that one curve, and the SHAP Mileage driver absorbs the smoothing change, so drivers still add up. Test cost: none (MAE 3,614 vs 3,615). 3,888 of 4,000 raw curves had risen somewhere. Including the own mileage matters: the model learned real steps at round mileages (99k vs 100k), and reading between 10k grid points cost ~7% MAE. A 2012 RS 5 now falls from €37.6k at 90k to €24.0k at 200k.
 - **The engine list needs its own cleanup project** (user, 2026-10-22: "really complicated for no good reason and it kinda breaks things"). Known problems in `catalog/engines.csv` → `build_eu_ui_lookup._engine_options`:
   - The RS 5's 2.9 V6 shows as a 3.0.
   - A fake "1.6L diesel 170 HP" Passat exists.

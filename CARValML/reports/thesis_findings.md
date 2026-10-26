@@ -95,6 +95,33 @@ Median % error, full form:
 - **Implication.** More data helps where it fills gaps (rare models, old cars, new markets such as Romania), not as raw volume. A million more listings like the current ones would move the overall error from 7.7% to about 7.5%. More *information per car* (condition, equipment, country) would lower the floor itself.
 - **Caveat.** The model size was fixed. Finding 3 shows that much more data also needs a bigger model.
 
+## 5. "More km never raises the price": a constraint that didn't hold, and a fix that did (2026-10-26)
+
+*Reports: `monotone_experiment.md`, `mileage_smoothing.md`. Code: `src/mileage_curve.py`.*
+
+**The problem.** A 2012 RS 5 was priced lower at 90k km than at 200k km. Across 4,000 test cars, **3,888 raw price-vs-mileage curves rose somewhere** by more than 0.5%. Tree models learn the mileage effect from data, and they wiggle where data is thin.
+
+**XGBoost's built-in monotone constraints didn't work here.** With the quantile objective, XGBoost re-fits leaf values after each tree, which breaks the constraint: 388 of 500 curves still rose. On top of that, it cost ~2% accuracy.
+
+**Post-processing did work.** Isotonic regression on each car's predicted curve, per quantile, in log space.
+
+**The detail that mattered:** the car's own mileage must be in the curve, and weighted. The model has learned real price steps at round mileages (99,000 vs 100,000 km). Reading a car's price between 10k grid points cost ~7% MAE, while including the exact mileage cost nothing.
+
+Weight choice on val (MAE):
+
+| Variant | MAE |
+|---|---|
+| raw | 4,083 |
+| grid only | 4,382 |
+| weight 1 | 4,258 |
+| weight 3 | 4,176 |
+| weight 10 | 4,117 |
+| weight 30 | 4,096 |
+
+Weight 10 was chosen (MdAPE 7.90% vs 7.93% raw).
+
+**Test** (served eu_v7, 4,000 cars): MAE €3,614 vs €3,615 raw, 80% band coverage 80.1% both. Every curve is now non-increasing.
+
 ## Side findings to keep in mind
 
 - **Country.** Without a country field, the model prices Dutch and Austrian cars 6–8% too low and German ones ~3% too high. The form doesn't ask for the country yet.

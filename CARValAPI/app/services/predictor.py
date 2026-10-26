@@ -13,6 +13,7 @@ if str(_ML_DIR) not in sys.path:
 
 import json
 
+from src import mileage_curve as MC
 from src import ranges as R
 from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
@@ -191,6 +192,19 @@ def _calibrated(rows: list[dict], car_data) -> tuple[np.ndarray, str, int]:
     return cal, bucket, n
 
 
+def _mileage_profile(base: dict, car_data) -> tuple[np.ndarray, np.ndarray, str, int]:
+    """The car's calibrated quantiles over the mileage grid plus its own mileage, smoothed so the
+    price never rises with more km (src/mileage_curve.py): (km points, quantiles, bucket, support).
+    /predict and /predict/curve both read from this curve, anchored at the car's own mileage, so
+    the single price and the depreciation graph agree there."""
+    own = car_data.mileage
+    safe_age = base["car_age"] if base["car_age"] > 0 else 1
+    km = MC.points(own)
+    rows = [{**base, "mileage": float(m), "km_per_year": m / safe_age} for m in km]
+    cal, bucket, n = _calibrated(rows, car_data)
+    return km, MC.smooth(km, cal, own), bucket, n
+
+
 def _driver_detail(factor: str, row: dict, car_data) -> str:
     """What the factor is for this car, in words."""
     blank = "not specified"
@@ -227,7 +241,8 @@ def _driver_detail(factor: str, row: dict, car_data) -> str:
 
 def predict_car_price(car_data):
     row = _build_row(car_data)
-    cal, bucket, n_support = _calibrated([row], car_data)
+    km, profile, bucket, n_support = _mileage_profile(row, car_data)
+    cal = MC.at(km, profile, row["mileage"])
     q10, q25, q50, q75, q90 = (float(x) for x in cal[0])
     predicted_price, low, high = q50, q10, q90
 
@@ -278,6 +293,15 @@ def predict_car_price(car_data):
             m["log"] += g["log"]
             m["pct"] = float(np.expm1(m["log"]) * 100)
             shap["drivers"] = sorted(by.values(), key=lambda d: -abs(d["eur"]))
+    # the mileage smoothing moved the price a little away from the raw model output: that
+    # difference is a mileage effect, so it goes to the Mileage driver and the sum stays exact
+    by = {d["factor"]: d for d in shap["drivers"]}
+    if "Mileage" in by and shap["price"] > 0:
+        m = by["Mileage"]
+        m["eur"] += q50 - shap["price"]
+        m["log"] += float(np.log(q50 / shap["price"]))
+        m["pct"] = float(np.expm1(m["log"]) * 100)
+        shap["drivers"] = sorted(by.values(), key=lambda d: -abs(d["eur"]))
     drivers = [{"factor": d["factor"], "detail": _driver_detail(d["factor"], row, car_data),
                 "effect_eur": round(d["eur"], 0), "effect_pct": round(d["pct"], 1)}
                for d in shap["drivers"]]
@@ -308,9 +332,8 @@ def predict_curve(car_data, mileages: list[int]):
     """
     mileages = [max(0, int(m)) for m in mileages][:200]
     base = _build_row(car_data)                    # identity and generation computed once
-    safe_age = base["car_age"] if base["car_age"] > 0 else 1
-    rows = [{**base, "mileage": m, "km_per_year": m / safe_age} for m in mileages]
-    cal, _, _ = _calibrated(rows, car_data)
+    km, profile, _, _ = _mileage_profile(base, car_data)
+    cal = MC.at(km, profile, mileages)             # the same smoothed curve /predict reads from
     return {
         "points": [
             {"mileage": m, "price": round(float(q[2]), 2), "low": round(float(q[0]), 2), "high": round(float(q[4]), 2)}
