@@ -35,10 +35,11 @@ export default function FeaturedCar({ car }: { car: Featured }) {
   const spec = `${car.gearbox}, ${car.liters.toFixed(1)}L ${FUEL[car.fuel] ?? car.fuel}, ${car.hp} hp`
   const thumbs = [1, 2, 3, 4].map((i) => car.photos[i])
 
+  // wide and short like Cars & Bids: about 4:1 overall, the big photo ~63% of the width
   return (
-    <div className="grid gap-1.5 overflow-hidden rounded-2xl md:h-[560px] md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2">
+    <div className="grid gap-1.5 overflow-hidden rounded-2xl md:aspect-[4/1] md:grid-cols-[3.4fr_1fr_1fr] md:grid-rows-2">
       {/* the big photo, with the car's story on it */}
-      <div className="relative aspect-[4/3] md:row-span-2 md:aspect-auto">
+      <div className="relative aspect-[16/9] md:row-span-2 md:aspect-auto">
         <Tile src={car.photos[0]} alt={`${car.year} ${name}`} segment={car.segment} className="" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/65" />
         <span className="absolute left-4 top-4 rounded-md bg-black/60 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white">
