@@ -46,8 +46,13 @@ export default function HomePage() {
     <main className="min-h-screen text-ink">
       <Topbar />
 
+      {/* the featured car is the hero image, Cars & Bids style */}
+      <section className="mx-auto max-w-[1360px] px-4 pt-6 md:px-8">
+        <FeaturedCar car={{ ...(home.featured as StripListing), photos: home.featured.photos }} />
+      </section>
+
       {/* the one thing everyone comes for */}
-      <section className="mx-auto max-w-3xl px-4 pb-12 pt-16 text-center md:pt-24">
+      <section className="mx-auto max-w-3xl px-4 pb-14 pt-12 text-center md:pt-16">
         <h1 className="font-display text-[clamp(44px,7vw,80px)] font-bold leading-[1.02] tracking-tight">
           What&apos;s your car worth?
         </h1>
@@ -59,14 +64,9 @@ export default function HomePage() {
         </Link>
       </section>
 
-      {/* the featured car: big photos for the people who love cars, Cars & Bids style */}
-      <section className="mx-auto max-w-6xl px-4 pb-14 md:px-6">
-        <FeaturedCar car={{ ...(home.featured as StripListing), photos: home.featured.photos }} />
-      </section>
-
       {/* browse: real listings sliding past, each with our verdict */}
       <section className="border-t border-line py-14">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-end justify-between gap-4 px-4 md:px-6">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-end justify-between gap-4 px-4 md:px-8">
           <div>
             <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Browse listings</h2>
             <p className="mt-1 text-ink2">Real cars for sale, and what we think of the price.</p>
@@ -75,7 +75,7 @@ export default function HomePage() {
             See all listings
           </Link>
         </div>
-        <div className="mt-6">
+        <div className="mx-auto mt-6 max-w-[1360px] px-4 md:px-8">
           {/* while the listing window is being designed: one A5 on repeat (see build_home_data.DEMO) */}
           <ListingStrip
             listings={home.listings as StripListing[]}
@@ -86,7 +86,7 @@ export default function HomePage() {
 
       {/* vehicle types: our drawn side views, how mobile.de and AutoScout24 let you browse */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 md:px-8">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Vehicle types</h2>
           <p className="mt-1 text-ink2">From city hatchbacks to supercars.</p>
           <div className="mt-8">
@@ -97,7 +97,7 @@ export default function HomePage() {
 
       {/* brands */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 md:px-8">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Popular brands</h2>
           <p className="mt-1 text-ink2">Pick one to value your car.</p>
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
@@ -110,7 +110,7 @@ export default function HomePage() {
 
       {/* what moves a price, measured in our listings */}
       <section className="border-t border-line">
-        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+        <div className="mx-auto max-w-[1360px] px-4 py-14 md:px-8">
           <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">What makes a car hold its value?</h2>
           <p className="mt-1 max-w-[60ch] text-ink2">Measured on our listings, comparing otherwise identical cars.</p>
           <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -138,7 +138,7 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-start justify-between gap-6 px-4 py-8 text-sm text-ink3 md:px-6">
+        <div className="mx-auto flex max-w-[1360px] flex-wrap items-start justify-between gap-6 px-4 py-8 text-sm text-ink3 md:px-6">
           <div className="max-w-[60ch] space-y-1">
             <p>
               <span className="font-display text-base font-bold text-ink">

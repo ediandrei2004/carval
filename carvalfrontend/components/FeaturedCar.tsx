@@ -36,7 +36,7 @@ export default function FeaturedCar({ car }: { car: Featured }) {
   const thumbs = [1, 2, 3, 4].map((i) => car.photos[i])
 
   return (
-    <div className="grid gap-1.5 overflow-hidden rounded-2xl md:h-[440px] md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2">
+    <div className="grid gap-1.5 overflow-hidden rounded-2xl md:h-[560px] md:grid-cols-[2fr_1fr_1fr] md:grid-rows-2">
       {/* the big photo, with the car's story on it */}
       <div className="relative aspect-[4/3] md:row-span-2 md:aspect-auto">
         <Tile src={car.photos[0]} alt={`${car.year} ${name}`} segment={car.segment} className="" />

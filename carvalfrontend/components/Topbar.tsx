@@ -5,7 +5,7 @@ import ThemeToggle from "./ThemeToggle"
 export default function Topbar() {
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ground/90 backdrop-blur">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 px-4 py-3 md:px-6">
+      <div className="mx-auto flex max-w-[1360px] items-center justify-between gap-4 px-4 py-3 md:px-8">
         <Link href="/" className="font-display text-[24px] font-bold tracking-tight">
           Car<span className="text-accent">Val</span>
         </Link>

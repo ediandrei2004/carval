@@ -317,7 +317,7 @@ export default function ListingStrip({ listings, repeat = 1 }: { listings: Strip
         className={`marquee ${open ? "is-paused" : ""}`}
         style={{ "--marquee-duration": `${copy.length * 6}s` } as React.CSSProperties}
       >
-        <div className="marquee-track px-4 py-2">
+        <div className="marquee-track py-2">
           {cards("a")}
           {/* the second copy makes the loop seamless; hidden from screen readers and when motion is off */}
           <div className="marquee-copy flex gap-4" aria-hidden="true" inert>
