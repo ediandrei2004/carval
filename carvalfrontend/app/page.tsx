@@ -1,6 +1,8 @@
 import Link from "next/link"
+import FeaturedCar from "../components/FeaturedCar"
 import ListingStrip, { StripListing } from "../components/ListingStrip"
 import Topbar from "../components/Topbar"
+import VehicleTypes from "../components/VehicleTypes"
 import home from "../data/home.json"
 import { eurK, num } from "../lib/format"
 
@@ -45,7 +47,7 @@ export default function HomePage() {
       <Topbar />
 
       {/* the one thing everyone comes for */}
-      <section className="mx-auto max-w-3xl px-4 pb-16 pt-20 text-center md:pt-28">
+      <section className="mx-auto max-w-3xl px-4 pb-12 pt-16 text-center md:pt-24">
         <h1 className="font-display text-[clamp(44px,7vw,80px)] font-bold leading-[1.02] tracking-tight">
           What&apos;s your car worth?
         </h1>
@@ -55,6 +57,11 @@ export default function HomePage() {
         <Link href="/valuation" className="btn-primary mt-9 !px-9 !py-4 !text-lg">
           Value my car
         </Link>
+      </section>
+
+      {/* the featured car: big photos for the people who love cars, Cars & Bids style */}
+      <section className="mx-auto max-w-6xl px-4 pb-14 md:px-6">
+        <FeaturedCar car={{ ...(home.featured as StripListing), photos: home.featured.photos }} />
       </section>
 
       {/* browse: real listings sliding past, each with our verdict */}
@@ -74,6 +81,17 @@ export default function HomePage() {
             listings={home.listings as StripListing[]}
             repeat={home.listings.length < 6 ? Math.ceil(8 / home.listings.length) : 1}
           />
+        </div>
+      </section>
+
+      {/* vehicle types: our drawn side views, how mobile.de and AutoScout24 let you browse */}
+      <section className="border-t border-line">
+        <div className="mx-auto max-w-6xl px-4 py-14 md:px-6">
+          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Vehicle types</h2>
+          <p className="mt-1 text-ink2">From city hatchbacks to supercars.</p>
+          <div className="mt-8">
+            <VehicleTypes types={home.types} />
+          </div>
         </div>
       </section>
 

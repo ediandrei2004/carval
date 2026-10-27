@@ -157,16 +157,54 @@ def _factors(df: pd.DataFrame) -> dict:
     }
 
 
+# body type per listing, as drawn by components/CarSilhouette.tsx. AutoScout24 2025 states it;
+# the 2023 German file doesn't, so its model name ("Passat Variant", "A4 Avant", "Golf Cabrio")
+# or else the size class decides.
+AS24_BODY = {"Sedan": "sedan", "Station wagon": "estate", "Coupe": "coupe", "Convertible": "convertible",
+             "Compact": "hatchback", "Off-Road/Pick-up": "suv", "Van": "mpv", "Transporter": "van"}
+ESTATE_RE = r"(?i)\b(variant|avant|touring|kombi|estate|break|sw|sports ?tourer|shooting ?brake|t-modell|allroad|alltrack)\b"
+CONVERTIBLE_RE = r"(?i)\b(cabrio\w*|convertible|roadster|spider|spyder)\b"
+COUPE_RE = r"(?i)\bcoup[eé]\b"
+TYPE_LABEL = {"sedan": "Sedan", "estate": "Estate", "hatchback": "Hatchback", "suv": "SUV", "coupe": "Coupe",
+              "convertible": "Convertible", "mpv": "MPV", "van": "Van", "pickup": "Pickup", "supercar": "Supercar"}
+
+
+def _kind_from_segment(segment: str) -> str:
+    s = str(segment).upper()
+    if s.startswith("SUV"):
+        return "suv"
+    return {"MPV": "mpv", "VAN": "van", "PICKUP": "pickup", "SUPER": "supercar",
+            "SPORTS": "coupe", "GT": "coupe", "D": "sedan", "E": "sedan", "F": "sedan"}.get(s, "hatchback")
+
+
+def _types(df: pd.DataFrame) -> list[dict]:
+    text = df["model"].astype(str) + " " + df["model_version"].astype(str)
+    from_segment = df["segment"].map(_kind_from_segment)
+    from_name = np.select([text.str.contains(CONVERTIBLE_RE), text.str.contains(ESTATE_RE), text.str.contains(COUPE_RE)],
+                          ["convertible", "estate", "coupe"], default="")
+    stated = df["body_type"].map(AS24_BODY).fillna("")
+    kind = np.where(stated != "", stated, np.where(from_name != "", from_name, from_segment))
+    # the size class knows better for these two: a "Van" body can be a Sprinter, an off-roader a pickup
+    seg_kind = from_segment.to_numpy()
+    kind = np.where(np.isin(seg_kind, ["pickup", "supercar", "van"]), seg_kind, kind)
+    counts = pd.Series(kind).value_counts()
+    return [{"kind": k, "label": TYPE_LABEL[k], "count": int(n)} for k, n in counts.items() if k in TYPE_LABEL]
+
+
 def main():
     cfg = CONFIGS[predictor.ACTIVE_CONFIG]
     df = load_training_frame(cfg.sources)
     seg = segment_lookup()
+    listings = _listings(df, seg)
     data = {
         "generated": datetime.now().isoformat(timespec="seconds"),
         "model": predictor.ACTIVE_CONFIG,
         "listings_total": int(len(df)),
         "brands_total": int(df["manufacturer"].nunique()),
-        "listings": _listings(df, seg),
+        # the featured car: the first DEMO listing for now (more photos once real listings exist)
+        "featured": {**listings[0], "photos": [listings[0]["photo"]] if listings[0].get("photo") else []},
+        "listings": listings,
+        "types": _types(df),
         "brands": _brands(df),
         "factors": _factors(df),
     }

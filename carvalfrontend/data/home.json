@@ -1,8 +1,63 @@
 {
- "generated": "2026-10-26T22:18:58",
+ "generated": "2026-10-27T14:32:45",
  "model": "eu_v7",
  "listings_total": 345804,
  "brands_total": 53,
+ "featured": {
+  "id": "07235eef-65e1-4d57-858d-fef58c4ecaff",
+  "title": "Audi A5 Sportback 40 TDI quattro S line",
+  "photo": "/listings/audi-a5-sportback.jpg",
+  "make": "Audi",
+  "model": "A5",
+  "version": "Sportback 2.0 TDI quattro sport S-Line BO*Matr",
+  "generation": "A5 F5, facelift",
+  "segment": "D",
+  "year": 2020,
+  "reg_month": 7,
+  "mileage": 110568,
+  "fuel": "Diesel",
+  "gearbox": "Automatic",
+  "drivetrain": "4WD",
+  "hp": 190,
+  "liters": 2.0,
+  "colour": "Grey",
+  "interior": "Black",
+  "country": "DE",
+  "price": 31490.0,
+  "fair_price": 28400.0,
+  "low": 25000.0,
+  "high": 32700.0,
+  "typical_low": 25400.0,
+  "typical_high": 31800.0,
+  "comparable": 732,
+  "verdict": "fair",
+  "difference": 3100.0,
+  "drivers": [
+   {
+    "factor": "Age",
+    "detail": "first registered 2020",
+    "eur": 4318.0
+   },
+   {
+    "factor": "Mileage",
+    "detail": "110,568 km",
+    "eur": -2808.0
+   },
+   {
+    "factor": "Generation",
+    "detail": "A5 F5, facelift",
+    "eur": 2375.0
+   },
+   {
+    "factor": "Model",
+    "detail": "Audi A5",
+    "eur": 1674.0
+   }
+  ],
+  "photos": [
+   "/listings/audi-a5-sportback.jpg"
+  ]
+ },
  "listings": [
   {
    "id": "07235eef-65e1-4d57-858d-fef58c4ecaff",
@@ -55,6 +110,58 @@
      "eur": 1674.0
     }
    ]
+  }
+ ],
+ "types": [
+  {
+   "kind": "suv",
+   "label": "SUV",
+   "count": 104952
+  },
+  {
+   "kind": "hatchback",
+   "label": "Hatchback",
+   "count": 88238
+  },
+  {
+   "kind": "sedan",
+   "label": "Sedan",
+   "count": 52437
+  },
+  {
+   "kind": "estate",
+   "label": "Estate",
+   "count": 33563
+  },
+  {
+   "kind": "coupe",
+   "label": "Coupe",
+   "count": 23444
+  },
+  {
+   "kind": "convertible",
+   "label": "Convertible",
+   "count": 15161
+  },
+  {
+   "kind": "mpv",
+   "label": "MPV",
+   "count": 14363
+  },
+  {
+   "kind": "van",
+   "label": "Van",
+   "count": 11613
+  },
+  {
+   "kind": "pickup",
+   "label": "Pickup",
+   "count": 1373
+  },
+  {
+   "kind": "supercar",
+   "label": "Supercar",
+   "count": 660
   }
  ],
  "brands": [
