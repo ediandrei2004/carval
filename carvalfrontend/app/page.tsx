@@ -1,4 +1,5 @@
 import Link from "next/link"
+import BrandLogo, { hasLogo } from "../components/BrandLogo"
 import FeaturedCar from "../components/FeaturedCar"
 import ListingStrip, { StripListing } from "../components/ListingStrip"
 import Topbar from "../components/Topbar"
@@ -16,11 +17,19 @@ function BrandTile({ b }: { b: Brand }) {
   return (
     <Link
       href={`/valuation?make=${encodeURIComponent(b.make)}`}
-      className="min-w-0 rounded-xl border border-line bg-panel p-4 transition hover:border-accent sm:p-5"
+      className="group min-w-0 rounded-xl border border-line bg-panel p-4 text-center transition hover:border-accent sm:p-5"
     >
+      {/* the logo (or, without one, the name in large type) in a fixed-height slot so tiles line up */}
+      <div className="grid h-14 place-items-center">
+        <BrandLogo
+          make={b.make}
+          className="h-12 w-20 text-ink transition group-hover:text-accent"
+          fallbackClassName="font-display text-xl font-bold leading-tight break-words transition group-hover:text-accent"
+        />
+      </div>
       {/* min-w-0 + break-words: "Mercedes-Benz" must not push a two-column phone grid wider than the screen */}
-      <p className="font-display text-lg font-bold break-words sm:text-xl">{b.make}</p>
-      <p className="mt-1 text-sm text-ink2">{num(b.listings)} cars</p>
+      {hasLogo(b.make) ? <p className="mt-3 font-semibold break-words">{b.make}</p> : <div className="mt-3" />}
+      <p className="mt-0.5 text-sm text-ink2">{num(b.listings)} cars</p>
       <p className="text-xs text-ink3">
         mostly {eurK(b.low)} – {eurK(b.high)}
       </p>

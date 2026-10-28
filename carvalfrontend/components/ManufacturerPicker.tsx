@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import BrandLogo from "./BrandLogo"
 
 type Props = {
   label: string
@@ -77,9 +78,10 @@ export default function ManufacturerPicker({
         >
           <span
             className={
-              value ? "font-display text-lg font-semibold text-ink" : "text-ink3"
+              value ? "flex items-center gap-3 font-display text-lg font-semibold text-ink" : "text-ink3"
             }
           >
+            {value ? <BrandLogo make={value} className="h-6 w-6" fallbackClassName="hidden" /> : null}
             {value || placeholder}
           </span>
           <span className="microlabel">{open ? "Close" : "Browse"}</span>
@@ -109,7 +111,10 @@ export default function ManufacturerPicker({
                         : "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
                     }`}
                   >
-                    {manufacturer}
+                    <span className="flex items-center gap-2">
+                      <BrandLogo make={manufacturer} className="h-5 w-5" fallbackClassName="hidden" />
+                      {manufacturer}
+                    </span>
                   </button>
                 )
               })}
@@ -138,7 +143,10 @@ export default function ManufacturerPicker({
                               : "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
                           }`}
                         >
-                          {manufacturer}
+                          <span className="flex items-center gap-2.5">
+                            <BrandLogo make={manufacturer} className="h-5 w-5" fallbackClassName="hidden" />
+                            {manufacturer}
+                          </span>
                         </button>
                       )
                     })}
