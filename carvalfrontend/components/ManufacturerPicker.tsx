@@ -143,10 +143,7 @@ export default function ManufacturerPicker({
                               : "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
                           }`}
                         >
-                          <span className="flex items-center gap-2.5">
-                            <BrandLogo make={manufacturer} className="h-5 w-5" fallbackClassName="hidden" />
-                            {manufacturer}
-                          </span>
+                          {manufacturer}
                         </button>
                       )
                     })}
