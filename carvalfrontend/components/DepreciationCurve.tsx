@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import { CurvePoint } from "../lib/api"
+import { interpolate } from "../lib/curve"
 import { watchColours } from "../lib/theme"
 
 type Props = {
@@ -21,22 +22,6 @@ function withAlpha(hex: string, alpha: number) {
   return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${alpha})`
 }
 
-export function interpolate(points: CurvePoint[], km: number): number {
-  if (points.length === 0) return 0
-  if (km <= points[0].mileage) return points[0].price
-  const last = points[points.length - 1]
-  if (km >= last.mileage) return last.price
-
-  for (let i = 1; i < points.length; i++) {
-    if (km <= points[i].mileage) {
-      const a = points[i - 1]
-      const b = points[i]
-      const t = (km - a.mileage) / (b.mileage - a.mileage)
-      return a.price + (b.price - a.price) * t
-    }
-  }
-  return last.price
-}
 
 const PAD = { l: 62, r: 22, t: 18, b: 34 }
 
@@ -238,3 +223,5 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
     </div>
   )
 }
+
+export { interpolate } // still importable from here by client code

@@ -11,7 +11,7 @@ type Props = {
 const SHOWN = 6 // the rest is folded into "Other factors"
 
 function eur(n: number) {
-  return `${n >= 0 ? "+" : "−"}EUR ${Math.round(Math.abs(n)).toLocaleString("en-US")}`
+  return `${n >= 0 ? "+" : "−"}€${Math.round(Math.abs(n)).toLocaleString("en-US")}`
 }
 
 // Diverging bars: starting from the average listing, what moved this car's price.
@@ -30,7 +30,7 @@ export default function PriceDrivers({ baseline, price, drivers }: Props) {
       <div className="flex items-baseline justify-between border-b border-line pb-3 text-sm">
         <span className="text-ink3">Average listing in our data</span>
         <span className="font-display font-semibold tabular-nums text-ink2">
-          EUR {Math.round(baseline).toLocaleString("en-US")}
+          €{Math.round(baseline).toLocaleString("en-US")}
         </span>
       </div>
 
@@ -63,7 +63,7 @@ export default function PriceDrivers({ baseline, price, drivers }: Props) {
       <div className="flex items-baseline justify-between pt-3 text-sm">
         <span className="text-ink3">Estimate for this car</span>
         <span className="font-display text-lg font-bold tabular-nums text-ink">
-          EUR {Math.round(price).toLocaleString("en-US")}
+          €{Math.round(price).toLocaleString("en-US")}
         </span>
       </div>
     </div>

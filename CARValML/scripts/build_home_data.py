@@ -34,6 +34,7 @@ from src.data_sources import load_training_frame  # noqa: E402
 from src.taxonomy import segment_lookup, segment_of  # noqa: E402
 
 OUT = ROOT.parent / "carvalfrontend" / "data" / "home.json"
+PAGES_OUT = ROOT.parent / "carvalfrontend" / "data" / "listings.json"   # listing pages
 N_LISTINGS = 16
 N_BRANDS = 10
 SEED = 21
@@ -77,6 +78,54 @@ def _record(r, seg, title=None, photo=None):
         "comparable": res["support"]["comparable_listings"],
         "verdict": v, "difference": round(float(r.price) - res["predicted_price"], -2),
         "drivers": [{"factor": d["factor"], "detail": d["detail"], "eur": d["effect_eur"]} for d in res["drivers"][:4]],
+    }
+
+
+CURVE_KM = list(range(0, 300_001, 10_000))
+N_SIMILAR = 6
+
+
+def _page(rec: dict, r, df: pd.DataFrame, seg, gens: pd.DataFrame) -> dict:
+    """Everything the listing page shows (carvalfrontend/app/listings/[id]): the full price
+    breakdown, this car's price-vs-km curve, what the model asks at each age, its generations,
+    and the most similar 2025 listings, all from the served model and the real listings."""
+    car = CarInput(manufacturer=r.manufacturer, model=r.model_line, year=int(r.year), mileage=int(r.mileage),
+                   fuel_type=r.fuel_type, transmission=r.transmission, drivetrain=_known(r.drivetrain),
+                   exterior_color=_known(r.exterior_color), interior_color=_known(r.interior_color),
+                   engine=f"{r.engine_liters:.1f}L engine · {int(r.engine_hp)} HP", asking_price=float(r.price))
+    full = predictor.predict_car_price(car)
+    curve = predictor.predict_curve(car, CURVE_KM)["points"]
+
+    same = (df["manufacturer"] == r.manufacturer) & (df["model_line"] == r.model_line) & (df["variant_tier"] == r.variant_tier)
+    by_age = df[same & df["car_age"].between(0, 15)].groupby("car_age")["price"].agg(["median", "size"])
+    by_age = by_age[by_age["size"] >= 15]
+
+    near = df[same & (df["source"] == "as24") & (df["id"] != r.id) & ((df["year"] - r.year).abs() <= 1)
+              & df["engine_hp"].notna() & df["engine_liters"].between(0.6, 7)
+              & df["transmission"].isin(["Automatic", "Manual"])]
+    near = near.assign(dist=(near["mileage"] - r.mileage).abs() / 20_000 + (near["engine_hp"] - r.engine_hp).abs() / 30
+                       + (near["year"] - r.year).abs()).nsmallest(N_SIMILAR, "dist")
+    similar = [_record(s, seg) for s in near.itertuples()]
+
+    g = gens[(gens["make"] == r.manufacturer) & (gens["model_line"] == r.model_line)].sort_values("gen_start")
+    current = (rec.get("generation") or "").replace(f"{r.model_line} ", "").split(",")[0].strip()
+    return {
+        **rec,
+        "body_type": _known(r.body_type), "age": int(r.car_age), "listing_year": int(r.listing_year),
+        "baseline": full["baseline_price"],
+        "drivers_all": full["drivers"],
+        "curve": curve,
+        "market": {"listings": int(same.sum()),
+                   "by_age": [{"age": int(a), "median": float(round(m["median"], -2)), "n": int(m["size"])}
+                              for a, m in by_age.iterrows()]},
+        "generations": [{"code": x.generation, "from": int(x.gen_start),
+                         "to": None if pd.isna(x.gen_end) else int(x.gen_end),
+                         "facelift": None if pd.isna(x.facelift_year) else int(x.facelift_year),
+                         "note": x.note if isinstance(x.note, str) else None, "current": x.generation == current}
+                        for x in g.itertuples()],
+        "similar": [{k: s[k] for k in ("id", "make", "model", "generation", "segment", "year", "mileage", "fuel",
+                                        "gearbox", "hp", "price", "fair_price", "verdict", "difference", "country")}
+                    for s in similar],
     }
 
 
@@ -210,6 +259,20 @@ def main():
     }
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(data, indent=1, ensure_ascii=False), encoding="utf-8")
+
+    # one page per listing shown on the home page
+    from src.generations import load_generations, pinned_path
+    gens = load_generations(pinned_path(cfg.version_tag))
+    rows = df.set_index("id", drop=False)
+    pages = {}
+    for rec in listings:
+        if rec["id"] in pages:
+            continue
+        page = _page(rec, rows.loc[rec["id"]], df, seg, gens)
+        page["photos"] = [rec["photo"]] if rec.get("photo") else []
+        pages[rec["id"]] = page
+    PAGES_OUT.write_text(json.dumps(pages, indent=1, ensure_ascii=False), encoding="utf-8")
+    print(f"[HOME] {len(pages)} listing pages -> {PAGES_OUT}")
     print(f"[HOME] {len(data['listings'])} listings, {len(data['brands'])} brands, factors {data['factors']} -> {OUT}")
 
 

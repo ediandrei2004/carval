@@ -1,0 +1,532 @@
+{
+ "07235eef-65e1-4d57-858d-fef58c4ecaff": {
+  "id": "07235eef-65e1-4d57-858d-fef58c4ecaff",
+  "title": "Audi A5 Sportback 40 TDI quattro S line",
+  "photo": "/listings/audi-a5-sportback.jpg",
+  "make": "Audi",
+  "model": "A5",
+  "version": "Sportback 2.0 TDI quattro sport S-Line BO*Matr",
+  "generation": "A5 F5, facelift",
+  "segment": "D",
+  "year": 2020,
+  "reg_month": 7,
+  "mileage": 110568,
+  "fuel": "Diesel",
+  "gearbox": "Automatic",
+  "drivetrain": "4WD",
+  "hp": 190,
+  "liters": 2.0,
+  "colour": "Grey",
+  "interior": "Black",
+  "country": "DE",
+  "price": 31490.0,
+  "fair_price": 28400.0,
+  "low": 25000.0,
+  "high": 32700.0,
+  "typical_low": 25400.0,
+  "typical_high": 31800.0,
+  "comparable": 732,
+  "verdict": "fair",
+  "difference": 3100.0,
+  "drivers": [
+   {
+    "factor": "Age",
+    "detail": "first registered 2020",
+    "eur": 4318.0
+   },
+   {
+    "factor": "Mileage",
+    "detail": "110,568 km",
+    "eur": -2808.0
+   },
+   {
+    "factor": "Generation",
+    "detail": "A5 F5, facelift",
+    "eur": 2375.0
+   },
+   {
+    "factor": "Model",
+    "detail": "Audi A5",
+    "eur": 1674.0
+   }
+  ],
+  "body_type": "Sedan",
+  "age": 5,
+  "listing_year": 2025,
+  "baseline": 22757.0,
+  "drivers_all": [
+   {
+    "factor": "Age",
+    "detail": "first registered 2020",
+    "effect_eur": 4318.0,
+    "effect_pct": 18.5
+   },
+   {
+    "factor": "Mileage",
+    "detail": "110,568 km",
+    "effect_eur": -2808.0,
+    "effect_pct": -10.4
+   },
+   {
+    "factor": "Generation",
+    "detail": "A5 F5, facelift",
+    "effect_eur": 2375.0,
+    "effect_pct": 9.8
+   },
+   {
+    "factor": "Model",
+    "detail": "Audi A5",
+    "effect_eur": 1674.0,
+    "effect_pct": 6.8
+   },
+   {
+    "factor": "Gearbox",
+    "detail": "Automatic",
+    "effect_eur": 687.0,
+    "effect_pct": 2.7
+   },
+   {
+    "factor": "Version",
+    "detail": "standard A5",
+    "effect_eur": -640.0,
+    "effect_pct": -2.5
+   },
+   {
+    "factor": "Drivetrain",
+    "detail": "4WD",
+    "effect_eur": 556.0,
+    "effect_pct": 2.2
+   },
+   {
+    "factor": "Market",
+    "detail": "asking prices of the 2025 market",
+    "effect_eur": -552.0,
+    "effect_pct": -2.1
+   },
+   {
+    "factor": "Fuel",
+    "detail": "Diesel",
+    "effect_eur": 159.0,
+    "effect_pct": 0.6
+   },
+   {
+    "factor": "Engine",
+    "detail": "2.0L engine · 190 HP",
+    "effect_eur": -87.0,
+    "effect_pct": -0.3
+   },
+   {
+    "factor": "Colours",
+    "detail": "Grey / Black",
+    "effect_eur": -5.0,
+    "effect_pct": -0.0
+   }
+  ],
+  "curve": [
+   {
+    "mileage": 0,
+    "price": 38433.33,
+    "low": 32183.05,
+    "high": 42922.74
+   },
+   {
+    "mileage": 10000,
+    "price": 34571.55,
+    "low": 32183.05,
+    "high": 39155.71
+   },
+   {
+    "mileage": 20000,
+    "price": 32712.06,
+    "low": 31514.12,
+    "high": 39155.71
+   },
+   {
+    "mileage": 30000,
+    "price": 32211.22,
+    "low": 31360.4,
+    "high": 39155.71
+   },
+   {
+    "mileage": 40000,
+    "price": 31902.8,
+    "low": 30342.02,
+    "high": 39112.23
+   },
+   {
+    "mileage": 50000,
+    "price": 31086.57,
+    "low": 29967.7,
+    "high": 37077.74
+   },
+   {
+    "mileage": 60000,
+    "price": 30299.55,
+    "low": 28221.32,
+    "high": 36495.16
+   },
+   {
+    "mileage": 70000,
+    "price": 29770.38,
+    "low": 27773.12,
+    "high": 35741.78
+   },
+   {
+    "mileage": 80000,
+    "price": 29351.14,
+    "low": 27455.98,
+    "high": 35480.33
+   },
+   {
+    "mileage": 90000,
+    "price": 28889.91,
+    "low": 26504.33,
+    "high": 34573.7
+   },
+   {
+    "mileage": 100000,
+    "price": 28543.84,
+    "low": 25729.7,
+    "high": 33841.19
+   },
+   {
+    "mileage": 110000,
+    "price": 28433.55,
+    "low": 25049.94,
+    "high": 32662.69
+   },
+   {
+    "mileage": 120000,
+    "price": 28180.47,
+    "low": 24740.41,
+    "high": 32318.03
+   },
+   {
+    "mileage": 130000,
+    "price": 28020.21,
+    "low": 24176.89,
+    "high": 31978.63
+   },
+   {
+    "mileage": 140000,
+    "price": 27093.62,
+    "low": 24176.89,
+    "high": 30804.41
+   },
+   {
+    "mileage": 150000,
+    "price": 25659.69,
+    "low": 23082.16,
+    "high": 29467.07
+   },
+   {
+    "mileage": 160000,
+    "price": 25406.15,
+    "low": 22684.14,
+    "high": 28771.96
+   },
+   {
+    "mileage": 170000,
+    "price": 24075.54,
+    "low": 22516.92,
+    "high": 28064.5
+   },
+   {
+    "mileage": 180000,
+    "price": 23505.04,
+    "low": 21568.9,
+    "high": 27127.65
+   },
+   {
+    "mileage": 190000,
+    "price": 22969.33,
+    "low": 20693.85,
+    "high": 26084.64
+   },
+   {
+    "mileage": 200000,
+    "price": 22359.56,
+    "low": 19823.88,
+    "high": 25507.1
+   },
+   {
+    "mileage": 210000,
+    "price": 22359.56,
+    "low": 19527.77,
+    "high": 25507.1
+   },
+   {
+    "mileage": 220000,
+    "price": 22359.56,
+    "low": 19527.77,
+    "high": 25507.1
+   },
+   {
+    "mileage": 230000,
+    "price": 22042.51,
+    "low": 19460.23,
+    "high": 25507.1
+   },
+   {
+    "mileage": 240000,
+    "price": 21735.57,
+    "low": 19460.23,
+    "high": 25507.1
+   },
+   {
+    "mileage": 250000,
+    "price": 21735.57,
+    "low": 19460.23,
+    "high": 25507.1
+   },
+   {
+    "mileage": 260000,
+    "price": 21494.49,
+    "low": 19460.23,
+    "high": 25507.1
+   },
+   {
+    "mileage": 270000,
+    "price": 21494.49,
+    "low": 19460.23,
+    "high": 25507.1
+   },
+   {
+    "mileage": 280000,
+    "price": 20938.47,
+    "low": 19367.17,
+    "high": 25507.1
+   },
+   {
+    "mileage": 290000,
+    "price": 20443.19,
+    "low": 18790.87,
+    "high": 25507.1
+   },
+   {
+    "mileage": 300000,
+    "price": 20205.78,
+    "low": 17798.08,
+    "high": 24316.59
+   }
+  ],
+  "market": {
+   "listings": 2718,
+   "by_age": [
+    {
+     "age": 0,
+     "median": 65500.0,
+     "n": 684
+    },
+    {
+     "age": 1,
+     "median": 46400.0,
+     "n": 48
+    },
+    {
+     "age": 2,
+     "median": 42800.0,
+     "n": 44
+    },
+    {
+     "age": 3,
+     "median": 37100.0,
+     "n": 70
+    },
+    {
+     "age": 4,
+     "median": 32600.0,
+     "n": 159
+    },
+    {
+     "age": 5,
+     "median": 30000.0,
+     "n": 545
+    },
+    {
+     "age": 6,
+     "median": 28000.0,
+     "n": 161
+    },
+    {
+     "age": 7,
+     "median": 22500.0,
+     "n": 173
+    },
+    {
+     "age": 8,
+     "median": 21000.0,
+     "n": 129
+    },
+    {
+     "age": 9,
+     "median": 19000.0,
+     "n": 135
+    },
+    {
+     "age": 10,
+     "median": 17900.0,
+     "n": 106
+    },
+    {
+     "age": 11,
+     "median": 16500.0,
+     "n": 121
+    },
+    {
+     "age": 12,
+     "median": 13800.0,
+     "n": 108
+    },
+    {
+     "age": 13,
+     "median": 13500.0,
+     "n": 109
+    },
+    {
+     "age": 14,
+     "median": 12200.0,
+     "n": 78
+    },
+    {
+     "age": 15,
+     "median": 10000.0,
+     "n": 40
+    }
+   ]
+  },
+  "generations": [
+   {
+    "code": "8T",
+    "from": 2007,
+    "to": 2016,
+    "facelift": 2011,
+    "note": null,
+    "current": false
+   },
+   {
+    "code": "F5",
+    "from": 2016,
+    "to": 2024,
+    "facelift": 2019,
+    "note": null,
+    "current": true
+   },
+   {
+    "code": "B10",
+    "from": 2024,
+    "to": null,
+    "facelift": null,
+    "note": "the former A4 renamed",
+    "current": false
+   }
+  ],
+  "similar": [
+   {
+    "id": "c0332eaa-64fd-4d12-b83d-cb7fc28b0bcc",
+    "make": "Audi",
+    "model": "A5",
+    "generation": "A5 F5, facelift",
+    "segment": "D",
+    "year": 2020,
+    "mileage": 111013,
+    "fuel": "Gasoline",
+    "gearbox": "Automatic",
+    "hp": 190,
+    "price": 29950.0,
+    "fair_price": 28300.0,
+    "verdict": "fair",
+    "difference": 1700.0,
+    "country": "ES"
+   },
+   {
+    "id": "ed48a175-c445-45a6-bdd2-5c87a478c04a",
+    "make": "Audi",
+    "model": "A5",
+    "generation": "A5 F5, facelift",
+    "segment": "D",
+    "year": 2020,
+    "mileage": 110000,
+    "fuel": "Gasoline",
+    "gearbox": "Automatic",
+    "hp": 190,
+    "price": 32000.0,
+    "fair_price": 27900.0,
+    "verdict": "overpriced",
+    "difference": 4100.0,
+    "country": "BE"
+   },
+   {
+    "id": "986762a6-cafc-4ccb-b1d9-bc1310d38dc9",
+    "make": "Audi",
+    "model": "A5",
+    "generation": "A5 F5, facelift",
+    "segment": "D",
+    "year": 2020,
+    "mileage": 108996,
+    "fuel": "Gasoline",
+    "gearbox": "Automatic",
+    "hp": 190,
+    "price": 26360.0,
+    "fair_price": 27900.0,
+    "verdict": "fair",
+    "difference": -1500.0,
+    "country": "DE"
+   },
+   {
+    "id": "19a71335-00ad-4600-a5e2-889d58115754",
+    "make": "Audi",
+    "model": "A5",
+    "generation": "A5 F5, facelift",
+    "segment": "D",
+    "year": 2020,
+    "mileage": 108000,
+    "fuel": "Diesel",
+    "gearbox": "Automatic",
+    "hp": 190,
+    "price": 36979.0,
+    "fair_price": 28500.0,
+    "verdict": "overpriced",
+    "difference": 8500.0,
+    "country": "AT"
+   },
+   {
+    "id": "c7e39b67-5859-4886-9c95-f08f8e99cb00",
+    "make": "Audi",
+    "model": "A5",
+    "generation": "A5 F5, facelift",
+    "segment": "D",
+    "year": 2020,
+    "mileage": 108000,
+    "fuel": "Diesel",
+    "gearbox": "Automatic",
+    "hp": 190,
+    "price": 37900.0,
+    "fair_price": 28300.0,
+    "verdict": "overpriced",
+    "difference": 9600.0,
+    "country": "AT"
+   },
+   {
+    "id": "b2e7bfa5-3e81-4c91-9834-6296d40a7418",
+    "make": "Audi",
+    "model": "A5",
+    "generation": "A5 F5, facelift",
+    "segment": "D",
+    "year": 2020,
+    "mileage": 106500,
+    "fuel": "Diesel",
+    "gearbox": "Automatic",
+    "hp": 190,
+    "price": 28800.0,
+    "fair_price": 27800.0,
+    "verdict": "fair",
+    "difference": 1000.0,
+    "country": "IT"
+   }
+  ],
+  "photos": [
+   "/listings/audi-a5-sportback.jpg"
+  ]
+ }
+}

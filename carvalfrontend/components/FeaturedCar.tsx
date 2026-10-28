@@ -42,6 +42,8 @@ export default function FeaturedCar({ car }: { car: Featured }) {
       <div className="relative aspect-[16/9] md:row-span-2 md:aspect-auto">
         <Tile src={car.photos[0]} alt={`${car.year} ${name}`} segment={car.segment} className="" />
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-transparent to-black/65" />
+        {/* the whole photo opens the listing page */}
+        <Link href={`/listings/${car.id}`} className="absolute inset-0 z-10" aria-label={`See the full listing: ${car.year} ${name}`} />
         <span className="absolute left-4 top-4 rounded-md bg-black/60 px-2.5 py-1 text-xs font-semibold uppercase tracking-wide text-white">
           Featured
         </span>
