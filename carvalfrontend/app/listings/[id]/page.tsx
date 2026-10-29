@@ -15,7 +15,14 @@ import { eur, eurK, num } from "../../../lib/format"
 // come from data/listings.json, built from the real listings and the live model by
 // CARValML/scripts/build_home_data.py.
 
-type Gen = { code: string; from: number; to: number | null; facelift: number | null; note: string | null; current: boolean }
+type Example = Pick<Listing, "id" | "make" | "model" | "segment" | "year" | "mileage" | "fuel" | "gearbox" | "hp" | "liters" |
+  "price" | "fair_price" | "verdict" | "difference" | "country"> & { version: string }
+type Snapshot = { label: string; listings: number; median: number; km: number; years: [number, number]; low?: number; high?: number }
+type Photo = { photo: string; author: string; license: string; license_url: string; source: string }
+type Gen = {
+  code: string; from: number; to: number | null; facelift: number | null; note: string | null; current: boolean
+  photo: Photo | null; market: Snapshot[]; examples: Example[]
+}
 type Similar = Pick<Listing, "id" | "make" | "model" | "generation" | "segment" | "year" | "mileage" | "fuel" | "gearbox" |
   "hp" | "price" | "fair_price" | "verdict" | "difference" | "country">
 type Page = Listing & {
@@ -26,7 +33,6 @@ type Page = Listing & {
   baseline: number
   drivers_all: Driver[]
   curve: CurvePoint[]
-  market: { listings: number; by_age: { age: number; median: number; n: number }[] }
   generations: Gen[]
   similar: Similar[]
   photos: string[]
@@ -83,28 +89,6 @@ function Gallery({ p }: { p: Page }) {
           </div>
         ))}
       </div>
-    </div>
-  )
-}
-
-function Highlights({ p }: { p: Page }) {
-  const reg = p.reg_month ? `${MONTHS[p.reg_month - 1]} ${p.year}` : String(p.year)
-  const items: [string, string][] = [
-    ["Mileage", `${num(p.mileage)} km`],
-    ["First registered", reg],
-    ["Engine", `${p.liters.toFixed(1)} ${(FUEL[p.fuel] ?? p.fuel).toLowerCase()}`],
-    ["Power", `${p.hp} hp`],
-    ["Gearbox", p.gearbox],
-    ["Drive", p.drivetrain ? DRIVE[p.drivetrain] ?? p.drivetrain : "Not stated"],
-  ]
-  return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
-      {items.map(([k, v]) => (
-        <div key={k} className="rounded-xl border border-line bg-panel px-4 py-3">
-          <p className="text-xs text-ink3">{k}</p>
-          <p className="mt-0.5 font-semibold">{v}</p>
-        </div>
-      ))}
     </div>
   )
 }
@@ -170,42 +154,6 @@ function MileageSection({ p }: { p: Page }) {
   )
 }
 
-function MarketByAge({ p }: { p: Page }) {
-  const rows = p.market.by_age
-  const max = Math.max(...rows.map((r) => r.median))
-  return (
-    <Section
-      title={`What ${p.make} ${p.model}s ask at each age`}
-      kicker={`Median asking price by age, from ${num(p.market.listings)} listings of this model and version. This car is ${p.age} years old.`}
-    >
-      <div className="rounded-xl border border-line bg-panel p-5">
-        <div className="flex h-48 items-end gap-1.5">
-          {rows.map((r) => {
-            const mine = r.age === p.age
-            return (
-              <div key={r.age} className="flex h-full min-w-0 flex-1 flex-col items-center justify-end" title={`${r.age} years: ${eur(r.median)} (${num(r.n)} listings)`}>
-                <span className={`mb-1 text-[10px] tabular-nums ${mine ? "font-semibold text-accent" : "text-ink3"}`}>{eurK(r.median)}</span>
-                <div
-                  className={`w-full rounded-t-md ${mine ? "bg-accent" : "bg-ink3/40"}`}
-                  style={{ height: `${(r.median / max) * 100}%` }}
-                />
-              </div>
-            )
-          })}
-        </div>
-        <div className="mt-2 flex gap-1.5">
-          {rows.map((r) => (
-            <span key={r.age} className={`min-w-0 flex-1 text-center text-[11px] ${r.age === p.age ? "font-semibold text-accent" : "text-ink3"}`}>
-              {r.age === 0 ? "new" : r.age}
-            </span>
-          ))}
-        </div>
-        <p className="mt-1 text-center text-xs text-ink3">years old</p>
-      </div>
-    </Section>
-  )
-}
-
 function GenerationStory({ p }: { p: Page }) {
   const gens = p.generations
   if (!gens.length) return null
@@ -253,21 +201,107 @@ function GenerationStory({ p }: { p: Page }) {
           <span className="absolute right-0">{end}</span>
         </div>
       </div>
-      <div className="mt-4 grid gap-3 sm:grid-cols-3">
+      <div className="mt-4 space-y-4">
         {gens.map((g) => (
-          <div key={g.code} className={`rounded-xl border px-4 py-3 ${g.current ? "border-accent" : "border-line"} bg-panel`}>
-            <p className="font-semibold">
-              {p.model} {g.code}
-            </p>
-            <p className="text-sm text-ink2">
-              {g.from}–{g.to ?? "today"}
-              {g.facelift ? ` · facelift ${g.facelift}` : ""}
-            </p>
-            {g.note ? <p className="mt-1 text-xs text-ink3">{g.note}</p> : null}
-          </div>
+          <GenerationCard key={g.code} g={g} model={p.model} segment={p.segment} />
         ))}
       </div>
+      <p className="mt-3 text-xs leading-5 text-ink3">
+        Each year&apos;s listings are kept apart: the same car is two years older in 2025 than in 2023, so its prices
+        are not mixed. Example cars are 2025 listings, judged by our model on today&apos;s market.
+      </p>
     </Section>
+  )
+}
+
+function GenerationPhoto({ g, model, segment }: { g: Gen; model: string; segment: string }) {
+  if (!g.photo) {
+    return (
+      <div className="grid aspect-[16/10] w-full place-items-center rounded-lg bg-panel2">
+        <CarSilhouette kind={kindForSegment(segment)} className="w-24 text-ink3" />
+      </div>
+    )
+  }
+  return (
+    <figure>
+      {/* eslint-disable-next-line @next/next/no-img-element -- static, credited Wikimedia Commons photo */}
+      <img src={g.photo.photo} alt={`${model} ${g.code}`} className="aspect-[16/10] w-full rounded-lg object-cover" loading="lazy" />
+      <figcaption className="mt-1 text-[11px] text-ink3">
+        Photo:{" "}
+        <a href={g.photo.source} className="underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
+          {g.photo.author}
+        </a>
+        ,{" "}
+        <a href={g.photo.license_url} className="underline-offset-2 hover:underline" target="_blank" rel="noreferrer">
+          {g.photo.license}
+        </a>
+        , via Wikimedia Commons
+      </figcaption>
+    </figure>
+  )
+}
+
+function GenerationCard({ g, model, segment }: { g: Gen; model: string; segment: string }) {
+  return (
+    <article className={`grid gap-5 rounded-xl border bg-panel p-4 md:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] ${g.current ? "border-accent" : "border-line"}`}>
+      <GenerationPhoto g={g} model={model} segment={segment} />
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-display text-2xl font-bold">
+            {model} {g.code}
+          </h3>
+          {g.current ? <span className="rounded-md bg-accent px-2 py-0.5 text-xs font-semibold text-[var(--on-accent)]">This car</span> : null}
+        </div>
+        <p className="text-sm text-ink2">
+          Built {g.from}–{g.to ?? "today"}
+          {g.facelift ? `, facelift in ${g.facelift}` : ""}
+          {g.note ? ` · ${g.note}` : ""}
+        </p>
+
+        {g.market.length ? (
+          <dl className="mt-4 space-y-2">
+            {g.market.map((m) => (
+              <div key={m.label} className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-0.5 border-b border-line pb-2 text-sm">
+                <dt className="text-ink3">
+                  {m.label} · {num(m.listings)} {m.listings === 1 ? "car" : "cars"}
+                </dt>
+                <dd className="tabular-nums">
+                  <b>{m.low !== undefined && m.high !== undefined ? `${eurK(m.low)}–${eurK(m.high)}` : `around ${eurK(m.median)}`}</b>
+                  <span className="text-ink3"> · usually {num(m.km)} km</span>
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : (
+          <p className="mt-4 text-sm text-ink3">No listings of this generation in our data yet.</p>
+        )}
+
+        {g.examples.length ? (
+          <div className="mt-4">
+            <p className="text-xs text-ink3">For sale in 2025</p>
+            <ul className="mt-1.5 space-y-2">
+              {g.examples.map((e) => (
+                <li key={e.id} className="flex items-center justify-between gap-3 rounded-lg bg-panel2 px-3 py-2">
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">
+                      {e.year} · {num(e.mileage)} km · {e.liters.toFixed(1)} {(FUEL[e.fuel] ?? e.fuel).toLowerCase()}, {e.hp} hp
+                    </p>
+                    <p className="truncate text-xs text-ink3">
+                      {e.version}
+                      {e.country ? ` · ${COUNTRY[e.country] ?? e.country}` : ""}
+                    </p>
+                  </div>
+                  <div className="shrink-0 text-right">
+                    <p className="font-semibold tabular-nums">{eur(e.price)}</p>
+                    <Verdict v={e.verdict} />
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ) : null}
+      </div>
+    </article>
   )
 }
 
@@ -276,7 +310,7 @@ function SpecSheet({ p }: { p: Page }) {
     ["Make", p.make],
     ["Model", p.model],
     ["Generation", p.generation],
-    ["First registered", p.reg_month ? `${String(p.reg_month).padStart(2, "0")}/${p.year}` : String(p.year)],
+    ["First registered", p.reg_month ? `${MONTHS[p.reg_month - 1]} ${p.year}` : String(p.year)],
     ["Mileage", `${num(p.mileage)} km`],
     ["Fuel", FUEL[p.fuel] ?? p.fuel],
     ["Engine", `${p.liters.toFixed(1)} litres`],
@@ -364,20 +398,18 @@ export default async function ListingPage({ params }: { params: Promise<{ id: st
 
         <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
           <div className="space-y-10">
-            <Highlights p={p} />
-            <Section title="Why it's priced like this" kicker="Starting from the average car in our data, what each part of this car adds or takes away.">
-              <PriceDrivers baseline={p.baseline} price={total} drivers={p.drivers_all} />
-            </Section>
-            <MileageSection p={p} />
-            <MarketByAge p={p} />
-            <GenerationStory p={p} />
             <SpecSheet p={p} />
-            <Section title="From the seller" kicker="The version text exactly as listed.">
+            <Section title="Description" kicker="The seller's version text, exactly as listed.">
               <blockquote className="rounded-xl border border-line bg-panel px-5 py-4 text-lg italic text-ink2">
                 &ldquo;{p.version}&rdquo;
               </blockquote>
               <p className="mt-2 text-xs text-ink3">Listing from AutoScout24, {p.listing_year}.</p>
             </Section>
+            <Section title="Why it's priced like this" kicker="Starting from the average car in our data, what each part of this car adds or takes away.">
+              <PriceDrivers baseline={p.baseline} price={total} drivers={p.drivers_all} />
+            </Section>
+            <MileageSection p={p} />
+            <GenerationStory p={p} />
             <SimilarCars p={p} />
           </div>
           <div>

@@ -83,12 +83,61 @@ def _record(r, seg, title=None, photo=None):
 
 CURVE_KM = list(range(0, 300_001, 10_000))
 N_SIMILAR = 6
+N_GEN_EXAMPLES = 2
+GEN_PHOTOS = ROOT / "data" / "reference" / "generation_photos.csv"   # Wikimedia Commons photos + credits
+SNAPSHOTS = [("as24", "Listed in 2025"), ("de2023", "Listed in Germany, 2023")]
+
+
+def _snapshot(rows: pd.DataFrame) -> dict | None:
+    """One market snapshot of a generation: how many, the usual asking price, the usual km.
+    Each dataset stays separate: a 2023 price is not a 2025 price (the car aged two years)."""
+    if len(rows) < 5:
+        return None
+    out = {"listings": int(len(rows)), "median": float(round(rows["price"].median(), -2)),
+           "km": int(round(rows["mileage"].median(), -3)), "years": [int(rows["year"].min()), int(rows["year"].max())]}
+    if len(rows) >= 20:   # a middle half from a handful of cars would be noise
+        out["low"], out["high"] = (float(round(rows["price"].quantile(q), -2)) for q in (0.25, 0.75))
+    return out
+
+
+def _generation_story(r, df: pd.DataFrame, same: pd.Series, seg, gens: pd.DataFrame, current: str) -> list[dict]:
+    """Each generation of this model line (same version tier, so an A5 page doesn't count RS 5s):
+    a photo, its market in each snapshot, and real 2025 listings of it, priced by the model today."""
+    from src.generations import assign_generations
+    photos = pd.read_csv(GEN_PHOTOS) if GEN_PHOTOS.exists() else pd.DataFrame(columns=["make", "model_line", "gen_code"])
+    pool = df[same & (df["id"] != r.id)]
+    pool = pool.assign(gen=assign_generations(pool, gens)["gen_code"].to_numpy())
+    out = []
+    for x in gens[(gens["make"] == r.manufacturer) & (gens["model_line"] == r.model_line)].sort_values("gen_start").itertuples():
+        of_gen = pool[pool["gen"] == f"{r.model_line} {x.generation}"]
+        market = [{"label": label, **snap} for src_, label in SNAPSHOTS
+                  if (snap := _snapshot(of_gen[of_gen["source"] == src_])) is not None]
+        # examples: the 2025 listings closest to that generation's usual car (price and km)
+        now = of_gen[(of_gen["source"] == "as24") & of_gen["engine_hp"].notna() & of_gen["engine_liters"].between(0.6, 7)
+                     & of_gen["transmission"].isin(["Automatic", "Manual"])]
+        if len(now):
+            typical = (np.log(now["price"]) - np.log(now["price"].median())).abs() * 4                       + (now["mileage"] - now["mileage"].median()).abs() / 50_000
+            now = now.assign(d=typical).sort_values("d").drop_duplicates("year").head(N_GEN_EXAMPLES)
+        examples = [_record(e, seg) for e in now.itertuples()]
+        ph = photos[(photos["make"] == r.manufacturer) & (photos["model_line"] == r.model_line)
+                    & (photos["gen_code"] == x.generation)]
+        out.append({
+            "code": x.generation, "from": int(x.gen_start), "to": None if pd.isna(x.gen_end) else int(x.gen_end),
+            "facelift": None if pd.isna(x.facelift_year) else int(x.facelift_year),
+            "note": x.note if isinstance(x.note, str) else None, "current": x.generation == current,
+            "photo": None if ph.empty else {k: str(ph.iloc[0][k]) for k in ("photo", "author", "license", "license_url", "source")},
+            "market": market,
+            "examples": [{k: e[k] for k in ("id", "make", "model", "version", "segment", "year", "mileage", "fuel", "gearbox",
+                                            "hp", "liters", "price", "fair_price", "verdict", "difference", "country")}
+                         for e in examples],
+        })
+    return out
 
 
 def _page(rec: dict, r, df: pd.DataFrame, seg, gens: pd.DataFrame) -> dict:
     """Everything the listing page shows (carvalfrontend/app/listings/[id]): the full price
-    breakdown, this car's price-vs-km curve, what the model asks at each age, its generations,
-    and the most similar 2025 listings, all from the served model and the real listings."""
+    breakdown, this car's price-vs-km curve, its generations with their markets, and the most
+    similar 2025 listings, all from the served model and the real listings."""
     car = CarInput(manufacturer=r.manufacturer, model=r.model_line, year=int(r.year), mileage=int(r.mileage),
                    fuel_type=r.fuel_type, transmission=r.transmission, drivetrain=_known(r.drivetrain),
                    exterior_color=_known(r.exterior_color), interior_color=_known(r.interior_color),
@@ -97,9 +146,6 @@ def _page(rec: dict, r, df: pd.DataFrame, seg, gens: pd.DataFrame) -> dict:
     curve = predictor.predict_curve(car, CURVE_KM)["points"]
 
     same = (df["manufacturer"] == r.manufacturer) & (df["model_line"] == r.model_line) & (df["variant_tier"] == r.variant_tier)
-    by_age = df[same & df["car_age"].between(0, 15)].groupby("car_age")["price"].agg(["median", "size"])
-    by_age = by_age[by_age["size"] >= 15]
-
     near = df[same & (df["source"] == "as24") & (df["id"] != r.id) & ((df["year"] - r.year).abs() <= 1)
               & df["engine_hp"].notna() & df["engine_liters"].between(0.6, 7)
               & df["transmission"].isin(["Automatic", "Manual"])]
@@ -107,7 +153,6 @@ def _page(rec: dict, r, df: pd.DataFrame, seg, gens: pd.DataFrame) -> dict:
                        + (near["year"] - r.year).abs()).nsmallest(N_SIMILAR, "dist")
     similar = [_record(s, seg) for s in near.itertuples()]
 
-    g = gens[(gens["make"] == r.manufacturer) & (gens["model_line"] == r.model_line)].sort_values("gen_start")
     current = (rec.get("generation") or "").replace(f"{r.model_line} ", "").split(",")[0].strip()
     return {
         **rec,
@@ -115,14 +160,7 @@ def _page(rec: dict, r, df: pd.DataFrame, seg, gens: pd.DataFrame) -> dict:
         "baseline": full["baseline_price"],
         "drivers_all": full["drivers"],
         "curve": curve,
-        "market": {"listings": int(same.sum()),
-                   "by_age": [{"age": int(a), "median": float(round(m["median"], -2)), "n": int(m["size"])}
-                              for a, m in by_age.iterrows()]},
-        "generations": [{"code": x.generation, "from": int(x.gen_start),
-                         "to": None if pd.isna(x.gen_end) else int(x.gen_end),
-                         "facelift": None if pd.isna(x.facelift_year) else int(x.facelift_year),
-                         "note": x.note if isinstance(x.note, str) else None, "current": x.generation == current}
-                        for x in g.itertuples()],
+        "generations": _generation_story(r, df, same, seg, gens, current),
         "similar": [{k: s[k] for k in ("id", "make", "model", "generation", "segment", "year", "mileage", "fuel",
                                         "gearbox", "hp", "price", "fair_price", "verdict", "difference", "country")}
                     for s in similar],

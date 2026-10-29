@@ -310,91 +310,6 @@
     "high": 24316.59
    }
   ],
-  "market": {
-   "listings": 2718,
-   "by_age": [
-    {
-     "age": 0,
-     "median": 65500.0,
-     "n": 684
-    },
-    {
-     "age": 1,
-     "median": 46400.0,
-     "n": 48
-    },
-    {
-     "age": 2,
-     "median": 42800.0,
-     "n": 44
-    },
-    {
-     "age": 3,
-     "median": 37100.0,
-     "n": 70
-    },
-    {
-     "age": 4,
-     "median": 32600.0,
-     "n": 159
-    },
-    {
-     "age": 5,
-     "median": 30000.0,
-     "n": 545
-    },
-    {
-     "age": 6,
-     "median": 28000.0,
-     "n": 161
-    },
-    {
-     "age": 7,
-     "median": 22500.0,
-     "n": 173
-    },
-    {
-     "age": 8,
-     "median": 21000.0,
-     "n": 129
-    },
-    {
-     "age": 9,
-     "median": 19000.0,
-     "n": 135
-    },
-    {
-     "age": 10,
-     "median": 17900.0,
-     "n": 106
-    },
-    {
-     "age": 11,
-     "median": 16500.0,
-     "n": 121
-    },
-    {
-     "age": 12,
-     "median": 13800.0,
-     "n": 108
-    },
-    {
-     "age": 13,
-     "median": 13500.0,
-     "n": 109
-    },
-    {
-     "age": 14,
-     "median": 12200.0,
-     "n": 78
-    },
-    {
-     "age": 15,
-     "median": 10000.0,
-     "n": 40
-    }
-   ]
-  },
   "generations": [
    {
     "code": "8T",
@@ -402,7 +317,76 @@
     "to": 2016,
     "facelift": 2011,
     "note": null,
-    "current": false
+    "current": false,
+    "photo": {
+     "photo": "/generations/audi-a5-8t.jpg",
+     "author": "Navigator84",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_8T_Sportback_China_2012-05-06.jpg"
+    },
+    "market": [
+     {
+      "label": "Listed in 2025",
+      "listings": 5,
+      "median": 13000.0,
+      "km": 168000,
+      "years": [
+       2008,
+       2015
+      ]
+     },
+     {
+      "label": "Listed in Germany, 2023",
+      "listings": 824,
+      "median": 16300.0,
+      "km": 150000,
+      "years": [
+       2007,
+       2015
+      ],
+      "low": 13000.0,
+      "high": 19700.0
+     }
+    ],
+    "examples": [
+     {
+      "id": "680e7292-5ae0-40dc-b05c-18d542eeef9a",
+      "make": "Audi",
+      "model": "A5",
+      "version": "Sportback 2.0 TFSI quattro 211PK AUT•Xenon•Leder",
+      "segment": "D",
+      "year": 2013,
+      "mileage": 167884,
+      "fuel": "Gasoline",
+      "gearbox": "Manual",
+      "hp": 211,
+      "liters": 2.0,
+      "price": 12995.0,
+      "fair_price": 12700.0,
+      "verdict": "fair",
+      "difference": 300.0,
+      "country": "NL"
+     },
+     {
+      "id": "4d543de2-6759-4bf9-9b33-b856d0496080",
+      "make": "Audi",
+      "model": "A5",
+      "version": "2.0 TDI quattro S-Line S tronic Navi Xen 19\"",
+      "segment": "D",
+      "year": 2014,
+      "mileage": 197806,
+      "fuel": "Diesel",
+      "gearbox": "Automatic",
+      "hp": 177,
+      "liters": 2.0,
+      "price": 13440.0,
+      "fair_price": 12200.0,
+      "verdict": "fair",
+      "difference": 1300.0,
+      "country": "DE"
+     }
+    ]
    },
    {
     "code": "F5",
@@ -410,7 +394,78 @@
     "to": 2024,
     "facelift": 2019,
     "note": null,
-    "current": true
+    "current": true,
+    "photo": {
+     "photo": "/generations/audi-a5-f5.jpg",
+     "author": "Alexander Migl",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_Sportback_F5_IMG_3133.jpg"
+    },
+    "market": [
+     {
+      "label": "Listed in 2025",
+      "listings": 362,
+      "median": 30000.0,
+      "km": 87000,
+      "years": [
+       2016,
+       2023
+      ],
+      "low": 27800.0,
+      "high": 33900.0
+     },
+     {
+      "label": "Listed in Germany, 2023",
+      "listings": 875,
+      "median": 30000.0,
+      "km": 67000,
+      "years": [
+       2016,
+       2023
+      ],
+      "low": 25800.0,
+      "high": 36500.0
+     }
+    ],
+    "examples": [
+     {
+      "id": "6c257c36-6393-4123-b8bc-33174bbf9e4b",
+      "make": "Audi",
+      "model": "A5",
+      "version": "Sportback Audi A5 Sportback Business Edition S line 35 TDI  120(163) kW(ch) S tronic",
+      "segment": "D",
+      "year": 2020,
+      "mileage": 86956,
+      "fuel": "Diesel",
+      "gearbox": "Automatic",
+      "hp": 163,
+      "liters": 2.0,
+      "price": 29990.0,
+      "fair_price": 26700.0,
+      "verdict": "fair",
+      "difference": 3300.0,
+      "country": "BE"
+     },
+     {
+      "id": "75442412-3920-4121-bbfb-a4a4cd37cad9",
+      "make": "Audi",
+      "model": "A5",
+      "version": "S line 35 2.0 TFSI S-tronic",
+      "segment": "D",
+      "year": 2023,
+      "mileage": 56634,
+      "fuel": "Gasoline",
+      "gearbox": "Automatic",
+      "hp": 150,
+      "liters": 2.0,
+      "price": 29960.0,
+      "fair_price": 31800.0,
+      "verdict": "good deal",
+      "difference": -1800.0,
+      "country": "DE"
+     }
+    ]
    },
    {
     "code": "B10",
@@ -418,7 +473,48 @@
     "to": null,
     "facelift": null,
     "note": "the former A4 renamed",
-    "current": false
+    "current": false,
+    "photo": {
+     "photo": "/generations/audi-a5-b10.jpg",
+     "author": "Alexander Migl",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "source": "https://commons.wikimedia.org/wiki/File:Audi_A5_B10_DSC_7314.jpg"
+    },
+    "market": [
+     {
+      "label": "Listed in 2025",
+      "listings": 650,
+      "median": 65700.0,
+      "km": 5000,
+      "years": [
+       2025,
+       2025
+      ],
+      "low": 62300.0,
+      "high": 70000.0
+     }
+    ],
+    "examples": [
+     {
+      "id": "0ae80530-af80-4967-a25a-e8b2e228a542",
+      "make": "Audi",
+      "model": "A5",
+      "version": "berlina 2.0 tdi mhev+ s line edition quattro 204cv",
+      "segment": "D",
+      "year": 2025,
+      "mileage": 5000,
+      "fuel": "Electric/Diesel",
+      "gearbox": "Automatic",
+      "hp": 204,
+      "liters": 2.0,
+      "price": 65900.0,
+      "fair_price": 64000.0,
+      "verdict": "fair",
+      "difference": 1900.0,
+      "country": "IT"
+     }
+    ]
    }
   ],
   "similar": [

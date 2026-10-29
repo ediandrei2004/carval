@@ -1,0 +1,5 @@
+Generation photos, from Wikimedia Commons (resized). Source list: CARValML/data/reference/generation_photos.csv
+
+audi-a5-8t.jpg   Navigator84, CC BY-SA 3.0   https://commons.wikimedia.org/wiki/File:Audi_A5_8T_Sportback_China_2012-05-06.jpg
+audi-a5-f5.jpg   Alexander Migl, CC BY-SA 4.0   https://commons.wikimedia.org/wiki/File:Audi_A5_Sportback_F5_IMG_3133.jpg
+audi-a5-b10.jpg  Alexander Migl, CC BY-SA 4.0   https://commons.wikimedia.org/wiki/File:Audi_A5_B10_DSC_7314.jpg
