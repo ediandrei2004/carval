@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { num } from "../lib/format"
 import { enginesForYear, generationsForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
 import CarSilhouette, { kindForSegment } from "./CarSilhouette"
+import Collapse from "./Collapse"
 import FormSelect from "./FormSelect"
 import FormStep, { chip } from "./FormStep"
 import { DRIVE, FUEL } from "./ListingParts"
@@ -102,11 +103,18 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
     () => (selectedVariant ? [...selectedVariant.years].sort((a, b) => b - a).map(String) : []),
     [selectedVariant]
   )
+  // a changeover year (2010 Passat: B6 until autumn, B7 after) — the year alone can't tell them apart
+  const yearGenerations = useMemo(() => generationsForYear(selectedLine, formData.year), [selectedLine, formData.year])
+  const newestGeneration = yearGenerations.length
+    ? yearGenerations.reduce((a, b) => (b.from > a.from ? b : a)).code
+    : ""
   // engines that actually existed in the chosen year (a 2012 RS 5 is a 4.2 V8, a 2019 one a 2.9 V6)
-  // ... and, in a changeover year, to the chosen generation (a 2016 A5 F5 has none of the 8T's engines)
+  // ... and in its generation: the chosen one in a changeover year (a 2016 A5 F5 has none of the 8T's
+  // engines), or the only one built that year (a 2017 A5 is an F5, whatever the 8T engine's dates say)
+  const engineGeneration = formData.generation || (yearGenerations.length === 1 ? yearGenerations[0].code : "")
   const engines = useMemo(
-    () => enginesForYear(selectedVariant, formData.year, formData.generation),
-    [selectedVariant, formData.year, formData.generation]
+    () => enginesForYear(selectedVariant, formData.year, engineGeneration),
+    [selectedVariant, formData.year, engineGeneration]
   )
   const engineLabels = useMemo(
     () => engines.map((e) => (formData.year ? e.label : `${e.label} (${e.from}–${e.to})`)),
@@ -114,12 +122,6 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
   )
 
   const engineValue = engineLabels[engines.findIndex((e) => e.label === formData.engine)] ?? ""
-
-  // a changeover year (2010 Passat: B6 until autumn, B7 after) — the year alone can't tell them apart
-  const yearGenerations = useMemo(() => generationsForYear(selectedLine, formData.year), [selectedLine, formData.year])
-  const newestGeneration = yearGenerations.length
-    ? yearGenerations.reduce((a, b) => (b.from > a.from ? b : a)).code
-    : ""
 
   const yearOutsideData =
     selectedVariant && formData.year && !selectedVariant.data_years.includes(Number(formData.year))
@@ -286,7 +288,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
             {showMore ? "Fewer details" : "More details: fuel, drive, colours"}
           </button>
 
-          {showMore ? (
+          <Collapse open={showMore}>
             <div className="mt-4 grid gap-4 border-t border-line pt-4 md:grid-cols-2">
               <FormSelect
                 label="Fuel"
@@ -329,7 +331,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
                 disabled={!formData.model}
               />
             </div>
-          ) : null}
+          </Collapse>
         </FormStep>
       </div>
 

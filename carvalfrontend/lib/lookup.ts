@@ -71,6 +71,33 @@ export function generationsForYear(line: ModelLine | null, year: string): Genera
   return line.generations.filter((g) => g.from <= y && y <= (g.to ?? 9999))
 }
 
+/** The generations a version was actually built in: an RS 5 has no B10, even though the A5 does. */
+export function generationsForVariant(line: ModelLine | null, variant: Variant | null): Generation[] {
+  if (!line?.generations || !variant) return []
+  const tagged = variant.engines.some((e) => e.gens?.length)
+  return line.generations.filter(
+    (g) =>
+      variant.years.some((y) => g.from <= y && y <= (g.to ?? 9999)) &&
+      (!tagged || variant.engines.some((e) => e.gens?.includes(g.code)))
+  )
+}
+
+/** The years this exact car could have been registered in, oldest first: built as this version, in
+ * this generation, with this engine. Lines without generation data are limited by version and engine only. */
+export function yearsFor(variant: Variant | null, generation: Generation | null, engine = ""): number[] {
+  if (!variant) return []
+  const sameEngine = variant.engines.filter(
+    (e) => e.label === engine && (!generation || !e.gens?.length || e.gens.includes(generation.code))
+  )
+  return variant.years
+    .filter(
+      (y) =>
+        (!generation || (generation.from <= y && y <= (generation.to ?? 9999))) &&
+        (!sameEngine.length || sameEngine.some((e) => e.from <= y && y <= e.to))
+    )
+    .sort((a, b) => a - b)
+}
+
 /** Engines available in a given model year (all of them when no year is picked yet), narrowed to
  * one generation when the user chose it in a changeover year. Engines without generation data stay. */
 export function enginesForYear(variant: Variant | null, year: string, generation = ""): EngineOption[] {

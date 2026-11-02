@@ -1,6 +1,7 @@
 "use client"
 
 import { useMemo, useState } from "react"
+import Collapse from "./Collapse"
 import FormStep, { chip } from "./FormStep"
 import type { ModelLine, Variant } from "../lib/lookup"
 
@@ -58,7 +59,7 @@ export default function ModelPicker({ n, manufacturer, lines, loading = false, l
       {!manufacturer ? <p className="text-sm text-ink3">Choose a brand first.</p> : null}
       {manufacturer && loading ? <p className="text-sm text-ink3">Loading models…</p> : null}
 
-      {manufacturer && !loading && shown ? (
+      <Collapse open={Boolean(manufacturer && !loading && shown)}>
         <div className="flex items-center justify-between gap-3">
           <span className="text-lg font-semibold">{shown}</span>
           <button
@@ -70,9 +71,9 @@ export default function ModelPicker({ n, manufacturer, lines, loading = false, l
             {open ? "Close" : "Change"}
           </button>
         </div>
-      ) : null}
+      </Collapse>
 
-      {manufacturer && !loading && open ? (
+      <Collapse open={Boolean(manufacturer && !loading && open)}>
         <div className={shown ? "mt-4 border-t border-line pt-4" : ""}>
           <input
             aria-label="Search models"
@@ -127,7 +128,7 @@ export default function ModelPicker({ n, manufacturer, lines, loading = false, l
             aren&apos;t separate versions.
           </p>
         </div>
-      ) : null}
+      </Collapse>
     </FormStep>
   )
 }

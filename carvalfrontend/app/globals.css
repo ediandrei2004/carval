@@ -235,7 +235,8 @@ select.field {
   cursor: pointer;
   transition: background 0.15s, color 0.15s;
 }
-.stepper button:hover { color: var(--ink); background: var(--panel-2); }
+.stepper button:hover:not(:disabled) { color: var(--ink); background: var(--panel-2); }
+.stepper button:disabled { opacity: 0.3; cursor: not-allowed; }
 .stepper button:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
 .stepper .stepper-val {
   flex: 1;
@@ -308,6 +309,28 @@ input[type="range"].cockpit-range::-moz-range-thumb {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .odometer .dstack span { height: 1em; display: block; }
+
+/* menus that slide open and closed (components/Collapse.tsx). The animation covers a menu that is
+   already open when it first appears, which a transition alone wouldn't animate. */
+.collapse-box {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
+}
+.collapse-box.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  animation: collapse-open 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+@keyframes collapse-open {
+  from { grid-template-rows: 0fr; opacity: 0; }
+  to { grid-template-rows: 1fr; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .collapse-box { transition: none; }
+  .collapse-box.is-open { animation: none; }
+}
 
 .hide-number-spinner::-webkit-outer-spin-button,
 .hide-number-spinner::-webkit-inner-spin-button {

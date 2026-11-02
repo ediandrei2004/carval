@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react"
 import BrandLogo from "./BrandLogo"
+import Collapse from "./Collapse"
 import FormStep, { chip } from "./FormStep"
 
 type Props = {
@@ -34,10 +35,10 @@ export default function ManufacturerPicker({ n, value, options, onChange }: Prop
 
   return (
     <FormStep n={n} title="Which brand?" done={Boolean(value)}>
-      {value ? (
+      <Collapse open={Boolean(value)}>
         <div className="flex items-center justify-between gap-3">
           <span className="flex items-center gap-3 text-lg font-semibold">
-            <BrandLogo make={value} className="h-7 w-7" fallbackClassName="hidden" />
+            {value ? <BrandLogo make={value} className="h-7 w-7" fallbackClassName="hidden" /> : null}
             {value}
           </span>
           <button
@@ -49,9 +50,9 @@ export default function ManufacturerPicker({ n, value, options, onChange }: Prop
             {open ? "Close" : "Change"}
           </button>
         </div>
-      ) : null}
+      </Collapse>
 
-      {open ? (
+      <Collapse open={open}>
         <div className={value ? "mt-4 border-t border-line pt-4" : ""}>
           {options.length === 0 ? <p className="text-sm text-ink3">Loading brands…</p> : null}
 
@@ -88,7 +89,7 @@ export default function ManufacturerPicker({ n, value, options, onChange }: Prop
             ))}
           </div>
         </div>
-      ) : null}
+      </Collapse>
     </FormStep>
   )
 }

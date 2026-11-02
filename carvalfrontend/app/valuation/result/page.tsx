@@ -1,9 +1,11 @@
 "use client"
 
 import Link from "next/link"
-import { useCallback, useEffect, useRef, useState } from "react"
+import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import CarSilhouette, { kindForSegment } from "../../../components/CarSilhouette"
 import DepreciationCurve, { interpolate } from "../../../components/DepreciationCurve"
+import FormSelect from "../../../components/FormSelect"
+import { chip } from "../../../components/FormStep"
 import { DRIVE, FUEL, PriceScale } from "../../../components/ListingParts"
 import Odometer from "../../../components/Odometer"
 import PriceDrivers from "../../../components/PriceDrivers"
@@ -18,11 +20,27 @@ import {
   predictCurve,
 } from "../../../lib/api"
 import { eur, num } from "../../../lib/format"
-import { loadLines, loadMakes } from "../../../lib/lookup"
+import {
+  enginesForYear,
+  generationsForVariant,
+  generationsForYear,
+  loadLines,
+  loadMakes,
+  ModelLine,
+  yearsFor,
+} from "../../../lib/lookup"
 
 type StoredValuation = {
   formData: PredictionRequest
   result: PredictionResponse
+}
+
+// The parts of the car that have to change together with the year: a 2014 A5 is an 8T, and has
+// none of the F5's engines. Every request carries all three, so price, curve and drivers agree.
+type Spec = { generation: string; engine: string; fuel_type: string }
+
+function closest(years: number[], target: number) {
+  return years.reduce((best, y) => (Math.abs(y - target) < Math.abs(best - target) ? y : best), years[0] ?? target)
 }
 
 const KM_MAX = 300000
@@ -79,7 +97,12 @@ export default function ValuationResultPage() {
   const [serverKm, setServerKm] = useState(base?.mileage ?? 0)
   const [curve, setCurve] = useState<CurvePoint[]>([])
   const [olderPrice, setOlderPrice] = useState<number | null>(null)
-  const [segment, setSegment] = useState("")
+  const [line, setLine] = useState<ModelLine | null>(null)
+  const [spec, setSpec] = useState<Spec>({
+    generation: base?.generation ?? "",
+    engine: base?.engine ?? "",
+    fuel_type: base?.fuel_type ?? "",
+  })
   const [askingText, setAskingText] = useState("")
   const [asking, setAsking] = useState<number | null>(null)
   const [dealLoading, setDealLoading] = useState(false)
@@ -87,15 +110,27 @@ export default function ValuationResultPage() {
   const debounceRef = useRef<ReturnType<typeof setTimeout> | null>(null)
   const abortRef = useRef<AbortController | null>(null)
 
+  const variant = useMemo(
+    () => line?.variants.find((v) => v.name === base?.variant) ?? line?.variants[0] ?? null,
+    [line, base]
+  )
+  // the car's own generation; in a changeover year with no choice made, the newer one, like the API assumes
+  const ownGeneration = useMemo(() => {
+    const built = generationsForYear(line, String(base?.year ?? ""))
+    return built.length ? built.reduce((a, b) => (b.from > a.from ? b : a)).code : ""
+  }, [line, base])
+
   // one request object for the current car at a given km/year (plus the asking price, once entered)
   const carAt = useCallback(
-    (mileage: number, regYear: number): PredictionRequest => ({
+    (mileage: number, regYear: number, s: Spec = spec): PredictionRequest => ({
       ...(base as PredictionRequest),
+      ...s,
+      generation: s.generation || ownGeneration || undefined,
       mileage,
       year: regYear,
       asking_price: asking ?? undefined,
     }),
-    [base, asking]
+    [base, asking, spec, ownGeneration]
   )
 
   // the curve + year-over-year price for the car as submitted; queryModel keeps them up to date after that
@@ -115,7 +150,7 @@ export default function ValuationResultPage() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [base])
 
-  // the body type, for the drawing next to the car's name
+  // the catalog entry: body type for the drawing, plus this version's years, generations and engines
   useEffect(() => {
     if (!base) return
     loadMakes()
@@ -123,34 +158,34 @@ export default function ValuationResultPage() {
         const make = makes.find((m) => m.name === base.manufacturer)
         return make ? loadLines(make.slug) : []
       })
-      .then((lines) => setSegment(lines.find((l) => l.line === base.model)?.segment ?? ""))
+      .then((lines) => setLine(lines.find((l) => l.line === base.model) ?? null))
       .catch(() => {})
   }, [base])
 
   // debounced exact prediction; the last curve gives instant feedback in between
   const queryModel = useCallback(
-    (mileage: number, regYear: number) => {
+    (mileage: number, regYear: number, s: Spec = spec) => {
       if (!base) return
       if (debounceRef.current) clearTimeout(debounceRef.current)
       debounceRef.current = setTimeout(() => {
         abortRef.current?.abort()
         const controller = new AbortController()
         abortRef.current = controller
-        predictCar(carAt(mileage, regYear), controller.signal)
+        predictCar(carAt(mileage, regYear, s), controller.signal)
           .then((r) => {
             setResult(r)
             setServerKm(mileage)
           })
           .catch(() => {})
-        predictCurve(carAt(mileage, regYear), curveKm(mileage), controller.signal)
+        predictCurve(carAt(mileage, regYear, s), curveKm(mileage), controller.signal)
           .then((r) => setCurve(r.points))
           .catch(() => {})
-        predictCar(carAt(mileage, regYear - 1), controller.signal)
+        predictCar(carAt(mileage, regYear - 1, s), controller.signal)
           .then((r) => setOlderPrice(r.predicted_price))
           .catch(() => {})
       }, 200)
     },
-    [base, carAt]
+    [base, carAt, spec]
   )
 
   if (!valuation || !base || !result) {
@@ -212,16 +247,58 @@ export default function ValuationResultPage() {
     queryModel(value, year)
   }
 
+  const generations = generationsForVariant(line, variant)
+  const generationCode = spec.generation || ownGeneration
+  const generation = generations.find((g) => g.code === generationCode) ?? null
+  // the stepper stays inside this generation and engine; anything else is a different car
+  const years = yearsFor(variant, generation, spec.engine)
+  const olderYear = years.filter((y) => y < year).at(-1)
+  const newerYear = years.find((y) => y > year)
+  const engines = enginesForYear(variant, String(year), generationCode)
+  const isOwnCar = spec.engine === (base.engine ?? "") && generationCode === (base.generation || ownGeneration) && year === base.year && km === base.mileage
+
   function onYear(next: number) {
-    const clamped = Math.min(Math.max(next, Math.min(base?.year ?? 2000, 2000)), new Date().getFullYear())
-    setYear(clamped)
-    queryModel(km, clamped)
+    setYear(next)
+    queryModel(km, next)
+  }
+
+  function switchGeneration(code: string) {
+    const target = generations.find((g) => g.code === code) ?? null
+    const offered = variant?.engines.filter((e) => !e.gens?.length || e.gens.includes(code)) ?? []
+    const next: Spec = {
+      generation: code,
+      // an engine that generation never had can't come along; the fuel only if it had that fuel at all
+      engine: offered.some((e) => e.label === spec.engine) ? spec.engine : "",
+      fuel_type: !offered.length || offered.some((e) => e.fuel === spec.fuel_type) ? spec.fuel_type : "",
+    }
+    const nextYear = closest(yearsFor(variant, target, next.engine), year)
+    setSpec(next)
+    setYear(nextYear)
+    queryModel(km, nextYear, next)
+  }
+
+  function pickEngine(label: string) {
+    const engine = engines.find((e) => e.label === label)
+    const next: Spec = { ...spec, engine: label, fuel_type: engine?.fuel ?? spec.fuel_type }
+    setSpec(next)
+    queryModel(km, year, next)
+  }
+
+  function backToOwnCar() {
+    const own: Spec = { generation: base?.generation ?? "", engine: base?.engine ?? "", fuel_type: base?.fuel_type ?? "" }
+    const ownKm = base?.mileage ?? km
+    const ownYear = base?.year ?? year
+    setSpec(own)
+    setKm(ownKm)
+    setYear(ownYear)
+    queryModel(ownKm, ownYear, own)
   }
 
   const carName = `${base.manufacturer} ${base.variant && base.variant !== base.model ? base.variant : base.model}`
   const specs = [
+    generationCode ? `${base.model} ${generationCode}` : null,
     `${num(km)} km`,
-    base.engine || (base.fuel_type ? FUEL[base.fuel_type] ?? base.fuel_type : null),
+    spec.engine || (spec.fuel_type ? FUEL[spec.fuel_type] ?? spec.fuel_type : null),
     base.transmission,
     base.drivetrain ? DRIVE[base.drivetrain] ?? base.drivetrain : null,
     base.exterior_color,
@@ -234,7 +311,7 @@ export default function ValuationResultPage() {
 
       <div className="mx-auto max-w-[1360px] px-4 pb-20 pt-6 md:px-8">
         <header className="flex flex-wrap items-center gap-x-5 gap-y-2">
-          {segment ? <CarSilhouette kind={kindForSegment(segment)} className="hidden w-28 shrink-0 text-ink3 sm:block" /> : null}
+          {line ? <CarSilhouette kind={kindForSegment(line.segment)} className="hidden w-28 shrink-0 text-ink3 sm:block" /> : null}
           <div className="min-w-0 flex-1 basis-64">
             <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
               {year} {carName}
@@ -337,16 +414,24 @@ export default function ValuationResultPage() {
                   <div>
                     <p className="mb-2 text-sm font-medium text-ink2">Year</p>
                     <div className="stepper">
-                      <button type="button" aria-label="Older year" onClick={() => onYear(year - 1)}>
+                      <button type="button" aria-label="Older year" disabled={olderYear === undefined} onClick={() => olderYear !== undefined && onYear(olderYear)}>
                         −
                       </button>
                       <span className="stepper-val">{year}</span>
-                      <button type="button" aria-label="Newer year" onClick={() => onYear(year + 1)}>
+                      <button type="button" aria-label="Newer year" disabled={newerYear === undefined} onClick={() => newerYear !== undefined && onYear(newerYear)}>
                         +
                       </button>
                     </div>
                   </div>
                 </div>
+
+                {years.length ? (
+                  <p className="mt-2 text-xs leading-5 text-ink3 md:text-right">
+                    {generationCode ? `The ${base.model} ${generationCode}` : `The ${base.model}`}
+                    {spec.engine ? " with this engine" : ""} was sold from {years[0]} to {years.at(-1)}.
+                    {generations.length > 1 ? " For other years, switch generation below." : ""}
+                  </p>
+                ) : null}
 
                 {/* on phones the price card has scrolled away by now */}
                 <p className="mt-3 flex items-baseline justify-between gap-3 border-t border-line pt-3 lg:hidden">
@@ -387,6 +472,50 @@ export default function ValuationResultPage() {
                 </p>
               ) : null}
             </Section>
+
+            {generations.length > 1 ? (
+              <Section
+                title="Try another generation"
+                kicker={`See what the same ${base.model} costs from a different generation. Each one had its own engines.`}
+              >
+                <div className="rounded-xl border border-line bg-panel p-4 md:p-5">
+                  <div className="flex flex-wrap gap-2">
+                    {generations.map((g) => (
+                      <button key={g.code} type="button" aria-pressed={g.code === generationCode} onClick={() => switchGeneration(g.code)} className={chip(g.code === generationCode)}>
+                        {base.model} {g.code}
+                        <span className="ml-2 text-xs font-normal opacity-70">
+                          {g.from}–{g.to ?? "today"}
+                        </span>
+                      </button>
+                    ))}
+                  </div>
+
+                  <div className="mt-4 max-w-md">
+                    <FormSelect
+                      label={`Engine in a ${year} ${base.model} ${generationCode}`}
+                      name="whatif-engine"
+                      value={engines.some((e) => e.label === spec.engine) ? spec.engine : ""}
+                      options={engines.map((e) => e.label)}
+                      placeholder={engines.length ? "Not specified" : "No engine data for this year"}
+                      onChange={(_, label) => pickEngine(label)}
+                      disabled={engines.length === 0}
+                    />
+                    {!spec.engine && base.engine && !engines.some((e) => e.label === base.engine) ? (
+                      <p className="mt-2 text-xs leading-5 text-ink3">
+                        The {base.engine} wasn&apos;t offered in this generation, so pick one of its engines. Until
+                        then, the price doesn&apos;t count on any particular engine.
+                      </p>
+                    ) : null}
+                  </div>
+
+                  {!isOwnCar ? (
+                    <button type="button" onClick={backToOwnCar} className="mt-4 text-sm font-medium text-accent underline-offset-4 hover:underline">
+                      Back to my car
+                    </button>
+                  ) : null}
+                </div>
+              </Section>
+            ) : null}
 
             <Section
               title="Why it's priced like this"
