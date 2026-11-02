@@ -16,7 +16,7 @@ export default function Odometer({ value, className = "" }: Props) {
   const str = Math.max(0, Math.round(value)).toLocaleString("en-US")
 
   return (
-    <span className={`odometer ${className}`} aria-live="polite" aria-label={`EUR ${str}`}>
+    <span className={`odometer ${className}`} aria-live="polite" aria-label={`€${str}`}>
       <span key={str.length} className="flex items-baseline" aria-hidden="true">
         {str.split("").map((ch, i) =>
           ch >= "0" && ch <= "9" ? (

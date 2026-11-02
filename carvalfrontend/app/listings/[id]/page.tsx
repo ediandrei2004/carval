@@ -5,6 +5,7 @@ import CarSilhouette, { kindForSegment } from "../../../components/CarSilhouette
 import DepreciationCurve from "../../../components/DepreciationCurve"
 import { COUNTRY, DRIVE, FUEL, Listing, name, PriceScale, Verdict } from "../../../components/ListingParts"
 import PriceDrivers from "../../../components/PriceDrivers"
+import Section from "../../../components/Section"
 import Topbar from "../../../components/Topbar"
 import pagesJson from "../../../data/listings.json"
 import type { CurvePoint, Driver } from "../../../lib/api"
@@ -53,16 +54,6 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Promise<{ id: string }> }): Promise<Metadata> {
   const p = PAGES[(await params).id]
   return p ? { title: `${p.year} ${name(p)} · CarVal`, description: `Asking ${eur(p.price)}, our fair price ${eur(p.fair_price)}.` } : {}
-}
-
-function Section({ title, kicker, children }: { title: string; kicker?: string; children: React.ReactNode }) {
-  return (
-    <section className="border-t border-line pt-8">
-      <h2 className="font-display text-2xl font-bold tracking-tight md:text-3xl">{title}</h2>
-      {kicker ? <p className="mt-1 text-ink2">{kicker}</p> : null}
-      <div className="mt-6">{children}</div>
-    </section>
-  )
 }
 
 function Gallery({ p }: { p: Page }) {
@@ -139,7 +130,7 @@ function MileageSection({ p }: { p: Page }) {
   return (
     <Section title="What more kilometres do to it" kicker="Our price for this exact car at other mileages. It only goes down as kilometres go up.">
       <div className="rounded-xl border border-line bg-panel p-4">
-        <DepreciationCurve points={p.curve} currentKm={p.mileage} currentPrice={here} />
+        <DepreciationCurve points={p.curve} currentKm={p.mileage} currentPrice={here} label="this car" />
       </div>
       <div className="mt-4 grid gap-3 sm:grid-cols-3">
         {later.map((km) => (

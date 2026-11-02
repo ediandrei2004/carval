@@ -2,17 +2,23 @@
 
 import Link from "next/link"
 import { useCallback, useEffect, useRef, useState } from "react"
-import Topbar from "../../../components/Topbar"
-import Odometer from "../../../components/Odometer"
+import CarSilhouette, { kindForSegment } from "../../../components/CarSilhouette"
 import DepreciationCurve, { interpolate } from "../../../components/DepreciationCurve"
+import { DRIVE, FUEL, PriceScale } from "../../../components/ListingParts"
+import Odometer from "../../../components/Odometer"
 import PriceDrivers from "../../../components/PriceDrivers"
+import Section from "../../../components/Section"
+import Topbar from "../../../components/Topbar"
 import {
   CurvePoint,
+  Deal,
   PredictionRequest,
   PredictionResponse,
   predictCar,
   predictCurve,
 } from "../../../lib/api"
+import { eur, num } from "../../../lib/format"
+import { loadLines, loadMakes } from "../../../lib/lookup"
 
 type StoredValuation = {
   formData: PredictionRequest
@@ -28,8 +34,29 @@ const CURVE_MILEAGES = Array.from(
 )
 const WAYPOINTS = [50000, 100000, 200000]
 
-function fmt(n: number) {
-  return Math.round(n).toLocaleString("en-US")
+// The API fits the curve around the car's own mileage, so it must be asked at the same km as the
+// price (and include that exact point), or the two disagree: a car at 0 km fits a different curve.
+function curveKm(km: number) {
+  return Array.from(new Set([...CURVE_MILEAGES, km])).sort((a, b) => a - b)
+}
+
+// The API also lists what it took into account; these repeat the price breakdown, so only the
+// sentences that add something are shown (which generation it assumed, what to fill in next).
+const REPEATS_DRIVERS = /factored into|accounted for|^Price based on|^Estimate in EUR/
+
+function DealPill({ verdict }: { verdict: Deal["verdict"] }) {
+  const good = verdict === "good deal"
+  const neutral = verdict === "fair"
+  const text = { "suspiciously low": "Suspiciously low", "good deal": "Good deal", fair: "Fair price", overpriced: "Overpriced", "far above market": "Far above market" }[verdict]
+  return (
+    <span
+      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+        good ? "bg-accent/15 text-accent" : neutral ? "bg-panel2 text-ink2" : "border border-ink3 text-ink"
+      }`}
+    >
+      {text}
+    </span>
+  )
 }
 
 export default function ValuationResultPage() {
@@ -52,7 +79,7 @@ export default function ValuationResultPage() {
   const [serverKm, setServerKm] = useState(base?.mileage ?? 0)
   const [curve, setCurve] = useState<CurvePoint[]>([])
   const [olderPrice, setOlderPrice] = useState<number | null>(null)
-  const [rangeIn, setRangeIn] = useState(false)
+  const [segment, setSegment] = useState("")
   const [askingText, setAskingText] = useState("")
   const [asking, setAsking] = useState<number | null>(null)
   const [dealLoading, setDealLoading] = useState(false)
@@ -71,12 +98,12 @@ export default function ValuationResultPage() {
     [base, asking]
   )
 
-  // fetch curve + year-over-year price whenever the registration year changes
+  // the curve + year-over-year price for the car as submitted; queryModel keeps them up to date after that
   useEffect(() => {
     if (!base) return
     const controller = new AbortController()
 
-    predictCurve(carAt(0, year), CURVE_MILEAGES, controller.signal)
+    predictCurve(carAt(km, year), curveKm(km), controller.signal)
       .then((r) => setCurve(r.points))
       .catch(() => {})
 
@@ -86,14 +113,21 @@ export default function ValuationResultPage() {
 
     return () => controller.abort()
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [base, year])
+  }, [base])
 
+  // the body type, for the drawing next to the car's name
   useEffect(() => {
-    const t = setTimeout(() => setRangeIn(true), 50)
-    return () => clearTimeout(t)
-  }, [])
+    if (!base) return
+    loadMakes()
+      .then((makes) => {
+        const make = makes.find((m) => m.name === base.manufacturer)
+        return make ? loadLines(make.slug) : []
+      })
+      .then((lines) => setSegment(lines.find((l) => l.line === base.model)?.segment ?? ""))
+      .catch(() => {})
+  }, [base])
 
-  // debounced exact prediction; the curve gives instant feedback in between
+  // debounced exact prediction; the last curve gives instant feedback in between
   const queryModel = useCallback(
     (mileage: number, regYear: number) => {
       if (!base) return
@@ -108,6 +142,9 @@ export default function ValuationResultPage() {
             setServerKm(mileage)
           })
           .catch(() => {})
+        predictCurve(carAt(mileage, regYear), curveKm(mileage), controller.signal)
+          .then((r) => setCurve(r.points))
+          .catch(() => {})
         predictCar(carAt(mileage, regYear - 1), controller.signal)
           .then((r) => setOlderPrice(r.predicted_price))
           .catch(() => {})
@@ -120,22 +157,12 @@ export default function ValuationResultPage() {
     return (
       <main className="min-h-screen text-ink">
         <Topbar />
-        <section className="flex min-h-[70vh] items-center px-5 lg:px-12">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow justify-center">No valuation loaded</p>
-            <h1 className="font-display mt-5 text-[clamp(36px,5vw,64px)] font-bold leading-tight">
-              START FROM THE FORM.
-            </h1>
-            <p className="mt-5 leading-8 text-ink2">
-              The cockpit needs a submitted car to display a price, a range,
-              and the live curve.
-            </p>
-            <div className="mt-9">
-              <Link href="/valuation" className="btn-primary">
-                Go to valuation
-              </Link>
-            </div>
-          </div>
+        <section className="mx-auto flex min-h-[70vh] max-w-2xl flex-col items-center justify-center px-4 text-center">
+          <h1 className="font-display text-4xl font-bold tracking-tight md:text-5xl">No car to show yet</h1>
+          <p className="mt-3 text-ink2">Tell us about a car first, and its price will appear here.</p>
+          <Link href="/valuation" className="btn-primary mt-6">
+            Value a car
+          </Link>
         </section>
       </main>
     )
@@ -155,7 +182,6 @@ export default function ValuationResultPage() {
   const high = scale(result.price_range_high)
   const typicalLow = scale(result.typical_low)
   const typicalHigh = scale(result.typical_high)
-  const pos = (v: number) => Math.min(Math.max(((v - low) / (high - low)) * 100, 0), 100)
   const deal = asking !== null ? result.deal : null
 
   function checkDeal(e: React.FormEvent<HTMLFormElement>) {
@@ -173,11 +199,12 @@ export default function ValuationResultPage() {
       .finally(() => setDealLoading(false))
   }
 
-  const perYear = olderPrice !== null ? Math.max(price - olderPrice, 0) : null
-  const perMonth = perYear !== null ? perYear / 12 : null
+  const perMonth = olderPrice !== null ? Math.max(price - olderPrice, 0) / 12 : null
+  // averaged over the next 50,000 km: the curve has flat stretches, where a single step would say €0
+  const kmAhead = Math.min(km + 50000, KM_MAX)
   const perThousandKm =
-    curve.length > 0
-      ? Math.max((interpolate(curve, km) - interpolate(curve, km + 10000)) / 10, 0)
+    curve.length > 0 && kmAhead > km
+      ? Math.max((interpolate(curve, km) - interpolate(curve, kmAhead)) / ((kmAhead - km) / 1000), 0)
       : null
 
   function onSlider(value: number) {
@@ -186,304 +213,198 @@ export default function ValuationResultPage() {
   }
 
   function onYear(next: number) {
-    const clamped = Math.min(Math.max(next, 2000), 2025)
+    const clamped = Math.min(Math.max(next, Math.min(base?.year ?? 2000, 2000)), new Date().getFullYear())
     setYear(clamped)
     queryModel(km, clamped)
   }
 
+  const carName = `${base.manufacturer} ${base.variant && base.variant !== base.model ? base.variant : base.model}`
+  const specs = [
+    `${num(km)} km`,
+    base.engine || (base.fuel_type ? FUEL[base.fuel_type] ?? base.fuel_type : null),
+    base.transmission,
+    base.drivetrain ? DRIVE[base.drivetrain] ?? base.drivetrain : null,
+    base.exterior_color,
+  ].filter(Boolean)
+  const notes = result.explanations.filter((x) => !REPEATS_DRIVERS.test(x))
+
   return (
-    <main className="min-h-screen pb-16 text-ink">
+    <main className="min-h-screen text-ink">
       <Topbar />
 
-      {/* ============ COCKPIT ============ */}
-      <div className="px-5 lg:px-12">
-        <div className="hud grid border border-t-0 border-line bg-panel lg:grid-cols-[minmax(280px,360px)_1fr] xl:grid-cols-[minmax(280px,360px)_1fr_minmax(240px,300px)]">
-          <span className="hud-tick tl" />
-          <span className="hud-tick tr" />
-          <span className="hud-tick bl" />
-          <span className="hud-tick br" />
-
-          {/* spec panel */}
-          <div className="flex flex-col gap-6 border-b border-line p-7 md:p-9 lg:border-b-0 lg:border-r">
-            <div>
-              <p className="eyebrow">Your car</p>
-              <h1 className="font-display mt-3 text-[clamp(28px,2.4vw,40px)] font-bold leading-[1.05]">
-                {base.manufacturer}
-                <br />
-                {base.variant && base.variant !== base.model ? base.variant : base.model}
-              </h1>
-              {base.engine ? <p className="mt-2 text-sm text-ink2">{base.engine}</p> : null}
-            </div>
-
-            <div className="flex flex-col text-[13.5px]">
-              <div className="flex justify-between border-y border-line py-2.5">
-                <span className="text-ink3">First registration</span>
-                <span className="tabular-nums">{year}</span>
-              </div>
-              <div className="flex justify-between border-b border-line py-2.5">
-                <span className="text-ink3">Mileage</span>
-                <span className="tabular-nums">{fmt(km)} km</span>
-              </div>
-              {base.transmission ? (
-                <div className="flex justify-between border-b border-line py-2.5">
-                  <span className="text-ink3">Transmission</span>
-                  <span>{base.transmission}</span>
-                </div>
-              ) : null}
-              {base.drivetrain ? (
-                <div className="flex justify-between border-b border-line py-2.5">
-                  <span className="text-ink3">Drivetrain</span>
-                  <span>{base.drivetrain}</span>
-                </div>
-              ) : null}
-              {base.fuel_type ? (
-                <div className="flex justify-between border-b border-line py-2.5">
-                  <span className="text-ink3">Fuel</span>
-                  <span>{base.fuel_type}</span>
-                </div>
-              ) : null}
-            </div>
-
-            <div className="mt-auto">
-              <Link href="/valuation" className="btn-ghost !px-5 !py-2.5 !text-[13px]">
-                Edit details
-              </Link>
-            </div>
+      <div className="mx-auto max-w-[1360px] px-4 pb-20 pt-6 md:px-8">
+        <header className="flex flex-wrap items-center gap-x-5 gap-y-2">
+          {segment ? <CarSilhouette kind={kindForSegment(segment)} className="hidden w-28 shrink-0 text-ink3 sm:block" /> : null}
+          <div className="min-w-0 flex-1 basis-64">
+            <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">
+              {year} {carName}
+            </h1>
+            <p className="mt-1 text-ink2">{specs.join(" · ")}</p>
           </div>
+          <Link href="/valuation" className="btn-ghost !px-4 !py-2 !text-sm">
+            Value another car
+          </Link>
+        </header>
 
-          {/* price display */}
-          <div className="flex flex-col justify-between gap-7 border-b border-line p-7 md:p-10 lg:border-b-0">
-            <div>
-              <p className="eyebrow">Estimated market value</p>
-              <div className="mt-4 flex flex-wrap items-baseline gap-3 md:gap-5">
-                <span className="font-display text-[clamp(20px,1.8vw,30px)] font-semibold text-ink3">
-                  EUR
-                </span>
-                <Odometer
-                  value={price}
-                  className="text-[clamp(64px,8.5vw,150px)]"
-                />
-              </div>
-              <p className="mt-4 max-w-[52ch] text-sm leading-7 text-ink2">
-                {result.support.comparable_listings > 0 ? (
-                  <>
-                    Based on <strong className="text-ink">{fmt(result.support.comparable_listings)} comparable listings</strong>{" "}
-                    (same model and version, within two model years).{" "}
-                  </>
-                ) : null}
+        <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_380px]">
+          {/* the price: first on phones, stays in view beside the slider on wide screens */}
+          <div className="lg:order-2">
+            <aside className="rounded-2xl border border-line bg-panel p-6 lg:sticky lg:top-20">
+              <p className="text-sm text-ink3">We&apos;d price it at</p>
+              <p className="font-display mt-1 flex items-baseline text-5xl font-bold md:text-6xl">
+                <span aria-hidden="true">€</span>
+                <Odometer value={price} />
+              </p>
+
+              <PriceScale
+                l={{ fair_price: price, low, high, typical_low: typicalLow, typical_high: typicalHigh, price: asking }}
+                showFair={false}
+              />
+
+              <p className="mt-3 text-sm leading-6 text-ink2">
+                Eight in ten cars like this ask between {eur(low)} and {eur(high)}. The darker part of the bar is where
+                the middle half sits.
+              </p>
+              <p className="mt-2 text-xs leading-5 text-ink3">
+                {result.support.comparable_listings > 0
+                  ? `Compared with ${num(result.support.comparable_listings)} similar listings. `
+                  : ""}
                 {result.support.note}
               </p>
-            </div>
 
-            <div className="flex flex-col gap-3">
-              <div className="flex justify-between">
-                <span className="font-display text-[15px] font-semibold tabular-nums text-ink2">
-                  EUR {fmt(low)}
-                </span>
-                <span className="microlabel self-center">8 in 10 similar cars</span>
-                <span className="font-display text-[15px] font-semibold tabular-nums text-ink2">
-                  EUR {fmt(high)}
-                </span>
-              </div>
-              <div className="rangebar-track">
-                <div className={`rangebar-fill ${rangeIn ? "in" : ""}`} />
-                <div
-                  className="rangebar-typical"
-                  style={{ left: `${pos(typicalLow)}%`, width: `${pos(typicalHigh) - pos(typicalLow)}%` }}
-                />
-                <div className="rangebar-pin" style={{ left: `${pos(price)}%` }} />
-                {asking !== null ? (
-                  <div className="rangebar-ask" style={{ left: `${pos(asking)}%` }} title={`Asking EUR ${fmt(asking)}`} />
+              <form onSubmit={checkDeal} className="mt-5 border-t border-line pt-5">
+                <label htmlFor="asking-price" className="font-semibold">
+                  Found one for sale?
+                </label>
+                <p className="text-sm text-ink3">Enter its price and we&apos;ll tell you if it&apos;s a good deal.</p>
+                <div className="mt-3 flex gap-2">
+                  <input
+                    id="asking-price"
+                    inputMode="numeric"
+                    value={askingText}
+                    onChange={(e) => setAskingText(e.target.value)}
+                    placeholder={`e.g. ${num(price)}`}
+                    className="field min-w-0"
+                    autoComplete="off"
+                  />
+                  <button type="submit" className="btn-primary shrink-0 !px-5 !py-2.5" disabled={dealLoading || !askingText}>
+                    {dealLoading ? "Checking…" : "Check"}
+                  </button>
+                </div>
+                {deal && asking !== null ? (
+                  <div className="mt-3" aria-live="polite">
+                    <DealPill verdict={deal.verdict} />
+                    <p className="mt-2 text-sm leading-6 text-ink2">
+                      {eur(asking)} is {Math.abs(deal.difference_pct).toFixed(0)}%{" "}
+                      {deal.difference_pct >= 0 ? "above" : "below"} our price. {deal.note}
+                    </p>
+                  </div>
                 ) : null}
-              </div>
-              <p className="text-xs leading-6 text-ink3">
-                Typical: EUR {fmt(typicalLow)} – {fmt(typicalHigh)} (the middle half of the market)
-                {asking !== null ? ` · white marker = asking price EUR ${fmt(asking)}` : ""}
+              </form>
+
+              <p className="mt-5 border-t border-line pt-4 text-xs leading-5 text-ink3">
+                Our price is what sellers in Western Europe ask for cars like this one. Private sales and other markets
+                often land lower.
               </p>
-            </div>
+            </aside>
           </div>
 
-          {/* telemetry rail */}
-          <div className="hidden flex-col xl:flex xl:border-l xl:border-line">
-            <div className="p-7 pb-0">
-              <p className="eyebrow">Telemetry</p>
-            </div>
-            <div className="flex flex-1 flex-col">
-              <div className="flex flex-1 flex-col justify-center border-b border-line px-7 py-5">
-                <p className="font-display text-[clamp(24px,1.9vw,34px)] font-bold tabular-nums text-accent">
-                  {perMonth !== null ? `−EUR ${fmt(perMonth)}` : "—"}
+          <div className="min-w-0 space-y-10 lg:order-1">
+            <Section title="What if?" kicker="Move the kilometres or the year and watch the price change.">
+              <div className="rounded-xl border border-line bg-panel p-4 md:p-5">
+                <div className="grid items-end gap-6 md:grid-cols-[1fr_minmax(180px,220px)]">
+                  <div>
+                    <div className="mb-2 flex items-baseline justify-between gap-3">
+                      <label htmlFor="km-slider" className="text-sm font-medium text-ink2">
+                        Kilometres
+                      </label>
+                      <output htmlFor="km-slider" className="font-display text-2xl font-bold tabular-nums">
+                        {num(km)} km
+                      </output>
+                    </div>
+                    <input
+                      id="km-slider"
+                      type="range"
+                      className="cockpit-range"
+                      min={0}
+                      max={KM_MAX}
+                      step={KM_STEP}
+                      value={km}
+                      style={{ "--pct": `${(km / KM_MAX) * 100}%` } as React.CSSProperties}
+                      onChange={(e) => onSlider(Number(e.target.value))}
+                    />
+                  </div>
+                  <div>
+                    <p className="mb-2 text-sm font-medium text-ink2">Year</p>
+                    <div className="stepper">
+                      <button type="button" aria-label="Older year" onClick={() => onYear(year - 1)}>
+                        −
+                      </button>
+                      <span className="stepper-val">{year}</span>
+                      <button type="button" aria-label="Newer year" onClick={() => onYear(year + 1)}>
+                        +
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* on phones the price card has scrolled away by now */}
+                <p className="mt-3 flex items-baseline justify-between gap-3 border-t border-line pt-3 lg:hidden">
+                  <span className="text-sm text-ink3">Price</span>
+                  <span className="font-display text-2xl font-bold tabular-nums">{eur(price)}</span>
                 </p>
-                <p className="mt-1 text-xs text-ink3">value lost per month, right now</p>
+
+                <div className="mt-4">
+                  <DepreciationCurve points={curve} currentKm={km} currentPrice={price} />
+                </div>
+                <p className="mt-2 text-xs text-ink3">The shaded band shows where eight in ten similar cars sit.</p>
               </div>
-              <div className="flex flex-1 flex-col justify-center border-b border-line px-7 py-5">
-                <p className="font-display text-[clamp(24px,1.9vw,34px)] font-bold tabular-nums">
-                  {perThousandKm !== null ? `−EUR ${fmt(perThousandKm)}` : "—"}
+
+              <div className="mt-4 grid gap-3 sm:grid-cols-3">
+                {WAYPOINTS.map((wkm) => {
+                  const wv = curve.length > 0 ? interpolate(curve, wkm) : null
+                  const d = wv !== null ? Math.round((wv - price) / 100) * 100 : null
+                  return (
+                    <div key={wkm} className="rounded-xl border border-line bg-panel px-4 py-3">
+                      <p className="text-xs text-ink3">At {num(wkm)} km</p>
+                      <p className="font-display text-2xl font-bold tabular-nums">
+                        {wv !== null ? eur(Math.round(wv / 100) * 100) : "–"}
+                      </p>
+                      {d !== null ? (
+                        <p className="text-xs text-ink3">
+                          {d === 0 ? "About the same" : `${eur(Math.abs(d))} ${d > 0 ? "more" : "less"} than now`}
+                        </p>
+                      ) : null}
+                    </div>
+                  )
+                })}
+              </div>
+
+              {perMonth !== null && perThousandKm !== null && perMonth >= 1 && perThousandKm >= 1 ? (
+                <p className="mt-4 text-ink2">
+                  Right now this car loses about <b className="text-ink">{eur(perMonth)} a month</b> just by getting
+                  older, and about <b className="text-ink">{eur(perThousandKm)} for every 1,000 km</b> you drive.
                 </p>
-                <p className="mt-1 text-xs text-ink3">cost of each 1,000 km you drive</p>
-              </div>
-              <div className="flex flex-1 flex-col justify-center px-7 py-5">
-                <p className="font-display text-[clamp(24px,1.9vw,34px)] font-bold tabular-nums">
-                  EUR {fmt(high - low)}
-                </p>
-                <p className="mt-1 text-xs text-ink3">market range spread</p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
+              ) : null}
+            </Section>
 
-      {/* ============ DEAL CHECK ============ */}
-      <div className="px-5 lg:px-12">
-        <div className="grid gap-6 border border-t-0 border-line bg-panel p-7 md:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)] md:p-10">
-          <form onSubmit={checkDeal} className="flex flex-col gap-3">
-            <p className="eyebrow">Deal check</p>
-            <label htmlFor="asking-price" className="text-sm leading-7 text-ink2">
-              Found one for sale? Enter the asking price to see how it compares.
-            </label>
-            <div className="flex gap-2">
-              <input
-                id="asking-price"
-                inputMode="numeric"
-                value={askingText}
-                onChange={(e) => setAskingText(e.target.value)}
-                placeholder={`e.g. ${fmt(price)}`}
-                className="field"
-                autoComplete="off"
-              />
-              <button type="submit" className="btn-primary !px-6 !py-3 shrink-0" disabled={dealLoading || !askingText}>
-                {dealLoading ? "Checking…" : "Check"}
-              </button>
-            </div>
-          </form>
-
-          <div className="flex min-w-0 flex-col justify-center border-t border-line pt-6 md:border-l md:border-t-0 md:pl-8 md:pt-0">
-            {deal ? (
-              <>
-                <p
-                  className={`font-display text-[clamp(28px,2.6vw,44px)] font-bold uppercase leading-none ${
-                    deal.verdict === "good deal" || deal.verdict === "fair" ? "text-ink" : "text-accent"
-                  }`}
-                >
-                  {deal.verdict}
-                </p>
-                <p className="mt-3 text-[15px] tabular-nums text-ink2">
-                  EUR {fmt(asking ?? 0)} is {Math.abs(deal.difference_pct).toFixed(1)}%{" "}
-                  {deal.difference_pct >= 0 ? "above" : "below"} the estimate of EUR {fmt(result.predicted_price)}.
-                </p>
-                <p className="mt-1 text-sm leading-7 text-ink3">{deal.note}</p>
-              </>
-            ) : (
-              <p className="text-sm leading-7 text-ink3">
-                Good deal · fair · overpriced, judged against the range of comparable cars, not just the
-                single estimate. It updates when you move the mileage or year below.
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-
-      {/* ============ WHAT-IF CONSOLE ============ */}
-      <div className="px-5 lg:px-12">
-        <div className="hud flex flex-col gap-7 border border-t-0 border-line bg-panel p-7 md:p-10">
-          <span className="hud-tick bl" />
-          <span className="hud-tick br" />
-
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
-            <h2 className="font-display text-[clamp(24px,2.4vw,38px)] font-bold">
-              Move the odometer. Watch the money.
-            </h2>
-            <span className="text-[13px] text-ink3">
-              Every point on this curve is a real prediction from the model.
-            </span>
-          </div>
-
-          <div className="grid items-end gap-8 md:grid-cols-[1fr_minmax(200px,260px)] md:gap-14">
-            <div>
-              <div className="mb-3 flex items-baseline justify-between">
-                <span className="microlabel">Mileage</span>
-                <output className="font-display text-[clamp(20px,1.7vw,28px)] font-bold tabular-nums">
-                  {fmt(km)}
-                  <small className="ml-1 text-sm font-normal text-ink3">km</small>
-                </output>
-              </div>
-              <input
-                type="range"
-                className="cockpit-range"
-                min={0}
-                max={KM_MAX}
-                step={KM_STEP}
-                value={km}
-                aria-label="Mileage in kilometres"
-                style={{ "--pct": `${(km / KM_MAX) * 100}%` } as React.CSSProperties}
-                onChange={(e) => onSlider(Number(e.target.value))}
-              />
-            </div>
-
-            <div>
-              <div className="mb-3 flex items-baseline justify-between">
-                <span className="microlabel">First registration</span>
-              </div>
-              <div className="stepper">
-                <button type="button" aria-label="Older year" onClick={() => onYear(year - 1)}>
-                  −
-                </button>
-                <span className="stepper-val">{year}</span>
-                <button type="button" aria-label="Newer year" onClick={() => onYear(year + 1)}>
-                  +
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <DepreciationCurve points={curve} currentKm={km} currentPrice={price} />
-        </div>
-      </div>
-
-      {/* ============ WAYPOINTS ============ */}
-      <div className="px-5 lg:px-12">
-        <div className="grid border border-t-0 border-line md:grid-cols-3">
-          {WAYPOINTS.map((wkm, i) => {
-            const wv = curve.length > 0 ? interpolate(curve, wkm) : null
-            const d = wv !== null ? wv - price : null
-            return (
-              <div
-                key={wkm}
-                className={`bg-panel p-7 md:p-8 ${i < 2 ? "border-b border-line md:border-b-0 md:border-r" : ""}`}
-              >
-                <p className="microlabel">at {fmt(wkm)} km</p>
-                <p className="font-display mt-2 text-[clamp(28px,2.6vw,42px)] font-bold tabular-nums">
-                  {wv !== null ? `EUR ${fmt(wv)}` : "—"}
-                </p>
-                {d !== null ? (
-                  <p className={`mt-1 text-[13px] tabular-nums ${d >= 0 ? "text-ink2" : "text-ink3"}`}>
-                    {d >= 0 ? "+" : "−"}EUR {fmt(Math.abs(d))} vs. today
-                  </p>
-                ) : null}
-              </div>
-            )
-          })}
-        </div>
-      </div>
-
-      {/* ============ WHY ============ */}
-      <div className="px-5 lg:px-12">
-        <div className="border border-t-0 border-line bg-panel p-7 md:p-10">
-          <p className="eyebrow">Why this estimate</p>
-          <p className="mt-3 max-w-[64ch] text-sm leading-7 text-ink3">
-            Starting from the average listing in our data, this is how much each factor moved the price
-            for this car. The amounts add up exactly to the estimate.
-          </p>
-          {result.drivers?.length ? (
-            <div className="mt-6">
-              <PriceDrivers baseline={result.baseline_price} price={result.predicted_price} drivers={result.drivers} />
-            </div>
-          ) : null}
-          <div className="mt-8 grid gap-4 md:grid-cols-2">
-            {result.explanations.map((explanation) => (
-              <div key={explanation} className="border-l-2 border-accent/50 pl-4">
-                <p className="text-[14px] leading-7 text-ink2">{explanation}</p>
-              </div>
-            ))}
+            <Section
+              title="Why it's priced like this"
+              kicker="Starting from the average car in our data, what each part of this car adds or takes away."
+            >
+              {result.drivers?.length ? (
+                <PriceDrivers baseline={result.baseline_price} price={result.predicted_price} drivers={result.drivers} />
+              ) : null}
+              {notes.length ? (
+                <ul className="mt-6 space-y-2 text-sm leading-6 text-ink2">
+                  {notes.map((note) => (
+                    <li key={note} className="rounded-lg bg-panel2 px-4 py-3">
+                      {note}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </Section>
           </div>
         </div>
       </div>

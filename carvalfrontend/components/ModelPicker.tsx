@@ -1,43 +1,31 @@
 "use client"
 
-import { useMemo, useRef, useState } from "react"
+import { useMemo, useState } from "react"
+import FormStep, { chip } from "./FormStep"
 import type { ModelLine, Variant } from "../lib/lookup"
 
 type Props = {
-  label: string
+  n: number
   manufacturer: string
   lines: ModelLine[]
   loading?: boolean
   line: string
   variant: string
-  description?: string
-  disabled?: boolean
   onSelect: (line: ModelLine, variant: Variant) => void
 }
 
 const LEVEL_HINT: Record<number, string> = { 1: "Sport version", 2: "Performance version", 3: "Halo / track special" }
 
-function chipClass(tier: number, active: boolean) {
-  if (active) return "border-ink bg-ink font-semibold text-ground"
-  if (tier >= 2) return "border-accent/50 bg-ground text-ink hover:bg-accent/10"
-  if (tier === 1) return "border-ink3 bg-ground text-ink hover:bg-panel2"
-  return "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
+function versionChip(tier: number, active: boolean) {
+  if (active || tier === 0) return chip(active)
+  return `${chip(false)} ${tier >= 2 ? "!border-accent/60 !text-ink" : "!border-ink3 !text-ink"}`
 }
 
-export default function ModelPicker({
-  label,
-  manufacturer,
-  lines,
-  loading = false,
-  line,
-  variant,
-  description,
-  disabled = false,
-  onSelect,
-}: Props) {
-  const [open, setOpen] = useState(false)
+// Each model is a row with its versions as chips (A5 · S5 · RS 5), so one click picks both.
+// CarForm remounts this per brand: it opens by itself until a model is picked.
+export default function ModelPicker({ n, manufacturer, lines, loading = false, line, variant, onSelect }: Props) {
+  const [open, setOpen] = useState(!line)
   const [query, setQuery] = useState("")
-  const searchRef = useRef<HTMLInputElement>(null)
 
   // most-listed lines first; brands without market data fall back to the first lines
   const popular = useMemo(() => {
@@ -66,100 +54,80 @@ export default function ModelPicker({
   const shown = variant && variant !== line ? variant : line
 
   return (
-    <section className="overflow-hidden border border-line bg-panel">
-      <div className="px-6 py-6 md:px-8">
-        <p className="eyebrow">{label}</p>
-        {description ? <p className="mt-2 text-sm leading-7 text-ink3">{description}</p> : null}
+    <FormStep n={n} title="Which model?" hint={manufacturer && open ? "Pick the model, or go straight to its sport version." : undefined} done={Boolean(variant)}>
+      {!manufacturer ? <p className="text-sm text-ink3">Choose a brand first.</p> : null}
+      {manufacturer && loading ? <p className="text-sm text-ink3">Loading models…</p> : null}
 
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            if (disabled) return
-            setOpen((current) => !current)
-            setTimeout(() => searchRef.current?.focus(), 50)
-          }}
-          className="mt-5 flex w-full items-center justify-between border border-line bg-ground px-5 py-4 text-left outline-none transition focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-45"
-        >
-          <span className={shown ? "font-display text-lg font-semibold text-ink" : "text-ink3"}>
-            {shown || (manufacturer ? (loading ? "Loading models…" : "Select model") : "Select manufacturer first")}
-            {shown && variant && variant !== line ? (
-              <span className="ml-3 text-sm font-normal text-ink3">{line}</span>
-            ) : null}
-          </span>
-          <span className="microlabel">{open ? "Close" : "Browse"}</span>
-        </button>
-      </div>
+      {manufacturer && !loading && shown ? (
+        <div className="flex items-center justify-between gap-3">
+          <span className="text-lg font-semibold">{shown}</span>
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="text-sm font-medium text-accent underline-offset-4 hover:underline"
+          >
+            {open ? "Close" : "Change"}
+          </button>
+        </div>
+      ) : null}
 
-      <div className={`grid transition-[grid-template-rows] duration-300 ease-out ${open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
-        <div className="overflow-hidden">
-          <div className="border-t border-line px-6 py-6 md:px-8">
-            <label htmlFor="model-search" className="microlabel">Search</label>
-            <input
-              id="model-search"
-              ref={searchRef}
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={`e.g. ${popular[0]?.line ?? "model"}, RS, AMG, GTI…`}
-              className="field mt-2"
-              autoComplete="off"
-            />
+      {manufacturer && !loading && open ? (
+        <div className={shown ? "mt-4 border-t border-line pt-4" : ""}>
+          <input
+            aria-label="Search models"
+            value={query}
+            onChange={(e) => setQuery(e.target.value)}
+            placeholder={`Search, e.g. ${popular[0]?.line ?? "model"}, RS, AMG, GTI…`}
+            className="field"
+            autoComplete="off"
+          />
 
-            {!query ? (
-              <>
-                <p className="microlabel mt-6">Popular {manufacturer} models</p>
-                <div className="mt-3 flex flex-wrap gap-2">
-                  {popular.map((l) => (
+          {!query ? (
+            <>
+              <p className="mt-5 text-sm font-medium text-ink2">Popular {manufacturer} models</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                {popular.map((l) => (
+                  <button key={l.line} type="button" onClick={() => pick(l, l.variants[0])} className={chip(l.line === line)}>
+                    {l.line}
+                  </button>
+                ))}
+              </div>
+            </>
+          ) : null}
+
+          <p className="mt-5 text-sm font-medium text-ink2">{query ? `${filtered.length} matching models` : "All models and versions"}</p>
+          <div className="mt-2 max-h-[420px] overflow-y-auto border-t border-line pr-1">
+            {filtered.map((l) => (
+              <div key={l.line} className="grid gap-2 border-b border-line py-3 md:grid-cols-[minmax(130px,170px)_minmax(0,1fr)] md:items-start">
+                <div className="min-w-0 md:pt-2">
+                  <span className="font-semibold">{l.line}</span>
+                  {!l.has_data ? <span className="ml-2 text-xs text-ink3">no market data</span> : null}
+                </div>
+                <div className="flex min-w-0 flex-wrap gap-2">
+                  {l.variants.map((v) => (
                     <button
-                      key={l.line}
+                      key={v.name}
                       type="button"
-                      onClick={() => pick(l, l.variants[0])}
-                      className={`border px-4 py-2 text-sm transition ${chipClass(0, l.line === line)}`}
+                      title={LEVEL_HINT[v.tier]}
+                      aria-pressed={l.line === line && v.name === variant}
+                      onClick={() => pick(l, v)}
+                      className={versionChip(v.tier, l.line === line && v.name === variant)}
                     >
-                      {l.line}
+                      {v.name}
                     </button>
                   ))}
                 </div>
-              </>
-            ) : null}
-
-            <p className="microlabel mt-8">{query ? `${filtered.length} matching models` : "All models"}</p>
-            <div className="mt-3 max-h-[420px] overflow-y-auto border-t border-line">
-              {filtered.map((l) => (
-                <div
-                  key={l.line}
-                  className="grid gap-3 border-b border-line py-3 md:grid-cols-[minmax(150px,200px)_minmax(0,1fr)] md:items-start"
-                >
-                  <div className="min-w-0 pt-1.5">
-                    <span className="font-display text-base font-semibold text-ink">{l.line}</span>
-                    {!l.has_data ? <span className="ml-2 text-xs text-ink3">no market data</span> : null}
-                  </div>
-                  <div className="flex min-w-0 flex-wrap gap-2">
-                    {l.variants.map((v) => (
-                      <button
-                        key={v.name}
-                        type="button"
-                        title={LEVEL_HINT[v.tier]}
-                        onClick={() => pick(l, v)}
-                        className={`border px-3 py-1.5 text-sm transition ${chipClass(v.tier, l.line === line && v.name === variant)}`}
-                      >
-                        {v.name}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              ))}
-              {filtered.length === 0 ? (
-                <p className="py-6 text-sm text-ink3">No model matches “{query}”.</p>
-              ) : null}
-            </div>
-            <p className="mt-4 text-xs leading-6 text-ink3">
-              Orange-edged versions are performance models (RS, M, AMG 63, GT3…). Trim packages
-              like S line or M Sport aren&apos;t separate versions.
-            </p>
+              </div>
+            ))}
+            {filtered.length === 0 ? <p className="py-6 text-sm text-ink3">No model matches “{query}”.</p> : null}
           </div>
+          <p className="mt-3 text-xs leading-5 text-ink3">
+            Green-edged versions are performance models (RS, M, AMG 63, GT3…). Trim packages like S line or M Sport
+            aren&apos;t separate versions.
+          </p>
         </div>
-      </div>
-    </section>
+      ) : null}
+    </FormStep>
   )
 }

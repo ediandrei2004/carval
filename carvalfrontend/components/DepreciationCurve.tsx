@@ -9,6 +9,7 @@ type Props = {
   points: CurvePoint[]
   currentKm: number
   currentPrice: number
+  label?: string // the name on the marker
 }
 
 function cssVar(name: string) {
@@ -25,7 +26,7 @@ function withAlpha(hex: string, alpha: number) {
 
 const PAD = { l: 62, r: 22, t: 18, b: 34 }
 
-export default function DepreciationCurve({ points, currentKm, currentPrice }: Props) {
+export default function DepreciationCurve({ points, currentKm, currentPrice, label = "your car" }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const [hoverKm, setHoverKm] = useState<number | null>(null)
   const [tip, setTip] = useState<{ x: number; y: number; km: number; price: number } | null>(null)
@@ -156,8 +157,8 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
     ctx.textAlign = markerX > w - 140 ? "right" : "left"
     const lx = markerX + (ctx.textAlign === "left" ? 13 : -13)
     const ly = Math.max(cy - 11, PAD.t + 13)
-    ctx.fillText("your car", lx, ly)
-  }, [points, currentKm, currentPrice, hoverKm])
+    ctx.fillText(label, lx, ly)
+  }, [points, currentKm, currentPrice, hoverKm, label])
 
   useEffect(() => {
     draw()
@@ -211,12 +212,12 @@ export default function DepreciationCurve({ points, currentKm, currentPrice }: P
       />
       {tip ? (
         <div
-          className="pointer-events-none absolute z-10 -translate-x-1/2 border border-line bg-ground px-3 py-2 text-xs text-ink2"
+          className="pointer-events-none absolute z-10 -translate-x-1/2 rounded-md border border-line bg-ground px-3 py-2 text-xs text-ink2"
           style={{ left: tip.x, top: tip.y - 14, transform: "translate(-50%, -100%)" }}
         >
-          {tip.km.toLocaleString()} km
+          {tip.km.toLocaleString("en-US")} km
           <span className="block text-sm font-semibold tabular-nums text-ink">
-            EUR {Math.round(tip.price).toLocaleString()}
+            €{Math.round(tip.price).toLocaleString("en-US")}
           </span>
         </div>
       ) : null}

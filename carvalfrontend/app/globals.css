@@ -190,7 +190,7 @@ h1, h2, h3, h4 {
   font-size: 14.5px;
   outline: none;
   transition: border-color 0.15s;
-  border-radius: 0;
+  border-radius: 8px;
   appearance: none;
 }
 .field:focus { border-color: var(--accent); }
@@ -224,7 +224,7 @@ select.field {
 .seg button.on { background: var(--ink); color: var(--ground); font-weight: 700; }
 
 /* stepper */
-.stepper { display: flex; border: 1px solid var(--line); background: var(--ground); }
+.stepper { display: flex; overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--ground); }
 .stepper button {
   width: 48px;
   padding: 10px 0;
@@ -260,9 +260,10 @@ input[type="range"].cockpit-range {
 }
 input[type="range"].cockpit-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 input[type="range"].cockpit-range::-webkit-slider-runnable-track {
-  height: 5px;
+  height: 6px;
   background: linear-gradient(90deg, var(--accent) var(--pct, 15%), var(--panel-2) var(--pct, 15%));
   border: 1px solid var(--line);
+  border-radius: 999px;
 }
 input[type="range"].cockpit-range::-webkit-slider-thumb {
   -webkit-appearance: none;
@@ -308,49 +309,6 @@ input[type="range"].cockpit-range::-moz-range-thumb {
 }
 .odometer .dstack span { height: 1em; display: block; }
 
-/* range bar */
-.rangebar-track {
-  position: relative;
-  height: 8px;
-  background: var(--panel-2);
-  border: 1px solid var(--line);
-}
-.rangebar-fill {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, transparent, var(--accent-soft) 20%, var(--accent-mid) 50%, var(--accent-soft) 80%, transparent);
-  transform-origin: center;
-  transform: scaleX(0);
-  transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.35s;
-}
-.rangebar-fill.in { transform: scaleX(1); }
-.rangebar-typical {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: var(--accent-strong);
-}
-.rangebar-ask {
-  position: absolute;
-  top: -6px;
-  bottom: -6px;
-  width: 2px;
-  transform: translateX(-50%);
-  background: var(--ink);
-}
-.rangebar-pin {
-  position: absolute;
-  z-index: 1;
-  top: 50%;
-  left: 50%;
-  width: 13px;
-  height: 13px;
-  transform: translate(-50%, -50%);
-  background: var(--accent);
-  border: 2px solid var(--ground);
-  border-radius: 50%;
-}
-
 .hide-number-spinner::-webkit-outer-spin-button,
 .hide-number-spinner::-webkit-inner-spin-button {
   -webkit-appearance: none;
@@ -363,7 +321,6 @@ input[type="range"].cockpit-range::-moz-range-thumb {
 
 @media (prefers-reduced-motion: reduce) {
   .odometer .dstack { transition: none; }
-  .rangebar-fill { transition: none; }
   .live-dot { animation: none; }
 }
 

@@ -142,7 +142,7 @@ function Valuation() {
 
       router.push("/valuation/result")
     } catch {
-      setError("Could not reach the model. Is the backend running?")
+      setError("We couldn't work out a price just now. Please try again in a moment.")
       setLoading(false)
     }
   }
@@ -151,40 +151,18 @@ function Valuation() {
     <main className="min-h-screen text-ink">
       <Topbar />
 
-      <section className="px-5 lg:px-12">
-        <div className="hud border border-t-0 border-line bg-panel">
-          <span className="hud-tick tl" />
-          <span className="hud-tick br" />
+      <div className="mx-auto max-w-[1360px] px-4 pb-20 pt-8 md:px-8">
+        <h1 className="font-display text-3xl font-bold tracking-tight md:text-5xl">What&apos;s your car worth?</h1>
+        <p className="mb-6 mt-2 text-ink2">Four quick questions. It&apos;s free, and you don&apos;t need an account.</p>
 
-          <div className="px-6 py-12 md:px-14 lg:px-20">
-            <p className="eyebrow">Vehicle intake</p>
-            <h1 className="font-display mt-5 max-w-[18ch] text-[clamp(36px,5vw,72px)] font-bold leading-[0.98]">
-              TELL US ABOUT <span className="text-accent">THE CAR.</span>
-            </h1>
-            <p className="mt-5 max-w-[52ch] leading-8 text-ink2">
-              Make, model, version, year, mileage — that&apos;s enough for a number. Everything
-              in the spec section makes it sharper.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="px-5 py-10 lg:px-12">
-        <div className="mx-auto max-w-3xl">
-          <CarForm
-            formData={formData}
-            onCustomChange={handleCustomChange}
-            onSubmit={handleSubmit}
-            loading={loading}
-          />
-
-          {error ? (
-            <div className="mt-6 border border-accent/40 bg-accent/10 p-4 text-center text-sm text-ink">
-              {error}
-            </div>
-          ) : null}
-        </div>
-      </section>
+        <CarForm
+          formData={formData}
+          onCustomChange={handleCustomChange}
+          onSubmit={handleSubmit}
+          loading={loading}
+          error={error}
+        />
+      </div>
     </main>
   )
 }

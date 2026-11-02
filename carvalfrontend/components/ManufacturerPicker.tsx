@@ -2,158 +2,93 @@
 
 import { useMemo, useState } from "react"
 import BrandLogo from "./BrandLogo"
+import FormStep, { chip } from "./FormStep"
 
 type Props = {
-  label: string
-  name: string
+  n: number
   value: string
   options: string[]
-  placeholder?: string
-  description?: string
-  onChange: (name: string, value: string) => void
-  disabled?: boolean
+  onChange: (value: string) => void
 }
 
-const TOP_MANUFACTURERS = [
-  "Audi",
-  "BMW",
-  "Mercedes-Benz",
-  "Volkswagen",
-  "Porsche",
-  "Dacia",
-  "Renault",
-  "Skoda",
-]
+const TOP_MANUFACTURERS = ["Audi", "BMW", "Mercedes-Benz", "Volkswagen", "Porsche", "Dacia", "Renault", "Skoda"]
 
-export default function ManufacturerPicker({
-  label,
-  name,
-  value,
-  options,
-  placeholder = "Select manufacturer",
-  description,
-  onChange,
-  disabled = false,
-}: Props) {
-  const [open, setOpen] = useState(false)
+// Opens by itself while no brand is picked, then folds down to the chosen brand with a "Change" button.
+export default function ManufacturerPicker({ n, value, options, onChange }: Props) {
+  const [open, setOpen] = useState(!value)
 
-  const topManufacturers = useMemo(
-    () => TOP_MANUFACTURERS.filter((manufacturer) => options.includes(manufacturer)),
-    [options]
-  )
-
-  const alphabeticalGroups = useMemo(() => {
+  const top = useMemo(() => TOP_MANUFACTURERS.filter((m) => options.includes(m)), [options])
+  const groups = useMemo(() => {
     const grouped = new Map<string, string[]>()
-
-    options.forEach((manufacturer) => {
-      const letter = manufacturer.charAt(0).toUpperCase()
-      const current = grouped.get(letter) ?? []
-      current.push(manufacturer)
-      grouped.set(letter, current)
+    options.forEach((m) => {
+      const letter = m.charAt(0).toUpperCase()
+      grouped.set(letter, [...(grouped.get(letter) ?? []), m])
     })
-
     return Array.from(grouped.entries()).sort(([a], [b]) => a.localeCompare(b))
   }, [options])
 
-  function handleSelect(nextValue: string) {
-    onChange(name, nextValue)
+  function pick(next: string) {
+    onChange(next)
     setOpen(false)
   }
 
   return (
-    <section className="overflow-hidden border border-line bg-panel">
-      <div className="px-6 py-6 md:px-8">
-        <p className="eyebrow">{label}</p>
-        {description ? <p className="mt-2 text-sm leading-7 text-ink3">{description}</p> : null}
-
-        <button
-          type="button"
-          disabled={disabled}
-          onClick={() => {
-            if (!disabled) {
-              setOpen((current) => !current)
-            }
-          }}
-          className="mt-5 flex w-full items-center justify-between border border-line bg-ground px-5 py-4 text-left outline-none transition focus-visible:border-accent disabled:cursor-not-allowed disabled:opacity-45"
-        >
-          <span
-            className={
-              value ? "flex items-center gap-3 font-display text-lg font-semibold text-ink" : "text-ink3"
-            }
-          >
-            {value ? <BrandLogo make={value} className="h-6 w-6" fallbackClassName="hidden" /> : null}
-            {value || placeholder}
+    <FormStep n={n} title="Which brand?" done={Boolean(value)}>
+      {value ? (
+        <div className="flex items-center justify-between gap-3">
+          <span className="flex items-center gap-3 text-lg font-semibold">
+            <BrandLogo make={value} className="h-7 w-7" fallbackClassName="hidden" />
+            {value}
           </span>
-          <span className="microlabel">{open ? "Close" : "Browse"}</span>
-        </button>
-      </div>
+          <button
+            type="button"
+            aria-expanded={open}
+            onClick={() => setOpen((o) => !o)}
+            className="text-sm font-medium text-accent underline-offset-4 hover:underline"
+          >
+            {open ? "Close" : "Change"}
+          </button>
+        </div>
+      ) : null}
 
-      <div
-        className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-          open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-        }`}
-      >
-        <div className="overflow-hidden">
-          <div className="border-t border-line px-6 py-6 md:px-8">
-            <p className="microlabel">Top manufacturers</p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {topManufacturers.map((manufacturer) => {
-                const active = manufacturer === value
+      {open ? (
+        <div className={value ? "mt-4 border-t border-line pt-4" : ""}>
+          {options.length === 0 ? <p className="text-sm text-ink3">Loading brands…</p> : null}
 
-                return (
-                  <button
-                    key={manufacturer}
-                    type="button"
-                    onClick={() => handleSelect(manufacturer)}
-                    className={`border px-4 py-2 text-sm transition ${
-                      active
-                        ? "border-ink bg-ink font-semibold text-ground"
-                        : "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
-                    }`}
-                  >
-                    <span className="flex items-center gap-2">
-                      <BrandLogo make={manufacturer} className="h-5 w-5" fallbackClassName="hidden" />
-                      {manufacturer}
-                    </span>
-                  </button>
-                )
-              })}
-            </div>
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+            {top.map((m) => (
+              <button
+                key={m}
+                type="button"
+                aria-pressed={m === value}
+                onClick={() => pick(m)}
+                className={`flex flex-col items-center justify-center gap-2 rounded-lg border px-3 py-4 text-sm transition ${
+                  m === value ? "border-accent bg-accent/15 font-semibold text-accent" : "border-line bg-ground text-ink2 hover:border-ink3 hover:text-ink"
+                }`}
+              >
+                <BrandLogo make={m} className="h-8 w-8" fallbackClassName="hidden" />
+                {m}
+              </button>
+            ))}
+          </div>
 
-            <p className="microlabel mt-8">Browse A–Z</p>
-            <div className="mt-5 space-y-5">
-              {alphabeticalGroups.map(([letter, manufacturers]) => (
-                <div
-                  key={letter}
-                  className="grid gap-3 md:grid-cols-[40px_minmax(0,1fr)] md:items-start"
-                >
-                  <div className="font-display pt-2 text-sm font-bold text-ink3">{letter}</div>
-                  <div className="grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-                    {manufacturers.map((manufacturer) => {
-                      const active = manufacturer === value
-
-                      return (
-                        <button
-                          key={manufacturer}
-                          type="button"
-                          onClick={() => handleSelect(manufacturer)}
-                          className={`border px-4 py-3 text-left text-sm transition ${
-                            active
-                              ? "border-accent bg-accent/10 text-ink"
-                              : "border-line bg-ground text-ink2 hover:bg-panel2 hover:text-ink"
-                          }`}
-                        >
-                          {manufacturer}
-                        </button>
-                      )
-                    })}
-                  </div>
+          {options.length ? <p className="mt-5 text-sm font-medium text-ink2">All brands, A to Z</p> : null}
+          <div className="mt-2 max-h-[340px] space-y-3 overflow-y-auto pr-1">
+            {groups.map(([letter, makes]) => (
+              <div key={letter} className="grid grid-cols-[24px_minmax(0,1fr)] items-start gap-2">
+                <span className="pt-2 text-sm font-bold text-ink3">{letter}</span>
+                <div className="flex flex-wrap gap-2">
+                  {makes.map((m) => (
+                    <button key={m} type="button" aria-pressed={m === value} onClick={() => pick(m)} className={chip(m === value)}>
+                      {m}
+                    </button>
+                  ))}
                 </div>
-              ))}
-            </div>
+              </div>
+            ))}
           </div>
         </div>
-      </div>
-    </section>
+      ) : null}
+    </FormStep>
   )
 }
