@@ -1,5 +1,7 @@
 # Findings for the thesis
 
+*The source reports and figures named below are on the GitHub branch `archive`, under `CARValML/reports/`.*
+
 A running list of results worth writing up, with the numbers and where they come from.
 Each section points to the full report that reproduces it.
 

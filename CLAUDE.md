@@ -15,6 +15,18 @@ Car price valuation app: one XGBoost model (EU / AutoScout24) + FastAPI backend 
 
 `_trash/` at the root holds files quarantined during the July 2026 debloat and the US-pipeline cut (old models, VIN experiment, the whole US pipeline incl. cars_raw.csv), structure preserved. Restore by moving back; the user deletes the folder once confident. Don't add to the codebase from there.
 
+**Archive (2026-11-02):** to keep the PC to what's in active use, finished experiment scripts and reports were removed from `main`. Everything from before the cleanup is on the GitHub branch `archive`, which is the place to look when this file mentions a report or script that's no longer there (15 `src/` scripts such as `experiment_*`, `evaluate_all`, `evaluate_eu`, `audit_data`, `report_de2023`, `diagnose_german`, `compare_eu_v6`, and all of `reports/` except `thesis_findings.md` and `generations_vw_opel_review.md`). Restore with `git restore --source=archive -- <path>`; read with `git show archive:<path>`. The experiment scripts import `evaluate_eu`, so restore it with them. Kept outside live code because they're coming up: `compare_models` (next retrain), `check_generations` (generation corrections), `segments` (catalog rebuilds). The trained models and raw data are gitignored, so they are NOT on GitHub or in `archive`.
+
+## CNN rebuild (started 2026-11-02)
+
+German brands first, others later (user decision). The plan, from this session's checks:
+- **Framework: PyTorch on Windows, own venv** `CARValCNN/.venv` (Python 3.13, torch 2.14.1+cu130; no Docker). GPU test: EfficientNetB3 at 300px, batch 32, whole network unfrozen: ~222 images/s on random data, 5.3 GB VRAM. Export to ONNX so the API can serve it on Python 3.13 without a deep learning framework.
+- **Why rebuild:** the old model has ~100 photos per class, 96% train vs 69.6% val accuracy, a backbone that was never unfrozen, only 22 German classes (2,275 photos, no Opel), and many classes limited to one era.
+- **Data: DVM-CAR** (https://deepvisualmarketing.github.io/, figshare 19586296, UK market; user approved UK photos): 1,451,784 images, 300x300, backgrounds removed, labelled brand-model-year-colour, with predicted viewpoint. Photos stop at 2019. Figshare says CC BY 4.0, the project page says CC BY-NC 4.0 and research/education only: follow the stricter one (a paid app would need a retrain on other photos). Images: `resized_DVM_v2.zip` (14.6 GB, md5 1e846cb5172b1d7e865f4f7932a73a60), which the user is downloading into `CARValCNN/data/raw/dvm/`. Tables already unpacked in `tables/`.
+- **German coverage:** 522,611 photos. Of the 72 lines reaching 90% of each German brand's listings: 60 have 1,000+ photos (94% of those lines' listings), 4 have 200-999 (V-Class, X2, Vito, G-Class), Sprinter 24, and 7 none (Q8, Multivan, T-Cross, GLB, CLE, Combo, Taigo). Counted with a rough hand mapping of DVM names. Opel is nearly all sold as Vauxhall in the UK.
+- **Design:** the CNN predicts the model line (A5 includes S5/RS 5; the user picks the version on the form's chips, then confirms the top-3 result). Train on cut-outs pasted on random backgrounds; test only on natural photos (Wikimedia Commons, the user's own), since testing on cut-outs would flatter the score. Crop to the car before classifying. Split by ad, because one ad has several photos of the same car. Needs an "other / not sure" result so a German-only model doesn't call a Toyota a Golf.
+- **DVM spec tables, for the engine cleanup later:** the trim table (335k rows: trim, year, engine size, fuel, new price, CO2) gets the RS 5 right (4.2 until 2016, 2.9 from 2016) and has no 1.6 170 hp Passat. Power is mostly missing from trim names (Mercedes none), but the extended ads table has it for 88%. Entry prices per model and year (GBP) could be tested as a price feature. UK asking prices are not for training (user ruled out UK prices).
+
 ## Thesis (drives priorities as of 2026-10-07)
 
 CARVal is the user's **bachelor's thesis**: app finished by ~February 2027, paper written after, due mid-June 2027. The supervisor wants the method choices justified:
@@ -32,7 +44,7 @@ CARVal is the user's **bachelor's thesis**: app finished by ~February 2027, pape
 
 **Pieces outside this repo:**
 - **NN comparison baseline**: `../CARValUni/` (scripts/train_keras.py, compare_models.py, predict.py; models/carval_keras.keras, preprocessor.json). Old **US/Kaggle data ($)**; there the Keras NN slightly *beat* XGBoost v4 (MAE $3,039 vs $3,176). **Decision: redo the comparison on EU data** (same split, same preprocessor). The old 13,231-vs-616 feature bug looks fixed (preprocessor.json now yields 616, matching the model input), but `predict.py` pairs a `.keras` file from an earlier run with a newer `preprocessor.json`.
-- **CNN make/model classifier**: now in `CARValCNN/` (see Project). EfficientNetB3, transfer learning, 300px, 73 classes (Stanford Cars ≤2012 merged, plus newer classes such as Audi Q8, BMW i3, and Porsche Macan from a source still to be documented). Trained in the WSL2 Docker container `nvcr.io/nvidia/tensorflow:25.02-tf2-py3` (mounts `Desktop/nn:/workspace` and `~/nn_data:/nn_data`). Script flaws to fix on the next retrain: val split is augmented, `save_weights` stores the last epoch rather than the best, no held-out test set, and no `classes.json` export.
+- **CNN make/model classifier**: now in `CARValCNN/` (see Project). EfficientNetB3, transfer learning, 300px, 73 classes (Stanford Cars ≤2012 merged, plus newer classes such as Audi Q8, BMW i3, and Porsche Macan whose filenames match The Car Connection Picture Dataset's format, which states no licence). Trained in the WSL2 Docker container `nvcr.io/nvidia/tensorflow:25.02-tf2-py3` (mounts `Desktop/nn:/workspace` and `~/nn_data:/nn_data`). Script flaws to fix on the next retrain: val split is augmented, `save_weights` stores the last epoch rather than the best, no held-out test set, and no `classes.json` export.
 - **CNN ↔ price data mapping is deferred** (both datasets are still changing). Current overlap: ~27 classes map well, ~11 are thin, and 35 have no listings. Build the integration class-agnostic: a `classes.json` plus a `cnn_class_map.json` data file, never hard-coded.
 
 **Audit findings that shape the work:**
@@ -94,24 +106,14 @@ Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Ope
 
 ```powershell
 cd CARValML
-.venv\Scripts\python.exe -m src.train_eu [eu_v6|eu_v5|...]  # train (default eu_v6, ~2.3 h on GPU; eu_v5 ~13 min): val report, range calibration, refit train+val, test score (per source)
-.venv\Scripts\python.exe -m src.experiment_sources            # does a second dataset help? 6 variants on val (~15 min on GPU) -> reports/sources_experiment.md
-.venv\Scripts\python.exe -m src.compare_eu_v6                 # eu_v5 vs eu_v6 on the same test cars + breakdowns (~2 min) -> reports/eu_v6_comparison.md
-.venv\Scripts\python.exe -m src.experiment_learning_curve     # eu_v6 on 10-100% of the data, by comparables (~16 min on GPU; --report-only redraws) -> reports/learning_curve.md + figure
+.venv\Scripts\python.exe -m src.train_eu eu_v7  # train; always name the version, the default is still eu_v6 (~2.3 h on GPU): val report, range calibration, refit train+val, test score (per source)
+.venv\Scripts\python.exe -m src.compare_models eu_v6 eu_v7  # two versions on the same test cars -> reports/compare_<old>_<new>.{md,json}
 # reports/thesis_findings.md collects thesis-worthy results (numbers + source report); add to it when an experiment produces one
-.venv\Scripts\python.exe -m src.experiment_ranges             # range experiment (~7.5 min on GPU) -> reports/ranges_experiment.md
 .venv\Scripts\python.exe -m src.explain                       # global SHAP importance -> reports/shap_global.md + reports/figures/shap_global.png
-.venv\Scripts\python.exe -m src.experiment_missing            # step-2 experiment -> reports/step2_missing_values.md
-.venv\Scripts\python.exe -m src.audit_data                    # data audit measurements (~40s) -> reports/data_audit_measured.json; findings in reports/data_audit.md
-.venv\Scripts\python.exe -m src.experiment_taxonomy           # taxonomy value test -> reports/taxonomy_experiment.md
 .venv\Scripts\python.exe -m src.catalog                       # car catalog -> data/reference/catalog/*.csv (downloads source once)
 .venv\Scripts\python.exe -m src.segments                      # draft segments for every catalog line from dimensions (after src.catalog)
 .venv\Scripts\python.exe -m src.check_generations           # draft generations vs catalog phases -> reports/generation_check.csv
-.venv\Scripts\python.exe -m src.experiment_generations      # old vs new generation features -> reports/generation_experiment.md
-.venv\Scripts\python.exe -m src.evaluate_all                  # every version side by side + breakdowns + unseen-model test (~2 min) -> reports/full_evaluation.md
-.venv\Scripts\python.exe -m src.evaluate_eu                   # baseline eval (~20s) -> reports/baseline_eval.{md,json}
-.venv\Scripts\python.exe -m src.report_de2023                 # Germany 2023 dataset: cleaning, catalog link rates, engine-match check, coverage, 2023-vs-2025 prices (~40s) -> reports/dataset_de2023.md
-.venv\Scripts\python.exe scripts\build_eu_ui_lookup.py [eu_v6] # pass the config the API serves (its training listings = "market data") -> writes carvalfrontend/public/lookup/*.json directly (catalog-driven, per brand)
+.venv\Scripts\python.exe scripts\build_eu_ui_lookup.py [eu_v7] # pass the config the API serves (its training listings = "market data") -> writes carvalfrontend/public/lookup/*.json directly (catalog-driven, per brand)
 #                                                               + data/processed/line_variant_family.json (the API needs it). Rerun after catalog/taxonomy changes.
 
 # API (from CARValAPI/, same venv):
