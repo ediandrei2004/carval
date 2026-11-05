@@ -25,3 +25,5 @@ desktop.ini
 # Personal Claude Code settings
 .claude/settings.local.json
 CARValCNN/data/
+*.pt
+*.onnx

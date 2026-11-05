@@ -2,6 +2,7 @@
 
 python src/fetch_commons.py data/test_photos/commons <per class> [make|line ...]
 python src/fetch_commons.py gens data/test_photos/commons <per generation> [make|line ...]   the most-listed lines, searched generation by generation
+python src/fetch_commons.py backgrounds data/backgrounds <per term>   road and street scenes to paste the cut-outs on
 """
 import collections, csv, json, os, random, re, sys, time, urllib.parse, urllib.request
 
@@ -23,6 +24,10 @@ TOP_LINES = [("BMW", "3 Series"), ("Volkswagen", "Golf"), ("Porsche", "911"), ("
              ("Audi", "A4"), ("Porsche", "Macan"), ("Mercedes-Benz", "A-Class"), ("BMW", "2 Series"), ("Opel", "Astra"),
              ("Opel", "Corsa"), ("BMW", "X3"), ("BMW", "X5"), ("BMW", "X1"), ("BMW", "4 Series"), ("Audi", "Q5"), ("Audi", "A5"),
              ("Volkswagen", "Polo"), ("Mercedes-Benz", "GLC"), ("Volkswagen", "Passat"), ("Mercedes-Benz", "S-Class")]
+BACKGROUND_TERMS = ["empty parking lot", "car park", "parking garage", "city street", "residential street", "country road", "motorway", "driveway",
+                    "road in forest", "snowy road", "petrol station", "industrial area", "car dealership", "street at night", "cobblestone street", "gravel road"]
+# a scene with a named car in it would teach the model that car's look as "background"
+SKIP_BACKGROUNDS = re.compile(r"audi|bmw|mercedes|porsche|volkswagen|\bvw\b|opel|vauxhall|\.png|map|diagram|plan\b|sign\b|logo", re.I)
 ALIASES = {
     ("Porsche", "718 Boxster/Cayman"): ["Porsche Boxster", "Porsche Cayman", "Porsche 718"],
     ("Opel", "*"): ["Opel {l}", "Vauxhall {l}"],
@@ -129,6 +134,8 @@ def top_up(out, per_gen, wanted):
                             with urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers={"User-Agent": UA}), timeout=60) as r:
                                 data = r.read()
                         except Exception as e:
+                            if getattr(e, "code", None) == 429:
+                                sys.exit("Wikimedia asked us to slow down (429). Stopped; rerun later to resume.")
                             print("  failed", t, e, flush=True)
                             time.sleep(3)
                             continue
@@ -144,7 +151,52 @@ def top_up(out, per_gen, wanted):
                 report.append(f"{gen}={per_gen_have[key]}")
             print(f"{make} {line}: " + " ".join(report), flush=True)
 
+def fetch_backgrounds(out, per_term):
+    os.makedirs(out, exist_ok=True)
+    manifest = os.path.join(out, "manifest.csv")
+    seen = set()
+    if os.path.exists(manifest):
+        seen = {r["title"] for r in csv.DictReader(open(manifest, encoding="utf-8", newline=""))}
+    new = not seen
+    with open(manifest, "a", encoding="utf-8", newline="") as mf:
+        w = csv.writer(mf)
+        if new:
+            w.writerow(["file", "term", "title", "author", "license", "source"])
+        for term in BACKGROUND_TERMS:
+            have, per_author = 0, collections.Counter()
+            for p in candidates(term, f'"{term}"'):
+                t = p["title"]
+                ii = (p.get("imageinfo") or [{}])[0]
+                meta = ii.get("extmetadata") or {}
+                lic = (meta.get("LicenseShortName") or {}).get("value", "")
+                author = clean_author((meta.get("Artist") or {}).get("value", ""))
+                if (have >= per_term or t in seen or SKIP_BACKGROUNDS.search(t) or ii.get("mime") != "image/jpeg" or ii.get("width", 0) < 1000
+                        or ii.get("width", 0) < ii.get("height", 1) or not OK_LICENCE.match(lic) or per_author[author] >= 3):
+                    continue
+                name = f"{len(os.listdir(out)):04d}.jpg"
+                try:
+                    with urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers={"User-Agent": UA}), timeout=60) as r:
+                        data = r.read()
+                except Exception as e:
+                    if getattr(e, "code", None) == 429:
+                        sys.exit("Wikimedia asked us to slow down (429). Stopped; rerun later to resume.")
+                    print("  failed", t, e, flush=True)
+                    time.sleep(3)
+                    continue
+                with open(os.path.join(out, name), "wb") as f:
+                    f.write(data)
+                w.writerow([name, term, t, author, lic, ii.get("descriptionurl", "")])
+                mf.flush()
+                seen.add(t)
+                per_author[author] += 1
+                have += 1
+                time.sleep(0.5)
+            print(f"{term}: {have}", flush=True)
+
 def main():
+    if sys.argv[1] == "backgrounds":
+        fetch_backgrounds(sys.argv[2], int(sys.argv[3]))
+        return
     if sys.argv[1] == "gens":
         wanted = [tuple(x.split("|")) for x in sys.argv[4:]] or TOP_LINES
         top_up(sys.argv[2], int(sys.argv[3]), wanted)
@@ -187,6 +239,8 @@ def main():
                         with urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers={"User-Agent": UA}), timeout=60) as r:
                             data = r.read()
                     except Exception as e:
+                        if getattr(e, "code", None) == 429:
+                            sys.exit("Wikimedia asked us to slow down (429). Stopped; rerun later to resume.")
                         print("  failed", t, e, flush=True)
                         time.sleep(3)
                         continue
@@ -201,4 +255,5 @@ def main():
             print(f"{make} {line}: {have} photos ({found} found)", flush=True)
 
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")
     main()
