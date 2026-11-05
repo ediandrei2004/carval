@@ -1,6 +1,7 @@
 """Real-world test photos from Wikimedia Commons, by file title, with author and licence kept.
 
 python src/fetch_commons.py data/test_photos/commons <per class> [make|line ...]
+python src/fetch_commons.py gens data/test_photos/commons <per generation> [make|line ...]   the most-listed lines, searched generation by generation
 """
 import collections, csv, json, os, random, re, sys, time, urllib.parse, urllib.request
 
@@ -10,6 +11,18 @@ SKIP = re.compile(r"interior|innenraum|cockpit|dashboard|armaturen|engine|motor|
 OK_LICENCE = re.compile(r"^(cc[ -]by|cc0|public domain|pd\b)", re.I)
 # one photographer often has many shots of one car, which would inflate the score
 MAX_PER_AUTHOR = 2
+GENERATIONS = "../CARValML/data/reference/generations.csv"
+# generations that started before this are mostly older than the catalog's cars; after it there's no price baseline
+GEN_FROM, GEN_TO = 1988, 2025
+ROMAN = {1: "I", 2: "II", 3: "III", 4: "IV", 5: "V", 6: "VI", 7: "VII", 8: "VIII"}
+# market-only cars that are a different design, and show cars, which the title search would otherwise favour
+SKIP_GENS = re.compile(r"china|lingyu|sagitar|magotan|\bnms\b|\blwb\b|concept|safety car|gauges|\bcup\b|int[ée]rieur", re.I)
+# the lines with the most listings
+TOP_LINES = [("BMW", "3 Series"), ("Volkswagen", "Golf"), ("Porsche", "911"), ("BMW", "5 Series"), ("Mercedes-Benz", "C-Class"),
+             ("BMW", "1 Series"), ("Porsche", "Cayenne"), ("Audi", "A6"), ("Mercedes-Benz", "E-Class"), ("Audi", "A3"),
+             ("Audi", "A4"), ("Porsche", "Macan"), ("Mercedes-Benz", "A-Class"), ("BMW", "2 Series"), ("Opel", "Astra"),
+             ("Opel", "Corsa"), ("BMW", "X3"), ("BMW", "X5"), ("BMW", "X1"), ("BMW", "4 Series"), ("Audi", "Q5"), ("Audi", "A5"),
+             ("Volkswagen", "Polo"), ("Mercedes-Benz", "GLC"), ("Volkswagen", "Passat"), ("Mercedes-Benz", "S-Class")]
 ALIASES = {
     ("Porsche", "718 Boxster/Cayman"): ["Porsche Boxster", "Porsche Cayman", "Porsche 718"],
     ("Opel", "*"): ["Opel {l}", "Vauxhall {l}"],
@@ -17,6 +30,10 @@ ALIASES = {
     ("Mercedes-Benz", "*"): ["Mercedes-Benz {l}", "Mercedes-Benz {k}"],
     ("BMW", "*"): ["BMW {l}", "BMW {k}"],
 }
+
+def clean_author(artist):
+    lines = [x.strip() for x in re.sub(r"<[^>]+>", "\n", artist).splitlines() if x.strip()]
+    return lines[0][:120] if lines else ""
 
 def get(params):
     params = dict(params, format="json", maxlag="5")
@@ -37,10 +54,11 @@ def queries(make, line):
     al = ALIASES.get((make, line)) or ALIASES.get((make, "*")) or [f"{make} {line}"]
     return list(dict.fromkeys(a.format(l=line, k=k) for a in al))
 
-def candidates(q):
+def candidates(q, search=None):
+    search = search or f'intitle:"{q}"'
     pages = []
     for offset in range(0, 200, 50):
-        d = get({"action": "query", "generator": "search", "gsrsearch": f'intitle:"{q}" filetype:bitmap', "gsrnamespace": 6, "gsrlimit": 50, "gsroffset": offset,
+        d = get({"action": "query", "generator": "search", "gsrsearch": f"{search} filetype:bitmap", "gsrnamespace": 6, "gsrlimit": 50, "gsroffset": offset,
                  "prop": "imageinfo", "iiprop": "url|size|extmetadata|mime", "iiurlwidth": 1024})
         got = list((d.get("query") or {}).get("pages", {}).values())
         pages += got
@@ -50,7 +68,87 @@ def candidates(q):
     random.Random(q).shuffle(pages)
     return pages
 
+def gen_searches(make, line, gen):
+    """(search, title must match) pairs for one generation. Titles name a chassis code or a Roman numeral, rarely the catalog's own spelling."""
+    pairs = []
+    for code in gen.split("/"):
+        tokens = [code]
+        if m := re.fullmatch(r"Mk(\d+)", code):
+            tokens = [code, ROMAN[int(m.group(1))]]
+            pairs.append((f'intitle:"{line} {m.group(1)}"', rf"\b(VW|Volkswagen)\W+{line}\W*{m.group(1)}\b(?!\W*door)"))
+        elif re.fullmatch(r"W\d{3}", code):
+            tokens = [code, "S" + code[1:]]
+        for t in tokens:
+            if make in ("BMW", "Mercedes-Benz", "Porsche") and len(t) > 2:
+                pairs.append((f'intitle:"{make.split("-")[0]}" intitle:"{t}"', rf"\b{t}\b"))
+            else:
+                for brand in {"Volkswagen": ["Volkswagen", "VW"], "Opel": ["Opel", "Vauxhall"]}.get(make, [make]):
+                    pairs.append((f'intitle:"{brand} {line}" intitle:"{t}"', rf"\b{t}\b"))
+    return pairs
+
+def top_up(out, per_gen, wanted):
+    table = collections.defaultdict(list)
+    with open(GENERATIONS, encoding="utf-8", newline="") as f:
+        for r in csv.DictReader(f):
+            if GEN_FROM <= int(r["gen_start"]) <= GEN_TO:
+                table[(r["make"], r["model_line"])].append(r)
+    manifest = os.path.join(out, "manifest_gens.csv")
+    seen, per_gen_have = set(), collections.Counter()
+    if os.path.exists(os.path.join(out, "manifest.csv")):
+        seen = {r["title"] for r in csv.DictReader(open(os.path.join(out, "manifest.csv"), encoding="utf-8", newline=""))}
+    new = not os.path.exists(manifest)
+    if not new:
+        for r in csv.DictReader(open(manifest, encoding="utf-8", newline="")):
+            seen.add(r["title"])
+            per_gen_have[(r["make"], r["line"], r["generation"])] += 1
+    with open(manifest, "a", encoding="utf-8", newline="") as mf:
+        w = csv.writer(mf)
+        if new:
+            w.writerow(["file", "make", "line", "generation", "title", "author", "license", "source"])
+        for make, line in wanted:
+            folder = re.sub(r"[^A-Za-z0-9.-]+", "_", f"{make}_{line}")
+            os.makedirs(os.path.join(out, folder), exist_ok=True)
+            report = []
+            for g in sorted(table[(make, line)], key=lambda r: int(r["gen_start"])):
+                gen, per_author = g["generation"], collections.Counter()
+                key = (make, line, gen)
+                for search, must in gen_searches(make, line, gen):
+                    if per_gen_have[key] >= per_gen:
+                        break
+                    for p in candidates(search, search):
+                        t = p["title"]
+                        ii = (p.get("imageinfo") or [{}])[0]
+                        meta = ii.get("extmetadata") or {}
+                        lic = (meta.get("LicenseShortName") or {}).get("value", "")
+                        author = clean_author((meta.get("Artist") or {}).get("value", ""))
+                        if (per_gen_have[key] >= per_gen or t in seen or SKIP.search(t) or SKIP_GENS.search(t) or not re.search(must, t, re.I)
+                                or ii.get("mime") != "image/jpeg" or ii.get("width", 0) < 1000 or not OK_LICENCE.match(lic) or per_author[author] >= MAX_PER_AUTHOR):
+                            continue
+                        name = f"{len(os.listdir(os.path.join(out, folder))):03d}.jpg"
+                        try:
+                            with urllib.request.urlopen(urllib.request.Request(ii["thumburl"], headers={"User-Agent": UA}), timeout=60) as r:
+                                data = r.read()
+                        except Exception as e:
+                            print("  failed", t, e, flush=True)
+                            time.sleep(3)
+                            continue
+                        with open(os.path.join(out, folder, name), "wb") as f:
+                            f.write(data)
+                        w.writerow([f"{folder}/{name}", make, line, gen, t, author, lic, ii.get("descriptionurl", "")])
+                        mf.flush()
+                        seen.add(t)
+                        per_author[author] += 1
+                        per_gen_have[key] += 1
+                        time.sleep(0.5)
+                    time.sleep(0.5)
+                report.append(f"{gen}={per_gen_have[key]}")
+            print(f"{make} {line}: " + " ".join(report), flush=True)
+
 def main():
+    if sys.argv[1] == "gens":
+        wanted = [tuple(x.split("|")) for x in sys.argv[4:]] or TOP_LINES
+        top_up(sys.argv[2], int(sys.argv[3]), wanted)
+        return
     out, per = sys.argv[1], int(sys.argv[2])
     wanted = [tuple(x.split("|")) for x in sys.argv[3:]] or [(c["make"], c["line"]) for c in json.load(open("data/processed/dvm_classes.json", encoding="utf-8"))]
     manifest = os.path.join(out, "manifest.csv")
@@ -80,7 +178,7 @@ def main():
                     lic = (meta.get("LicenseShortName") or {}).get("value", "")
                     if have >= per or t in seen or SKIP.search(t) or ii.get("mime") != "image/jpeg" or ii.get("width", 0) < 1000 or not OK_LICENCE.match(lic):
                         continue
-                    author = re.sub(r"<[^>]+>", "", (meta.get("Artist") or {}).get("value", "")).strip()
+                    author = clean_author((meta.get("Artist") or {}).get("value", ""))
                     if per_author[author] >= MAX_PER_AUTHOR:
                         continue
                     per_author[author] += 1
@@ -102,4 +200,5 @@ def main():
                 time.sleep(0.5)
             print(f"{make} {line}: {have} photos ({found} found)", flush=True)
 
-main()
+if __name__ == "__main__":
+    main()
