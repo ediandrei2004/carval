@@ -12,7 +12,7 @@ import sys
 from pathlib import Path
 
 import torch
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 from torchvision.models.detection import FasterRCNN_ResNet50_FPN_V2_Weights, fasterrcnn_resnet50_fpn_v2
 from torchvision.transforms.functional import to_tensor
 
@@ -73,12 +73,18 @@ def crop_to_car(image, box):
         side = min(w, h)
         return image.crop(((w - side) // 2, (h - side) // 2, (w + side) // 2, (h + side) // 2))
     x0, y0, x1, y1 = box
-    side = max(x1 - x0, y1 - y0) * MARGIN
+    side = int(max(x1 - x0, y1 - y0) * MARGIN)
     cx, cy = (x0 + x1) / 2, (y0 + y1) / 2
-    # Image.crop fills anything outside the photo with black; shift the square back inside first
-    left = min(max(cx - side / 2, 0), max(w - side, 0))
-    top = min(max(cy - side / 2, 0), max(h - side, 0))
-    return image.crop((int(left), int(top), int(left + side), int(top + side)))
+    # shift the square back inside the photo; a side the photo is too small for stays centred on the photo
+    left = int(min(max(cx - side / 2, 0), w - side) if side <= w else (w - side) / 2)
+    top = int(min(max(cy - side / 2, 0), h - side) if side <= h else (h - side) / 2)
+    part = image.crop((max(left, 0), max(top, 0), min(left + side, w), min(top + side, h)))
+    if part.size == (side, side):
+        return part
+    # the part outside the photo gets the photo's own colours, blurred, because black bars look nothing like a scene
+    canvas = part.resize((side, side), Image.BILINEAR).filter(ImageFilter.GaussianBlur(side / 12))
+    canvas.paste(part, (max(-left, 0), max(-top, 0)))
+    return canvas
 
 
 def training_photos_per_generation():
