@@ -207,17 +207,17 @@ Mercedes-Benz,Vito,W638,1996,2003,,,,
 Mercedes-Benz,Vito,W639,2003,2014,2010,,,
 Mercedes-Benz,Vito,W447,2014,,2020,,,
 Mercedes-Benz,X-Class,W470,2017,2020,,,,
-Opel,Adam,M13,2013,2019,,1,,
+Opel,Adam,M13,2012,2019,,1,,
 Opel,Astra,F,1991,1998,1994,,,
-Opel,Astra,G,1998,2005,,3,,coupe and cabrio to 2005
+Opel,Astra,G,1998,2004,,3,,coupe and cabrio to 2005
 Opel,Astra,H,2004,2011,2007,3,,estate and TwinTop to 2011
 Opel,Astra,J,2009,2015,2012,12,,
 Opel,Astra,K,2015,2021,2019,10,,
 Opel,Astra,L,2021,,,12,,
 Opel,Cascada,W13,2013,2019,,,,
-Opel,Combo,C,2001,2011,2005,,,
-Opel,Combo,D,2011,2018,,,,Fiat Doblo-based
-Opel,Combo,E,2018,,,9,,PSA-based
+Opel,Combo,C,2002,2010,2003,,,
+Opel,Combo,D,2012,2018,,,,Fiat Doblo-based
+Opel,Combo,E,2018,2022,,9,,PSA-based; facelift in 2024
 Opel,Corsa,B,1993,2000,1997,,,
 Opel,Corsa,C,2000,2006,2003,10,,
 Opel,Corsa,D,2006,2014,2011,10,,
@@ -231,10 +231,10 @@ Opel,Insignia,B,2017,2022,2020,6,,
 Opel,Meriva,A,2003,2010,2006,,,
 Opel,Meriva,B,2010,2017,2014,6,,
 Opel,Mokka,A,2012,2019,2016,10,,sold as Mokka X after the 2016 facelift
-Opel,Mokka,B,2020,,2025,11,,incl. Mokka-e
+Opel,Mokka,B,2020,,2024,11,,incl. Mokka-e
 Opel,Tigra,A,1994,2001,,,,
 Opel,Tigra,B (TwinTop),2004,2009,,,,
-Opel,Vivaro,A,2001,2014,2006,,,
+Opel,Vivaro,A,2001,2013,2006,,,
 Opel,Vivaro,B,2014,2019,,9,,
 Opel,Vivaro,C,2019,,,9,,PSA-based
 Opel,Zafira,A,1999,2005,2003,,,
@@ -264,27 +264,27 @@ Porsche,Panamera,971,2016,2023,2020,,,
 Porsche,Panamera,976,2023,,,,,
 Porsche,Taycan,J1,2019,,2024,,,
 Seat,Alhambra,7M,1996,2010,2000,,,
-Seat,Alhambra,7N,2010,2022,2015,9,,
+Seat,Alhambra,7N,2010,2020,2015,9,,
 Seat,Arona,KJ7,2017,,2021,11,,
 Seat,Ateca,KH7,2016,,2020,6,,
 Seat,Ibiza,6K,1993,2002,1999,,,6K2 facelift 1999
 Seat,Ibiza,6L,2002,2008,2006,4,,
 Seat,Ibiza,6J,2008,2017,2012,6,,also facelifted 2015
-Seat,Ibiza,KJ1,2017,,2021,6,,
+Seat,Ibiza,KJ1,2017,,2021,6,,also facelifted in 2025
 Seat,Leon,1M,1999,2006,,,,
-Seat,Leon,1P,2005,2013,2009,6,,
-Seat,Leon,5F,2012,2020,2017,11,,
+Seat,Leon,1P,2005,2012,2009,6,,
+Seat,Leon,5F,2012,2020,2016,11,,
 Seat,Leon,KL,2020,,2024,4,,
 Seat,Mii,KF,2011,2021,2019,12,,incl. Mii electric
 Seat,Tarraco,KN,2018,,,11,,
-Skoda,Citigo,NF,2012,2021,2017,,,incl. Citigo-e iV
+Skoda,Citigo,NF,2011,2020,2017,,,incl. Citigo-e iV
 Skoda,Enyaq,5A,2020,,2025,11,,electric
 Skoda,Fabia,6Y,1999,2007,2004,,,
 Skoda,Fabia,5J,2007,2014,2010,4,,
 Skoda,Fabia,NJ,2014,2021,2018,11,,
 Skoda,Fabia,PJ,2021,,,6,,
-Skoda,Kamiq,NW4,2019,,2024,9,,
-Skoda,Karoq,NU,2017,2025,2022,10,,
+Skoda,Kamiq,NW4,2018,,2023,9,,
+Skoda,Karoq,NU,2017,2025,2021,10,,
 Skoda,Kodiaq,NS,2016,2024,2021,,,
 Skoda,Kodiaq,Mk2,2024,,,4,,
 Skoda,Octavia,1U,1996,2004,2000,,,Octavia Tour sold alongside 1Z until 2010
@@ -293,12 +293,12 @@ Skoda,Octavia,5E,2013,2020,2017,2,,
 Skoda,Octavia,NX,2020,,2024,3,,
 Skoda,Rapid,NH,2012,2019,2017,,,incl. Spaceback
 Skoda,Roomster,5J,2006,2015,2010,,,
-Skoda,Scala,NW1,2019,,2024,4,,
+Skoda,Scala,NW1,2019,,2023,4,,
 Skoda,Superb,3U,2001,2008,2006,,,
 Skoda,Superb,3T,2008,2015,2013,7,,
 Skoda,Superb,3V,2015,2024,2019,6,,
 Skoda,Superb,Mk4,2024,,,3,,
-Skoda,Yeti,5L,2009,2018,2013,,,
+Skoda,Yeti,5L,2009,2017,2013,,,
 Volkswagen,Amarok,2H,2010,2020,2016,,,
 Volkswagen,Amarok,Mk2,2023,,,,,Ford Ranger-based
 Volkswagen,Arteon,3H,2017,2024,2020,6,,
@@ -329,9 +329,9 @@ Volkswagen,Multivan,T7,2021,,,11,,"MQB-based, plug-in hybrid available"
 Volkswagen,Passat,B4,1993,1997,,,,B3 facelift sold as a new generation; estate to 1997
 Volkswagen,Passat,B5,1996,2005,2001,11,,B5.5 facelift from late 2000
 Volkswagen,Passat,B6,2005,2010,,3,,until autumn 2010
-Volkswagen,Passat,B7,2010,2015,,11,,from Nov 2010
-Volkswagen,Passat,B8,2014,2024,2019,11,,facelift from Sept 2019
-Volkswagen,Passat,B9,2024,,,,,Variant only
+Volkswagen,Passat,B7,2010,2014,,11,,from Nov 2010
+Volkswagen,Passat,B8,2014,2023,2019,11,,facelift from Sept 2019
+Volkswagen,Passat,B9,2023,,,,,Variant only
 Volkswagen,Polo,6N,1994,2001,1999,,,6N2 facelift 1999
 Volkswagen,Polo,9N,2001,2009,2005,11,,9N3 facelift 2005
 Volkswagen,Polo,6R,2009,2017,2014,6,,6C facelift 2014
@@ -339,14 +339,14 @@ Volkswagen,Polo,AW,2017,,2021,9,,
 Volkswagen,Scirocco,Mk3,2008,2017,2014,8,,
 Volkswagen,Sharan,7M,1995,2010,2000,,,also facelifted 2004
 Volkswagen,Sharan,7N,2010,2022,2015,9,,
-Volkswagen,T-Cross,C1,2019,,2024,4,,
+Volkswagen,T-Cross,C1,2019,,2023,4,,
 Volkswagen,T-Roc,A1,2017,,2022,11,,
 Volkswagen,T-Roc,Mk2,2025,,,11,,market launch late 2025
 Volkswagen,Taigo,CS,2021,,,11,,
 Volkswagen,Tiguan,5N,2007,2016,2011,11,,
 Volkswagen,Tiguan,AD,2016,2024,2020,4,,incl. Allspace
 Volkswagen,Tiguan,CT,2024,,,2,,
-Volkswagen,Touareg,7L,2002,2010,2007,10,,
+Volkswagen,Touareg,7L,2002,2010,2006,10,,
 Volkswagen,Touareg,7P,2010,2018,2014,4,,
 Volkswagen,Touareg,CR,2018,,2023,6,,
 Volkswagen,Touran,1T,2003,2015,2010,,,also facelifted 2006
