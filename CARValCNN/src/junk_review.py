@@ -1,6 +1,6 @@
 """A local page for sorting DVM photos by hand, to teach a junk detector. Nothing is deleted.
 
-python src/junk_review.py   writes data/raw/dvm/junk_review.html and data/processed/junk_review_sample.csv
+python src/junk_review.py   writes data/raw/dvm/junk_review.html and reference/junk_review_sample.csv
 
 Half the photos are the most suspicious of a random slice, so clicks land on more junk. The other half are plain
 random, so the junk rate can still be measured from them without bias. The sample file records which is which.
@@ -19,7 +19,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from line_data import EMPTY, IMAGES, LABELS, ROOT, background_mask
 
 PAGE = ROOT / "data" / "raw" / "dvm" / "junk_review.html"
-SAMPLE = ROOT / "data" / "processed" / "junk_review_sample.csv"
+SAMPLE = ROOT / "reference" / "junk_review_sample.csv"
 SLICE, SUSPECTS, RANDOMS = 40_000, 1_000, 1_000
 # training is usually running at the same time, and the user wants the CPU kept well away from full load
 WORKERS = 3
