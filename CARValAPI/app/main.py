@@ -1,6 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.routes.identify import router as identify_router
 from app.routes.predict import router
 from app.core.config import APP_NAME, APP_VERSION
 
@@ -21,3 +22,4 @@ app.add_middleware(
 )
 
 app.include_router(router)
+app.include_router(identify_router)

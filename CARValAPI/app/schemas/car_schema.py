@@ -73,3 +73,15 @@ class CurvePoint(BaseModel):
 
 class CurveResponse(BaseModel):
     points: List[CurvePoint]
+
+
+class IdentifyCandidate(BaseModel):
+    make: str
+    model: str         # model line, the form's spelling
+    confidence: float  # 0 to 1; not calibrated yet
+
+
+class IdentifyResponse(BaseModel):
+    found_car: bool
+    sure: bool
+    candidates: List[IdentifyCandidate]

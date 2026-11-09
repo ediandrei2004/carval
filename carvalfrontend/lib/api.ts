@@ -58,7 +58,25 @@ export type CurveResponse = {
   points: CurvePoint[]
 }
 
+export type IdentifyResponse = {
+  found_car: boolean
+  sure: boolean
+  candidates: { make: string; model: string; confidence: number }[] // three different model lines, best first
+}
+
 const API_URL = process.env.NEXT_PUBLIC_API_URL
+
+export async function identifyPhoto(photo: File, signal?: AbortSignal): Promise<IdentifyResponse> {
+  const body = new FormData()
+  body.append("photo", photo)
+  const response = await fetch(`${API_URL}/identify`, { method: "POST", body, signal })
+
+  if (!response.ok) {
+    throw new Error("Identify failed")
+  }
+
+  return response.json()
+}
 
 export async function predictCar(
   data: PredictionRequest,

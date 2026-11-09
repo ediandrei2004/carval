@@ -11,6 +11,7 @@ import { DRIVE, FUEL } from "./ListingParts"
 import ManufacturerPicker from "./ManufacturerPicker"
 import MileagePicker from "./MileagePicker"
 import ModelPicker from "./ModelPicker"
+import PhotoIdentify from "./PhotoIdentify"
 
 type FormData = {
   manufacturer: string
@@ -145,6 +146,15 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
   return (
     <form onSubmit={onSubmit} className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:items-start">
       <div className="min-w-0 space-y-4">
+        <PhotoIdentify
+          make={formData.manufacturer}
+          model={formData.model}
+          onPick={(make, model) => {
+            onCustomChange("manufacturer", make)
+            onCustomChange("model", model)
+          }}
+        />
+
         <ManufacturerPicker
           n={1}
           value={formData.manufacturer}
