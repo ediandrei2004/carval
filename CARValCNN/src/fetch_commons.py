@@ -3,6 +3,7 @@
 python src/fetch_commons.py data/test_photos/commons <per class> [make|line ...]
 python src/fetch_commons.py gens data/test_photos/commons <per generation> [make|line ...]   the most-listed lines, searched generation by generation
 python src/fetch_commons.py backgrounds data/backgrounds <per term>   road and street scenes to paste the cut-outs on
+python src/fetch_commons.py night data/backgrounds/night <per term>   the same at night, fetched slowly because Wikimedia rate-limits
 """
 import collections, csv, json, os, random, re, sys, time, urllib.parse, urllib.request
 
@@ -26,6 +27,8 @@ TOP_LINES = [("BMW", "3 Series"), ("Volkswagen", "Golf"), ("Porsche", "911"), ("
              ("Volkswagen", "Polo"), ("Mercedes-Benz", "GLC"), ("Volkswagen", "Passat"), ("Mercedes-Benz", "S-Class")]
 BACKGROUND_TERMS = ["empty parking lot", "car park", "parking garage", "city street", "residential street", "country road", "motorway", "driveway",
                     "road in forest", "snowy road", "petrol station", "industrial area", "car dealership", "street at night", "cobblestone street", "gravel road"]
+NIGHT_TERMS = ["street at night", "road at night", "car park at night", "parking lot at night", "city street night", "empty street night", "motorway at night",
+               "underground car park", "illuminated street", "street lights night", "night in the city", "residential street night", "petrol station at night", "street at dusk"]
 # a scene with a named car in it would teach the model that car's look as "background"
 SKIP_BACKGROUNDS = re.compile(r"audi|bmw|mercedes|porsche|volkswagen|\bvw\b|opel|vauxhall|\.png|map|diagram|plan\b|sign\b|logo", re.I)
 ALIASES = {
@@ -151,7 +154,7 @@ def top_up(out, per_gen, wanted):
                 report.append(f"{gen}={per_gen_have[key]}")
             print(f"{make} {line}: " + " ".join(report), flush=True)
 
-def fetch_backgrounds(out, per_term):
+def fetch_backgrounds(out, per_term, terms=BACKGROUND_TERMS, pause=0.5):
     os.makedirs(out, exist_ok=True)
     manifest = os.path.join(out, "manifest.csv")
     seen = set()
@@ -162,7 +165,7 @@ def fetch_backgrounds(out, per_term):
         w = csv.writer(mf)
         if new:
             w.writerow(["file", "term", "title", "author", "license", "source"])
-        for term in BACKGROUND_TERMS:
+        for term in terms:
             have, per_author = 0, collections.Counter()
             for p in candidates(term, f'"{term}"'):
                 t = p["title"]
@@ -190,12 +193,15 @@ def fetch_backgrounds(out, per_term):
                 seen.add(t)
                 per_author[author] += 1
                 have += 1
-                time.sleep(0.5)
+                time.sleep(pause)
             print(f"{term}: {have}", flush=True)
 
 def main():
     if sys.argv[1] == "backgrounds":
         fetch_backgrounds(sys.argv[2], int(sys.argv[3]))
+        return
+    if sys.argv[1] == "night":
+        fetch_backgrounds(sys.argv[2], int(sys.argv[3]), NIGHT_TERMS, pause=2.0)
         return
     if sys.argv[1] == "gens":
         wanted = [tuple(x.split("|")) for x in sys.argv[4:]] or TOP_LINES
