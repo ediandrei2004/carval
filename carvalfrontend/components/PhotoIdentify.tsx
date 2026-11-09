@@ -133,7 +133,7 @@ export default function PhotoIdentify({ make, model, onPick }: Props) {
                           <span className="truncate">
                             {c.make} {c.model}
                           </span>
-                          <span className="tabular-nums text-ink3">{percent}%</span>
+                          <span className="tabular-nums text-ink3">{percent < 1 ? "<1" : percent}%</span>
                         </span>
                       </button>
                     )
