@@ -130,7 +130,9 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("name")
     parser.add_argument("--set", default="dev", choices=["dev", "final"])
+    parser.add_argument("--gray", action="store_true", help="score black-and-white copies, to see how much the model leans on colour")
     args = parser.parse_args()
+    tag = f"{args.name}_{args.set}" + ("_gray" if args.gray else "")
 
     device = "cuda"
     saved = torch.load(ROOT / "models" / f"{args.name}.pt", map_location="cpu", weights_only=False)
@@ -148,7 +150,8 @@ def main():
         images = []
         for r in batch:
             image = ImageOps.exif_transpose(Image.open(r["path"])).convert("RGB")
-            images.append(tf(crop_to_car(image, boxes[r["path"]])))
+            crop = crop_to_car(image, boxes[r["path"]])
+            images.append(tf(ImageOps.grayscale(crop).convert("RGB") if args.gray else crop))
         with torch.no_grad(), torch.autocast("cuda"):
             probs = model(torch.stack(images).to(device)).softmax(dim=1)
         top = probs.topk(3, dim=1)
@@ -169,7 +172,7 @@ def main():
 
     t1, t3 = rate(rows)
     no_box = sum(boxes[r["path"]] is None for r in rows)
-    lines = [f"# CNN {args.name}: real photos, {args.set} set\n",
+    lines = [f"# CNN {args.name}: real photos, {args.set} set{' (black and white)' if args.gray else ''}\n",
              f"Wikimedia Commons photos, cropped to the car by a detector. DVM val top-1 of this model: {saved['val_top1']:.1%} (cut-outs on scenes, so it flatters).\n",
              f"**Top-1 {t1:.1%}, top-3 {t3:.1%}** on {len(rows)} photos in {len(names)} classes. Random guessing would be {1 / len(names):.1%} / {3 / len(names):.1%}. No car found in {no_box} photos (centre crop used)."]
 
@@ -206,11 +209,11 @@ def main():
             guess = ", ".join(f"{p.replace('|', ' ')} {c:.0%}" for p, c in zip(r["pred"], r["conf"]))
             lines.append(f"| {r['source']} / {Path(r['path']).name} | {guess} |")
 
-    report = ROOT / "reports" / f"cnn_{args.name}_{args.set}.md"
+    report = ROOT / "reports" / f"cnn_{tag}.md"
     report.parent.mkdir(exist_ok=True)
     report.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    out = ROOT / "outputs" / f"{args.name}_{args.set}.csv"
+    out = ROOT / "outputs" / f"{tag}.csv"
     out.parent.mkdir(exist_ok=True)
     with open(out, "w", encoding="utf-8", newline="") as f:
         w = csv.writer(f)
