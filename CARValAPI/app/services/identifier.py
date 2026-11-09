@@ -16,7 +16,7 @@ if str(_CNN_DIR / "src") not in sys.path:
 from car_crop import DETECT_SIZE, crop_to_car, pick_box  # noqa: E402
 
 # Which trained classifier the API serves; export others with CARValCNN/src/export_onnx.py
-ACTIVE_CNN = "rough_v1"
+ACTIVE_CNN = "full_v1"
 IMAGE_SIZE = 300
 MEAN = np.array((0.485, 0.456, 0.406), dtype=np.float32)
 STD = np.array((0.229, 0.224, 0.225), dtype=np.float32)
