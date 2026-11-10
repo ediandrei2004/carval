@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 LABELS = ROOT / "data" / "processed" / "dvm_labels.csv"
 CLASSES = ROOT / "data" / "processed" / "dvm_classes.json"
 EMPTY = ROOT / "data" / "processed" / "dvm_empty.txt"
+JUNK = ROOT / "data" / "processed" / "dvm_junk.txt"  # from src/junk_detector.py skip; photos stay on disk
 IMAGES = ROOT / "data" / "raw" / "dvm" / "images"
 BACKGROUNDS = ROOT / "data" / "backgrounds"
 NIGHT_BACKGROUNDS = BACKGROUNDS / "night"
@@ -39,7 +40,10 @@ def class_names():
 def load_rows(split, cap, names, seed=0):
     """DVM photos of one split, at most `cap` per class, chosen at random."""
     index = {n: i for i, n in enumerate(names)}
-    empty = set(EMPTY.read_text(encoding="utf-8").split("\n")) if EMPTY.exists() else set()
+    empty = set()
+    for skip_list in (EMPTY, JUNK):
+        if skip_list.exists():
+            empty |= set(skip_list.read_text(encoding="utf-8").split("\n"))
     per_class = defaultdict(list)
     with open(LABELS, encoding="utf-8", newline="") as f:
         for r in csv.DictReader(f):

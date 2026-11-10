@@ -2,6 +2,11 @@
 
 python src/junk_detector.py train   5 folds for honest scores (outputs/junk_oof.csv), then models/junk_detector.pt on all picks
 python src/junk_detector.py scan    scores all photos -> data/processed/dvm_junk_scores.csv; nothing is removed or deleted
+python src/junk_detector.py skip    the skip list training uses -> data/processed/dvm_junk.txt (photos stay on disk)
+
+The skip list is every photo scored SKIP_FROM or more, with the user's hand checks winning both ways: photos they marked
+junk while sorting are added, and photos they kept while sorting or in the spot check (src/junk_check.py) are left in.
+The user's spot check of 400 flagged photos: 7 of 200 scored 0.5+ were good photos, 50 of 200 scored 0.3-0.5.
 """
 import csv
 import hashlib
@@ -17,9 +22,11 @@ from torchvision import transforms as T
 from torchvision.models import EfficientNet_B0_Weights, efficientnet_b0
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from line_data import EMPTY, IMAGES, LABELS, MEAN, ROOT, STD, seed_worker
+from line_data import EMPTY, IMAGES, JUNK, LABELS, MEAN, ROOT, STD, seed_worker
 
 PICKS = ROOT / "reference" / "junk_picks.json"
+KEEPS = ROOT / "reference" / "junk_check_keeps.json"
+SKIP_FROM = 0.3  # approved by the user on 2026-11-09
 SAMPLE = ROOT / "reference" / "junk_review_sample.csv"
 OOF = ROOT / "outputs" / "junk_oof.csv"
 MODEL = ROOT / "models" / "junk_detector.pt"
@@ -148,5 +155,17 @@ def scan():
     print(f"scored {len(paths):,} photos -> {SCORES}", flush=True)
 
 
+def skip():
+    sorting = json.loads(PICKS.read_text(encoding="utf-8"))
+    marked_junk = set(sorting["picked"])
+    kept = (set(sorting["seen"]) - marked_junk) | set(json.loads(KEEPS.read_text(encoding="utf-8"))["picked"])
+    with open(SCORES, encoding="utf-8", newline="") as f:
+        flagged = {r["path"] for r in csv.DictReader(f) if float(r["score"]) >= SKIP_FROM}
+    junk = (flagged | marked_junk) - kept
+    JUNK.write_text("\n".join(sorted(junk)), encoding="utf-8")
+    print(f"skip list: {len(junk):,} photos ({len(flagged):,} flagged, {len(marked_junk - flagged):,} more from hand sorting, "
+          f"{len(flagged & kept):,} kept by hand) -> {JUNK}", flush=True)
+
+
 if __name__ == "__main__":
-    {"train": train, "scan": scan}[sys.argv[1]]()
+    {"train": train, "scan": scan, "skip": skip}[sys.argv[1]]()
