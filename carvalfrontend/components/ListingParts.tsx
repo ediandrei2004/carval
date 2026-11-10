@@ -42,6 +42,8 @@ export const FUEL: Record<string, string> = {
   "Electric/Gasoline": "Petrol hybrid",
   "Electric/Diesel": "Diesel hybrid",
   LPG: "LPG",
+  CNG: "Natural gas",
+  Ethanol: "Ethanol",
 }
 export const DRIVE: Record<string, string> = { "4WD": "All-wheel drive", "Front Wheel Drive": "Front-wheel drive", "Rear Wheel Drive": "Rear-wheel drive" }
 export const COUNTRY: Record<string, string> = {

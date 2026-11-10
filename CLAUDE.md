@@ -106,6 +106,21 @@ Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Ope
   - There are too many near-duplicate options per version.
 
   Since 2026-10-22 each engine also carries `gens` (the real generations it was offered in), so the list follows the generation chips.
+
+  **Step 1 done 2026-11-10** (`_fix_engine_specs` + `_engine_options` in `build_eu_ui_lookup.py`):
+  - The label's size and cylinders win over the stored numbers. That fixes the RS 5's 2.9 (stored as 2,984 cc), the fake 1.6 170 HP Passat (a "2.0L TDI" stored as 1,598 cc), and the A4 3.0 TFSI stored as a 4-cylinder.
+  - Bare badges ("340i") only vote inside their own line and phase, because BMW reused badges across eras. Dead ties go to about 0.5 L per cylinder.
+  - A fuel family that disagrees with a clear majority of the same engine gets fixed.
+  - Natural gas and ethanol keep their fuel ("CNG" and "Ethanol" are in the price model's vocabulary, and the form's fuel list has them now).
+  - Each engine carries its exact `years`, with gaps kept, and the form uses them (`engineOfferedIn`).
+  - **User rule: never merge engines by power.** The A5 45 TFSI is 252 HP before the facelift and 245 HP after, and an owner must find their own.
+
+  Still open:
+  - The catalog's years come from coarse phases (the A5 coupe's single 2016-2024 phase offers the 252 HP until 2024).
+  - It lacks some European engines: the facelift 45 TFSI appears only as the 265 HP version, not the EU 245.
+  - Some labels are wrong themselves (S 600 "V8").
+
+  Next: the EEA new-car registration data (CO2 monitoring, every EU registration with model name, kW, cc, fuel and count) for the real years and popularity. Check its licence first.
 - **The user's old Passat is valued ~€7k vs ~€4k in real life** (eu_v5 said €10k+). Part may be the market: the model learned western-EU dealer asking prices, not Romanian or private-sale prices. Part is the old/high-mileage everyday-car problem.
 - `/predict` takes ~0.6 s with eu_v6 (3000 trees × depth 10; mostly the TreeSHAP drivers). Fine for now; speed up later (e.g. SHAP only on request, or approximate contributions).
 - **Use `npm run build` + `next start` to run the frontend.** `next dev` started from Claude's background shell hit a Turbopack panic loop ("Next.js package not found", likely Windows path casing) that reloaded the page endlessly.

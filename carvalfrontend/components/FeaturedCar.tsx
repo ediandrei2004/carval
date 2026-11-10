@@ -11,7 +11,7 @@ type Featured = StripListing & { photos: string[] }
 
 const FUEL: Record<string, string> = {
   Gasoline: "petrol", Diesel: "diesel", Electric: "electric", "Electric/Gasoline": "petrol hybrid",
-  "Electric/Diesel": "diesel hybrid", LPG: "LPG",
+  "Electric/Diesel": "diesel hybrid", LPG: "LPG", CNG: "natural gas", Ethanol: "ethanol",
 }
 const VERDICT: Record<string, string> = { "good deal": "Good deal", fair: "Fair price", overpriced: "Above market" }
 

@@ -6,9 +6,29 @@ export type EngineOption = {
   fuel: string | null // already in the model's vocabulary (Gasoline, Diesel, Electric/Gasoline …)
   hp: number
   liters: number | null
-  from: number // first and last model year the engine was available
+  years: number[] // every model year it was offered, with gaps kept (the A4's 2.0 petrol 150 HP: 2001-2007, 2019-)
+  from: number // first and last of those years
   to: number
   gens?: string[] // real generations it was offered in ("8T", "F5"); an engine can carry over
+}
+
+/** Was this engine offered in that year? Uses the exact years, never the span from first to last. */
+export function engineOfferedIn(engine: EngineOption, year: number): boolean {
+  return engine.years ? engine.years.includes(year) : engine.from <= year && year <= engine.to
+}
+
+/** "2001–2007, 2019–2025": the engine's years as runs, for showing before a year is picked. */
+export function engineYearsText(engine: EngineOption): string {
+  const years = engine.years ?? [engine.from, engine.to]
+  const runs: string[] = []
+  let start = years[0]
+  for (let i = 1; i <= years.length; i++) {
+    if (i === years.length || years[i] !== years[i - 1] + 1) {
+      runs.push(start === years[i - 1] ? `${start}` : `${start}–${years[i - 1]}`)
+      start = years[i]
+    }
+  }
+  return runs.join(", ")
 }
 
 export type Variant = {
@@ -93,7 +113,7 @@ export function yearsFor(variant: Variant | null, generation: Generation | null,
     .filter(
       (y) =>
         (!generation || (generation.from <= y && y <= (generation.to ?? 9999))) &&
-        (!sameEngine.length || sameEngine.some((e) => e.from <= y && y <= e.to))
+        (!sameEngine.length || sameEngine.some((e) => engineOfferedIn(e, y)))
     )
     .sort((a, b) => a - b)
 }
@@ -105,7 +125,7 @@ export function enginesForYear(variant: Variant | null, year: string, generation
   const y = Number(year)
   return variant.engines.filter(
     (e) =>
-      (!year || (e.from <= y && y <= e.to)) &&
+      (!year || engineOfferedIn(e, y)) &&
       (!generation || !e.gens?.length || e.gens.includes(generation))
   )
 }

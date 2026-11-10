@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { num } from "../lib/format"
-import { enginesForYear, generationsForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
+import { engineYearsText, enginesForYear, generationsForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
 import CarSilhouette, { kindForSegment } from "./CarSilhouette"
 import Collapse from "./Collapse"
 import FormSelect from "./FormSelect"
@@ -37,7 +37,9 @@ type Props = {
   error?: string
 }
 
-const FUELS = ["Gasoline", "Diesel", "Electric/Gasoline", "Electric", "Electric/Diesel", "LPG"]
+// must match the price model's fuel_type values exactly; CNG and Ethanol come from the catalog's natural-gas and
+// flex-fuel engines (the Passat 1.4 TSI EcoFuel, the A4 2.0 TFSI flexible fuel)
+const FUELS = ["Gasoline", "Diesel", "Electric/Gasoline", "Electric", "Electric/Diesel", "LPG", "CNG", "Ethanol"]
 
 export default function CarForm({ formData, onCustomChange, onSubmit, loading, error }: Props) {
   const [showMore, setShowMore] = useState(false)
@@ -118,7 +120,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
     [selectedVariant, formData.year, engineGeneration]
   )
   const engineLabels = useMemo(
-    () => engines.map((e) => (formData.year ? e.label : `${e.label} (${e.from}–${e.to})`)),
+    () => engines.map((e) => (formData.year ? e.label : `${e.label} (${engineYearsText(e)})`)),
     [engines, formData.year]
   )
 
