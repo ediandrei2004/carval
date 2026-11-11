@@ -38,6 +38,64 @@ def assign_split(ids: pd.Series) -> pd.Series:
     )
 
 
+# what makes two ads the same car when there is no VIN: the audit's exact-twin key
+CAR_KEY = ["manufacturer", "model", "model_version", "year", "engine_hp", "exterior_color", "mileage"]
+
+
+def _real_vins(df: pd.DataFrame) -> pd.Series:
+    """VINs worth grouping on; placeholders ("00000000000000000", "XXXXX…", short strings) → ""."""
+    if "vin" not in df.columns:
+        return pd.Series("", index=df.index)
+    vin = df["vin"].astype(str).str.strip().str.upper().where(df["vin"].notna(), "")
+    placeholder = (vin.str.fullmatch(r"(.)\1{5,}.*") | (vin.str.len() < 11)
+                   | vin.str.contains(r"^0+$|X{5,}|\*{3,}", regex=True))
+    return vin.where(~placeholder, "")
+
+
+def car_groups(df: pd.DataFrame) -> pd.Series:
+    """Group id per row: ads sharing a real VIN, or identical in CAR_KEY, are one car.
+    The two links are chained (A and B share a VIN, B and C the key → one group), which
+    is what the union-find below does. In the eu_v7 frame: 5,151 groups holding 11,415
+    rows, the largest 17 ads of one car."""
+    vins = _real_vins(df).to_numpy()
+    keys = df[CAR_KEY].astype(str).agg("|".join, axis=1).to_numpy()
+    parent = np.arange(len(df))
+
+    def find(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+
+    for values in (vins, keys):
+        first = {}
+        for i, v in enumerate(values):
+            if v == "":
+                continue
+            if v in first:
+                a, b = find(i), find(first[v])
+                if a != b:
+                    parent[max(a, b)] = min(a, b)
+            else:
+                first[v] = i
+    return pd.Series([find(i) for i in range(len(df))], index=df.index)
+
+
+def assign_split_by_car(df: pd.DataFrame) -> pd.Series:
+    """The split of the group's smallest listing id, hashed exactly as `assign_split`
+    does. A car with a single ad keeps the split it always had (its own id is the
+    smallest); only twin groups move, and they move as a whole. 507 VINs sat on both
+    sides of the eu_v7 split (1,201 rows): dealer re-posts in FR / BE / LU, or the same
+    stock car listed twice. Needs the id, vin and CAR_KEY columns."""
+    groups = car_groups(df)
+    anchor = df["id"].astype(str).groupby(groups).transform("min")
+    return assign_split(anchor)
+
+
+def split_frame(df: pd.DataFrame, by_car: bool = False) -> pd.Series:
+    return assign_split_by_car(df) if by_car else assign_split(df["id"])
+
+
 def price_metrics(y_true, y_pred) -> dict:
     y_true = np.asarray(y_true, dtype=float)
     y_pred = np.asarray(y_pred, dtype=float)

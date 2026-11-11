@@ -40,8 +40,7 @@ import numpy as np
 import pandas as pd
 
 from src.config import CONFIGS
-from src.data_loading_eu import load_eu_enriched
-from src.data_sources import load_training_frame
+from src.data_sources import load_frame
 from src.generations import load_generations, pinned_path
 from src.engine_specs import load_fixed_engines
 from src.taxonomy import REF_DIR, VARIANT_NAMES, load_brand_tiers, segment_lookup
@@ -327,7 +326,7 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
 def main(config_name: str = "eu_v7") -> None:
     cfg = CONFIGS[config_name]
     print(f"[LOOKUP] loading the {config_name} training listings + taxonomy (takes a minute) ...")
-    df = load_training_frame(cfg.sources) if cfg.sources else load_eu_enriched()
+    df = load_frame(cfg)        # the rows the model trained on, after its cleaning
     df = df[df["model_line"].notna() & (df["model_line"] != "unknown")]
     df["key"] = df["manufacturer"].str.lower() + "|" + df["model_line"].str.lower()
     eng = _catalog_engines()

@@ -17,6 +17,14 @@ Variant tiers are badge-based, so they can be documented and checked:
 Cosmetic packages and trim lines (S line, AMG Line, M Sport, R-Line, N Line,
 R-Design, Alfa Veloce) are
 NOT tiers. They are equipment, and the rules below exclude them on purpose.
+
+Rule versions (`rules=`), so an older model's training frame still reproduces:
+    1   the rules eu_v4 … eu_v7 were trained with
+    2   eu_v8 (audit 2026-11-11): Volkswagen no longer reads a lone "R" as a Golf R
+        (706 of 905 VW tier-2 rows were "R-Kamera", "H&R", "RDC R"), Opel's "OPC Line"
+        trim is cosmetic, and BMW / Audi / Mercedes also read the badge from the
+        version text (M140i, "S5 Sportback" under model A5, "E 53 AMG" under E-Class).
+        `demote_implausible_tiers` then drops a badge whose power doesn't fit.
 """
 from pathlib import Path
 import re
@@ -27,18 +35,27 @@ import pandas as pd
 REF_DIR = Path(__file__).resolve().parents[1] / "data" / "reference"
 
 VARIANT_NAMES = {0: "base", 1: "sport", 2: "performance", 3: "halo"}
+CURRENT_RULES = 2
 
 # cosmetic packages: stripped from the text before badge matching
 _COSMETIC = re.compile(
     r"\b(s ?line|amg ?line|m ?sport\w*|r ?line|n ?line|r ?design|gt ?line|st ?line|"
     r"rs ?line|sport ?line|black ?line|m ?paket|m ?package|m ?technic|veloce)\b")
+# rules 2: "OPC Line" is a body kit on a 90 hp Corsa, not an OPC (171 of 377 Opel tier-2
+# rows), and a reversing camera ("R-Kamera", "Rückfahrkamera", "R.CAM") is equipment whose
+# "R" is not a Golf R
+_COSMETIC_V2 = re.compile(
+    r"\b(s ?line|amg ?line|m ?sport\w*|r ?line|n ?line|r ?design|gt ?line|st ?line|"
+    r"rs ?line|sport ?line|black ?line|m ?paket|m ?package|m ?technic|veloce|opc ?line|"
+    r"r ?kam\w*|r ?cam\w*|r ?[uü]?ckfahr\w*|rfk)\b")   # "Rückfahrkamera" arrives as "r ckfahrkamera" (ü → space)
 
 
-def _norm(*parts) -> str:
+def _norm(*parts, rules: int = 1) -> str:
     """Lowercase, non-alphanumerics → spaces, padded with spaces for \\b-free matching."""
     txt = " ".join(str(p) for p in parts if isinstance(p, str))
     txt = re.sub(r"[^a-z0-9]+", " ", txt.lower())
-    return f" {_COSMETIC.sub(' ', txt)} "
+    cosmetic = _COSMETIC_V2 if rules >= 2 else _COSMETIC
+    return f" {cosmetic.sub(' ', txt)} "
 
 
 def _has(text: str, pattern: str) -> bool:
@@ -47,9 +64,35 @@ def _has(text: str, pattern: str) -> bool:
 
 # ── per-brand rules: (make, model, version) → (model_line, variant_tier) ──────
 
-def _audi(model, mv):
+def _audi_from_version(m: str, t: str) -> int:
+    """Rules 2: the badge named in the version text when the model field only says the
+    line ("A5" + "S5 Sportback 3.0 TFSI" was tier 0; 98 rows in the audit). The digit
+    must match the model's own, so "A4 ... S4 Optik" (a look-alike kit) is the only
+    way to get it wrong, and the power check behind it catches those."""
+    hit = re.match(r"^(A|Q)(\d)$", m)
+    if hit:
+        d = hit.group(2)
+        if hit.group(1) == "A":
+            if _has(t, rf" rs ?{d} "):
+                return 2
+            if _has(t, rf" s{d} "):
+                return 1
+        else:
+            if _has(t, rf" rs ?q ?{d} "):
+                return 2
+            if _has(t, rf" sq ?{d} "):
+                return 1
+    if m == "TT":
+        if _has(t, r" tt ?rs | rs "):
+            return 2
+        if _has(t, r" tts "):
+            return 1
+    return 0
+
+
+def _audi(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     if m == "RS":                      # model text lost; the version says which car
         v = _norm(mv)
         hit = re.search(r" (?:rs ?)?(q?\d)\b", v)
@@ -89,18 +132,27 @@ def _audi(model, mv):
         return "Q7", 0
     if m == "R8":
         return "R8", 3 if _has(t, r" gt ") else 2   # "V10 performance" is the normal R8 since 2019
-    return m, 0
+    return m, _audi_from_version(m, t) if rules >= 2 else 0
 
 
 _BMW_SERIES_M = {"M2": "2 Series", "M3": "3 Series", "M4": "4 Series", "M5": "5 Series",
                  "M6": "6 Series", "M8": "8 Series", "1er M Coupé": "1 Series", "1er M Coup�": "1 Series"}
 
+# M Performance badges: M135i, M240i xDrive, M340d, M550d, M760Li, M50d, X3 M40d, "M 340i".
+# Rules 1 needed a space right after the i/d, so "M140iA" and "M550dA" (German automatic
+# suffix) missed; rules 2 allows the gearbox / drive suffix.
+_BMW_M_PERF_V1 = r" m ?\d{2,3} ?[id]? | m ?\d{2,3}[id] | m ?(35|40|50|60|70)[id]? "
+_BMW_M_PERF_V2 = (r" (?:m\d?(?:35|40|50|60|70)(?:[ide]|li|le)?"      # M140i, M50d, M760Li, M760 e
+                  r"|m \d(?:35|40|50|60|70)(?:[ide]|li|le)?"         # "M 340i", "M 235 xDrive"
+                  r"|m (?:35|40|50|60|70)(?:[ide]|li|le))"            # "X5 M 50d" (not "M 50 Jahre")
+                  r"(?:a|x|xdrive)? ")
 
-def _bmw(model, mv):
+
+def _bmw(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     halo = _has(t, r" csl | cs | gts | cs | 3 0 csl | m4 cs ")
-    m_perf_text = _has(t, r" m ?\d{2,3} ?[id]? | m ?\d{2,3}[id] | m ?(35|40|50|60|70)[id]? ")
+    m_perf_text = _has(t, _BMW_M_PERF_V2 if rules >= 2 else _BMW_M_PERF_V1)
     if m in _BMW_SERIES_M:
         return _BMW_SERIES_M[m], 3 if halo else 2
     if m in {"M1", "Z8"}:
@@ -111,7 +163,9 @@ def _bmw(model, mv):
     if hit:                            # "X5 M" mixes real X5 M with X5 M50d/M60i
         if _has(t, r" m ?(35|40|50|60)[id]? "):
             return hit.group(1), 1
-        if _has(t, r" [xs] ?drive ?\d{2}[di] "):   # mislabeled ordinary xDrive20d etc.
+        # mislabeled ordinary xDrive20d etc.; rules 2 also "20d M Sport", "30e" (19 "X4 M"
+        # rows in the audit frame with 184-218 hp were these)
+        if _has(t, r" (?:[xs] ?drive ?)?\d{2}[die] " if rules >= 2 else r" [xs] ?drive ?\d{2}[di] "):
             return hit.group(1), 0
         return hit.group(1), 2
     hit = re.match(r"^M(\d)\d{2}$", m)  # M850, M550
@@ -131,9 +185,12 @@ _MB_LINE = {"A": "A-Class", "B": "B-Class", "C": "C-Class", "E": "E-Class", "S":
             "G": "G-Class", "V": "V-Class", "CL": "CLA"}
 
 
-def _mercedes(model, mv):
+_AMG_V2 = r" (?:amg ?(35|43|45|53|55|63|65)|(35|43|45|53|55|63|65) ?amg) "
+
+
+def _mercedes(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     if m == "AMG GT":
         if _has(t, r" black series "):
             return "AMG GT", 3
@@ -161,6 +218,13 @@ def _mercedes(model, mv):
             tier = 2
         elif num in {35, 43, 53}:
             tier = 1
+    elif rules >= 2:
+        # the badge sits in the version text ("E 220" + "E 53 AMG 4Matic+", 71 rows in the
+        # audit); "AMG Line" is already stripped as cosmetic, so "AMG" here means the car
+        hit = re.search(_AMG_V2, t)
+        if hit:
+            num = int(hit.group(1) or hit.group(2))
+            tier = 2 if num in {45, 55, 63, 65} else 1
     if _has(t, r" black series "):
         tier = 3
     return line, tier
@@ -170,9 +234,9 @@ _PORSCHE_911 = {"911", "991", "992", "997", "996", "993", "930", "Targa"}
 _PORSCHE_718 = {"Boxster", "Cayman", "718", "718 Spyder"}
 
 
-def _porsche(model, mv):
+def _porsche(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     if m in {"Carrera GT", "918"}:
         # Real ones are EUR 1M+ (above the loader's price cap). Every listing
         # below the cap was a mislabeled 911 Carrera GTS/4S or Cayman GT4 RS.
@@ -194,9 +258,9 @@ def _porsche(model, mv):
     return line, 0
 
 
-def _alfa(model, mv):
+def _alfa(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     if m == "Quadrifoglio":
         v = _norm(mv)
         line = next((x.title() for x in ["giulia", "stelvio", "giulietta"] if f" {x} " in v), "unknown")
@@ -211,9 +275,9 @@ def _alfa(model, mv):
     return line, 0                     # Veloce is a trim line (treated as cosmetic)
 
 
-def _volvo(model, mv):
+def _volvo(model, mv, rules=1):
     m = model.strip().replace(" Cross Country", "")   # raised body, same line
-    t = _norm(model, mv)
+    t = _norm(model, mv, rules=rules)
     if _has(t, r" polestar engineered "):
         return m, 1
     if _has(t, r" polestar "):
@@ -229,20 +293,31 @@ _VW_LINE = {"Golf Variant": "Golf", "Golf Plus": "Golf", "Golf GTI": "Golf", "Go
             "T6 Multivan": "Transporter", "T6 Kombi": "Transporter"}
 
 
-def _vw(model, mv):
+# Rules 2: an R is only an R next to the model name, the body, the engine or the gearbox
+# ("Golf R", "Golf VII R", "Cabriolet R", "2.0 TSI R 4Motion", "DSG R", "R32"). A lone " r "
+# token matched "R-Kamera", "H&R", "RDC R" and "teilb. Rücksb." in 706 of 905 VW tier-2
+# rows (median 177 hp); with the camera words stripped first, the gearbox / engine forms
+# are safe to allow.
+_VW_R_V2 = (r" (?:golf|tiguan|t roc|touareg|arteon|scirocco|variant|lim|cabrio|cabriolet|brake|hybrid|"
+            r"2 0|dsg|4motion|4mo|4m|4x4|tsi|tfsi)(?: (?:[4-8]|iv|v|vi|vii|viii)){0,2}(?: lim)? r "
+            r"| r32 | r36 |tsi r | r (?:4motion|4mo|4m|4x4|bmt|dsg|performance|2 0|vi|vii|viii|mk\d) ")
+# (no "polo": "Polo 6.R" is the chassis code 6R, and the Polo R WRC is a handful of cars)
+
+
+def _vw(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     line = _VW_LINE.get(m, m)
-    if m == "Golf R" or _has(t, r" r32 | r ") :
+    if m == "Golf R" or _has(t, _VW_R_V2 if rules >= 2 else r" r32 | r "):
         return line, 2
     if m in {"Golf GTI"} or _has(t, r" gti | gtd | gte | gli "):
         return line, 1
     return line, 0
 
 
-def _ford(model, mv):
+def _ford(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     line = {"Focus C-Max": "C-Max", "Grand C-Max": "C-Max", "F 150": "F-150"}.get(m, m)
     if _has(t, r" shelby | gt500 | gt350 "):
         return line, 3
@@ -253,9 +328,9 @@ def _ford(model, mv):
     return line, 0
 
 
-def _hyundai(model, mv):
+def _hyundai(model, mv, rules=1):
     m = model.strip()
-    t = _norm(m, mv)
+    t = _norm(m, mv, rules=rules)
     line = {"SANTA FE": "Santa Fe", "Grand Santa Fe": "Santa Fe", "TUCSON": "Tucson",
             "VELOSTER": "Veloster", "BAYON": "Bayon"}.get(m, m)
     return line, 2 if _has(t, r" n ") else 0
@@ -263,8 +338,8 @@ def _hyundai(model, mv):
 
 def _generic(badges):
     """Brands whose performance badge is a single word in the version text."""
-    def rule(model, mv):
-        t = _norm(model, mv)
+    def rule(model, mv, rules=1):
+        t = _norm(model, mv, rules=rules)
         for tier, pat in badges:
             if _has(t, pat):
                 return model.strip(), tier
@@ -276,10 +351,10 @@ _RULES = {
     "Audi": _audi, "BMW": _bmw, "Mercedes-Benz": _mercedes, "Porsche": _porsche,
     "Alfa Romeo": _alfa, "Volvo": _volvo, "Volkswagen": _vw, "Ford": _ford, "Hyundai": _hyundai,
     "Honda": _generic([(2, r" type r ")]),
-    "Suzuki": lambda model, mv: (("S-Cross" if model.strip() == "SX4 S-Cross" else model.strip()),
-                                 1 if _has(_norm(model, mv), r" swift sport | sport ") and model.strip() == "Swift" else 0),
+    "Suzuki": lambda model, mv, rules=1: (("S-Cross" if model.strip() == "SX4 S-Cross" else model.strip()),
+                                          1 if _has(_norm(model, mv), r" swift sport | sport ") and model.strip() == "Swift" else 0),
     "Maserati": _generic([(2, r" trofeo "), (1, r" gts | s ")]),
-    "Aston Martin": lambda model, mv: ({"V8": "Vantage"}.get(model.strip(), model.strip()), 0),  # V8 Vantage
+    "Aston Martin": lambda model, mv, rules=1: ({"V8": "Vantage"}.get(model.strip(), model.strip()), 0),  # V8 Vantage
     "Tesla": _generic([(2, r" plaid "), (1, r" performance ")]),
     "Kia": _generic([(1, r" gt ")]),
     "Mitsubishi": _generic([(2, r" evo | evolution ")]),
@@ -292,13 +367,16 @@ _RULES = {
 }
 
 
-def line_and_variant(make: str, model: str, model_version=None) -> tuple[str, int]:
+def line_and_variant(make: str, model: str, model_version=None, rules: int = 1) -> tuple[str, int]:
+    """`rules` picks the rule version (see the module docstring). The default stays 1 so
+    every caller that doesn't say (the API serving eu_v7, the catalog builder) keeps the
+    behaviour its data was built with; training passes `config.taxonomy_rules`."""
     rule = _RULES.get(make)
     model = str(model)
     mv = model_version if isinstance(model_version, str) else ""
     if rule is None:
         return model.strip(), 0
-    return rule(model, mv)
+    return rule(model, mv, rules)
 
 
 # ── reference tables ──────────────────────────────────────────────────────────
@@ -325,17 +403,61 @@ def segment_of(lookup: dict, brand, line, default="unknown") -> str:
     return lookup.get((str(brand).lower(), str(line).lower()), default)
 
 
-def apply_taxonomy(df: pd.DataFrame) -> pd.DataFrame:
+def apply_taxonomy(df: pd.DataFrame, rules: int = 1) -> pd.DataFrame:
     """Adds brand_tier, model_line, segment, variant_tier (needs manufacturer, model, model_version)."""
     out = df.copy()
     mv = out["model_version"] if "model_version" in out.columns else pd.Series(None, index=out.index)
-    lv = [line_and_variant(a, b, c) for a, b, c in zip(out["manufacturer"], out["model"], mv)]
+    lv = [line_and_variant(a, b, c, rules) for a, b, c in zip(out["manufacturer"], out["model"], mv)]
     out["model_line"] = [x[0] for x in lv]
     out["variant_tier"] = [x[1] for x in lv]
     tiers = load_brand_tiers().set_index("brand")["tier"]
     out["brand_tier"] = out["manufacturer"].map(tiers).astype(float)
     seg = segment_lookup()
     out["segment"] = [segment_of(seg, b, l) for b, l in zip(out["manufacturer"], out["model_line"])]
+    return out
+
+
+# A badge whose power is under half of what the same badge makes on the same line is not
+# believed. The eu_v7 frame with rules 2 showed a valley there: real old performance cars
+# sit at 0.55-0.6 against medians set by modern ones (a 930 Turbo's 300 hp against the
+# 911 tier-2 median of 510, a W220 S 55 AMG's 360 against 612), while under 0.5 it is a
+# wrong power value (Taycan 4S listed with 190 hp) or a look-alike kit ("19\" RS4" wheels
+# on a 190 hp A4). 265 of 39,000 tier claims fell under 0.5.
+TIER_HP_RATIO = 0.5
+TIER_MIN_ROWS = 10
+
+
+def demote_implausible_tiers(df: pd.DataFrame, ratio: float = TIER_HP_RATIO,
+                             min_rows: int = TIER_MIN_ROWS, rules: int = CURRENT_RULES) -> pd.DataFrame:
+    """Power sanity check behind the badge rules, for tier ≥ 1 rows whose hp is under
+    `ratio` × the median hp of the same make / line / tier (at least `min_rows` rows
+    claiming it; rows without hp are left alone). Which side is wrong depends on where
+    the badge came from:
+      - badge in the structured model field ("M3", "RS 5", "Golf R", "A 45 AMG"): the
+        badge is trusted and the power is blanked (an "M3" with 180 hp is a typo)
+      - badge only in the free version text ("Taycan 4S" at 190 hp, "A4 ... RS4 Umbau"):
+        the row goes back to tier 0
+    Electric cars are exempt: registration papers list the continuous rating, not the
+    peak (a Taycan 4S is listed with 190 hp against its 530), so 111 of the 265 rows the
+    check first caught were Taycans whose badge was right.
+    Adds `tier_demoted` and `hp_blanked` (0/1) and keeps the power as listed in `engine_hp_raw`."""
+    out = df.copy()
+    out["engine_hp_raw"] = out["engine_hp"]
+    electric = out["fuel_type"].eq("Electric") if "fuel_type" in out.columns else pd.Series(False, index=out.index)
+    claims = (out["variant_tier"] > 0) & ~electric
+    g = out[claims].groupby(["manufacturer", "model_line", "variant_tier"])["engine_hp"]
+    med = g.transform("median")
+    n = g.transform("size")
+    low = pd.Series(False, index=out.index)
+    low.loc[claims] = ((n >= min_rows) & (out.loc[claims, "engine_hp"] < ratio * med)).to_numpy()
+    model_tier = pd.Series([line_and_variant(a, b, None, rules)[1] for a, b in
+                            zip(out.loc[low, "manufacturer"], out.loc[low, "model"])], index=out.index[low])
+    from_model = low.copy()
+    from_model.loc[low] = (model_tier >= out.loc[low, "variant_tier"]).to_numpy()
+    out["hp_blanked"] = from_model.astype(int)
+    out["tier_demoted"] = (low & ~from_model).astype(int)
+    out.loc[from_model, "engine_hp"] = np.nan
+    out.loc[low & ~from_model, "variant_tier"] = 0
     return out
 
 

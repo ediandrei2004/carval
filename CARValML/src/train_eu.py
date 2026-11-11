@@ -25,7 +25,6 @@ Usage:
 from pathlib import Path
 from datetime import datetime
 import json
-import shutil
 import sys
 import time
 
@@ -38,9 +37,8 @@ from xgboost import XGBRegressor
 
 from . import ranges as R
 from .config import CONFIGS
-from .data_loading_eu import load_eu_enriched
-from .data_sources import latest_market_year, load_training_frame
-from .evaluation import assign_split, price_metrics, mask_to_form, field_dropout
+from .data_sources import latest_market_year, load_frame
+from .evaluation import price_metrics, mask_to_form, field_dropout
 from .preprocessing import build_preprocessor
 from .taxonomy import REF_DIR
 
@@ -133,7 +131,11 @@ def _unseen_scores(cfg, df, train, feature_cols) -> dict:
             mask_tr = (train["manufacturer"] == g[0]) & (train["model_line"] == g[1])
         else:
             mask_all, mask_tr = df["manufacturer"] == g, train["manufacturer"] == g
-        held = df[mask_all]
+        # train + val rows of the held-out line only: test stays untouched until the final
+        # score (until eu_v7 the test rows of these lines fed the "unseen" widening; 20 test
+        # rows landed in those buckets, so the published coverage didn't move, but the
+        # protocol was broken on paper)
+        held = df[mask_all & (df["split"] != "test")]
         if held.empty:
             continue
         q = R.sort_quantiles(fit_eu_model(cfg, train[~mask_tr]).predict(held[feature_cols]))
@@ -165,9 +167,14 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     t0 = time.time()
 
     sources = cfg.sources or ("as24",)
+    # the generation table as it is NOW: read before the long fit, so the copy pinned next
+    # to the model is the one the frame was built with even if the CSV is edited meanwhile
+    generations_snapshot = (REF_DIR / "generations.csv").read_bytes()
     print(f"[{version_tag}] Loading {' + '.join(sources)} ... (device: {cfg.model_params.get('device', 'cpu')})")
-    df = load_training_frame(cfg.sources) if cfg.sources else load_eu_enriched()
-    df["split"] = assign_split(df["id"])
+    df = load_frame(cfg)
+    prep = df.attrs.get("prep", {})
+    if prep.get("dropped"):
+        print(f"[{version_tag}] Data preparation: {json.dumps(prep, default=str)}")
 
     feature_cols = cfg.numeric_features + cfg.categorical_features
     missing = [c for c in feature_cols if c not in df.columns]
@@ -179,6 +186,8 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     test = df[df["split"] == "test"]
     print(f"[{version_tag}] {len(feature_cols)} features | "
           f"train {len(train):,}  val {len(val):,}  test {len(test):,}")
+    if cfg.sources and len(cfg.sources) > 1:
+        print(f"[{version_tag}] rows per source and split:\n{pd.crosstab(df['source'], df['split']).to_string()}")
 
     print(f"[{version_tag}] Fitting on train ...")
     model = fit_eu_model(cfg, train)
@@ -231,7 +240,7 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     joblib.dump(model, model_path)
     # the generation table this model learned from: the API and the form use this copy, so
     # later edits to generations.csv never reach a model that wasn't trained on them
-    shutil.copyfile(REF_DIR / "generations.csv", MODELS_DIR / f"model_{version_tag}.generations.csv")
+    (MODELS_DIR / f"model_{version_tag}.generations.csv").write_bytes(generations_snapshot)
     print(f"[{version_tag}] Saved model to {model_path}")
 
     registry_path = MODELS_DIR / "model_registry.json"
@@ -242,7 +251,9 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
         "dataset": " + ".join(sources),
         "currency": "EUR",
         "n_rows": int(len(df)),
-        "split": "md5(id) 70/15/15; final fit on train+val",
+        "split": ("md5(smallest id of the car's twin ads) 70/15/15" if cfg.split_by_car else "md5(id) 70/15/15")
+                 + "; final fit on train+val",
+        "data_prep": prep,
         "device": cfg.model_params.get("device", "cpu"),
         "timestamp": datetime.now().isoformat(),
         "metrics": {

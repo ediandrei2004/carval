@@ -124,12 +124,13 @@ def load_de2023_data(
     return df.drop(columns=["model_raw"]).reset_index(drop=True)
 
 
-def load_de2023_enriched(**kwargs) -> pd.DataFrame:
-    """Adapter + taxonomy + generations + catalog link (engine size where unambiguous)."""
+def load_de2023_enriched(rules: int = 1, **kwargs) -> pd.DataFrame:
+    """Adapter + taxonomy (`rules` = badge-rule version, src/taxonomy.py) + generations +
+    catalog link (engine size where unambiguous)."""
     from .catalog_link import link_listings, resolve_lines
     from .generations import assign_generations
     from .taxonomy import apply_taxonomy
-    df = resolve_lines(apply_taxonomy(load_de2023_data(**kwargs)))
+    df = resolve_lines(apply_taxonomy(load_de2023_data(**kwargs), rules=rules))
     df = link_listings(assign_generations(df))
     df["engine_liters"] = df["cat_liters"]
     return df

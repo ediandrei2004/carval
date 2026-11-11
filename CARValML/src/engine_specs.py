@@ -97,8 +97,13 @@ def fix_engine_specs(e: pd.DataFrame) -> pd.DataFrame:
                    .fillna(voted_size).fillna(label_liters).fillna(stored_liters))
     # Either side of a big gap can be the wrong one: the Passat's stored 1,598 cc is a copy of its 1.6 TDI's, but the
     # Ferrari 360's "4.0L" label is wrong (3,586 cc) and so is the ix20's "1.6L" (1,396 cc). The form goes with the
-    # label (it fixes the visible errors); training doesn't fill a size from a contested row (src/catalog_link.py)
-    e["size_contested"] = typo.fillna(False)
+    # label (it fixes the visible errors); training doesn't fill a size from a contested row (src/catalog_link.py).
+    # Except when no engine could have the stored size: the TT RS's "2.5L (400 HP)" stored as 480 cc, an Astra 1.2
+    # as 119 cc, a Saxo 1.0 as 354 cc. Under 0.6 L, or over 250 hp per litre (road cars top out near 210), the
+    # stored number is the typo for sure, so the label stands and training may fill it (4 of 164 contested rows;
+    # before this the Germany 2023 TT RS listings got 0.5 L)
+    impossible = stored_liters.notna() & ((stored_liters < 0.6) | (e["power_hp"] / stored_liters > 250))
+    e["size_contested"] = (typo & ~impossible).fillna(False)
 
     family = e["fuel_type"].map(FUEL_FAMILY)
     voted_family = family.groupby(group).transform(_majority).fillna(family.groupby(wider).transform(_majority))

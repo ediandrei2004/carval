@@ -42,6 +42,18 @@ class TrainingConfig:
     # with more km, whatever the data says for a thin car (needs native_missing, so the
     # numeric columns come first in the model input)
     monotone: Optional[Dict[str, int]] = None
+    # ── data preparation (eu_v8, audit 2026-11-11; reports/eu_v8_prep.md) ──
+    # Each defaults to what eu_v4 … eu_v7 did, so their frames still reproduce.
+    # which version of the badge rules in src/taxonomy.py (2 = fixed VW / Opel / BMW /
+    # Audi / Mercedes rules plus the power check behind them)
+    taxonomy_rules: int = 1
+    # twin ads of one physical car (same VIN, or identical make / model / version / year /
+    # hp / colour / km) share a split, so a dealer's re-post can't sit in train and test
+    split_by_car: bool = False
+    # src/cleaning.py: wrong asking prices, impossible registrations / mileages / power
+    clean_rows: bool = False
+    # pre-registered cars out; brand-new list-price ads out and into data/processed/new_prices.csv
+    drop_unused_stock: bool = False
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -204,6 +216,21 @@ EU_V7_CONFIG = replace(
     version_tag="eu_v7",
 )
 
+# eu_v8 — eu_v7 with the data fixes from the audit (reports/audit_eu_v7_2026-11-11.md,
+# prepared in reports/eu_v8_prep.md): badge rules that no longer call an "R-Kamera" Golf
+# a Golf R, a plausibility filter for the asking price, a split by car instead of by ad,
+# pre-registered and brand-new stock out of the used-car data, and the owner's 26
+# generation corrections (the model pins the generation table it trained with).
+# Same features and model size as eu_v7, so a comparison measures the data alone.
+EU_V8_CONFIG = replace(
+    EU_V7_CONFIG,
+    taxonomy_rules=2,
+    split_by_car=True,
+    clean_rows=True,
+    drop_unused_stock=True,
+    version_tag="eu_v8",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
@@ -212,4 +239,5 @@ CONFIGS = {
     "eu_v5": EU_V5_CONFIG,
     "eu_v6": EU_V6_CONFIG,
     "eu_v7": EU_V7_CONFIG,
+    "eu_v8": EU_V8_CONFIG,
 }

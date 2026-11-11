@@ -17,7 +17,14 @@ fuel and year point to one displacement (src/catalog_link.py).
 
 The original `load_eu_enriched()` is left as it was, so models up to eu_v5
 (age counted from the calendar year at training time) still reproduce.
+
+`load_frame(cfg)` is what training, the model comparison and the lookup builder
+call: the stacked frame plus the config's data preparation (badge-rule version,
+power repair, split, unused stock, row cleaning), with the split column set.
+With eu_v7's config it returns exactly the frame eu_v7 was trained on.
 """
+from pathlib import Path
+
 import numpy as np
 import pandas as pd
 
@@ -25,28 +32,29 @@ from .catalog_link import link_listings, resolve_lines
 
 # when each source's listings were online
 LISTING_YEARS = {"as24": 2025, "de2023": 2023}
+PROCESSED_DIR = Path(__file__).resolve().parents[1] / "data" / "processed"
 
 
-def _as24() -> pd.DataFrame:
+def _as24(rules: int = 1) -> pd.DataFrame:
     from .data_loading_eu import load_eu_enriched
-    df = load_eu_enriched()
+    df = load_eu_enriched(rules=rules)
     df["source"] = "as24"
     df["listing_year"] = LISTING_YEARS["as24"]
     return df
 
 
-def _de2023() -> pd.DataFrame:
+def _de2023(rules: int = 1) -> pd.DataFrame:
     from .data_loading_de2023 import load_de2023_enriched
-    return load_de2023_enriched()
+    return load_de2023_enriched(rules=rules)
 
 
 _LOADERS = {"as24": _as24, "de2023": _de2023}
 
 
-def load_training_frame(sources=("as24", "de2023")) -> pd.DataFrame:
+def load_training_frame(sources=("as24", "de2023"), rules: int = 1) -> pd.DataFrame:
     parts = []
     for s in sources:
-        df = _LOADERS[s]()
+        df = _LOADERS[s](rules)
         if s != "de2023":                      # the adapter already links + resolves
             df = link_listings(resolve_lines(df))
             df["engine_liters"] = df["engine_liters"].fillna(df["cat_liters"])
@@ -54,6 +62,44 @@ def load_training_frame(sources=("as24", "de2023")) -> pd.DataFrame:
     df = pd.concat(parts, ignore_index=True)
     df["car_age"] = (df["listing_year"] - df["year"]).clip(lower=0)
     df["km_per_year"] = df["mileage"] / df["car_age"].replace(0, 1)
+    return df
+
+
+def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
+    """The frame a config trains on, with its `split`. Steps, in order:
+        1. stack the sources with the config's badge rules (`taxonomy_rules`)
+        2. rules 2+: the power check behind the badges (src/taxonomy.demote_implausible_tiers)
+        3. `clean_rows`: hp of 1-5 → unknown
+        4. the split, on EVERY row: a row's split never depends on what is dropped later,
+           so eu_v7's and eu_v8's splits agree on every car that both keep
+        5. `drop_unused_stock`: brand-new ads → <log_dir>/new_prices.csv, out of the frame
+        6. `clean_rows`: the plausibility rules → <log_dir>/<version>_dropped_rows.csv
+    `df.attrs["prep"]` records the counts; `log_dir=None` writes no CSVs."""
+    from .cleaning import clean_frame, repair_power, split_unused_stock
+    from .data_loading_eu import load_eu_enriched
+    from .evaluation import split_frame
+    from .taxonomy import demote_implausible_tiers
+
+    rules = cfg.taxonomy_rules
+    df = load_training_frame(cfg.sources, rules=rules) if cfg.sources else load_eu_enriched(rules=rules)
+    prep = {"rows_loaded": int(len(df))}
+    if rules >= 2:
+        df = demote_implausible_tiers(df, rules=rules)
+        prep["tiers_demoted"] = int(df["tier_demoted"].sum())
+        prep["hp_blanked_for_badge"] = int(df["hp_blanked"].sum())
+    if cfg.clean_rows:
+        df = repair_power(df)
+        prep["power_repaired"] = df.attrs["power_repaired"]
+    df["split"] = split_frame(df, by_car=cfg.split_by_car)
+    if cfg.drop_unused_stock:
+        df, new = split_unused_stock(df, (log_dir / "new_prices.csv") if log_dir else None)
+        prep["new_price_ads_removed"] = int(len(new))
+    if cfg.clean_rows:
+        df = clean_frame(df, (log_dir / f"{cfg.version_tag}_dropped_rows.csv") if log_dir else None)
+        prep["dropped"] = df.attrs["dropped"]
+    prep["rows_kept"] = int(len(df))
+    df = df.reset_index(drop=True)
+    df.attrs["prep"] = prep
     return df
 
 

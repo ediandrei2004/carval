@@ -30,7 +30,7 @@ import pandas as pd
 from app.schemas.car_schema import CarInput   # noqa: E402  (the API's own request type)
 from app.services import predictor            # noqa: E402  (the served model, exactly as the app uses it)
 from src.config import CONFIGS                # noqa: E402
-from src.data_sources import load_training_frame  # noqa: E402
+from src.data_sources import load_frame  # noqa: E402
 from src.taxonomy import segment_lookup, segment_of  # noqa: E402
 
 OUT = ROOT.parent / "carvalfrontend" / "data" / "home.json"
@@ -280,7 +280,7 @@ def _types(df: pd.DataFrame) -> list[dict]:
 
 def main():
     cfg = CONFIGS[predictor.ACTIVE_CONFIG]
-    df = load_training_frame(cfg.sources)
+    df = load_frame(cfg)
     seg = segment_lookup()
     listings = _listings(df, seg)
     data = {

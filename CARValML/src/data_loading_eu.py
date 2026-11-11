@@ -196,9 +196,10 @@ if __name__ == "__main__":
           f"max {frame['total_options'].max():.0f}")
 
 
-def load_eu_enriched(**kwargs) -> pd.DataFrame:
+def load_eu_enriched(rules: int = 1, **kwargs) -> pd.DataFrame:
     """load_eu_data + what each car IS: taxonomy (brand tier, model line, segment,
-    variant tier) and real generations. Needed by eu_v4 and later."""
+    variant tier; `rules` = the badge-rule version, see src/taxonomy.py) and real
+    generations. Needed by eu_v4 and later."""
     from .generations import assign_generations
     from .taxonomy import apply_taxonomy
-    return assign_generations(apply_taxonomy(load_eu_data(**kwargs)))
+    return assign_generations(apply_taxonomy(load_eu_data(**kwargs), rules=rules))
