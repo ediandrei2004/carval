@@ -43,13 +43,13 @@ FUEL_FAMILY = {
 
 
 def load_catalog_engines() -> pd.DataFrame:
-    e = pd.read_csv(CAT_DIR / "engines.csv")
-    ph = pd.read_csv(CAT_DIR / "phases.csv", usecols=["make", "model_line", "phase_start", "phase_end"])
-    e = e.merge(ph, on=["make", "model_line", "phase_start"], how="left")
-    e = e[e["power_hp"].between(30, 2000)].copy()
+    # the same repaired engines the form offers (src/engine_specs.py): the source stores the RS 5's 2.9 as 2,984 cc,
+    # and before 2026-11-11 that filled "3.0 L" into Germany 2023 RS 5 listings, which have no engine size
+    from .engine_specs import load_fixed_engines
+    e = load_fixed_engines()
+    e.loc[e["size_contested"], "liters"] = np.nan  # label and stored size disagree; better no size than a guess
     e["fuel"] = e["fuel_type"].map(CATALOG_FUEL)
     e["family"] = e["fuel"].map(FUEL_FAMILY)
-    e["liters"] = (e["displacement_cc"] / 1000).round(1)
     e.loc[e["family"] == "electric", "liters"] = np.nan
     e["year_from"] = e["phase_start"]
     e["year_to"] = e["phase_end"].fillna(2100)

@@ -107,8 +107,12 @@ Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Ope
 
   Since 2026-10-22 each engine also carries `gens` (the real generations it was offered in), so the list follows the generation chips.
 
-  **Step 1 done 2026-11-10** (`_fix_engine_specs` + `_engine_options` in `build_eu_ui_lookup.py`):
-  - The label's size and cylinders win over the stored numbers. That fixes the RS 5's 2.9 (stored as 2,984 cc), the fake 1.6 170 HP Passat (a "2.0L TDI" stored as 1,598 cc), and the A4 3.0 TFSI stored as a 4-cylinder.
+  **Step 1 done 2026-11-10, shared with training since 2026-11-11** (`src/engine_specs.py`, used by `build_eu_ui_lookup.py` and by `catalog_link.load_catalog_engines`, which fills Germany 2023's missing engine sizes; `_engine_options` builds the form's lists):
+  - **Sizes:** a label that clearly disagrees with the stored size (0.15 L or more) wins. That fixes the fake 1.6 170 HP Passat, a "2.0L TDI" stored as 1,598 cc.
+  - **Small gaps** are usually marketing sizes (the Clio's "1.2 16V" is 1,149 cc, the A4 "3.2 FSI" 3,123 cc), so there the stored sizes of the same engine vote. Real sizes stay, and the RS 5's 2,984 cc typo still loses to 2,894 cc.
+  - **Contested rows:** big-gap rows are flagged `size_contested`, because sometimes the label is the wrong side (the Ferrari 360's "4.0L" is 3,586 cc). Training never fills a size from them.
+  - **Effect on eu_v7's training frame:** 139 listings get a different size (RS 5 3.0 → 2.9, 911 Turbo S 3.8 → 3.7), about 5,900 gain one, and 1,223 lose a contested one. The live model isn't affected until the next retrain.
+  - **Cylinders** come from the label ("V6"), which fixes the A4 3.0 TFSI stored as a 4-cylinder.
   - Bare badges ("340i") only vote inside their own line and phase, because BMW reused badges across eras. Dead ties go to about 0.5 L per cylinder.
   - A fuel family that disagrees with a clear majority of the same engine gets fixed.
   - Natural gas and ethanol keep their fuel ("CNG" and "Ethanol" are in the price model's vocabulary, and the form's fuel list has them now).

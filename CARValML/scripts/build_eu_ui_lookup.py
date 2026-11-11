@@ -43,6 +43,7 @@ from src.config import CONFIGS
 from src.data_loading_eu import load_eu_enriched
 from src.data_sources import load_training_frame
 from src.generations import load_generations, pinned_path
+from src.engine_specs import load_fixed_engines
 from src.taxonomy import REF_DIR, VARIANT_NAMES, load_brand_tiers, segment_lookup
 
 FRONTEND_DIR = ROOT.parent / "carvalfrontend" / "public" / "lookup"
@@ -62,19 +63,6 @@ FUEL_MAP = {
 FUEL_WORD = {"Gasoline": "petrol", "Diesel": "diesel", "Electric": "electric",
              "Electric/Gasoline": "petrol hybrid", "Electric/Diesel": "diesel hybrid", "LPG": "LPG",
              "CNG": "natural gas", "Ethanol": "ethanol"}
-FUEL_FAMILY = {"Gasoline": "petrol", "Hybrid Gasoline": "petrol", "Mild Hybrid": "petrol", "Hybrid": "petrol",
-               "Plug-in Hybrid": "petrol", "Liquefied Petroleum Gas (LPG)": "petrol", "Natural Gas": "petrol",
-               "Ethanol": "petrol", "Diesel": "diesel", "Mild Hybrid Diesel": "diesel", "Hybrid Diesel": "diesel",
-               "Electric": "electric"}
-
-# what a catalog label says about the engine itself: "2.9L V6 TFSI quattro tiptronic 8AT AWD (450 HP)"
-LABEL_SIZE = re.compile(r"(\d{1,2}\.\d)\s*(?:L|i|d)(?![a-z])", re.IGNORECASE)  # "2.9L", "3.0i", "2.0d"
-LABEL_CYL = re.compile(r"(?<![A-Za-z0-9])(?:V|W|VR|I)(\d{1,2})(?![0-9])")
-# gearbox, drive and power words, removed to get the engine's own name ("340i", "2.0l tdi", "35 tfsi")
-LABEL_NOISE = re.compile(
-    r"\(.*?\)|(?<![A-Za-z0-9])(?:\d{1,2}\s*-?\s*(?:MT|AT|speed)|CVT|DCT|DSG|S[ -]?tronic|ti?p?t?ronic|steptronic|PDK|"
-    r"quattro|xDrive|sDrive|4MOTION|4MATIC\+?|4x4|AWD|FWD|RWD|4WD|2WD)(?![A-Za-z0-9])",
-    re.IGNORECASE)
 DRIVE_MAP = {"All Wheel Drive": "4WD", "Front Wheel Drive": "Front Wheel Drive", "Rear Wheel Drive": "Rear Wheel Drive"}
 
 
@@ -118,85 +106,8 @@ def _values(series: pd.Series, max_items: int | None = None) -> list[str]:
     return vals[:max_items] if max_items else vals
 
 
-def _majority(values: pd.Series):
-    """The value most rows agree on, or None when there's no clear winner (a tie, or nothing known)."""
-    counts = values.dropna().value_counts()
-    if counts.empty or (len(counts) > 1 and counts.iat[0] == counts.iat[1]):
-        return None
-    return counts.index[0]
-
-
-def _fix_engine_specs(e: pd.DataFrame) -> pd.DataFrame:
-    """Repair the catalog source's typos in engine size, cylinders and fuel.
-
-    The label is trusted over the stored numbers: the RS 5's "2.9L V6" is stored as 2,984 cc (3.0), and a Passat
-    "2.0L TDI (170 HP)" as 1,598 cc, which made a fake 1.6 diesel. Without a size or cylinder count in the label
-    ("340i", "35 TSFI"), rows of the same engine name and power vote, inside the same line and phase only; a dead
-    tie goes to about 0.5 L per cylinder (the 340i is stored as both 1,998 and 2,998 cc). A fuel family (petrol /
-    diesel / electric) that disagrees with a clear majority of the same engine is replaced too (a "2.8L V6" Passat
-    stored as diesel). Labels that are wrong themselves (the catalog calls the S 600 a "V8") aren't caught."""
-    e = e.copy()
-    label = e["label"].fillna("")
-    e["engine_name"] = label.str.replace(LABEL_NOISE, " ", regex=True).str.split().str.join(" ").str.lower()
-    e["hp_r"] = e["power_hp"].round()
-    label_liters = label.str.extract(LABEL_SIZE, expand=False).astype(float)
-    # a name with the size in it ("3.0l tfsi") is specific enough to vote across lines and years, but a bare badge
-    # only votes inside its own line and phase: BMW reused badges, so a 2005 330i (3.0 six) would be outvoted by the
-    # G20 330i (2.0 four), and a C-Class "200 CDI" (2.1) by other Mercedes lines' rows stored as 1.8
-    e["vote_era"] = (e["model_line"] + "|" + e["phase_start"].astype(str)).where(label_liters.isna(), "")
-    group = [e["make"], e["engine_name"], e["hp_r"], e["vote_era"]]
-    # a fuel tie goes to the same engine name anywhere in the make: a 1988 Passat "2.8L V6" is stored once as petrol
-    # and once as diesel, and every other 2.8L V6 VW is petrol. Fuel words don't change across eras the way
-    # cylinder counts behind a badge do, so only fuel uses this.
-    wider = [e["make"], e["engine_name"]]
-
-    stored_liters = (e["displacement_cc"] / 1000).round(1)
-    # cylinders first, so a size tie can lean on the label's "V6"
-    label_cyl = label.str.extract(LABEL_CYL, expand=False).astype(float)
-    e["cylinders"] = label_cyl.fillna(e["cylinders"].groupby(group).transform(_majority)).fillna(e["cylinders"])
-
-    def size_vote(sub: pd.DataFrame) -> pd.Series:
-        # a dead tie (the catalog's only four 340i rows: two say 2.0, two 3.0) goes to the size closest to
-        # 0.5 L per cylinder, which is what modern engines have
-        counts = sub["liters"].value_counts()
-        if counts.empty:
-            return pd.Series(np.nan, index=sub.index)
-        top = list(counts[counts == counts.iat[0]].index)
-        cyl = sub["cylinders"].mode()
-        best = top[0] if len(top) == 1 or cyl.empty else min(top, key=lambda l: abs(l / cyl.iat[0] - 0.5))
-        return pd.Series(best, index=sub.index)
-
-    sizes = pd.DataFrame({"liters": stored_liters, "cylinders": e["cylinders"]})
-    voted_size = sizes.groupby(group, group_keys=False)[["liters", "cylinders"]].apply(size_vote)
-    e["liters"] = label_liters.fillna(voted_size).fillna(stored_liters)
-
-    family = e["fuel_type"].map(FUEL_FAMILY)
-    voted_family = family.groupby(group).transform(_majority).fillna(family.groupby(wider).transform(_majority))
-    wrong = family.notna() & voted_family.notna() & (family != voted_family)
-    def share(s: pd.Series) -> float:
-        return s.value_counts(normalize=True).iat[0] if s.notna().any() else 0.0
-
-    tied = family.groupby(group).transform(_majority).isna()
-    clear = family.groupby(group).transform(share).where(~tied, family.groupby(wider).transform(share)) >= 2 / 3
-    fix = wrong & clear
-    if fix.any():
-        usual = e.groupby(wider)["fuel_type"].transform(lambda s: s.value_counts().index[0] if s.notna().any() else None)
-        usual_fuel = e.groupby(group)["fuel_type"].transform(lambda s: s.value_counts().index[0] if s.notna().any() else None)
-        usual_fuel = usual_fuel.where(~tied, usual)
-        e.loc[fix, "fuel_type"] = usual_fuel[fix]
-    e.attrs["fixed"] = {"size": int(((e["liters"] - stored_liters).abs() >= 0.05).sum()),
-                        "cylinders": int((e["cylinders"] != e["cylinders_raw"]).sum()) if "cylinders_raw" in e else None,
-                        "fuel": int(fix.sum())}
-    return e.drop(columns=["hp_r", "vote_era"])
-
-
 def _catalog_engines() -> pd.DataFrame:
-    e = pd.read_csv(REF_DIR / "catalog" / "engines.csv")
-    ph = pd.read_csv(REF_DIR / "catalog" / "phases.csv", usecols=["make", "model_line", "phase_start", "phase_end"])
-    e = e.merge(ph, on=["make", "model_line", "phase_start"], how="left")
-    e = e[e["power_hp"].between(30, 2000)]
-    e["cylinders_raw"] = e["cylinders"]
-    e = _fix_engine_specs(e)
+    e = load_fixed_engines()  # catalog engines with the source's typos repaired (src/engine_specs.py)
     fixed = e.attrs["fixed"]
     print(f"[LOOKUP] catalog engine rows repaired: size {fixed['size']}, cylinders {fixed['cylinders']}, fuel {fixed['fuel']}")
     e["fuel"] = e["fuel_type"].map(FUEL_MAP)
