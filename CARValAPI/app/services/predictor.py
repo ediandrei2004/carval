@@ -41,8 +41,11 @@ if _CFG.quantiles:
     _KNOWN_BRANDS, _KNOWN_LINES = R.known_sets(_SUPPORT)
     _CALIB = _RANGES["calibration"]
 
-# multi-source models (eu_v6+) learned prices from several years' markets: they price in the
-# newest one (`listing_year`), with the car's age as of today
+# multi-source models (eu_v6+) learned prices from several years' markets: they price in the newest one
+# (`listing_year`), and the car's age is counted in that same year, as in training (car_age = listing year -
+# registration year). Counting age from today (2026) with a 2025 market gave a combination the model never saw,
+# about -2.4% off in no consistent way (audit, 2026-11-11). So prices are "at 2025 market prices", and the form
+# offers registrations up to that year only (user decision: newer models have no price data anyway).
 _MARKET_YEAR = (_RANGES or {}).get("market_year")
 _N_LISTINGS = (_RANGES or {}).get("n_rows") or 107_951
 
@@ -100,9 +103,9 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
     the pipeline's imputers fill numeric gaps with the median and categorical
     gaps with the most frequent value from training.
     """
-    current_year = datetime.now().year
+    price_year = _MARKET_YEAR if _MARKET_YEAR is not None else datetime.now().year
     km = car_data.mileage if mileage is None else mileage
-    car_age = max(current_year - car_data.year, 0)
+    car_age = max(price_year - car_data.year, 0)
     safe_age = car_age if car_age > 0 else 1
 
     model_line, variant_tier, model_family = _identity(car_data)
@@ -318,6 +321,7 @@ def predict_car_price(car_data):
                     "note": _SUPPORT_NOTES.get(bucket, "")},
         "explanations": explanations,
         "deal": None,
+        "market_year": _MARKET_YEAR,
     }
     asking = getattr(car_data, "asking_price", None)
     if asking:

@@ -45,6 +45,7 @@ export type PredictionResponse = {
   support: Support
   explanations: string[]
   deal: Deal | null
+  market_year?: number | null // prices are this year's market
 }
 
 export type CurvePoint = {

@@ -327,7 +327,9 @@ export default function ValuationResultPage() {
           {/* the price: first on phones, stays in view beside the slider on wide screens */}
           <div className="lg:order-2">
             <aside className="rounded-2xl border border-line bg-panel p-6 lg:sticky lg:top-20">
-              <p className="text-sm text-ink3">We&apos;d price it at</p>
+              <p className="text-sm text-ink3">
+                We&apos;d price it at{result.market_year ? ` (${result.market_year} market prices)` : ""}
+              </p>
               <p className="font-display mt-1 flex items-baseline text-5xl font-bold md:text-6xl">
                 <span aria-hidden="true">€</span>
                 <Odometer value={price} />

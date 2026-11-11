@@ -57,6 +57,7 @@ class PredictionResponse(BaseModel):
     support: Support
     explanations: List[str]
     deal: Optional[Deal] = None
+    market_year: Optional[int] = None  # prices are this year's market (the newest listings the model learned)
 
 
 class CurveInput(BaseModel):

@@ -73,12 +73,38 @@ export function loadMakes(): Promise<MakeIndexEntry[]> {
   return indexCache
 }
 
+// The price model prices at its newest market (2025, `market_year` in the API's answer), so the form only offers
+// cars first registered up to then: newer models have no price data yet (user decision, 2026-11-11).
+// Keep in step with the served model's market year when it's retrained on newer listings.
+export const LAST_YEAR = 2025
+
+function upToLastYear(lines: ModelLine[]): ModelLine[] {
+  return lines
+    .map((line) => ({
+      ...line,
+      variants: line.variants
+        .map((v) => ({
+          ...v,
+          years: v.years.filter((y) => y <= LAST_YEAR),
+          data_years: v.data_years.filter((y) => y <= LAST_YEAR),
+          engines: v.engines
+            .map((e) => {
+              const years = (e.years ?? []).filter((y) => y <= LAST_YEAR)
+              return { ...e, years, to: Math.min(e.to, LAST_YEAR) }
+            })
+            .filter((e) => e.years.length > 0 && e.from <= LAST_YEAR),
+        }))
+        .filter((v) => v.years.length > 0),
+    }))
+    .filter((line) => line.variants.length > 0)
+}
+
 export function loadLines(slug: string): Promise<ModelLine[]> {
   let p = makeCache.get(slug)
   if (!p) {
     p = fetch(`/lookup/${slug}.json`)
       .then((r) => r.json())
-      .then((d: { lines: ModelLine[] }) => d.lines)
+      .then((d: { lines: ModelLine[] }) => upToLastYear(d.lines))
     makeCache.set(slug, p)
   }
   return p
