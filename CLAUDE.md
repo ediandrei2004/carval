@@ -120,7 +120,13 @@ Next, the user's priority is the German brands (BMW/Mercedes/Audi/Porsche/VW/Ope
   - It lacks some European engines: the facelift 45 TFSI appears only as the 265 HP version, not the EU 245.
   - Some labels are wrong themselves (S 600 "V8").
 
-  Next: the EEA new-car registration data (CO2 monitoring, every EU registration with model name, kW, cc, fuel and count) for the real years and popularity. Check its licence first.
+  **Step 2, EU new-car registrations (2026-11-10/11, not used by the form yet):** `src/eea.py` gets the EEA "Monitoring of CO2 emissions from passenger cars" data (every new car registered in the EU, by make, model name, fuel, cc, kW and country). **Licence CC BY 4.0, copyright DG CLIMA**; credit "Contains data from the European Environment Agency (EEA)". The pipeline:
+  - **2011-2018:** official files with counts in `data/raw/eea/`. 2010 has no power column, and the 2018 zip needs 7-Zip (Deflate64).
+  - **2019-2025:** the Discodata SQL service, number of countries only. Its firewall wants uppercase SQL, blocks COUNT/SUM, and refuses queries naming PORSCHE or ALPINA. Only German brands were fetched.
+  - **Matching and checking:** `NameMatcher` maps the EU names to catalog lines and tiers (about 95% of registrations). `clean` sense-checks every engine-year against the line's catalog range (power 90-110%, size, power per litre, years), with engines in 10+ countries or 1,000+ cars outranking the catalog. Anything from one country only is rejected.
+  - **Output:** `data/processed/eea_engines.csv` (clean, 99.3% of registrations kept), `eea_engines_rejected.csv` (with the reason), `eea_engines_raw.csv`.
+
+  The user's A5 review caught the raw table's typos (sub-100 HP and 500+ HP A5s), which led to the sense check. `build_eu_ui_lookup._apply_eea` (re-date, drop, add engines) is off (`USE_EEA = False`) until the user picks how the form uses it. Options on the table: correct years only, or show the common engines per year plus an "other engine" box.
 - **The user's old Passat is valued ~€7k vs ~€4k in real life** (eu_v5 said €10k+). Part may be the market: the model learned western-EU dealer asking prices, not Romanian or private-sale prices. Part is the old/high-mileage everyday-car problem.
 - `/predict` takes ~0.6 s with eu_v6 (3000 trees × depth 10; mostly the TreeSHAP drivers). Fine for now; speed up later (e.g. SHAP only on request, or approximate contributions).
 - **Use `npm run build` + `next start` to run the frontend.** `next dev` started from Claude's background shell hit a Turbopack panic loop ("Next.js package not found", likely Windows path casing) that reloaded the page endlessly.

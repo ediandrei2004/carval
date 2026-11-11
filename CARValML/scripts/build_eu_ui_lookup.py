@@ -251,6 +251,168 @@ def _engine_options(eng: pd.DataFrame, gens: list[dict] | None = None) -> list[d
     return out
 
 
+EEA_TABLE = ROOT / "data" / "processed" / "eea_engines.csv"
+# Off until the user picks how the form should use the EU data (2026-11-11: the A5 review showed the raw table needed
+# a sense check first, src/eea.py clean). True = re-date catalog engines and add missing ones (_apply_eea).
+USE_EEA = False
+EEA_FIRST_YEAR = 2011  # the 2010 file has no power column
+ELECTRIFIED = {"Electric", "Electric/Gasoline", "Electric/Diesel"}
+FAMILY_OF_FUEL = {"Gasoline": "petrol", "Electric/Gasoline": "petrol", "LPG": "petrol", "CNG": "petrol",
+                  "Ethanol": "petrol", "Diesel": "diesel", "Electric/Diesel": "diesel", "Electric": "electric"}
+
+
+def _load_eea() -> pd.DataFrame:
+    """EU new-car registrations per engine and year (src/eea.py build), or an empty table when not built."""
+    if not USE_EEA:
+        return pd.DataFrame()
+    if not EEA_TABLE.exists():
+        print("[LOOKUP] no EEA table (python -m src.eea build); engines keep the catalog's years")
+        return pd.DataFrame()
+    t = pd.read_csv(EEA_TABLE)
+    # one registration in one country is as likely a typo as a car: an engine-year needs 2+ countries or 30+ cars
+    t["strong"] = (t["countries"] >= 2) | (t["cars"].fillna(0) >= 30)
+    # adding an engine the catalog lacks needs 2+ countries: one country sometimes files hundreds of cars with a
+    # wrong size (2017: 426 "A5 2.0 petrol 378 HP" in one country, really S5/RS 5s)
+    # and real volume: 2 countries with 2-3 cars a year is still a typo (a petrol "328I" filed as a 2.0 diesel 245 HP),
+    # so 50+ cars where the files count them (2011-2018), 3+ countries where they don't (2019 on)
+    t["solid"] = (t["countries"] >= 2) & np.where(t["cars"].notna(), t["cars"].fillna(0) >= 50, t["countries"] >= 3)
+    t["family"] = t["fuel"].map(FAMILY_OF_FUEL)
+    t["key"] = t["make"].str.lower() + "|" + t["line"].str.lower()
+    return t
+
+
+def _fuel_fits(catalog_fuel, eu_fuel) -> bool:
+    """The EU files a mild hybrid as plain petrol or diesel, but "petrol/electric" is a real (plug-in) hybrid: so a
+    catalog hybrid matches either, while a plain catalog engine never matches an EU hybrid (the new A5's 252 HP
+    plug-in hybrid isn't the old 252 HP 45 TFSI)."""
+    if catalog_fuel == eu_fuel:
+        return True
+    return (catalog_fuel, eu_fuel) in {("Electric/Gasoline", "Gasoline"), ("Electric/Diesel", "Diesel")}
+
+
+def _same_engine(fuel_a, lit_a, hp_a, fuel_b, lit_b, hp_b) -> bool:
+    """Fitting fuel (catalog a, EU b), size within 0.15 L (electric has none), power within 2% (at least 3 HP): the
+    A5's 252 and 245 HP 45 TFSI stay two engines."""
+    if not _fuel_fits(fuel_a, fuel_b) or abs(hp_a - hp_b) > max(3, 0.02 * max(hp_a, hp_b)):
+        return False
+    return pd.isna(lit_a) or pd.isna(lit_b) or abs(lit_a - lit_b) <= 0.15
+
+
+def _generations_of(years: list[int], gens: list[dict], known: set) -> list[str]:
+    """The engine's known generations, plus the generation of any year none of them covers (an engine the EU data
+    shows carried over into the next generation, like the A5's 2.0 TDI 163 HP from the 8T into the F5)."""
+    span = {g["code"]: (g["from"], g["to"] or YEAR_MAX) for g in gens}
+    out = set(known)
+    for y in years:
+        if not any(code in span and span[code][0] <= y <= span[code][1] for code in out):
+            out |= {code for code, (a, b) in span.items() if a <= y <= b}
+    return sorted(out)
+
+
+def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFrame, gens: list[dict]) -> dict:
+    """Correct each catalog engine's years with EU registrations, and add engines the catalog lacks.
+
+    - Years the EU data covers well for this line (engines in 10+ country-registrations that year): an engine is
+      offered exactly in the years it was registered. Other years keep the catalog's phases.
+    - An engine only the EU data knows (the A5's facelift 45 TFSI at 245 HP) is added when it has 2+ strong years,
+      or one year with 5+ countries or 200+ cars, under the version its names point to (A5 / S5 / RS 5) whose
+      engines are closest in power. Its cylinder count comes from a catalog engine of the same size and fuel in
+      this line, if there is one.
+    - Hybrids and electric cars are left as the catalog has them: the EU records a hybrid's combustion engine power
+      (a Golf GTE shows as its 1.4 TSI, about 150 HP) where the catalog lists system power (245 HP), and electric
+      power ratings differ too. So they're neither re-dated, dropped nor added from EU data.
+    - An engine is dropped only if no version of it is in the EU data at all, whatever its fuel tag: Mercedes
+      files the E 53's mild hybrid as "petrol/electric", the catalog as petrol."""
+    stats = {"years_changed": 0, "dropped": 0, "added": 0}
+    if eea.empty:
+        return stats
+    strong = eea[eea["strong"]]
+    covered = set(eea.groupby("year")["countries"].sum().loc[lambda s: s >= 10].index)
+    used = set()
+
+    def matching(e, strict: bool) -> pd.DataFrame:
+        if strong.empty:
+            return strong
+        fam = FAMILY_OF_FUEL.get(e["fuel"])
+        mask = np.array([_same_engine(e["fuel"], e["liters"], e["hp"], f, l, h) if strict
+                         else _same_engine(fam, e["liters"], e["hp"], fm, l, h)
+                         for f, fm, l, h in zip(strong["fuel"], strong["family"], strong["liters"], strong["hp"])],
+                        dtype=bool)
+        return strong.loc[mask]
+
+    for v in variants:
+        kept = []
+        for e in v["engines"]:
+            if e["fuel"] in ELECTRIFIED:
+                # untouched, but a mild hybrid's EU rows (filed as plain diesel, same power) are its own, not a new engine
+                used.update(matching(e, strict=False).index)
+                kept.append(e)
+                continue
+            hits = matching(e, strict=True)
+            if hits.empty:
+                hits = matching(e, strict=False)
+            used.update(hits.index)
+            seen = set(hits["year"]) & set(range(YEAR_MIN, YEAR_MAX + 1))
+            years = sorted({y for y in e["years"] if y not in covered or y < EEA_FIRST_YEAR} | seen)
+            if years != e["years"]:
+                stats["years_changed"] += 1
+            if not years:
+                stats["dropped"] += 1
+                continue
+            kept.append({**e, "years": years, "from": years[0], "to": years[-1], "eu": bool(seen),
+                         "gens": _generations_of(years, gens, set(e["gens"])) if gens else e["gens"]})
+        v["engines"] = kept
+    extra = strong.drop(index=list(used))
+    extra = extra[~extra["fuel"].isin(ELECTRIFIED) & extra["solid"]]
+    if extra.empty:
+        return stats
+
+    def home(tier: int, hp: int) -> dict:
+        """The version of that level whose engines are closest in power (a Macan Turbo's 3.6 petrol belongs to
+        "Macan Turbo", not "Macan Turbo Electric"); the base version when that level has none."""
+        same_tier = [v for v in variants if v["tier"] == tier] or [v for v in variants if v["tier"] == 0] or variants
+        return min(same_tier, key=lambda v: (min((abs(e["hp"] - hp) for e in v["engines"]
+                                                  if e["fuel"] not in ELECTRIFIED), default=10_000), -v["listings"]))
+    # one EEA engine is sometimes reported 1 kW apart; those rows are the same engine
+    extra = extra.sort_values(["fuel", "liters", "hp"])
+    groups, current = [], []
+    for r in extra.itertuples():
+        if current and not (r.fuel == current[-1].fuel and abs(r.hp - current[-1].hp) <= 2
+                            and (pd.isna(r.liters) == pd.isna(current[-1].liters))
+                            and (pd.isna(r.liters) or abs(r.liters - current[-1].liters) <= 0.1)):
+            groups.append(current)
+            current = []
+        current.append(r)
+    if current:
+        groups.append(current)
+    for g in groups:
+        rows = pd.DataFrame(g)
+        per_year = rows.groupby("year").agg(countries=("countries", "max"), cars=("cars", "max"))
+        if not (len(per_year) >= 2 or (per_year["countries"] >= 5).any() or (per_year["cars"].fillna(0) >= 200).any()):
+            continue
+        top = rows.sort_values("countries", ascending=False).iloc[0]
+        hp, liters, fuel = int(rows.groupby("hp")["countries"].sum().idxmax()), top["liters"], top["fuel"]
+        tier = int(rows.groupby("tier")["countries"].sum().idxmax())
+        v = home(tier, hp)
+        same = line_engines[(line_engines["fuel"].map(FAMILY_OF_FUEL) == top["family"])
+                            & ((line_engines["liters"] - liters).abs() <= 0.05)]
+        cyl = same["cylinders"].mode().iat[0] if not same.empty and same["cylinders"].notna().any() else np.nan
+        label = _engine_label(liters, cyl, fuel, hp)
+        if any(e["label"] == label for e in v["engines"]):
+            continue
+        years = sorted(int(y) for y in per_year.index if YEAR_MIN <= y <= YEAR_MAX)
+        if not years:
+            continue
+        egens = _generations_of(years, gens, set())
+        v["engines"].append({"label": label, "fuel": fuel, "hp": hp, "liters": None if pd.isna(liters) else float(liters),
+                             "years": years, "from": years[0], "to": years[-1], "gens": egens, "eu": True,
+                             "source": "eu"})
+        stats["added"] += 1
+    for v in variants:
+        v["engines"].sort(key=lambda e: (e["hp"], e["liters"] or 0))
+    return stats
+
+
 def main(config_name: str = "eu_v7") -> None:
     cfg = CONFIGS[config_name]
     print(f"[LOOKUP] loading the {config_name} training listings + taxonomy (takes a minute) ...")
@@ -258,6 +420,9 @@ def main(config_name: str = "eu_v7") -> None:
     df = df[df["model_line"].notna() & (df["model_line"] != "unknown")]
     df["key"] = df["manufacturer"].str.lower() + "|" + df["model_line"].str.lower()
     eng = _catalog_engines()
+    eea = _load_eea()
+    eea_by_key = {k: g for k, g in eea.groupby("key")} if not eea.empty else {}
+    eea_stats = {"lines": 0, "years_changed": 0, "dropped": 0, "added": 0}
     lines_cat = pd.read_csv(REF_DIR / "catalog" / "lines.csv")
     seg = segment_lookup()      # case-insensitive; hand-set segments win
     tiers = load_brand_tiers().set_index("brand")["tier"].to_dict()
@@ -285,9 +450,8 @@ def main(config_name: str = "eu_v7") -> None:
     cat_keys = {f"{m.lower()}|{l.lower()}" for m, l in pairs}
     pairs |= {(m, l) for m, l, k in zip(df["manufacturer"], df["model_line"], df["key"]) if k not in cat_keys}
 
-    FRONTEND_DIR.mkdir(parents=True, exist_ok=True)
-    for old in FRONTEND_DIR.glob("*.json"):
-        old.unlink()
+    # everything is written only after the whole build has worked, so a crash never leaves the form without data
+    outputs = {}
     index, n_lines, n_variants = [], 0, 0
     for make in makes_scope:
         out_lines = []
@@ -321,6 +485,11 @@ def main(config_name: str = "eu_v7") -> None:
                     n_variants += 1
             if not variants:
                 continue
+            if key in eea_by_key:
+                st = _apply_eea(variants, eea_by_key[key], le, gens_by_line.get(key, []))
+                eea_stats["lines"] += 1
+                for k, n in st.items():
+                    eea_stats[k] += n
             variants.sort(key=lambda v: (v["tier"], v["name"] != line, -v["listings"], v["name"]))
             out_lines.append({
                 "line": line, "segment": seg.get((make.lower(), line.lower()), "unknown"),
@@ -334,13 +503,21 @@ def main(config_name: str = "eu_v7") -> None:
         if not out_lines:
             continue
         slug = _slug(make)
-        (FRONTEND_DIR / f"{slug}.json").write_text(
-            json.dumps({"make": make, "lines": out_lines}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        outputs[f"{slug}.json"] = json.dumps({"make": make, "lines": out_lines}, ensure_ascii=False, separators=(",", ":"))
         index.append({"name": make, "slug": slug, "tier": tiers.get(make),
                       "has_data": any(l["has_data"] for l in out_lines), "lines": len(out_lines)})
 
-    (FRONTEND_DIR / "index.json").write_text(json.dumps({"makes": index}, ensure_ascii=False, indent=1), encoding="utf-8")
+    outputs["index.json"] = json.dumps({"makes": index}, ensure_ascii=False, indent=1)
+    FRONTEND_DIR.mkdir(parents=True, exist_ok=True)
+    for old in FRONTEND_DIR.glob("*.json"):
+        old.unlink()
+    for name, text in outputs.items():
+        (FRONTEND_DIR / name).write_text(text, encoding="utf-8")
     FAMILY_MAP_JSON.write_text(json.dumps(family_map, indent=1, ensure_ascii=False), encoding="utf-8")
+    if eea_stats["lines"]:
+        print(f"[LOOKUP] EU registrations used for {eea_stats['lines']} lines: years corrected on "
+              f"{eea_stats['years_changed']} engines, {eea_stats['dropped']} never registered in the EU dropped, "
+              f"{eea_stats['added']} missing engines added")
     size = sum(p.stat().st_size for p in FRONTEND_DIR.glob("*.json")) / 1024
     print(f"[LOOKUP] {len(index)} makes ({sum(m['has_data'] for m in index)} with market data), "
           f"{n_lines} model lines, {n_variants} variants -> {FRONTEND_DIR} ({size:,.0f} KB total)")
