@@ -100,5 +100,55 @@ def main() -> None:
         print("skipped (too few of our listings to compare):\n  " + "\n  ".join(skipped))
 
 
+ENTRIES = ROOT / "data" / "romania" / "ro_price_entries.xlsx"
+ROWS_PER_CAR = 10  # room for 5 Romanian and 5 German private listings per car
+
+
+def entry_table() -> None:
+    """An Excel table for typing in the listings, one row per listing (price, year, country, km, seller, site),
+    with each car's spec and our numbers repeated on its rows. Built from ro_price_check.csv, which stays as it is.
+    Never overwrites a table that already exists, since it may hold the user's entries."""
+    from openpyxl import Workbook
+    from openpyxl.styles import Alignment, Font, PatternFill
+    from openpyxl.worksheet.datavalidation import DataValidation
+
+    if ENTRIES.exists():
+        raise SystemExit(f"{ENTRIES} already exists; not overwriting it (it may hold entries)")
+    cars = pd.read_csv(OUT, encoding="utf-8-sig")
+    wb = Workbook()
+    ws = wb.active
+    ws.title = "Listings"
+    spec_cols = ["Car", "Spec (what to search for)", "Our listings median €", "Our app €"]
+    entry_cols = ["Price €", "Year", "Country (RO/DE)", "Mileage km", "Seller (private/dealer)", "Site", "Notes / link"]
+    ws.append(spec_cols + entry_cols)
+    grey = PatternFill("solid", fgColor="E7E6E6")
+    head = PatternFill("solid", fgColor="3DBB7C")
+    for c in ws[1]:
+        c.font, c.fill, c.alignment = Font(bold=True), head, Alignment(wrap_text=True, vertical="center")
+    for r in cars.itertuples():
+        km = f"{r.mileage_from_km // 1000}-{r.mileage_to_km // 1000}k km"
+        engine = f"{r.engine} " if isinstance(r.engine, str) and r.engine else ""
+        spec = f"{r.year} (±1), {r.fuel}, {engine}{r.power_hp} HP, around {km}, any gearbox"
+        for _ in range(ROWS_PER_CAR):
+            ws.append([r.car, spec, r.our_listings_median_eur, r.our_app_eur] + [None] * len(entry_cols))
+            for c in ws[ws.max_row][:len(spec_cols)]:
+                c.fill = grey
+    widths = [22, 52, 14, 11, 10, 7, 11, 12, 14, 12, 40]
+    for i, w in enumerate(widths, start=1):
+        ws.column_dimensions[ws.cell(row=1, column=i).column_letter].width = w
+    ws.row_dimensions[1].height = 32
+    ws.freeze_panes = "E2"  # car info and the header stay in view while typing
+    ws.auto_filter.ref = ws.dimensions
+    last = ws.max_row
+    country = DataValidation(type="list", formula1='"RO,DE"', allow_blank=True)
+    seller = DataValidation(type="list", formula1='"private,dealer"', allow_blank=True)
+    ws.add_data_validation(country)
+    ws.add_data_validation(seller)
+    country.add(f"G2:G{last}")
+    seller.add(f"I2:I{last}")
+    wb.save(ENTRIES)
+    print(f"{len(cars)} cars x {ROWS_PER_CAR} rows -> {ENTRIES}")
+
+
 if __name__ == "__main__":
-    main()
+    entry_table() if "--entries" in sys.argv else main()

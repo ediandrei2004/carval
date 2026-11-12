@@ -15,6 +15,8 @@ uvicorn==0.51.0
 python-multipart==0.0.33
 onnxruntime==1.31.1
 pillow==12.2.0
+openpyxl==3.1.5
+et-xmlfile==2.0.0
 pydantic==2.13.4
 
 # Reports / thesis figures
