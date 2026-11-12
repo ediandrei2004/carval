@@ -949,5 +949,298 @@
       ]
     },
     "path": "models\\model_eu_v7.pkl"
+  },
+  "eu_v8": {
+    "version": "eu_v8",
+    "config_name": "eu_v8",
+    "dataset": "as24 + de2023",
+    "currency": "EUR",
+    "n_rows": 339743,
+    "split": "md5(smallest id of the car's twin ads) 70/15/15; final fit on train+val",
+    "data_prep": {
+      "rows_loaded": 345804,
+      "tiers_demoted": 143,
+      "hp_blanked_for_badge": 21,
+      "power_repaired": 27,
+      "new_price_ads_removed": 2389,
+      "dropped": {
+        "total": 3672,
+        "by_rule": {
+          "pre-registered": 2726,
+          "price 4x off comparables": 480,
+          "old car with no mileage": 181,
+          "damaged / parts / export, priced under half": 137,
+          "price equals mileage": 72,
+          "new car with used mileage": 49,
+          "registered after snapshot": 26,
+          "test ad": 1
+        },
+        "by_rule_source": {
+          "damaged / parts / export, priced under half|as24": 100,
+          "damaged / parts / export, priced under half|de2023": 37,
+          "new car with used mileage|as24": 41,
+          "new car with used mileage|de2023": 8,
+          "old car with no mileage|as24": 61,
+          "old car with no mileage|de2023": 120,
+          "pre-registered|as24": 2726,
+          "price 4x off comparables|as24": 75,
+          "price 4x off comparables|de2023": 405,
+          "price equals mileage|as24": 36,
+          "price equals mileage|de2023": 36,
+          "registered after snapshot|as24": 26,
+          "test ad|de2023": 1
+        },
+        "by_split": {
+          "train": 2605,
+          "val": 543,
+          "test": 524
+        }
+      },
+      "rows_kept": 339743
+    },
+    "device": "cuda",
+    "timestamp": "2026-11-12T22:04:52.916585",
+    "metrics": {
+      "mae": 3487.1573263716923,
+      "rmse": 8767.575648345924,
+      "r2": 0.9482555210568908,
+      "val": {
+        "form_all_fields": {
+          "n": 50627,
+          "mae": 3544.7546471290543,
+          "rmse": 8258.406209081197,
+          "r2": 0.9561269646019237,
+          "mape": 12.711746352380423,
+          "mdape": 7.723329653470036,
+          "within_10": 60.469709838623665,
+          "within_20": 84.642582021451
+        },
+        "form_minimal": {
+          "n": 50627,
+          "mae": 4498.0311180101335,
+          "rmse": 10190.195943067869,
+          "r2": 0.9332009523632738,
+          "mape": 15.736336062984682,
+          "mdape": 10.58258457434334,
+          "within_10": 47.7334228771209,
+          "within_20": 76.30710885495881
+        }
+      },
+      "test": {
+        "form_all_fields": {
+          "n": 50967,
+          "mae": 3487.1573263716923,
+          "rmse": 8767.575648345924,
+          "r2": 0.9482555210568908,
+          "mape": 12.78586840645412,
+          "mdape": 7.631420454545454,
+          "within_10": 60.65689563835422,
+          "within_20": 84.64692840465399
+        },
+        "form_minimal": {
+          "n": 50967,
+          "mae": 4441.876798279142,
+          "rmse": 10263.665065045703,
+          "r2": 0.929089602969392,
+          "mape": 15.742797564701947,
+          "mdape": 10.630753591479525,
+          "within_10": 47.57392037985363,
+          "within_20": 76.24737575293817
+        }
+      },
+      "test_by_source": {
+        "as24": {
+          "form_all_fields": {
+            "n": 15363,
+            "mae": 5025.3803988482,
+            "rmse": 11201.695220484178,
+            "r2": 0.9477603398148492,
+            "mape": 10.616830692062786,
+            "mdape": 7.332702600794586,
+            "within_10": 62.29252099199375,
+            "within_20": 88.23797435396732
+          },
+          "form_minimal": {
+            "n": 15363,
+            "mae": 6364.226177739746,
+            "rmse": 13645.440712874028,
+            "r2": 0.9224810337144155,
+            "mape": 13.395890368551017,
+            "mdape": 9.620901268115942,
+            "within_10": 51.65657749137538,
+            "within_20": 80.4855822430515
+          }
+        },
+        "de2023": {
+          "form_all_fields": {
+            "n": 35604,
+            "mae": 2823.4195142591043,
+            "rmse": 7476.388055839646,
+            "r2": 0.9342525961752423,
+            "mape": 13.721800504145227,
+            "mdape": 7.7814536051343755,
+            "within_10": 59.95112908661948,
+            "within_20": 83.0974047859791
+          },
+          "form_minimal": {
+            "n": 35604,
+            "mae": 3612.389844098341,
+            "rmse": 8393.692527004816,
+            "r2": 0.9171292916320886,
+            "mape": 16.75547971430499,
+            "mdape": 11.084387787426774,
+            "within_10": 45.81226828446242,
+            "within_20": 74.4186046511628
+          }
+        }
+      },
+      "ranges_test": [
+        {
+          "scenario": "full form",
+          "bucket": "ALL",
+          "n": 50967,
+          "cov80": 80.07926697667118,
+          "width80": 31.9863165404354,
+          "cov50": 50.41693644907489,
+          "width50": 15.434136889826325
+        },
+        {
+          "scenario": "full form",
+          "bucket": "200+",
+          "n": 36915,
+          "cov80": 80.15711770283083,
+          "width80": 30.26536230174255,
+          "cov50": 50.553975348774216,
+          "width50": 14.675263320319425
+        },
+        {
+          "scenario": "full form",
+          "bucket": "50-199",
+          "n": 10462,
+          "cov80": 79.8700057350411,
+          "width80": 36.49111471835428,
+          "cov50": 49.83750716880137,
+          "width50": 17.205938453929225
+        },
+        {
+          "scenario": "full form",
+          "bucket": "10-49",
+          "n": 2962,
+          "cov80": 79.13571910871033,
+          "width80": 46.09420175761932,
+          "cov50": 49.966239027684,
+          "width50": 21.655937348811904
+        },
+        {
+          "scenario": "full form",
+          "bucket": "1-9",
+          "n": 571,
+          "cov80": 84.0630472854641,
+          "width80": 78.37251544623948,
+          "cov50": 54.46584938704028,
+          "width50": 32.10267694988504
+        },
+        {
+          "scenario": "full form",
+          "bucket": "0",
+          "n": 36,
+          "cov80": 80.55555555555556,
+          "width80": 121.67591184873632,
+          "cov50": 52.77777777777778,
+          "width50": 49.42623242639807
+        },
+        {
+          "scenario": "full form",
+          "bucket": "unseen line",
+          "n": 21,
+          "cov80": 71.42857142857143,
+          "width80": 139.5503383748018,
+          "cov50": 47.61904761904761,
+          "width50": 52.11693116046031
+        },
+        {
+          "scenario": "full form",
+          "bucket": "unseen brand",
+          "n": 0,
+          "cov80": NaN,
+          "width80": NaN,
+          "cov50": NaN,
+          "width50": NaN
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "ALL",
+          "n": 50967,
+          "cov80": 80.13616653913317,
+          "width80": 42.77763941105708,
+          "cov50": 50.469911903780876,
+          "width50": 21.661239941937957
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "200+",
+          "n": 36915,
+          "cov80": 80.20858729513748,
+          "width80": 41.24838306282211,
+          "cov50": 50.635243126100505,
+          "width50": 21.31755857427359
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "50-199",
+          "n": 10462,
+          "cov80": 80.08029057541579,
+          "width80": 46.33146036065252,
+          "cov50": 49.72280634677882,
+          "width50": 22.032342605739707
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "10-49",
+          "n": 2962,
+          "cov80": 79.06819716407833,
+          "width80": 58.26080686670384,
+          "cov50": 50.270087778528016,
+          "width50": 27.078487342625586
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "1-9",
+          "n": 571,
+          "cov80": 82.66199649737302,
+          "width80": 93.1008420031172,
+          "cov50": 53.59019264448336,
+          "width50": 41.20082719480544
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "0",
+          "n": 36,
+          "cov80": 80.55555555555556,
+          "width80": 121.82881106957066,
+          "cov50": 61.111111111111114,
+          "width50": 95.18466254938669
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "unseen line",
+          "n": 21,
+          "cov80": 61.904761904761905,
+          "width80": 152.75772990504095,
+          "cov50": 57.14285714285714,
+          "width50": 102.66505179923765
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "unseen brand",
+          "n": 0,
+          "cov80": NaN,
+          "width80": NaN,
+          "cov50": NaN,
+          "width50": NaN
+        }
+      ]
+    },
+    "path": "models\\model_eu_v8.pkl"
   }
 }
