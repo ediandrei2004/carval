@@ -23,7 +23,7 @@ from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, segm
 
 # Which trained model the API serves. Older versions (eu_v1 … eu_v4) are kept on
 # disk; switch back by changing this name.
-ACTIVE_CONFIG = "eu_v7"
+ACTIVE_CONFIG = "eu_v8"  # live since 2026-11-12 (audit fixes; reports/compare_eu_v7_eu_v8.md)
 _CFG = CONFIGS[ACTIVE_CONFIG]
 
 _MODEL_PATH = _ML_DIR / "models" / f"model_{_CFG.version_tag}.pkl"
@@ -71,7 +71,8 @@ def _identity(car_data) -> tuple[str, int, str]:
     """(model_line, variant_tier, model_family). The new form sends a model line +
     variant; the old form sent a model family ('RS5'), which the rules still map."""
     make, variant = car_data.manufacturer, getattr(car_data, "variant", None) or ""
-    line, rule_tier = line_and_variant(make, car_data.model, variant)
+    # the badge rules the served model was trained with (eu_v8: rules 2, no more "R-Kamera" Golf Rs)
+    line, rule_tier = line_and_variant(make, car_data.model, variant, rules=_CFG.taxonomy_rules)
     if _RESOLVE is not None:
         line = _RESOLVE(make, line, car_data.model)
     tier = car_data.variant_tier if getattr(car_data, "variant_tier", None) is not None else rule_tier
