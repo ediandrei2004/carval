@@ -38,6 +38,19 @@
 /* the accent: racing green, brighter on dark pages, deeper on light ones (chosen 2026-10-26) */
 :root { --accent-dark: #3dbb7c; --accent-light: #0e6b43; }
 
+/* shape and layout: one corner radius, one page width, one gutter (see DESIGN.md) */
+:root {
+  --radius: 6px;
+  --page-max: 1360px;
+  --gutter: 16px;
+  /* the price chip sits on photos, so it is the same in both themes */
+  --chip-bg: rgba(12, 13, 15, 0.86);
+  --chip-ink: #ffffff;
+}
+@media (min-width: 768px) {
+  :root { --gutter: 32px; }
+}
+
 :root {
   --accent-soft: color-mix(in srgb, var(--accent) 14%, transparent);
   --accent-mid: color-mix(in srgb, var(--accent) 42%, transparent);
@@ -155,7 +168,7 @@ h1, h2, h3, h4 {
   font-weight: 600;
   font-size: 15.5px;
   padding: 13px 28px;
-  border-radius: 6px;
+  border-radius: var(--radius);
   border: none;
   cursor: pointer;
   transition: filter 0.15s;
@@ -173,7 +186,7 @@ h1, h2, h3, h4 {
   font-size: 15.5px;
   padding: 12px 26px;
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: var(--radius);
   cursor: pointer;
   transition: border-color 0.15s, background 0.15s;
 }
@@ -385,3 +398,150 @@ input[type="range"].cockpit-range::-moz-range-thumb {
 @media (prefers-reduced-motion: reduce) {
   .listing-window { animation: none; }
 }
+
+
+/* ================================================================
+   Base for new pages (home page first; see DESIGN.md)
+   Photo-first, flat, few type sizes. No shadows, gradients or boxed cards:
+   structure comes from hairlines, spacing and type weight.
+   ================================================================ */
+
+/* page column: every section lines up with the header */
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+.section { border-top: 1px solid var(--line); padding-block: 40px; }
+@media (min-width: 768px) {
+  .section { padding-block: 56px; }
+}
+
+/* the type scale: five sizes, all in the body family (the condensed face is kept for the wordmark and figures) */
+.t-display, .t-title, .t-card {
+  font-family: var(--font-body), "Segoe UI", system-ui, sans-serif;
+  font-weight: 700;
+  color: var(--ink);
+}
+.t-display { font-size: clamp(32px, 4.4vw, 48px); line-height: 1.08; letter-spacing: -0.02em; }
+.t-title { font-size: 22px; line-height: 28px; letter-spacing: -0.01em; }
+.t-card { font-size: 17px; line-height: 23px; letter-spacing: 0; }
+.t-body { font-size: 15px; line-height: 22px; color: var(--ink-2); }
+.t-meta { font-size: 13px; line-height: 19px; color: var(--ink-3); }
+/* figures: prices and measured numbers */
+.t-figure {
+  font-family: var(--font-display), "Bahnschrift", sans-serif;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.link { color: var(--accent); font-weight: 500; text-underline-offset: 4px; }
+.link:hover { text-decoration: underline; }
+
+/* photo slot: a fixed 3:2 frame, filled by a photo or by a faint drawing of the car */
+.photo-slot {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+.photo-slot > img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.photo-slot-empty {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--ink-3);
+  opacity: 0.4;
+}
+.photo-chip {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: calc(var(--radius) - 2px);
+  background: var(--chip-bg);
+  color: var(--chip-ink);
+  font-size: 13px;
+  line-height: 18px;
+  font-variant-numeric: tabular-nums;
+}
+.photo-chip span { opacity: 0.72; }
+.photo-chip b { font-weight: 700; }
+
+/* car card: photo, title, one line of facts, one grey line. No box around it. */
+.car-card { position: relative; min-width: 0; }
+.car-card .t-card { margin-top: 12px; }
+.car-card .t-body { margin-top: 2px; }
+.car-card .t-meta { margin-top: 4px; }
+/* the title's link covers the whole card */
+.car-card-link::after { content: ""; position: absolute; inset: 0; }
+.car-card:hover .car-card-link { text-decoration: underline; text-underline-offset: 3px; }
+.car-card-link:focus-visible { outline: none; }
+.car-card:has(.car-card-link:focus-visible) .photo-slot { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* links inside the card (a photo credit) stay clickable above the card link */
+.car-card .t-meta a { position: relative; z-index: 1; text-decoration: underline; text-underline-offset: 2px; }
+
+/* ruled grid: cells separated by hairlines instead of boxed cards (brands, measured facts) */
+.rule-grid {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+.rule-grid > * { background: var(--ground); min-width: 0; }
+a.rule-cell { transition: background-color 0.15s; }
+a.rule-cell:hover { background: var(--panel); }
+a.rule-cell:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+/* header search */
+.search-input {
+  width: 100%;
+  height: 38px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+  color: var(--ink);
+  font-size: 16px; /* under 16px, iOS zooms the page when the field is focused */
+  outline: none;
+  transition: border-color 0.15s;
+}
+@media (min-width: 640px) {
+  .search-input { font-size: 14.5px; }
+}
+.search-input::placeholder { color: var(--ink-3); }
+.search-input:focus { border-color: var(--accent); }
+.search-list {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(100% + 4px);
+  z-index: 50;
+  max-height: min(60vh, 420px);
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--panel);
+}
+.search-option {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 9px 12px;
+  cursor: pointer;
+  font-size: 15px;
+  line-height: 22px;
+}
+.search-option + .search-option { border-top: 1px solid var(--line); }
+.search-option[aria-selected="true"] { background: var(--panel-2); }
+.search-option .t-meta { flex-shrink: 0; }

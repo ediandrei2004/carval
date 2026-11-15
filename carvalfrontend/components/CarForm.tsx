@@ -88,9 +88,15 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
   )
 
   // a model link (/valuation?make=Skoda&model=Octavia) sets the line but no version: start with its
-  // standard version, so the year can be picked right away (the version chips can still change it)
+  // standard version, so the year can be picked right away (the version chips can still change it).
+  // A link may also name a version: one this model doesn't have falls back to the standard version too,
+  // and one named without its level (the header search) gets the level from the list.
   useEffect(() => {
-    if (!selectedLine || formData.variant) return
+    if (!selectedLine) return
+    if (selectedVariant) {
+      if (formData.variant_tier === "") onCustomChange("variant_tier", String(selectedVariant.tier))
+      return
+    }
     const base =
       selectedLine.variants.find((v) => v.name === selectedLine.line) ??
       selectedLine.variants.find((v) => v.tier === 0) ??
@@ -99,7 +105,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
       onCustomChange("variant", base.name)
       onCustomChange("variant_tier", String(base.tier))
     }
-  }, [selectedLine, formData.variant, onCustomChange])
+  }, [selectedLine, selectedVariant, formData.variant_tier, onCustomChange])
 
   // newest first: most cars being valued are fairly recent
   const years = useMemo(
@@ -119,6 +125,15 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
     () => enginesForYear(selectedVariant, formData.year, engineGeneration),
     [selectedVariant, formData.year, engineGeneration]
   )
+  // a link can carry a year, generation or engine this version never had (the form itself only offers
+  // real ones): drop it, so the price is never worked out for a car that didn't exist
+  useEffect(() => {
+    if (!selectedVariant) return
+    if (formData.year && !selectedVariant.years.includes(Number(formData.year))) onCustomChange("year", "")
+    else if (formData.generation && !yearGenerations.some((g) => g.code === formData.generation)) onCustomChange("generation", "")
+    else if (formData.engine && !engines.some((e) => e.label === formData.engine)) onCustomChange("engine", "")
+  }, [selectedVariant, formData.year, formData.generation, formData.engine, yearGenerations, engines, onCustomChange])
+
   const engineLabels = useMemo(
     () => engines.map((e) => (formData.year ? e.label : `${e.label} (${engineYearsText(e)})`)),
     [engines, formData.year]

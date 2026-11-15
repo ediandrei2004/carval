@@ -1,145 +1,134 @@
 import Link from "next/link"
 import BrandLogo, { hasLogo } from "../components/BrandLogo"
-import FeaturedCar from "../components/FeaturedCar"
-import ListingStrip, { StripListing } from "../components/ListingStrip"
+import CarCard from "../components/CarCard"
 import Topbar from "../components/Topbar"
-import VehicleTypes from "../components/VehicleTypes"
 import home from "../data/home.json"
-import { eurK, num } from "../lib/format"
+import { featuredCars, featuredMarketYear, featuredPhoto, valuationLink } from "../lib/featured"
+import { eur, eurK, num } from "../lib/format"
 
 // The home page has one job: get anyone, a grandma included, to their car's value in one click.
-// Everything below the button is for browsing. All numbers come from data/home.json, built from
-// the real listings and the live model by CARValML/scripts/build_home_data.py.
+// Everything below the button is for browsing. The numbers come from data/home.json and
+// data/featured.json, built from the real listings and the live model (CARValML/scripts/).
+// Layout and type come from the shared base in globals.css (see DESIGN.md).
 
-type Brand = (typeof home.brands)[number]
-
-function BrandTile({ b }: { b: Brand }) {
-  return (
-    <Link
-      href={`/valuation?make=${encodeURIComponent(b.make)}`}
-      className="group min-w-0 rounded-xl border border-line bg-panel p-4 text-center transition hover:border-accent sm:p-5"
-    >
-      {/* the logo (or, without one, the name in large type) in a fixed-height slot so tiles line up */}
-      <div className="grid h-14 place-items-center">
-        <BrandLogo
-          make={b.make}
-          className="h-12 w-20 text-ink transition group-hover:text-accent"
-          fallbackClassName="font-display text-xl font-bold leading-tight break-words transition group-hover:text-accent"
-        />
-      </div>
-      {/* min-w-0 + break-words: "Mercedes-Benz" must not push a two-column phone grid wider than the screen */}
-      {hasLogo(b.make) ? <p className="mt-3 font-semibold break-words">{b.make}</p> : <div className="mt-3" />}
-      <p className="mt-0.5 text-sm text-ink2">{num(b.listings)} cars</p>
-      <p className="text-xs text-ink3">
-        mostly {eurK(b.low)} – {eurK(b.high)}
-      </p>
-    </Link>
-  )
-}
-
-function Fact({ big, title, children }: { big: string; title: string; children: React.ReactNode }) {
-  return (
-    <div className="rounded-xl border border-line bg-panel p-6">
-      <p className="font-display text-4xl font-bold text-accent tabular-nums">{big}</p>
-      <h3 className="mt-2 font-semibold">{title}</h3>
-      <p className="mt-2 text-sm leading-6 text-ink2">{children}</p>
-    </div>
-  )
-}
+const STEPS = [
+  ["Pick your car", "Brand, model and version, or search for it above."],
+  ["Add the year and the kilometres", "Engine and gearbox too, if you know them."],
+  ["Get the price", "With the usual range and what moves it up or down."],
+]
 
 export default function HomePage() {
   const f = home.factors
   const pct = (x: number) => `${x > 0 ? "+" : "−"}${Math.abs(Math.round(x))}%`
+  const facts: [string, string, string][] = [
+    [pct(f.per_10k_km_pct), "for every 10,000 km", "The same car at the same age asks about this much less for every extra 10,000 km."],
+    [pct(f.per_year_pct), "for every year", "And at the same mileage, every extra year takes about this much off the price."],
+    [
+      `${f.petrol_kept_pct}% vs ${f.diesel_kept_pct}%`,
+      "petrol keeps more than diesel",
+      `After five years, petrol cars still ask ${f.petrol_kept_pct}% of their nearly-new price, diesels ${f.diesel_kept_pct}%. Of ${f.fuel_lines_compared} models sold with both, the diesel kept more in only ${f.diesel_kept_more_share_pct}%.`,
+    ],
+    [
+      pct(f.automatic_premium_pct),
+      "for an automatic",
+      `The same model and year with an automatic gearbox is listed about ${f.automatic_premium_pct}% higher than with a manual.`,
+    ],
+  ]
 
   return (
     <main className="min-h-screen text-ink">
       <Topbar />
 
-      {/* the featured car is the hero image, Cars & Bids style */}
-      <section className="mx-auto max-w-[1360px] px-4 pt-6 md:px-8">
-        <FeaturedCar car={{ ...(home.featured as StripListing), photos: home.featured.photos }} />
-      </section>
-
       {/* the one thing everyone comes for */}
-      <section className="mx-auto max-w-3xl px-4 pb-14 pt-12 text-center md:pt-16">
-        <h1 className="font-display text-[clamp(44px,7vw,80px)] font-bold leading-[1.02] tracking-tight">
-          What&apos;s your car worth?
-        </h1>
-        <p className="mx-auto mt-5 max-w-[40ch] text-lg leading-8 text-ink2">
-          Free, in about a minute, from {num(home.listings_total)} real car listings across Europe.
-        </p>
-        <Link href="/valuation" className="btn-primary mt-9 !px-9 !py-4 !text-lg">
-          Value my car
-        </Link>
-      </section>
-
-      {/* browse: real listings sliding past, each with our verdict */}
-      <section className="border-t border-line py-14">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-end justify-between gap-4 px-4 md:px-8">
-          <div>
-            <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Browse listings</h2>
-            <p className="mt-1 text-ink2">Real cars for sale, and what we think of the price.</p>
-          </div>
-          <Link href="/showroom" className="text-[15px] font-medium text-accent underline-offset-4 hover:underline">
-            See all listings
+      <section className="page grid gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-end">
+        <div>
+          <h1 className="t-display">What&apos;s your car worth?</h1>
+          <p className="mt-4 max-w-[46ch] text-lg leading-7 text-ink2">
+            Free, in about a minute, from {num(home.listings_total)} real car listings across Europe.
+          </p>
+          <Link href="/valuation" className="btn-primary mt-7 !px-8 !py-3.5 !text-[17px]">
+            Value my car
           </Link>
         </div>
-        <div className="mx-auto mt-6 max-w-[1360px] px-4 md:px-8">
-          {/* while the listing window is being designed: one A5 on repeat (see build_home_data.DEMO) */}
-          <ListingStrip
-            listings={home.listings as StripListing[]}
-            repeat={home.listings.length < 6 ? Math.ceil(8 / home.listings.length) : 1}
-          />
-        </div>
+        <ol className="border-t border-line">
+          {STEPS.map(([title, text], i) => (
+            <li key={title} className="flex gap-4 border-b border-line py-3">
+              <span className="t-figure w-4 pt-[3px] text-[17px] text-ink3">{i + 1}</span>
+              <div>
+                <p className="font-semibold">{title}</p>
+                <p className="t-meta">{text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
-      {/* vehicle types: our drawn side views, how mobile.de and AutoScout24 let you browse */}
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-[1360px] px-4 py-14 md:px-8">
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Vehicle types</h2>
-          <p className="mt-1 text-ink2">From city hatchbacks to supercars.</p>
-          <div className="mt-8">
-            <VehicleTypes types={home.types} />
+      {/* cars worth looking at, each with our price for it */}
+      <section className="section">
+        <div className="page">
+          <h2 className="t-title">Featured cars</h2>
+          <p className="t-body mt-1">
+            What these go for on the {featuredMarketYear} market. Open one to change the year, kilometres or engine.
+          </p>
+          <div className="mt-7 grid gap-x-5 gap-y-9 sm:grid-cols-2 lg:grid-cols-4">
+            {featuredCars.map((car) => (
+              <CarCard
+                key={car.slug}
+                href={valuationLink(car)}
+                title={`${car.request.year} ${car.title}`}
+                facts={[...car.facts, `${num(car.request.mileage)} km`].join(", ")}
+                meta={`Usually ${eur(car.typical_low)} – ${eur(car.typical_high)} · ${num(car.comparable)} similar listings`}
+                chipLabel="Fair price"
+                chipValue={eur(car.fair_price)}
+                segment={car.segment}
+                photo={featuredPhoto(car.slug)}
+              />
+            ))}
           </div>
         </div>
       </section>
 
       {/* brands */}
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-[1360px] px-4 py-14 md:px-8">
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">Popular brands</h2>
-          <p className="mt-1 text-ink2">Pick one to value your car.</p>
-          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
+      <section className="section">
+        <div className="page">
+          <h2 className="t-title">Popular brands</h2>
+          <p className="t-body mt-1">Pick one to value your car.</p>
+          <div className="rule-grid mt-7 grid-cols-2 lg:grid-cols-5">
             {home.brands.map((b) => (
-              <BrandTile key={b.make} b={b} />
+              <Link
+                key={b.make}
+                href={`/valuation?make=${encodeURIComponent(b.make)}`}
+                className="rule-cell flex items-center gap-3 px-4 py-4"
+              >
+                {hasLogo(b.make) ? <BrandLogo make={b.make} className="hidden h-8 w-10 text-ink min-[420px]:block" /> : null}
+                {/* min-w-0 + break-words: "Mercedes-Benz" must not push a two-column phone grid wider than the screen */}
+                <div className="min-w-0">
+                  <p className="font-semibold break-words">{b.make}</p>
+                  <p className="t-meta">
+                    {num(b.listings)} cars · {eurK(b.low)} – {eurK(b.high)}
+                  </p>
+                </div>
+              </Link>
             ))}
           </div>
         </div>
       </section>
 
       {/* what moves a price, measured in our listings */}
-      <section className="border-t border-line">
-        <div className="mx-auto max-w-[1360px] px-4 py-14 md:px-8">
-          <h2 className="font-display text-3xl font-bold tracking-tight md:text-4xl">What makes a car hold its value?</h2>
-          <p className="mt-1 max-w-[60ch] text-ink2">Measured on our listings, comparing otherwise identical cars.</p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <Fact big={pct(f.per_10k_km_pct)} title="for every 10,000 km">
-              The same car at the same age asks about this much less for every extra 10,000 km.
-            </Fact>
-            <Fact big={pct(f.per_year_pct)} title="for every year">
-              And at the same mileage, every extra year takes about this much off the price.
-            </Fact>
-            <Fact big={`${f.petrol_kept_pct}% vs ${f.diesel_kept_pct}%`} title="petrol keeps more than diesel">
-              After five years, petrol cars still ask {f.petrol_kept_pct}% of their nearly-new price, diesels{" "}
-              {f.diesel_kept_pct}%. Of {f.fuel_lines_compared} models sold with both, the diesel kept more in only{" "}
-              {f.diesel_kept_more_share_pct}%.
-            </Fact>
-            <Fact big={pct(f.automatic_premium_pct)} title="for an automatic">
-              The same model and year with an automatic gearbox is listed about {f.automatic_premium_pct}% higher than
-              with a manual.
-            </Fact>
+      <section className="section">
+        <div className="page">
+          <h2 className="t-title">What makes a car hold its value?</h2>
+          <p className="t-body mt-1">Measured on our listings, comparing otherwise identical cars.</p>
+          <div className="rule-grid mt-7 sm:grid-cols-2 lg:grid-cols-4">
+            {facts.map(([big, title, text]) => (
+              <div key={title} className="px-5 py-5">
+                <p className="t-figure text-[34px]">{big}</p>
+                <h3 className="t-card mt-3">{title}</h3>
+                <p className="t-body mt-1">{text}</p>
+              </div>
+            ))}
           </div>
-          <p className="mt-6 text-xs text-ink3">
+          <p className="t-meta mt-5">
             Asking prices in Western Europe (2023 and 2025). Private sales and other markets, Romania included, often
             land lower.
           </p>
@@ -147,20 +136,20 @@ export default function HomePage() {
       </section>
 
       <footer className="border-t border-line">
-        <div className="mx-auto flex max-w-[1360px] flex-wrap items-start justify-between gap-6 px-4 py-8 text-sm text-ink3 md:px-6">
+        <div className="page flex flex-wrap items-start justify-between gap-6 py-8">
           <div className="max-w-[60ch] space-y-1">
-            <p>
+            <p className="t-meta">
               <span className="font-display text-base font-bold text-ink">
                 Car<span className="text-accent">Val</span>
               </span>{" "}
               · a bachelor&apos;s thesis project
             </p>
-            <p className="text-xs leading-5">
+            <p className="t-meta">
               Listings: AutoScout24 (Germany 2023 dataset, CC0, via Kaggle; Europe 2025). Car catalog derived from
               vehicle-makes-models (autoevolution data), ODbL 1.0.
             </p>
           </div>
-          <div className="flex gap-5">
+          <div className="t-body flex gap-5">
             <Link href="/valuation" className="transition hover:text-ink">
               Value a car
             </Link>

@@ -22,35 +22,54 @@ type FormData = {
   interior_color: string
 }
 
+// the fixed lists a link may fill in; brand, model, version, year and engine are checked against the
+// brand's own lists once they load (CarForm)
+const GEARBOXES = ["Automatic", "Manual", "Semi-automatic"]
+const DRIVES = ["4WD", "Front Wheel Drive", "Rear Wheel Drive"]
+const FUELS = ["Gasoline", "Diesel", "Electric/Gasoline", "Electric", "Electric/Diesel", "LPG", "CNG", "Ethanol"]
+
+/** Links start the form pre-filled: /valuation?make=Skoda&model=Octavia (header search, brand tiles), or a
+ * whole car (home page cards): &variant=RS6&tier=2&gen=C8&year=2021&km=45000&engine=…&gearbox=…&drive=…&fuel=… */
+function fromLink(params: URLSearchParams): FormData {
+  const get = (name: string) => params.get(name) ?? ""
+  const oneOf = (name: string, allowed: string[]) => (allowed.includes(get(name)) ? get(name) : "")
+  const digits = (name: string, max: number) => (/^\d+$/.test(get(name)) ? get(name).slice(0, max) : "")
+  return {
+    manufacturer: get("make"),
+    model: get("model"),
+    variant: get("variant"),
+    variant_tier: digits("tier", 1),
+    generation: get("gen"),
+    year: digits("year", 4),
+    mileage: digits("km", 6),
+    engine: get("engine"),
+    transmission: oneOf("gearbox", GEARBOXES),
+    drivetrain: oneOf("drive", DRIVES),
+    fuel_type: oneOf("fuel", FUELS),
+    exterior_color: "",
+    interior_color: "",
+  }
+}
+
 export default function ValuationPage() {
   // useSearchParams needs a Suspense boundary so the page can still be prerendered
   return (
     <Suspense>
-      <Valuation />
+      <FromLink />
     </Suspense>
   )
 }
 
-function Valuation() {
-  const router = useRouter()
-  // links like /valuation?make=Skoda&model=Octavia (home page brand chips, model cards) start pre-filled
+function FromLink() {
   const params = useSearchParams()
+  // picking another car in the header search while the form is open starts the form again with that car
+  return <Valuation key={params.toString()} params={params} />
+}
 
-  const [formData, setFormData] = useState<FormData>(() => ({
-    manufacturer: params.get("make") ?? "",
-    model: params.get("model") ?? "",
-    variant: "",
-    variant_tier: "",
-    generation: "",
-    year: "",
-    mileage: "",
-    engine: "",
-    transmission: "",
-    drivetrain: "",
-    fuel_type: "",
-    exterior_color: "",
-    interior_color: "",
-  }))
+function Valuation({ params }: { params: URLSearchParams }) {
+  const router = useRouter()
+
+  const [formData, setFormData] = useState<FormData>(() => fromLink(params))
 
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")

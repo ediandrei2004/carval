@@ -1,0 +1,227 @@
+{
+ "generated": "2026-11-14T23:13:05",
+ "market_year": 2025,
+ "cars": [
+  {
+   "slug": "audi-rs6-avant-c8",
+   "title": "Audi RS 6 Avant",
+   "segment": "E",
+   "facts": [
+    "4.0L V8 petrol, 600 HP",
+    "twin-turbo",
+    "quattro",
+    "estate only"
+   ],
+   "request": {
+    "manufacturer": "Audi",
+    "model": "A6",
+    "variant": "RS6",
+    "variant_tier": 2,
+    "year": 2021,
+    "mileage": 45000,
+    "engine": "4.0L V8 petrol · 600 HP",
+    "transmission": "Automatic",
+    "drivetrain": "4WD",
+    "fuel_type": "Gasoline",
+    "generation": "C8"
+   },
+   "fair_price": 108200.0,
+   "typical_low": 101600.0,
+   "typical_high": 118000.0,
+   "comparable": 213
+  },
+  {
+   "slug": "porsche-911-carrera-s-992",
+   "title": "Porsche 911 Carrera S",
+   "segment": "SPORTS",
+   "facts": [
+    "3.0L 6-cyl petrol, 450 HP",
+    "twin-turbo boxer",
+    "8-speed PDK",
+    "rear-wheel drive"
+   ],
+   "request": {
+    "manufacturer": "Porsche",
+    "model": "911",
+    "variant": "911 Carrera S",
+    "variant_tier": 1,
+    "year": 2020,
+    "mileage": 30000,
+    "engine": "3.0L 6-cyl petrol · 450 HP",
+    "transmission": "Automatic",
+    "drivetrain": "Rear Wheel Drive",
+    "fuel_type": "Gasoline",
+    "generation": "992"
+   },
+   "fair_price": 130400.0,
+   "typical_low": 126400.0,
+   "typical_high": 143800.0,
+   "comparable": 1122
+  },
+  {
+   "slug": "bmw-m3-competition-g80",
+   "title": "BMW M3 Competition",
+   "segment": "D",
+   "facts": [
+    "3.0L 6-cyl petrol, 510 HP",
+    "twin-turbo",
+    "8-speed automatic",
+    "rear-wheel drive"
+   ],
+   "request": {
+    "manufacturer": "BMW",
+    "model": "3 Series",
+    "variant": "M3",
+    "variant_tier": 2,
+    "year": 2022,
+    "mileage": 35000,
+    "engine": "3.0L 6-cyl petrol · 510 HP",
+    "transmission": "Automatic",
+    "drivetrain": "Rear Wheel Drive",
+    "fuel_type": "Gasoline",
+    "generation": "G20"
+   },
+   "fair_price": 82800.0,
+   "typical_low": 76600.0,
+   "typical_high": 96500.0,
+   "comparable": 173
+  },
+  {
+   "slug": "mercedes-amg-c63s-w205",
+   "title": "Mercedes-AMG C 63 S",
+   "segment": "D",
+   "facts": [
+    "4.0L V8 petrol, 510 HP",
+    "twin-turbo",
+    "rear-wheel drive"
+   ],
+   "request": {
+    "manufacturer": "Mercedes-Benz",
+    "model": "C-Class",
+    "variant": "C 63 AMG",
+    "variant_tier": 2,
+    "year": 2019,
+    "mileage": 60000,
+    "engine": "4.0L V8 petrol · 510 HP",
+    "transmission": "Automatic",
+    "drivetrain": "Rear Wheel Drive",
+    "fuel_type": "Gasoline",
+    "generation": "W205"
+   },
+   "fair_price": 65400.0,
+   "typical_low": 56500.0,
+   "typical_high": 68600.0,
+   "comparable": 110
+  },
+  {
+   "slug": "aston-martin-vantage-2020",
+   "title": "Aston Martin Vantage",
+   "segment": "SPORTS",
+   "facts": [
+    "4.0L V8 petrol, 510 HP",
+    "twin-turbo engine from Mercedes-AMG",
+    "8-speed automatic",
+    "rear-wheel drive"
+   ],
+   "request": {
+    "manufacturer": "Aston Martin",
+    "model": "Vantage",
+    "variant": "Vantage",
+    "variant_tier": 0,
+    "year": 2020,
+    "mileage": 25000,
+    "engine": "4.0L V8 petrol · 510 HP",
+    "transmission": "Automatic",
+    "drivetrain": "Rear Wheel Drive",
+    "fuel_type": "Gasoline"
+   },
+   "fair_price": 127900.0,
+   "typical_low": 117800.0,
+   "typical_high": 136600.0,
+   "comparable": 61
+  },
+  {
+   "slug": "vw-golf-r-mk8",
+   "title": "Volkswagen Golf R",
+   "segment": "C",
+   "facts": [
+    "2.0L 4-cyl petrol, 320 HP",
+    "turbo",
+    "4Motion all-wheel drive",
+    "DSG"
+   ],
+   "request": {
+    "manufacturer": "Volkswagen",
+    "model": "Golf",
+    "variant": "Golf R",
+    "variant_tier": 2,
+    "year": 2022,
+    "mileage": 40000,
+    "engine": "2.0L 4-cyl petrol · 320 HP",
+    "transmission": "Automatic",
+    "drivetrain": "4WD",
+    "fuel_type": "Gasoline",
+    "generation": "Mk8"
+   },
+   "fair_price": 35500.0,
+   "typical_low": 33000.0,
+   "typical_high": 39900.0,
+   "comparable": 67
+  },
+  {
+   "slug": "porsche-718-cayman-gts-40",
+   "title": "Porsche 718 Cayman GTS 4.0",
+   "segment": "SPORTS",
+   "facts": [
+    "4.0L 6-cyl petrol, 400 HP",
+    "naturally aspirated boxer",
+    "6-speed manual",
+    "mid-engined"
+   ],
+   "request": {
+    "manufacturer": "Porsche",
+    "model": "718 Boxster/Cayman",
+    "variant": "718 Cayman GTS",
+    "variant_tier": 1,
+    "year": 2021,
+    "mileage": 20000,
+    "engine": "4.0L 6-cyl petrol · 400 HP",
+    "transmission": "Manual",
+    "drivetrain": "Rear Wheel Drive",
+    "fuel_type": "Gasoline",
+    "generation": "982"
+   },
+   "fair_price": 95400.0,
+   "typical_low": 87300.0,
+   "typical_high": 101900.0,
+   "comparable": 164
+  },
+  {
+   "slug": "bmw-m5-competition-f90",
+   "title": "BMW M5 Competition",
+   "segment": "E",
+   "facts": [
+    "4.4L V8 petrol, 625 HP",
+    "twin-turbo",
+    "M xDrive all-wheel drive"
+   ],
+   "request": {
+    "manufacturer": "BMW",
+    "model": "5 Series",
+    "variant": "M5",
+    "variant_tier": 2,
+    "year": 2019,
+    "mileage": 70000,
+    "engine": "4.4L V8 petrol · 625 HP",
+    "transmission": "Automatic",
+    "drivetrain": "4WD",
+    "fuel_type": "Gasoline",
+    "generation": "G30"
+   },
+   "fair_price": 72100.0,
+   "typical_low": 68000.0,
+   "typical_high": 81600.0,
+   "comparable": 188
+  }
+ ]
+}

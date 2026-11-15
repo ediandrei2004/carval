@@ -431,6 +431,9 @@ def main(config_name: str = "eu_v7") -> None:
     size = sum(p.stat().st_size for p in FRONTEND_DIR.glob("*.json")) / 1024
     print(f"[LOOKUP] {len(index)} makes ({sum(m['has_data'] for m in index)} with market data), "
           f"{n_lines} model lines, {n_variants} variants -> {FRONTEND_DIR} ({size:,.0f} KB total)")
+    # the site search bar's index is built from the files just written
+    from build_search_index import main as build_search_index
+    build_search_index()
 
 
 if __name__ == "__main__":
