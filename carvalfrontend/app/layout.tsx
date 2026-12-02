@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import { Barlow, Barlow_Condensed } from "next/font/google"
+import AuthProvider from "../components/AuthProvider"
 import "./globals.css"
 
 const barlow = Barlow({
@@ -38,7 +39,8 @@ export default function RootLayout({
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
       <body className={`${barlow.variable} ${barlowCondensed.variable}`}>
-        {children}
+        {/* who is logged in, shared with every page (asks the API once per load) */}
+        <AuthProvider>{children}</AuthProvider>
       </body>
     </html>
   )

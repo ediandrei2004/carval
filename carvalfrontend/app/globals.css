@@ -21,6 +21,8 @@
   --ink-3: #7b8087;
   --accent: var(--accent-dark);
   --on-accent: #111214;
+  --good: #5fd08f; /* "good deal", success */
+  --bad: #ff7a6b;  /* "overpriced", errors */
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -33,6 +35,8 @@
   --ink-3: #666a70;
   --accent: var(--accent-light);
   --on-accent: #ffffff;
+  --good: #13753f;
+  --bad: #b3261e;
 }
 
 /* the accent: racing green, brighter on dark pages, deeper on light ones (chosen 2026-10-26) */

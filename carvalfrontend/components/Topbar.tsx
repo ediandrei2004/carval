@@ -1,4 +1,5 @@
 import Link from "next/link"
+import AccountMenu from "./AccountMenu"
 import SiteSearch from "./SiteSearch"
 import ThemeToggle from "./ThemeToggle"
 
@@ -20,6 +21,7 @@ export default function Topbar() {
           <Link href="/valuation" className="btn-primary !px-4 !py-2 !text-[14.5px]">
             Value a car
           </Link>
+          <AccountMenu />
           <ThemeToggle />
         </nav>
       </div>
