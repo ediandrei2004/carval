@@ -79,21 +79,23 @@ function Loaded({ listing: l, onChange }: { listing: Listing; onChange: (l: List
     <div className="page pb-20 pt-6">
       {l.is_owner ? <OwnerBar listing={l} onChange={onChange} /> : null}
 
-      <Gallery listing={l} title={title} />
+      {/* the title first, then two columns: photos and the car on the left, the price beside them, so the asking
+          price and our verdict are in view without scrolling past a full-width photo */}
+      <div className="flex flex-wrap items-center gap-3">
+        <h1 className="t-display">{title}</h1>
+        {l.status === "sold" ? <span className="rounded-[var(--radius)] border border-line px-2 py-1 text-sm font-semibold">Sold</span> : null}
+      </div>
+      {l.title_line ? <p className="t-body mt-2 text-[17px]">{l.title_line}</p> : null}
+      <p className="t-meta mt-2">
+        {[place, `Sold by ${l.seller_name}`, `Listed ${new Date(l.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`]
+          .filter(Boolean).join(" · ")}
+      </p>
 
-      <div className="mt-8 grid gap-10 lg:grid-cols-[minmax(0,1fr)_360px]">
+      <div className="mt-6 grid gap-10 lg:grid-cols-[minmax(0,1fr)_340px]">
         <div>
-          <div className="flex flex-wrap items-center gap-3">
-            <h1 className="t-display">{title}</h1>
-            {l.status === "sold" ? <span className="rounded-[var(--radius)] border border-line px-2 py-1 text-sm font-semibold">Sold</span> : null}
-          </div>
-          {l.title_line ? <p className="t-body mt-2 text-[17px]">{l.title_line}</p> : null}
-          <p className="t-meta mt-2">
-            {[place, `Sold by ${l.seller_name}`, `Listed ${new Date(l.created_at).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}`]
-              .filter(Boolean).join(" · ")}
-          </p>
+          <Gallery listing={l} title={title} />
 
-          <section className="mt-8">
+          <section className="mt-10">
             <h2 className="t-title">The car</h2>
             <dl className="rule-grid mt-4 grid-cols-1 sm:grid-cols-2">
               {facts.filter(([, v]) => v).map(([k, v]) => (

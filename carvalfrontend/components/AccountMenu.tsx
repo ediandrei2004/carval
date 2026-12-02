@@ -31,7 +31,7 @@ export default function AccountMenu() {
   if (!user) {
     const next = pathname && pathname !== "/login" && pathname !== "/register" ? `?next=${encodeURIComponent(pathname)}` : ""
     return (
-      <Link href={`/login${next}`} aria-label="Log in" className="icon-btn sm:!w-auto sm:!border-0 sm:px-3 sm:py-2 text-ink2 transition hover:text-ink">
+      <Link href={`/login${next}`} aria-label="Log in" className="icon-btn sm:!flex sm:!w-auto sm:!border-0 items-center sm:px-3 sm:py-2 text-ink2 transition hover:text-ink">
         <PersonIcon className="sm:hidden" />
         <span className="hidden sm:inline">Log in</span>
       </Link>
@@ -47,7 +47,7 @@ export default function AccountMenu() {
         aria-expanded={open}
         aria-label={`Account: ${user.display_name}`}
         onClick={() => setOpen((o) => !o)}
-        className="icon-btn sm:!w-auto sm:!border-0 flex max-w-[140px] items-center gap-1.5 sm:px-3 sm:py-2 text-ink2 transition hover:text-ink"
+        className="icon-btn sm:!flex sm:!w-auto sm:!border-0 max-w-[140px] items-center gap-1.5 sm:px-3 sm:py-2 text-ink2 transition hover:text-ink"
       >
         <PersonIcon className="sm:hidden" />
         <span className="hidden truncate sm:inline">{first}</span>
