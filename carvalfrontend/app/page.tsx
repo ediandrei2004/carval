@@ -4,7 +4,7 @@ import CarCard from "../components/CarCard"
 import Topbar from "../components/Topbar"
 import home from "../data/home.json"
 import { featuredCars, featuredMarketYear, featuredPhoto, valuationLink } from "../lib/featured"
-import { eur, eurK, num } from "../lib/format"
+import { eur, num } from "../lib/format"
 
 // The home page has one job: get anyone, a grandma included, to their car's value in one click.
 // Everything below the button is for browsing. The numbers come from data/home.json and
@@ -104,9 +104,8 @@ export default function HomePage() {
                 {/* min-w-0 + break-words: "Mercedes-Benz" must not push a two-column phone grid wider than the screen */}
                 <div className="min-w-0">
                   <p className="font-semibold break-words">{b.make}</p>
-                  <p className="t-meta">
-                    {num(b.listings)} cars · {eurK(b.low)} – {eurK(b.high)}
-                  </p>
+                  {/* no price range here: a brand-wide middle-half range read like "the most a BMW costs" */}
+                  <p className="t-meta">{num(b.listings)} cars</p>
                 </div>
               </Link>
             ))}
