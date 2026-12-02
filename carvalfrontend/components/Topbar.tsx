@@ -15,8 +15,8 @@ export default function Topbar() {
         <SiteSearch />
 
         <nav className="flex shrink-0 items-center gap-2 text-[15px] sm:ml-auto">
-          <Link href="/showroom" className="hidden px-3 py-2 text-ink2 transition hover:text-ink md:block">
-            Listings
+          <Link href="/cars" className="hidden px-3 py-2 text-ink2 transition hover:text-ink md:block">
+            Cars for sale
           </Link>
           <Link href="/valuation" className="btn-primary !px-4 !py-2 !text-[14.5px]">
             Value a car

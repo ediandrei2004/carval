@@ -26,12 +26,14 @@ export default function AccountMenu() {
     }
   }, [open])
 
-  if (loading) return <span className="inline-block w-[60px]" aria-hidden="true" />
+  // on phones the header has room for icons only (like the search button), so the words show from 640px up
+  if (loading) return <span className="inline-block w-9 sm:w-[60px]" aria-hidden="true" />
   if (!user) {
     const next = pathname && pathname !== "/login" && pathname !== "/register" ? `?next=${encodeURIComponent(pathname)}` : ""
     return (
-      <Link href={`/login${next}`} className="px-3 py-2 text-ink2 transition hover:text-ink">
-        Log in
+      <Link href={`/login${next}`} aria-label="Log in" className="icon-btn sm:!w-auto sm:!border-0 sm:px-3 sm:py-2 text-ink2 transition hover:text-ink">
+        <PersonIcon className="sm:hidden" />
+        <span className="hidden sm:inline">Log in</span>
       </Link>
     )
   }
@@ -43,11 +45,13 @@ export default function AccountMenu() {
         type="button"
         aria-haspopup="menu"
         aria-expanded={open}
+        aria-label={`Account: ${user.display_name}`}
         onClick={() => setOpen((o) => !o)}
-        className="flex max-w-[140px] items-center gap-1.5 px-3 py-2 text-ink2 transition hover:text-ink"
+        className="icon-btn sm:!w-auto sm:!border-0 flex max-w-[140px] items-center gap-1.5 sm:px-3 sm:py-2 text-ink2 transition hover:text-ink"
       >
-        <span className="truncate">{first}</span>
-        <span aria-hidden="true" className="text-[10px]">▾</span>
+        <PersonIcon className="sm:hidden" />
+        <span className="hidden truncate sm:inline">{first}</span>
+        <span aria-hidden="true" className="hidden text-[10px] sm:inline">▾</span>
       </button>
       {open ? (
         <div role="menu" className="absolute right-0 top-full z-50 mt-1 w-52 rounded-[var(--radius)] border border-line bg-panel py-1">
@@ -73,5 +77,14 @@ export default function AccountMenu() {
         </div>
       ) : null}
     </div>
+  )
+}
+
+function PersonIcon({ className = "" }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true" className={className}>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" strokeLinecap="round" />
+    </svg>
   )
 }

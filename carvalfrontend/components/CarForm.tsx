@@ -35,13 +35,14 @@ type Props = {
   onSubmit: (e: React.FormEvent<HTMLFormElement>) => void
   loading: boolean
   error?: string
+  submitLabel?: string // "Get my price" on the valuation page, "Continue" when selling a car
 }
 
 // must match the price model's fuel_type values exactly; CNG and Ethanol come from the catalog's natural-gas and
 // flex-fuel engines (the Passat 1.4 TSI EcoFuel, the A4 2.0 TFSI flexible fuel)
 const FUELS = ["Gasoline", "Diesel", "Electric/Gasoline", "Electric", "Electric/Diesel", "LPG", "CNG", "Ethanol"]
 
-export default function CarForm({ formData, onCustomChange, onSubmit, loading, error }: Props) {
+export default function CarForm({ formData, onCustomChange, onSubmit, loading, error, submitLabel = "Get my price" }: Props) {
   const [showMore, setShowMore] = useState(false)
   const [makes, setMakes] = useState<MakeIndexEntry[]>([])
   const [lines, setLines] = useState<ModelLine[]>([])
@@ -381,7 +382,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
         </dl>
 
         <button type="submit" disabled={loading || missing.length > 0} className="btn-primary mt-4 w-full">
-          {loading ? "Working it out…" : "Get my price"}
+          {loading ? "Working it out…" : submitLabel}
         </button>
         {missing.length ? <p className="mt-2 text-center text-xs text-ink3">Still needed: {missing.join(", ")}</p> : null}
         {error ? (

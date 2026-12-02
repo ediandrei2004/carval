@@ -53,7 +53,13 @@ The user wants accounts, to show the full stack at the defense ("we've done thes
   - **Photos are re-encoded as JPEG under random names,** which strips EXIF, including the GPS position phones record. They're served at `/uploads/...`.
 - **Tested end to end on a throwaway database (2026-12-02):** sign-up, a duplicate email (409), short passwords, login and logout, a forged token, creating and re-pricing a listing, drafts hidden, a photo with fake GPS EXIF coming back clean, a non-image refused, and another account editing or deleting (404).
 - **The site must use `localhost`, not `127.0.0.1`,** for both the site and the API (`.env.local`), or the login cookie won't be sent.
-- **Next (week 2):** sign-up/login pages, "Sell your car" (reusing the valuation form), "My listings", the listing page in the new design, and a browse grid. The user's A5 becomes the first listing.
+- **Frontend (built 2026-12-02, by Claude; Fable access had ended):**
+  - **Login state:** `lib/account.ts` (fetch with `credentials: "include"`, readable error messages); `AuthProvider` asks `/auth/me` once per load and shares the answer; `AccountMenu` in the header (a person icon on phones); `/login` and `/register` (`AuthForm`, with a `?next=` limited to this site's own paths); `RequireLogin` for account pages.
+  - **Selling:** `/sell` is `ListingForm`. Step 1 is the valuation form (`CarForm` with `submitLabel`), step 2 is the seller's words, price and photos, with a live panel of the model's view of the asking price. What a changed answer clears is shared with the valuation page in `lib/carChange.ts`.
+  - **Viewing and managing:** `/cars/[id]` (`ListingView`: gallery, facts, seller's sections, the price panel with the verdict; owner controls for edit, publish, mark sold, unpublish and delete); `/cars/[id]/edit` (`EditListing` + `PhotoManager`); `/my-listings`; `/cars` (`BrowseListings`: the home page's `CarCard` with an "Asking" chip and our price and verdict in the grey line, plus search, sort and pages). The header links to "Cars for sale".
+  - **New colour tokens:** `--good` / `--bad` per theme (verdicts, errors), and `.icon-btn`.
+  - **Checking phone layouts:** headless Chrome can't make a window narrower than about 500 px, so screenshot the site inside a 390 px iframe.
+- **Next:** the user's A5 as the first real listing (their photos and description), then a click-through to find bugs.
 
 ## Thesis (drives priorities as of 2026-10-07)
 

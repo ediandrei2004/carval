@@ -5,6 +5,7 @@ import { Suspense, useCallback, useState } from "react"
 import CarForm from "../../components/CarForm"
 import Topbar from "../../components/Topbar"
 import { predictCar, PredictionRequest } from "../../lib/api"
+import { applyCarChange } from "../../lib/carChange"
 
 type FormData = {
   manufacturer: string
@@ -74,65 +75,10 @@ function Valuation({ params }: { params: URLSearchParams }) {
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
 
+  // what a changed answer clears (a new brand clears the model, a new year the engine) lives in lib/carChange.ts,
+  // shared with the sell form
   const handleCustomChange = useCallback((name: string, value: string) => {
-    setFormData((prev) => {
-      if (name === "manufacturer") {
-        return {
-          ...prev,
-          manufacturer: value,
-          model: "",
-          variant: "",
-          variant_tier: "",
-          generation: "",
-          year: "",
-          engine: "",
-          transmission: "",
-          drivetrain: "",
-          exterior_color: "",
-          interior_color: "",
-        }
-      }
-
-      if (name === "model") {
-        return {
-          ...prev,
-          model: value,
-          variant: "",
-          variant_tier: "",
-          generation: "",
-          year: "",
-          engine: "",
-          transmission: "",
-          drivetrain: "",
-          exterior_color: "",
-          interior_color: "",
-        }
-      }
-
-      if (name === "year" && value !== prev.year) {
-        // engine options depend on the year (a 2012 RS 5 is a V8, a 2019 one a V6)
-        // and a new year may have one generation, or a different pair to choose from
-        return { ...prev, year: value, engine: "", generation: "" }
-      }
-
-      if (name === "variant" && value !== prev.variant) {
-        // years, engines, gearboxes and drivetrains differ per version
-        return {
-          ...prev,
-          variant: value,
-          generation: "",
-          year: "",
-          engine: "",
-          transmission: "",
-          drivetrain: "",
-        }
-      }
-
-      return {
-        ...prev,
-        [name]: value,
-      }
-    })
+    setFormData((prev) => applyCarChange(prev, name, value))
   }, [])
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {

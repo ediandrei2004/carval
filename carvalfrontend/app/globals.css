@@ -197,6 +197,18 @@ h1, h2, h3, h4 {
 .btn-ghost:hover { border-color: var(--ink-3); background: var(--panel-2); }
 .btn-ghost:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
+/* a square header button for an icon (search, account on phones), matching the theme switch */
+.icon-btn {
+  display: grid;
+  place-items: center;
+  height: 36px;
+  width: 36px;
+  border-radius: var(--radius);
+  border: 1px solid var(--line);
+  color: var(--ink-2);
+}
+.icon-btn:hover { border-color: var(--ink-3); color: var(--ink); }
+
 /* form fields */
 .field {
   width: 100%;
