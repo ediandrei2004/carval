@@ -27,3 +27,6 @@ desktop.ini
 CARValCNN/data/
 *.pt
 *.onnx
+
+# API runtime data: the SQLite database, uploaded listing photos, the token signing key
+CARValAPI/data/

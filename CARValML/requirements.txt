@@ -21,3 +21,13 @@ pydantic==2.13.4
 
 # Reports / thesis figures
 matplotlib==3.10.9
+
+# Accounts and listings (the API's database, password hashing, login tokens)
+sqlalchemy==2.1.9
+argon2-cffi==25.1.0
+argon2-cffi-bindings==26.2.0
+cffi==2.1.1
+pycparser==3.12
+pyjwt==2.15.1
+email-validator==2.4.0
+dnspython==2.9.2

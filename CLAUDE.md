@@ -38,6 +38,23 @@ German brands first, others later (user decision). The plan, from this session's
 - **Train:** `.venv\Scripts\python.exe -m src.train_eu eu_v8`, then `python -m src.compare_models eu_v7 eu_v8`.
 - `predictor._identity` passes `rules=_CFG.taxonomy_rules` to `line_and_variant`, and the form's lists are built with `build_eu_ui_lookup.py eu_v8`.
 
+## Accounts and listings (started 2026-12-02)
+
+The user wants accounts, to show the full stack at the defense ("we've done these sort of things last year at uni").
+- **Backend (built 2026-12-02):** inside the API.
+  - **Storage:** SQLAlchemy 2.0 on SQLite (`app/db.py`; the database file is `CARValAPI/data/carval.db`, gitignored together with the photos in `data/uploads/` and the token key in `data/secret.key`). `CARVAL_DATABASE_URL` switches to MySQL or PostgreSQL. Tables are created on startup (`init_db`; no migrations yet).
+  - **Tables** (`app/models.py`): `users`, `listings` and `listing_photos`. A listing holds the car in the valuation form's vocabulary, the seller's words, an asking price, and the model's valuation from the last save (fair price, 80%/50% bands, verdict, model version).
+  - **Security** (`app/security.py`): Argon2 password hashes; a signed JWT (HS256, 14 days) in an httpOnly, SameSite=Lax cookie named `carval_session`; one error message for a wrong email or password, with timing that doesn't reveal which emails exist; someone else's listing answers 404.
+- **Routes:**
+  - `/auth/register`, `/auth/login`, `/auth/logout`, `/auth/me`.
+  - `GET /listings` (published only; `q`, `make`, `model`, `sort`, pages), `GET /listings/mine`, `GET /listings/{id}` (drafts for their owner only).
+  - `POST`/`PATCH`/`DELETE /listings`: priced by the live model at creation, and again when a priced field changes (`services/listings.py`).
+  - `POST /listings/{id}/photos` (up to 30 photos, 15 MB each), `PUT /listings/{id}/photos/order`, `DELETE` a photo.
+  - **Photos are re-encoded as JPEG under random names,** which strips EXIF, including the GPS position phones record. They're served at `/uploads/...`.
+- **Tested end to end on a throwaway database (2026-12-02):** sign-up, a duplicate email (409), short passwords, login and logout, a forged token, creating and re-pricing a listing, drafts hidden, a photo with fake GPS EXIF coming back clean, a non-image refused, and another account editing or deleting (404).
+- **The site must use `localhost`, not `127.0.0.1`,** for both the site and the API (`.env.local`), or the login cookie won't be sent.
+- **Next (week 2):** sign-up/login pages, "Sell your car" (reusing the valuation form), "My listings", the listing page in the new design, and a browse grid. The user's A5 becomes the first listing.
+
 ## Thesis (drives priorities as of 2026-10-07)
 
 CARVal is the user's **bachelor's thesis**: app finished by ~February 2027, paper written after, due mid-June 2027. The supervisor wants the method choices justified:
