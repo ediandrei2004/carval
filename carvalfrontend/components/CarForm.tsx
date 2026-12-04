@@ -135,12 +135,23 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
     else if (formData.engine && !engines.some((e) => e.label === formData.engine)) onCustomChange("engine", "")
   }, [selectedVariant, formData.year, formData.generation, formData.engine, yearGenerations, engines, onCustomChange])
 
-  const engineLabels = useMemo(
-    () => engines.map((e) => (formData.year ? e.label : `${e.label} (${engineYearsText(e)})`)),
-    [engines, formData.year]
-  )
+  // engines seldom sold in the EU (the A5's 1.4 petrol) wait behind "Other engine", so the list stays short;
+  // they show straight away when one of them is already picked, or when there's nothing else
+  const engineKey = `${formData.variant}|${formData.year}|${engineGeneration}`
+  const [rareShownFor, setRareShownFor] = useState("")
+  const commonEngines = engines.filter((e) => !e.rare)
+  const rareEngines = engines.filter((e) => e.rare)
+  const showRare =
+    rareShownFor === engineKey || commonEngines.length === 0 || rareEngines.some((e) => e.label === formData.engine)
+  const shownEngines = showRare ? [...commonEngines, ...rareEngines] : commonEngines
+  const engineLabels = shownEngines.map((e) => (formData.year ? e.label : `${e.label} (${engineYearsText(e)})`))
+  const commonLabels = engineLabels.slice(0, commonEngines.length)
+  const rareLabels = engineLabels.slice(commonEngines.length)
+  const MORE_ENGINES = "__more__"
+  const engineOptions =
+    commonLabels.length === 0 ? engineLabels : showRare || rareEngines.length === 0 ? commonLabels : [...commonLabels, MORE_ENGINES]
 
-  const engineValue = engineLabels[engines.findIndex((e) => e.label === formData.engine)] ?? ""
+  const engineValue = engineLabels[shownEngines.findIndex((e) => e.label === formData.engine)] ?? ""
 
   const yearOutsideData =
     selectedVariant && formData.year && !selectedVariant.data_years.includes(Number(formData.year))
@@ -278,13 +289,25 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
               label="Engine"
               name="engine"
               value={engineValue}
-              options={engineLabels}
+              options={engineOptions}
+              labels={{ [MORE_ENGINES]: `Other engine (${rareEngines.length} less common)…` }}
+              group={showRare && commonLabels.length ? { label: "Less common engines", options: rareLabels } : undefined}
               placeholder={
                 !formData.variant ? "Choose a model first" : engines.length ? "Select engine" : "No engine data for this year"
               }
               onChange={(name, label) => {
+                if (label === MORE_ENGINES) {
+                  setRareShownFor(engineKey)
+                  // open the list again, now with the rare engines (browsers without showPicker just show it closed)
+                  setTimeout(() => {
+                    try {
+                      ;(document.getElementById("engine") as HTMLSelectElement | null)?.showPicker?.()
+                    } catch {}
+                  }, 0)
+                  return
+                }
                 // the label may carry a year range suffix when no year is picked yet
-                const engine = engines[engineLabels.indexOf(label)]
+                const engine = shownEngines[engineLabels.indexOf(label)]
                 onCustomChange(name, engine ? engine.label : "")
                 if (engine?.fuel) onCustomChange("fuel_type", engine.fuel)
                 // in a changeover year, an engine only one of the generations had settles the question

@@ -164,8 +164,10 @@ def _engine_options(eng: pd.DataFrame, gens: list[dict] | None = None) -> list[d
 EEA_TABLE = ROOT / "data" / "processed" / "eea_engines.csv"
 # Off until the user picks how the form should use the EU data (2026-11-11: the A5 review showed the raw table needed
 # a sense check first, src/eea.py clean). True = re-date catalog engines and add missing ones (_apply_eea).
-USE_EEA = False
+USE_EEA = True  # on since 2026-12-04 (user checked the A5's additions), rare engines behind "Other engine"
 EEA_FIRST_YEAR = 2011  # the 2010 file has no power column
+RARE_CAR_SHARE = 0.05      # an engine is common once it had 5% of its version level's registrations in some year
+RARE_COUNTRY_RATIO = 0.4   # ... or, where only countries are known, 40% as many countries as the widest-sold engine
 ELECTRIFIED = {"Electric", "Electric/Gasoline", "Electric/Diesel"}
 FAMILY_OF_FUEL = {"Gasoline": "petrol", "Electric/Gasoline": "petrol", "LPG": "petrol", "CNG": "petrol",
                   "Ethanol": "petrol", "Diesel": "diesel", "Electric/Diesel": "diesel", "Electric": "electric"}
@@ -233,12 +235,38 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
       power ratings differ too. So they're neither re-dated, dropped nor added from EU data.
     - An engine is dropped only if no version of it is in the EU data at all, whatever its fuel tag: Mercedes
       files the E 53's mild hybrid as "petrol/electric", the catalog as petrol."""
-    stats = {"years_changed": 0, "dropped": 0, "added": 0}
+    stats = {"years_changed": 0, "dropped": 0, "added": 0, "rare": 0}
     if eea.empty:
         return stats
     strong = eea[eea["strong"]]
     covered = set(eea.groupby("year")["countries"].sum().loc[lambda s: s >= 10].index)
     used = set()
+    # how big each version level's market was per year, to tell common engines from rare ones (is_rare)
+    by_tier = {t: g.groupby("year").agg(cars=("cars", lambda s: s.sum(min_count=1)), countries=("countries", "max"))
+               for t, g in strong.groupby("tier")}
+    by_all = strong.groupby("year").agg(cars=("cars", lambda s: s.sum(min_count=1)), countries=("countries", "max"))
+
+    def is_rare(rows: pd.DataFrame, tier: int, years: list[int]) -> bool:
+        """An engine is rare when it never reached RARE_CAR_SHARE of its version level's registrations in any year
+        (where the files count cars, 2011-2018), nor RARE_COUNTRY_RATIO of the most widespread engine's countries
+        (2019 on, countries only). Judged on its best year, so an engine launched mid-year isn't rare in its first
+        year and common in its second. Rare engines sit behind the form's "Other engine" option (user, 2026-12-04):
+        the A5's 1.4 petrol 150 HP was real, but sold in few markets, mostly in 2017.
+        Engines offered before the EU files start (2011) are never judged: the A5's 3.2 V6 would be judged on 2011,
+        its last year, alone."""
+        if rows.empty or not years or min(years) < EEA_FIRST_YEAR:
+            return False
+        market = by_tier.get(tier, by_all)
+        for y, g in rows.groupby("year"):
+            if y not in market.index:
+                return False
+            cars, total = g["cars"].sum(min_count=1), market.at[y, "cars"]
+            if pd.notna(cars) and pd.notna(total) and total > 0:
+                if cars / total >= RARE_CAR_SHARE:
+                    return False
+            elif g["countries"].max() >= RARE_COUNTRY_RATIO * market.at[y, "countries"]:
+                return False
+        return True
 
     def matching(e, strict: bool) -> pd.DataFrame:
         if strong.empty:
@@ -270,7 +298,8 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
                 stats["dropped"] += 1
                 continue
             kept.append({**e, "years": years, "from": years[0], "to": years[-1], "eu": bool(seen),
-                         "gens": _generations_of(years, gens, set(e["gens"])) if gens else e["gens"]})
+                         "gens": _generations_of(years, gens, set(e["gens"])) if gens else e["gens"],
+                         **({"rare": True} if is_rare(hits, v["tier"], years) else {})})
         v["engines"] = kept
     extra = strong.drop(index=list(used))
     extra = extra[~extra["fuel"].isin(ELECTRIFIED) & extra["solid"]]
@@ -316,7 +345,7 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
         egens = _generations_of(years, gens, set())
         v["engines"].append({"label": label, "fuel": fuel, "hp": hp, "liters": None if pd.isna(liters) else float(liters),
                              "years": years, "from": years[0], "to": years[-1], "gens": egens, "eu": True,
-                             "source": "eu"})
+                             "source": "eu", **({"rare": True} if is_rare(rows, v["tier"], years) else {})})
         stats["added"] += 1
     for v in variants:
         v["engines"].sort(key=lambda e: (e["hp"], e["liters"] or 0))
@@ -332,7 +361,7 @@ def main(config_name: str = "eu_v7") -> None:
     eng = _catalog_engines()
     eea = _load_eea()
     eea_by_key = {k: g for k, g in eea.groupby("key")} if not eea.empty else {}
-    eea_stats = {"lines": 0, "years_changed": 0, "dropped": 0, "added": 0}
+    eea_stats = {"lines": 0, "years_changed": 0, "dropped": 0, "added": 0, "rare": 0}
     lines_cat = pd.read_csv(REF_DIR / "catalog" / "lines.csv")
     seg = segment_lookup()      # case-insensitive; hand-set segments win
     tiers = load_brand_tiers().set_index("brand")["tier"].to_dict()
@@ -400,6 +429,7 @@ def main(config_name: str = "eu_v7") -> None:
                 eea_stats["lines"] += 1
                 for k, n in st.items():
                     eea_stats[k] += n
+                eea_stats["rare"] += sum(bool(e.get("rare")) for v in variants for e in v["engines"])
             variants.sort(key=lambda v: (v["tier"], v["name"] != line, -v["listings"], v["name"]))
             out_lines.append({
                 "line": line, "segment": seg.get((make.lower(), line.lower()), "unknown"),
@@ -427,7 +457,7 @@ def main(config_name: str = "eu_v7") -> None:
     if eea_stats["lines"]:
         print(f"[LOOKUP] EU registrations used for {eea_stats['lines']} lines: years corrected on "
               f"{eea_stats['years_changed']} engines, {eea_stats['dropped']} never registered in the EU dropped, "
-              f"{eea_stats['added']} missing engines added")
+              f"{eea_stats['added']} missing engines added, {eea_stats['rare']} marked rare")
     size = sum(p.stat().st_size for p in FRONTEND_DIR.glob("*.json")) / 1024
     print(f"[LOOKUP] {len(index)} makes ({sum(m['has_data'] for m in index)} with market data), "
           f"{n_lines} model lines, {n_variants} variants -> {FRONTEND_DIR} ({size:,.0f} KB total)")

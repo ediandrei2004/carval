@@ -10,6 +10,7 @@ export type EngineOption = {
   from: number // first and last of those years
   to: number
   gens?: string[] // real generations it was offered in ("8T", "F5"); an engine can carry over
+  rare?: boolean // seldom sold in the EU (registrations): listed behind the form's "Other engine" option
 }
 
 /** Was this engine offered in that year? Uses the exact years, never the span from first to last. */

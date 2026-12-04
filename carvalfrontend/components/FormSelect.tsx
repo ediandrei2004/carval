@@ -7,6 +7,7 @@ type Props = {
   placeholder?: string
   onChange: (name: string, value: string) => void
   disabled?: boolean
+  group?: { label: string; options: string[] } // more options under a heading, after the main ones
 }
 
 export default function FormSelect({
@@ -18,6 +19,7 @@ export default function FormSelect({
   placeholder = "Select an option",
   onChange,
   disabled = false,
+  group,
 }: Props) {
   return (
     <div>
@@ -42,6 +44,15 @@ export default function FormSelect({
             {labels?.[option] ?? option}
           </option>
         ))}
+        {group?.options.length ? (
+          <optgroup label={group.label}>
+            {group.options.map((option) => (
+              <option key={option} value={option}>
+                {labels?.[option] ?? option}
+              </option>
+            ))}
+          </optgroup>
+        ) : null}
       </select>
     </div>
   )
