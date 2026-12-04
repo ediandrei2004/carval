@@ -168,6 +168,12 @@ USE_EEA = True  # on since 2026-12-04 (user checked the A5's additions), rare en
 EEA_FIRST_YEAR = 2011  # the 2010 file has no power column
 RARE_CAR_SHARE = 0.05      # an engine is common once it had 5% of its version level's registrations in some year
 RARE_COUNTRY_RATIO = 0.4   # ... or, where only countries are known, 40% as many countries as the widest-sold engine
+CORE_CAR_SHARE = 0.01      # a year counts as real sales (not leftover registrations) from 1% of registrations
+CORE_COUNTRY_RATIO = 0.2   # ... or 20% as many countries as the widest-sold engine
+CARRY_MIN_YEARS = 2        # an engine joins a later generation only with this many real-sales years in it
+MATCH_LITERS = 0.15        # catalog and EU engine sizes this close are the same engine
+MATCH_HP_SHARE = 0.02      # ... and powers this close (share of the higher power)
+MATCH_HP_MIN = 3           # ... or this many HP
 ELECTRIFIED = {"Electric", "Electric/Gasoline", "Electric/Diesel"}
 FAMILY_OF_FUEL = {"Gasoline": "petrol", "Electric/Gasoline": "petrol", "LPG": "petrol", "CNG": "petrol",
                   "Ethanol": "petrol", "Diesel": "diesel", "Electric/Diesel": "diesel", "Electric": "electric"}
@@ -203,22 +209,44 @@ def _fuel_fits(catalog_fuel, eu_fuel) -> bool:
 
 
 def _same_engine(fuel_a, lit_a, hp_a, fuel_b, lit_b, hp_b) -> bool:
-    """Fitting fuel (catalog a, EU b), size within 0.15 L (electric has none), power within 2% (at least 3 HP): the
-    A5's 252 and 245 HP 45 TFSI stay two engines."""
-    if not _fuel_fits(fuel_a, fuel_b) or abs(hp_a - hp_b) > max(3, 0.02 * max(hp_a, hp_b)):
+    """Fitting fuel (catalog a, EU b), size within MATCH_LITERS (electric has none), power within MATCH_HP_SHARE (at
+    least MATCH_HP_MIN): the A5's 252 and 245 HP 45 TFSI stay two engines, and so do a Golf's 200 and 204 HP."""
+    if not _fuel_fits(fuel_a, fuel_b) or abs(hp_a - hp_b) > max(MATCH_HP_MIN, MATCH_HP_SHARE * max(hp_a, hp_b)):
         return False
-    return pd.isna(lit_a) or pd.isna(lit_b) or abs(lit_a - lit_b) <= 0.15
+    return pd.isna(lit_a) or pd.isna(lit_b) or abs(lit_a - lit_b) <= MATCH_LITERS + 1e-6
 
 
-def _generations_of(years: list[int], gens: list[dict], known: set) -> list[str]:
-    """The engine's known generations, plus the generation of any year none of them covers (an engine the EU data
-    shows carried over into the next generation, like the A5's 2.0 TDI 163 HP from the 8T into the F5)."""
+def _generations_of(years: list[int], gens: list[dict], known: set, core: set | None = None) -> tuple[list[str], list[int]]:
+    """The engine's generations and years, after the EU data has had its say.
+
+    - An engine carries over into a later generation (the A5's 2.0 TDI 150 and 163 HP, from the 8T into the F5)
+      only when it sold in real numbers (`core` years, see core_years) in CARRY_MIN_YEARS of that generation's years, two or more years after its own
+      generations ended. The EU counts cars by first registration, and leftover new cars of an old generation are
+      still being registered the year after it ends (2017 "8T" A5s with the 1.8 177 HP): those are not a carry-over
+      (user's find, 2026-12-04: a 2017 A5 was offered 8T and F5 engines).
+    - An engine only the EU data knows (no catalog generations) gets the generations of its core years, where a
+      changeover year (2016: 8T and F5) counts only when no other core year settles it.
+    - Years after the engine's last generation ended are dropped (those late registrations again)."""
     span = {g["code"]: (g["from"], g["to"] or YEAR_MAX) for g in gens}
-    out = set(known)
-    for y in years:
-        if not any(code in span and span[code][0] <= y <= span[code][1] for code in out):
-            out |= {code for code, (a, b) in span.items() if a <= y <= b}
-    return sorted(out)
+    if not span:
+        return sorted(known), years
+    core = set(years) if core is None else core
+    of = lambda y: {code for code, (a, b) in span.items() if a <= y <= b}
+    out = {c for c in known if c in span}
+    if not out:
+        plain = [of(y) for y in sorted(core) if len(of(y)) == 1]
+        out = set().union(*plain) if plain else set().union(*(of(y) for y in (core or years)))
+    if out:
+        last_end = max(span[c][1] for c in out)
+        for code, (a, b) in sorted(span.items(), key=lambda kv: kv[1]):
+            if code in out:
+                continue
+            later = [y for y in core if a <= y <= b and y >= last_end + 2]
+            if len(later) >= CARRY_MIN_YEARS:
+                out.add(code)
+                last_end = max(last_end, b)
+        years = [y for y in years if y <= last_end]
+    return sorted(out | (set(known) - set(span))), years
 
 
 def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFrame, gens: list[dict]) -> dict:
@@ -256,25 +284,52 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
         its last year, alone."""
         if rows.empty or not years or min(years) < EEA_FIRST_YEAR:
             return False
+        return not years_with_share(rows, tier, RARE_CAR_SHARE, RARE_COUNTRY_RATIO)
+
+    def years_with_share(rows: pd.DataFrame, tier: int, car_share: float, country_ratio: float) -> set:
+        """The years an engine reached car_share of its version level's registrations (where cars are counted),
+        or country_ratio of the widest-sold engine's countries (2019 on). A year with no market figure counts."""
         market = by_tier.get(tier, by_all)
+        out = set()
         for y, g in rows.groupby("year"):
             if y not in market.index:
-                return False
+                out.add(int(y))
+                continue
             cars, total = g["cars"].sum(min_count=1), market.at[y, "cars"]
             if pd.notna(cars) and pd.notna(total) and total > 0:
-                if cars / total >= RARE_CAR_SHARE:
-                    return False
-            elif g["countries"].max() >= RARE_COUNTRY_RATIO * market.at[y, "countries"]:
-                return False
-        return True
+                if cars / total >= car_share:
+                    out.add(int(y))
+            elif g["countries"].max() >= country_ratio * market.at[y, "countries"]:
+                out.add(int(y))
+        return out
+
+    def core_years(rows: pd.DataFrame, tier: int) -> set:
+        """Years an engine sold in real numbers, not a handful of leftover registrations: what a carry-over into
+        the next generation needs (_generations_of)."""
+        return years_with_share(rows, tier, CORE_CAR_SHARE, CORE_COUNTRY_RATIO)
+
+    # each EU row belongs to the closest-sized catalog engine it fits: the size tolerance (0.15 L) is for marketing
+    # sizes, and without this an old 1.9 TDI 150 HP took every 2.0 TDI 150 HP registration up to 2025 (and with
+    # them the Golf Mk7/Mk8 and Passat B8/B9 generations; found 2026-12-04)
+    cat_engines = [e for v in variants for e in v["engines"] if e["fuel"] not in ELECTRIFIED and pd.notna(e["liters"])]
+    closest = {}
+    for idx, f, fm, l, h in zip(strong.index, strong["fuel"], strong["family"], strong["liters"], strong["hp"]):
+        if pd.isna(l):
+            continue
+        diffs = [abs(e["liters"] - l) for e in cat_engines
+                 if _same_engine(FAMILY_OF_FUEL.get(e["fuel"]), e["liters"], e["hp"], fm, l, h)]
+        if diffs:
+            closest[idx] = min(diffs)
 
     def matching(e, strict: bool) -> pd.DataFrame:
         if strong.empty:
             return strong
         fam = FAMILY_OF_FUEL.get(e["fuel"])
-        mask = np.array([_same_engine(e["fuel"], e["liters"], e["hp"], f, l, h) if strict
-                         else _same_engine(fam, e["liters"], e["hp"], fm, l, h)
-                         for f, fm, l, h in zip(strong["fuel"], strong["family"], strong["liters"], strong["hp"])],
+        mask = np.array([(_same_engine(e["fuel"], e["liters"], e["hp"], f, l, h) if strict
+                          else _same_engine(fam, e["liters"], e["hp"], fm, l, h))
+                         and (pd.isna(e["liters"]) or idx not in closest or abs(e["liters"] - l) <= closest[idx] + 1e-6)
+                         for idx, f, fm, l, h in zip(strong.index, strong["fuel"], strong["family"], strong["liters"],
+                                                     strong["hp"])],
                         dtype=bool)
         return strong.loc[mask]
 
@@ -292,13 +347,16 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
             used.update(hits.index)
             seen = set(hits["year"]) & set(range(YEAR_MIN, YEAR_MAX + 1))
             years = sorted({y for y in e["years"] if y not in covered or y < EEA_FIRST_YEAR} | seen)
+            egens = e["gens"]
+            if gens and years:
+                core = core_years(hits, v["tier"]) | {y for y in years if y not in seen}
+                egens, years = _generations_of(years, gens, set(e["gens"]), core)
             if years != e["years"]:
                 stats["years_changed"] += 1
             if not years:
                 stats["dropped"] += 1
                 continue
-            kept.append({**e, "years": years, "from": years[0], "to": years[-1], "eu": bool(seen),
-                         "gens": _generations_of(years, gens, set(e["gens"])) if gens else e["gens"],
+            kept.append({**e, "years": years, "from": years[0], "to": years[-1], "eu": bool(seen), "gens": egens,
                          **({"rare": True} if is_rare(hits, v["tier"], years) else {})})
         v["engines"] = kept
     extra = strong.drop(index=list(used))
@@ -342,7 +400,9 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
         years = sorted(int(y) for y in per_year.index if YEAR_MIN <= y <= YEAR_MAX)
         if not years:
             continue
-        egens = _generations_of(years, gens, set())
+        egens, years = _generations_of(years, gens, set(), core_years(rows, v["tier"]) & set(years))
+        if not years:
+            continue
         v["engines"].append({"label": label, "fuel": fuel, "hp": hp, "liters": None if pd.isna(liters) else float(liters),
                              "years": years, "from": years[0], "to": years[-1], "gens": egens, "eu": True,
                              "source": "eu", **({"rare": True} if is_rare(rows, v["tier"], years) else {})})
