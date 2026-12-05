@@ -23,6 +23,12 @@
   --on-accent: #111214;
   --good: #5fd08f; /* "good deal", success */
   --bad: #ff7a6b;  /* "overpriced", errors */
+  /* the five price bands (PriceBands): bar colour, text on it, band name; green to amber, lightness steps too */
+  --band-1: #2f9e63; --band-on-1: #0b0c0e; --band-ink-1: #5fd08f;
+  --band-2: #5fbf86; --band-on-2: #0b0c0e; --band-ink-2: #7fd3a0;
+  --band-3: #9bd8b2; --band-on-3: #0b0c0e; --band-ink-3: #a9dcbc;
+  --band-4: #e9c25a; --band-on-4: #0b0c0e; --band-ink-4: #e9c25a;
+  --band-5: #d29a3a; --band-on-5: #0b0c0e; --band-ink-5: #e0a54a;
 }
 :root[data-theme="light"] {
   color-scheme: light;
@@ -37,6 +43,11 @@
   --on-accent: #ffffff;
   --good: #13753f;
   --bad: #b3261e;
+  --band-1: #13753f; --band-on-1: #ffffff; --band-ink-1: #13753f;
+  --band-2: #4c9e6f; --band-on-2: #0b0c0e; --band-ink-2: #2f7d51;
+  --band-3: #93c9a7; --band-on-3: #17181a; --band-ink-3: #2f6b4a;
+  --band-4: #e6b84c; --band-on-4: #17181a; --band-ink-4: #8a6414;
+  --band-5: #b8862b; --band-on-5: #17181a; --band-ink-5: #7a5a1c;
 }
 
 /* the accent: racing green, brighter on dark pages, deeper on light ones (chosen 2026-10-26) */

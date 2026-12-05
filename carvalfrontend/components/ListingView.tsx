@@ -6,8 +6,8 @@ import { useEffect, useState } from "react"
 import { ApiError } from "../lib/account"
 import { eur, num } from "../lib/format"
 import { Listing, listingName, listings, ListingStatus, photoSrc, VERDICT_TEXT } from "../lib/listings"
-import { verdictTone } from "./ListingForm"
 import PhotoSlot from "./PhotoSlot"
+import PriceBands, { verdictTone } from "./PriceBands"
 
 const FUEL: Record<string, string> = {
   Gasoline: "Petrol", Diesel: "Diesel", "Electric/Gasoline": "Petrol hybrid", "Electric/Diesel": "Diesel hybrid",
@@ -172,22 +172,27 @@ function PricePanel({ listing: l }: { listing: Listing }) {
       <p className="t-figure text-[44px] leading-none">{eur(l.asking_price)}</p>
 
       {v.fair_price ? (
-        <div className="mt-6 border-t border-line pt-5">
-          <p className="t-meta">Our fair price{v.market_year ? ` (${v.market_year} market prices)` : ""}</p>
-          <p className="t-figure text-[28px] leading-tight">{eur(v.fair_price)}</p>
+        <div className="mt-2">
           {v.verdict ? (
-            <p className={`mt-3 text-[16px] font-semibold ${verdictTone(v.verdict)}`}>
-              {VERDICT_TEXT[v.verdict] ?? v.verdict}
-              {v.difference_pct !== null ? (
-                <span className="ml-2 font-normal text-ink3">{v.difference_pct > 0 ? "+" : ""}{v.difference_pct.toFixed(1)}% vs our price</span>
-              ) : null}
+            <p className={`text-[17px] font-semibold ${verdictTone(v.verdict)}`}>{VERDICT_TEXT[v.verdict] ?? v.verdict}</p>
+          ) : null}
+          {v.range_low ? (
+            <p className="t-body mt-1">
+              Cars like this: entry <b className="text-ink">{eur(v.range_low)}</b> · typical <b className="text-ink">{eur(v.fair_price)}</b>
             </p>
           ) : null}
+          {v.range_low && v.range_high && v.typical_low && v.typical_high ? (
+            <PriceBands
+              edges={{ low: v.range_low, typicalLow: v.typical_low, typicalHigh: v.typical_high, high: v.range_high }}
+              marker={{ value: l.asking_price, label: "This car" }}
+            />
+          ) : null}
           {v.typical_low && v.typical_high ? (
-            <p className="t-body mt-2">Half of similar cars ask between {eur(v.typical_low)} and {eur(v.typical_high)}.</p>
+            <p className="t-body mt-3">Half of similar cars ask between {eur(v.typical_low)} and {eur(v.typical_high)}.</p>
           ) : null}
           <p className="t-meta mt-3">
-            Priced by our model ({v.valued_by}) from real European listings when the listing was saved. Asking prices, not sale prices.
+            Priced by our model ({v.valued_by}) from European listings{v.market_year ? `, ${v.market_year} market prices` : ""}, when
+            the listing was saved. Asking prices, not sale prices.
           </p>
         </div>
       ) : (

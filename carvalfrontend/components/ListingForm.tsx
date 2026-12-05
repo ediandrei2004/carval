@@ -1,5 +1,6 @@
 "use client"
 
+import PriceBands, { verdictTone } from "./PriceBands"
 import { useRouter } from "next/navigation"
 import { useCallback, useEffect, useMemo, useRef, useState } from "react"
 import { predictCar, PredictionResponse } from "../lib/api"
@@ -284,16 +285,22 @@ function PricePreview({ car, asking }: { car: CarFields; asking: number }) {
       {failed ? <p className="t-body mt-2">We couldn&apos;t price this car just now.</p> : null}
       {result ? (
         <>
-          <p className="t-figure mt-1 text-[40px] leading-none">{eur(result.predicted_price)}</p>
-          <p className="t-body mt-1">fair price · most similar cars ask {eur(result.typical_low)} – {eur(result.typical_high)}</p>
+          <p className="t-body mt-1">
+            Entry <b className="text-ink">{eur(result.price_range_low)}</b> · typical <b className="text-ink">{eur(result.predicted_price)}</b> ·
+            most ask {eur(result.typical_low)} – {eur(result.typical_high)}
+          </p>
+          <PriceBands
+            edges={{ low: result.price_range_low, typicalLow: result.typical_low, typicalHigh: result.typical_high, high: result.price_range_high }}
+            marker={result.deal && asking > 0 ? { value: asking, label: "Your price" } : { value: result.predicted_price, label: "Typical" }}
+          />
           {result.deal ? (
             <p className={`mt-4 text-[15px] font-semibold ${verdictTone(result.deal.verdict)}`}>
               {VERDICT_TEXT[result.deal.verdict] ?? result.deal.verdict}
               <span className="ml-2 font-normal text-ink3">
-                {result.deal.difference_pct > 0 ? "+" : ""}{result.deal.difference_pct.toFixed(1)}% vs our price
+                {result.deal.difference_pct > 0 ? "+" : ""}{result.deal.difference_pct.toFixed(1)}% vs the typical price
               </span>
             </p>
-          ) : <p className="t-meta mt-4">Enter an asking price to see how it compares.</p>}
+          ) : <p className="t-meta mt-4">Enter an asking price to see where it lands.</p>}
           <p className="t-meta mt-4">Buyers see this on your listing too. It&apos;s learned from real European listings.</p>
         </>
       ) : !failed ? <p className="t-body mt-2">Working it out…</p> : null}
@@ -301,8 +308,4 @@ function PricePreview({ car, asking }: { car: CarFields; asking: number }) {
   )
 }
 
-export function verdictTone(v: string | null | undefined): string {
-  if (v === "good deal") return "text-[var(--good)]"
-  if (v === "overpriced" || v === "far above market" || v === "suspiciously low") return "text-[var(--bad)]"
-  return "text-ink"
-}
+export { verdictTone }

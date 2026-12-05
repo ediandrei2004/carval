@@ -6,8 +6,9 @@ import CarSilhouette, { kindForSegment } from "../../../components/CarSilhouette
 import DepreciationCurve, { interpolate } from "../../../components/DepreciationCurve"
 import FormSelect from "../../../components/FormSelect"
 import { chip } from "../../../components/FormStep"
-import { DRIVE, FUEL, PriceScale } from "../../../components/ListingParts"
+import { DRIVE, FUEL } from "../../../components/ListingParts"
 import Odometer from "../../../components/Odometer"
+import PriceBands, { verdictTone } from "../../../components/PriceBands"
 import PriceDrivers from "../../../components/PriceDrivers"
 import Section from "../../../components/Section"
 import Topbar from "../../../components/Topbar"
@@ -20,6 +21,7 @@ import {
   predictCurve,
 } from "../../../lib/api"
 import { eur, num } from "../../../lib/format"
+import { VERDICT_TEXT } from "../../../lib/listings"
 import {
   enginesForYear,
   generationsForVariant,
@@ -62,19 +64,9 @@ function curveKm(km: number) {
 // sentences that add something are shown (which generation it assumed, what to fill in next).
 const REPEATS_DRIVERS = /factored into|accounted for|^Price based on|^Estimate in EUR/
 
+// the verdict in its band's colour, the same words as the bar
 function DealPill({ verdict }: { verdict: Deal["verdict"] }) {
-  const good = verdict === "good deal"
-  const neutral = verdict === "fair"
-  const text = { "suspiciously low": "Suspiciously low", "good deal": "Good deal", fair: "Fair price", overpriced: "Overpriced", "far above market": "Far above market" }[verdict]
-  return (
-    <span
-      className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-        good ? "bg-accent/15 text-accent" : neutral ? "bg-panel2 text-ink2" : "border border-ink3 text-ink"
-      }`}
-    >
-      {text}
-    </span>
-  )
+  return <span className={`text-[15px] font-semibold ${verdictTone(verdict)}`}>{VERDICT_TEXT[verdict] ?? verdict}</span>
 }
 
 export default function ValuationResultPage() {
@@ -327,22 +319,30 @@ export default function ValuationResultPage() {
           {/* the price: first on phones, stays in view beside the slider on wide screens */}
           <div className="lg:order-2">
             <aside className="rounded-2xl border border-line bg-panel p-6 lg:sticky lg:top-20">
+              {/* entry price first (user, 2026-12-05): what a buyer thinks in ("RS 5s start at about 38k"), then the
+                  typical price and the middle half, then the five bands */}
               <p className="text-sm text-ink3">
-                We&apos;d price it at{result.market_year ? ` (${result.market_year} market prices)` : ""}
+                Entry price{result.market_year ? ` (${result.market_year} market prices)` : ""}
               </p>
               <p className="font-display mt-1 flex items-baseline text-5xl font-bold md:text-6xl">
                 <span aria-hidden="true">€</span>
-                <Odometer value={price} />
+                <Odometer value={low} />
               </p>
+              <dl className="mt-3 grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[15px]">
+                <dt className="text-ink2">Typical</dt>
+                <dd className="font-semibold tabular-nums">{eur(price)}</dd>
+                <dt className="text-ink2">Most ask</dt>
+                <dd className="font-semibold tabular-nums">{eur(typicalLow)} – {eur(typicalHigh)}</dd>
+              </dl>
 
-              <PriceScale
-                l={{ fair_price: price, low, high, typical_low: typicalLow, typical_high: typicalHigh, price: asking }}
-                showFair={false}
+              <PriceBands
+                edges={{ low, typicalLow, typicalHigh, high }}
+                marker={asking !== null && deal ? { value: asking, label: "This car" } : { value: price, label: "Typical" }}
               />
 
               <p className="mt-3 text-sm leading-6 text-ink2">
-                Eight in ten cars like this ask between {eur(low)} and {eur(high)}. The darker part of the bar is where
-                the middle half sits.
+                Under {eur(low)} is the cheapest one in ten: often more km, damage or a missing history, so check why.
+                Well-optioned, low-km cars ask up to {eur(high)}.
               </p>
               <p className="mt-2 text-xs leading-5 text-ink3">
                 {result.support.comparable_listings > 0
@@ -375,7 +375,7 @@ export default function ValuationResultPage() {
                     <DealPill verdict={deal.verdict} />
                     <p className="mt-2 text-sm leading-6 text-ink2">
                       {eur(asking)} is {Math.abs(deal.difference_pct).toFixed(0)}%{" "}
-                      {deal.difference_pct >= 0 ? "above" : "below"} our price. {deal.note}
+                      {deal.difference_pct >= 0 ? "above" : "below"} the typical price. {deal.note}
                     </p>
                   </div>
                 ) : null}

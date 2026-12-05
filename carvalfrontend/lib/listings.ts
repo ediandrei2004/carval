@@ -202,9 +202,9 @@ export const listings = {
 }
 
 export const VERDICT_TEXT: Record<string, string> = {
-  "suspiciously low": "Suspiciously low",
+  "suspiciously low": "Very low, check why",
   "good deal": "Good deal",
   fair: "Fair price",
-  overpriced: "Overpriced",
-  "far above market": "Far above market",
+  overpriced: "Above average",
+  "far above market": "High",
 }
