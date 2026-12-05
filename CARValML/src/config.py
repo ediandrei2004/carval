@@ -54,6 +54,12 @@ class TrainingConfig:
     clean_rows: bool = False
     # pre-registered cars out; brand-new list-price ads out and into data/processed/new_prices.csv
     drop_unused_stock: bool = False
+    # ── eu_v9 (2026-12-05) ──
+    # src/cleaning.py "price under half of similar cars" (same car, year and mileage band, worth EUR 10k+)
+    cheap_outliers: bool = False
+    # src/price_index.py: older listings' prices brought to the newest market's level with factors
+    # measured on matching cars (train rows only); the listed price stays in `price_listed`
+    price_index: bool = False
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -231,6 +237,25 @@ EU_V8_CONFIG = replace(
     version_tag="eu_v8",
 )
 
+# eu_v9 (2026-12-05) — eu_v8 plus two data fixes, meant as the last retrain on these datasets:
+# listings under half the price of similar cars (same car, year and mileage band) out, and the
+# Germany 2023 prices brought to 2025 level with factors measured on matching cars, so every
+# training price is a 2025 price (src/price_index.py). Same features and model size as eu_v8.
+EU_V9_CONFIG = replace(
+    EU_V8_CONFIG,
+    cheap_outliers=True,
+    price_index=True,
+    version_tag="eu_v9",
+)
+# test variants for the decision (val only): without the price index, and with it but without
+# `listing_year`, which says less once both markets' prices are on one level
+EU_V9_NOINDEX_CONFIG = replace(EU_V9_CONFIG, price_index=False, version_tag="eu_v9_noindex")
+EU_V9_NOYEAR_CONFIG = replace(
+    EU_V9_CONFIG,
+    numeric_features=[f for f in EU_V9_CONFIG.numeric_features if f != "listing_year"],
+    version_tag="eu_v9_noyear",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
@@ -240,4 +265,7 @@ CONFIGS = {
     "eu_v6": EU_V6_CONFIG,
     "eu_v7": EU_V7_CONFIG,
     "eu_v8": EU_V8_CONFIG,
+    "eu_v9": EU_V9_CONFIG,
+    "eu_v9_noindex": EU_V9_NOINDEX_CONFIG,
+    "eu_v9_noyear": EU_V9_NOYEAR_CONFIG,
 }

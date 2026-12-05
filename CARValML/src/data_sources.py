@@ -94,8 +94,15 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
     if cfg.drop_unused_stock:
         df, new = split_unused_stock(df, (log_dir / "new_prices.csv") if log_dir else None)
         prep["new_price_ads_removed"] = int(len(new))
+    if cfg.price_index and cfg.sources:
+        # before the cleaning, so its comparable-car medians compare prices on one market level
+        from .price_index import apply as apply_price_index
+        df = apply_price_index(df, latest_market_year(cfg.sources),
+                               (log_dir / f"{cfg.version_tag}_price_index.csv") if log_dir else None)
+        prep["price_index"] = df.attrs["price_index"]
     if cfg.clean_rows:
-        df = clean_frame(df, (log_dir / f"{cfg.version_tag}_dropped_rows.csv") if log_dir else None)
+        df = clean_frame(df, (log_dir / f"{cfg.version_tag}_dropped_rows.csv") if log_dir else None,
+                         cheap_rule=cfg.cheap_outliers)
         prep["dropped"] = df.attrs["dropped"]
     prep["rows_kept"] = int(len(df))
     df = df.reset_index(drop=True)

@@ -63,6 +63,15 @@ KEYWORD_RATIO = 0.5          # keyword rows are dropped under half the comparabl
 MIN_COMPARABLES = 10
 HP_BAND = 1.15               # comparable power: hp within one 15% band (±7%)
 MAX_KM_AGE0, MAX_KM_AGE1 = 60_000, 100_000
+# "price under half of similar cars" (eu_v9, 2026-12-05): same make, line, tier, year and mileage band (and
+# power band when there are enough), at least CHEAP_MIN_COMPARABLES of them, worth CHEAP_MIN_EUR or more.
+# Found with the user's RS 5 search: 2018 RS 5s at EUR 20-27k among EUR 55k ones (financing teasers, damaged or
+# fake ads, the ones a buyer scrolls past). The EUR 10k floor keeps worn old cars: a EUR 1,150 C-Class from 2000
+# is believable, and dropping those would push old cars' prices up, where the model is already too high.
+CHEAP_RATIO = 0.5
+CHEAP_MIN_EUR = 10_000
+CHEAP_MIN_COMPARABLES = 8
+KM_BANDS = [-1, 30e3, 60e3, 100e3, 150e3, 200e3, 300e3, 1e9]
 
 # all lowercase; the texts are lowercased before matching
 KEYWORDS = {
@@ -156,9 +165,21 @@ def _keyword_hits(df: pd.DataFrame) -> tuple[pd.Series, pd.Series]:
     return rule, evidence
 
 
-def flag_implausible(df: pd.DataFrame) -> pd.DataFrame:
+def _similar_by_km(df: pd.DataFrame) -> pd.Series:
+    """Median price of similar cars in the same mileage band (CHEAP_* above), NaN when too few."""
+    hp_band = (np.log(df["engine_hp"].clip(lower=20)) / np.log(HP_BAND)).round().fillna(-1)
+    km_band = pd.cut(df["mileage"], KM_BANDS, labels=False)
+    base = [df["manufacturer"], df["model_line"], df["variant_tier"], df["year"], km_band]
+    tight, loose = df.groupby(base + [hp_band])["price"], df.groupby(base)["price"]
+    med_t, n_t = tight.transform("median"), tight.transform("size")
+    med_l, n_l = loose.transform("median"), loose.transform("size")
+    return med_t.where(n_t >= CHEAP_MIN_COMPARABLES, med_l.where(n_l >= CHEAP_MIN_COMPARABLES))
+
+
+def flag_implausible(df: pd.DataFrame, cheap_rule: bool = False) -> pd.DataFrame:
     """One row per listing that breaks a rule: id, rule (first hit), all_rules, evidence and
-    the comparable median. Nothing is dropped here."""
+    the comparable median. Nothing is dropped here. `cheap_rule` adds "price under half of
+    similar cars" (eu_v9+)."""
     med, n = _comparable_median(df)
     ratio = df["price"] / med
     kw_rule, evidence = _keyword_hits(df)
@@ -180,6 +201,9 @@ def flag_implausible(df: pd.DataFrame) -> pd.DataFrame:
         "damaged / parts / export, priced under half": kw_rule.isin(DAMAGE_RULES) & tight_ok & (ratio < KEYWORD_RATIO),
         "price 4x off comparables": tight_ok & (((ratio > RATIO_LIMIT) & ~collectible) | (ratio < 1 / RATIO_LIMIT)),
     }
+    if cheap_rule:
+        similar = _similar_by_km(df)
+        rules["price under half of similar cars"] = (similar >= CHEAP_MIN_EUR) & (df["price"] < CHEAP_RATIO * similar)
     hits = pd.DataFrame({k: v.fillna(False).astype(bool) for k, v in rules.items()}, index=df.index)
     any_hit = hits.any(axis=1)
     first = hits.idxmax(axis=1).where(any_hit)
@@ -196,10 +220,10 @@ def flag_implausible(df: pd.DataFrame) -> pd.DataFrame:
     return out[any_hit].copy()
 
 
-def clean_frame(df: pd.DataFrame, log_path: Path | None = None) -> pd.DataFrame:
+def clean_frame(df: pd.DataFrame, log_path: Path | None = None, cheap_rule: bool = False) -> pd.DataFrame:
     """Drop the rows `flag_implausible` finds; write them to `log_path` for review. The
     counts per rule / split / source are kept in `out.attrs["dropped"]`."""
-    flagged = flag_implausible(df)
+    flagged = flag_implausible(df, cheap_rule=cheap_rule)
     if log_path is not None:
         log_path.parent.mkdir(parents=True, exist_ok=True)
         flagged.sort_values(["rule", "source", "price_ratio"]).to_csv(log_path, index=False, encoding="utf-8-sig")
