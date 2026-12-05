@@ -1242,5 +1242,459 @@
       ]
     },
     "path": "models\\model_eu_v8.pkl"
+  },
+  "eu_v9": {
+    "version": "eu_v9",
+    "config_name": "eu_v9",
+    "dataset": "as24 + de2023",
+    "currency": "EUR",
+    "n_rows": 339072,
+    "split": "md5(smallest id of the car's twin ads) 70/15/15; final fit on train+val",
+    "data_prep": {
+      "rows_loaded": 345804,
+      "tiers_demoted": 143,
+      "hp_blanked_for_badge": 21,
+      "power_repaired": 27,
+      "new_price_ads_removed": 2389,
+      "price_index": {
+        "rows_adjusted": 237853,
+        "factors": [
+          {
+            "listing_year": 2023,
+            "fuel_group": "diesel",
+            "age_band": "0-1",
+            "factor": 0.9729,
+            "raw_shift_pct": -2.729,
+            "cells": 58,
+            "listings": 4997
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "diesel",
+            "age_band": "15+",
+            "factor": 1.1013,
+            "raw_shift_pct": 24.9968,
+            "cells": 16,
+            "listings": 188
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "diesel",
+            "age_band": "2-4",
+            "factor": 0.9383,
+            "raw_shift_pct": -6.444,
+            "cells": 81,
+            "listings": 2840
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "diesel",
+            "age_band": "5-8",
+            "factor": 1.0014,
+            "raw_shift_pct": 0.1962,
+            "cells": 309,
+            "listings": 8485
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "diesel",
+            "age_band": "9-14",
+            "factor": 0.9923,
+            "raw_shift_pct": -0.6777,
+            "cells": 145,
+            "listings": 3038
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "electric",
+            "age_band": "0-1",
+            "factor": 0.9104,
+            "raw_shift_pct": -10.437,
+            "cells": 20,
+            "listings": 874
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "electric",
+            "age_band": "2-4",
+            "factor": 0.8566,
+            "raw_shift_pct": -18.9823,
+            "cells": 16,
+            "listings": 475
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "electric",
+            "age_band": "5-8",
+            "factor": 0.9575,
+            "raw_shift_pct": -9.8104,
+            "cells": 4,
+            "listings": 70
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "petrol",
+            "age_band": "0-1",
+            "factor": 0.9232,
+            "raw_shift_pct": -7.8507,
+            "cells": 102,
+            "listings": 6363
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "petrol",
+            "age_band": "15+",
+            "factor": 0.9236,
+            "raw_shift_pct": -8.4396,
+            "cells": 86,
+            "listings": 1312
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "petrol",
+            "age_band": "2-4",
+            "factor": 0.9866,
+            "raw_shift_pct": -1.2978,
+            "cells": 126,
+            "listings": 3740
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "petrol",
+            "age_band": "5-8",
+            "factor": 1.0424,
+            "raw_shift_pct": 4.4395,
+            "cells": 265,
+            "listings": 6775
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "petrol",
+            "age_band": "9-14",
+            "factor": 1.0523,
+            "raw_shift_pct": 6.2316,
+            "cells": 101,
+            "listings": 1553
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "plug-in hybrid",
+            "age_band": "0-1",
+            "factor": 0.9257,
+            "raw_shift_pct": -8.1033,
+            "cells": 20,
+            "listings": 1499
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "plug-in hybrid",
+            "age_band": "2-4",
+            "factor": 0.9574,
+            "raw_shift_pct": -4.7885,
+            "cells": 27,
+            "listings": 766
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "plug-in hybrid",
+            "age_band": "5-8",
+            "factor": 0.9527,
+            "raw_shift_pct": -6.8875,
+            "cells": 14,
+            "listings": 227
+          },
+          {
+            "listing_year": 2023,
+            "fuel_group": "*",
+            "age_band": "*",
+            "factor": 0.9778,
+            "raw_shift_pct": -2.2206,
+            "cells": 1390,
+            "listings": 43202
+          }
+        ]
+      },
+      "dropped": {
+        "total": 4343,
+        "by_rule": {
+          "pre-registered": 2726,
+          "price under half of similar cars": 725,
+          "price 4x off comparables": 458,
+          "old car with no mileage": 181,
+          "damaged / parts / export, priced under half": 139,
+          "new car with used mileage": 50,
+          "price equals mileage": 37,
+          "registered after snapshot": 26,
+          "test ad": 1
+        },
+        "by_rule_source": {
+          "damaged / parts / export, priced under half|as24": 101,
+          "damaged / parts / export, priced under half|de2023": 38,
+          "new car with used mileage|as24": 41,
+          "new car with used mileage|de2023": 9,
+          "old car with no mileage|as24": 61,
+          "old car with no mileage|de2023": 120,
+          "pre-registered|as24": 2726,
+          "price 4x off comparables|as24": 76,
+          "price 4x off comparables|de2023": 382,
+          "price equals mileage|as24": 36,
+          "price equals mileage|de2023": 1,
+          "price under half of similar cars|as24": 75,
+          "price under half of similar cars|de2023": 650,
+          "registered after snapshot|as24": 26,
+          "test ad|de2023": 1
+        },
+        "by_split": {
+          "train": 3068,
+          "val": 664,
+          "test": 611
+        }
+      },
+      "rows_kept": 339072
+    },
+    "device": "cuda",
+    "timestamp": "2026-12-05T17:32:03.419742",
+    "metrics": {
+      "mae": 3406.6688570958263,
+      "rmse": 8438.811593081024,
+      "r2": 0.9512595531926673,
+      "val": {
+        "form_all_fields": {
+          "n": 50506,
+          "mae": 3461.9360752509797,
+          "rmse": 8102.180600721233,
+          "r2": 0.9570944144791549,
+          "mape": 12.359781862462121,
+          "mdape": 7.682674174813539,
+          "within_10": 60.65417970142162,
+          "within_20": 85.01366174315923
+        },
+        "form_minimal": {
+          "n": 50506,
+          "mae": 4419.63089879661,
+          "rmse": 10132.818144563853,
+          "r2": 0.9328925879806668,
+          "mape": 15.483895569363401,
+          "mdape": 10.548632822118883,
+          "within_10": 47.82600087118362,
+          "within_20": 76.56318061220449
+        }
+      },
+      "test": {
+        "form_all_fields": {
+          "n": 50880,
+          "mae": 3406.6688570958263,
+          "rmse": 8438.811593081024,
+          "r2": 0.9512595531926673,
+          "mape": 12.51805975961676,
+          "mdape": 7.633937629232809,
+          "within_10": 60.72130503144654,
+          "within_20": 84.85259433962264
+        },
+        "form_minimal": {
+          "n": 50880,
+          "mae": 4346.900889211931,
+          "rmse": 10060.943599600065,
+          "r2": 0.9307205624414236,
+          "mape": 15.551128184473178,
+          "mdape": 10.584507344225951,
+          "within_10": 47.72405660377358,
+          "within_20": 76.15762578616352
+        }
+      },
+      "test_by_source": {
+        "as24": {
+          "form_all_fields": {
+            "n": 15357,
+            "mae": 5025.475514735779,
+            "rmse": 11149.954390474271,
+            "r2": 0.9482412385529642,
+            "mape": 10.614425071534772,
+            "mdape": 7.340134580291971,
+            "within_10": 62.63593149703718,
+            "within_20": 88.10314514553623
+          },
+          "form_minimal": {
+            "n": 15357,
+            "mae": 6322.203556049613,
+            "rmse": 13651.302293534372,
+            "r2": 0.9224135535469251,
+            "mape": 13.360185481779318,
+            "mdape": 9.516435016957365,
+            "within_10": 51.833040307351695,
+            "within_20": 80.3347007879143
+          }
+        },
+        "de2023": {
+          "form_all_fields": {
+            "n": 35523,
+            "mae": 2706.8401871812143,
+            "rmse": 6946.53649195872,
+            "r2": 0.9400832400822199,
+            "mape": 13.341022851272166,
+            "mdape": 7.757040146221532,
+            "within_10": 59.89359006840639,
+            "within_20": 83.44734397432649
+          },
+          "form_minimal": {
+            "n": 35523,
+            "mae": 3492.954909012446,
+            "rmse": 8026.054294965231,
+            "r2": 0.9200136528142406,
+            "mape": 16.498297823447075,
+            "mdape": 11.068882636553552,
+            "within_10": 45.94769585902092,
+            "within_20": 74.35182839287222
+          }
+        }
+      },
+      "ranges_test": [
+        {
+          "scenario": "full form",
+          "bucket": "ALL",
+          "n": 50880,
+          "cov80": 79.84080188679246,
+          "width80": 31.520002500663352,
+          "cov50": 50.66823899371069,
+          "width50": 15.376600637132388
+        },
+        {
+          "scenario": "full form",
+          "bucket": "200+",
+          "n": 36807,
+          "cov80": 79.85437552639443,
+          "width80": 29.949205487396092,
+          "cov50": 50.60993832694868,
+          "width50": 14.700233337018693
+        },
+        {
+          "scenario": "full form",
+          "bucket": "50-199",
+          "n": 10474,
+          "cov80": 79.82623639488257,
+          "width80": 35.29708313141685,
+          "cov50": 50.91655527974031,
+          "width50": 17.127582486352466
+        },
+        {
+          "scenario": "full form",
+          "bucket": "10-49",
+          "n": 2970,
+          "cov80": 79.42760942760943,
+          "width80": 45.97514057404739,
+          "cov50": 49.764309764309765,
+          "width50": 20.88146407822689
+        },
+        {
+          "scenario": "full form",
+          "bucket": "1-9",
+          "n": 571,
+          "cov80": 81.43607705779334,
+          "width80": 75.9329384819298,
+          "cov50": 54.46584938704028,
+          "width50": 31.682418651178047
+        },
+        {
+          "scenario": "full form",
+          "bucket": "0",
+          "n": 37,
+          "cov80": 83.78378378378379,
+          "width80": 101.61027029478062,
+          "cov50": 56.75675675675676,
+          "width50": 55.979129568377694
+        },
+        {
+          "scenario": "full form",
+          "bucket": "unseen line",
+          "n": 21,
+          "cov80": 71.42857142857143,
+          "width80": 128.71337003511175,
+          "cov50": 42.857142857142854,
+          "width50": 64.91558057717634
+        },
+        {
+          "scenario": "full form",
+          "bucket": "unseen brand",
+          "n": 0,
+          "cov80": NaN,
+          "width80": NaN,
+          "cov50": NaN,
+          "width50": NaN
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "ALL",
+          "n": 50880,
+          "cov80": 80.18867924528303,
+          "width80": 42.32909395311542,
+          "cov50": 50.26336477987421,
+          "width50": 21.51843014931471
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "200+",
+          "n": 36807,
+          "cov80": 80.19398483984025,
+          "width80": 40.86150243543325,
+          "cov50": 50.245877142934766,
+          "width50": 21.094919602637496
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "50-199",
+          "n": 10474,
+          "cov80": 80.35134619056711,
+          "width80": 45.40621905908435,
+          "cov50": 49.92362039335497,
+          "width50": 22.24492613925264
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "10-49",
+          "n": 2970,
+          "cov80": 79.36026936026937,
+          "width80": 58.523006623989474,
+          "cov50": 50.33670033670033,
+          "width50": 27.084375357376434
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "1-9",
+          "n": 571,
+          "cov80": 81.9614711033275,
+          "width80": 94.56500923228725,
+          "cov50": 56.74255691768827,
+          "width50": 43.67362538125049
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "0",
+          "n": 37,
+          "cov80": 78.37837837837837,
+          "width80": 117.20692251052851,
+          "cov50": 54.054054054054056,
+          "width50": 82.06625054852047
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "unseen line",
+          "n": 21,
+          "cov80": 61.904761904761905,
+          "width80": 152.77734357953238,
+          "cov50": 57.14285714285714,
+          "width50": 99.90311886871959
+        },
+        {
+          "scenario": "minimal form",
+          "bucket": "unseen brand",
+          "n": 0,
+          "cov80": NaN,
+          "width80": NaN,
+          "cov50": NaN,
+          "width50": NaN
+        }
+      ]
+    },
+    "path": "models\\model_eu_v9.pkl"
   }
 }
