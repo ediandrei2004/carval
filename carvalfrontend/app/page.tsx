@@ -1,10 +1,12 @@
 import Link from "next/link"
 import BrandLogo, { hasLogo } from "../components/BrandLogo"
 import CarCard from "../components/CarCard"
+import HeroCars, { HeroSlide } from "../components/HeroCars"
 import Topbar from "../components/Topbar"
 import home from "../data/home.json"
 import { featuredCars, featuredMarketYear, featuredPhoto, valuationLink } from "../lib/featured"
 import { eur, num } from "../lib/format"
+import { ListingPage, listingName, VERDICT_TEXT } from "../lib/listings"
 
 // The home page has one job: get anyone, a grandma included, to their car's value in one click.
 // Everything below the button is for browsing. The numbers come from data/home.json and
@@ -17,7 +19,55 @@ const STEPS = [
   ["Get the price", "With the usual range and what moves it up or down."],
 ]
 
-export default function HomePage() {
+// the big photo asks the API for the newest listings once a minute, so a new listing shows up without a rebuild
+export const revalidate = 60
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL
+
+// Our own published listings with a photo, newest first. If the API is down the page still works, with the
+// featured cars only.
+async function listingSlides(): Promise<HeroSlide[]> {
+  try {
+    const res = await fetch(`${API_URL}/listings`, { next: { revalidate: 60 } })
+    if (!res.ok) return []
+    const page: ListingPage = await res.json()
+    return page.items
+      .filter((l) => l.cover_url)
+      .slice(0, 5)
+      .map((l) => ({
+        key: `listing-${l.id}`,
+        href: `/cars/${l.id}`,
+        title: `${l.year} ${listingName(l)}`,
+        facts: [l.title_line || l.engine, `${num(l.mileage)} km`, l.city].filter(Boolean).join(", "),
+        chipLabel: "Asking",
+        chipValue: eur(l.asking_price),
+        note: l.verdict ? `${VERDICT_TEXT[l.verdict] ?? l.verdict}, says our model · for sale on CarVal` : "For sale on CarVal",
+        photo: { src: `${API_URL}${l.cover_url}`, credit: null, creditUrl: null },
+      }))
+  } catch {
+    return []
+  }
+}
+
+function featuredSlides(): HeroSlide[] {
+  return featuredCars.flatMap((car) => {
+    const photo = featuredPhoto(car.slug)
+    if (!photo) return []
+    return [{
+      key: `featured-${car.slug}`,
+      href: valuationLink(car),
+      title: `${car.request.year} ${car.title}`,
+      facts: [...car.facts, `${num(car.request.mileage)} km`].join(", "),
+      chipLabel: "Fair price",
+      chipValue: eur(car.fair_price),
+      note: `Usually ${eur(car.typical_low)} – ${eur(car.typical_high)}`,
+      photo,
+    }]
+  })
+}
+
+export default async function HomePage() {
+  const slides = [...(await listingSlides()), ...featuredSlides()]
   const f = home.factors
   const pct = (x: number) => `${x > 0 ? "+" : "−"}${Math.abs(Math.round(x))}%`
   const facts: [string, string, string][] = [
@@ -39,8 +89,8 @@ export default function HomePage() {
     <main className="min-h-screen text-ink">
       <Topbar />
 
-      {/* the one thing everyone comes for */}
-      <section className="page grid gap-10 py-10 md:py-14 lg:grid-cols-[minmax(0,1fr)_400px] lg:items-end">
+      {/* the one thing everyone comes for, beside a big photo of a real car */}
+      <section className="page grid gap-8 py-8 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,8fr)] lg:items-center lg:gap-12">
         <div>
           <h1 className="t-display">What&apos;s your car worth?</h1>
           <p className="mt-4 max-w-[46ch] text-lg leading-7 text-ink2">
@@ -49,18 +99,19 @@ export default function HomePage() {
           <Link href="/valuation" className="btn-primary mt-7 !px-8 !py-3.5 !text-[17px]">
             Value my car
           </Link>
+          <ol className="mt-9 border-t border-line">
+            {STEPS.map(([title, text], i) => (
+              <li key={title} className="flex gap-4 border-b border-line py-3">
+                <span className="t-figure w-4 pt-[3px] text-[17px] text-ink3">{i + 1}</span>
+                <div>
+                  <p className="font-semibold">{title}</p>
+                  <p className="t-meta">{text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
         </div>
-        <ol className="border-t border-line">
-          {STEPS.map(([title, text], i) => (
-            <li key={title} className="flex gap-4 border-b border-line py-3">
-              <span className="t-figure w-4 pt-[3px] text-[17px] text-ink3">{i + 1}</span>
-              <div>
-                <p className="font-semibold">{title}</p>
-                <p className="t-meta">{text}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <HeroCars slides={slides} />
       </section>
 
       {/* cars worth looking at, each with our price for it */}

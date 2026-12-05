@@ -499,6 +499,30 @@ input[type="range"].cockpit-range::-moz-range-thumb {
   line-height: 18px;
   font-variant-numeric: tabular-nums;
 }
+/* the home page's big photo (HeroCars): every slide is stacked in one 3:2 frame and they fade into each other */
+.hero-photo {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  overflow: hidden;
+  border-radius: var(--radius);
+  background: var(--panel-2);
+}
+.hero-photo > img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* upright phone photos have the sky on top and the car in the lower part; a 3:2 photo isn't cropped at all */
+  object-position: center 72%;
+  transition: opacity 700ms ease;
+}
+.hero-photo:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.hero-photo .photo-chip { left: 12px; bottom: 12px; padding: 7px 12px; font-size: 15px; }
+@media (prefers-reduced-motion: reduce) {
+  .hero-photo > img { transition: none; }
+}
+
 .photo-chip span { opacity: 0.72; }
 .photo-chip b { font-weight: 700; }
 
