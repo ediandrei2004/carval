@@ -1,7 +1,7 @@
 {
- "generated": "2026-10-29T20:54:14",
- "model": "eu_v7",
- "listings_total": 345804,
+ "generated": "2026-12-05T18:33:59",
+ "model": "eu_v9",
+ "listings_total": 339072,
  "brands_total": 53,
  "featured": {
   "id": "07235eef-65e1-4d57-858d-fef58c4ecaff",
@@ -24,34 +24,34 @@
   "interior": "Black",
   "country": "DE",
   "price": 31490.0,
-  "fair_price": 28400.0,
-  "low": 25000.0,
-  "high": 32700.0,
-  "typical_low": 25400.0,
-  "typical_high": 31800.0,
-  "comparable": 732,
+  "fair_price": 28800.0,
+  "low": 25500.0,
+  "high": 34400.0,
+  "typical_low": 27300.0,
+  "typical_high": 32200.0,
+  "comparable": 730,
   "verdict": "fair",
-  "difference": 3100.0,
+  "difference": 2700.0,
   "drivers": [
    {
     "factor": "Age",
     "detail": "first registered 2020",
-    "eur": 4318.0
+    "eur": 4965.0
    },
    {
     "factor": "Mileage",
     "detail": "110,568 km",
-    "eur": -2808.0
+    "eur": -2836.0
    },
    {
     "factor": "Generation",
     "detail": "A5 F5, facelift",
-    "eur": 2375.0
+    "eur": 2293.0
    },
    {
     "factor": "Model",
     "detail": "Audi A5",
-    "eur": 1674.0
+    "eur": 2131.0
    }
   ],
   "photos": [
@@ -80,34 +80,34 @@
    "interior": "Black",
    "country": "DE",
    "price": 31490.0,
-   "fair_price": 28400.0,
-   "low": 25000.0,
-   "high": 32700.0,
-   "typical_low": 25400.0,
-   "typical_high": 31800.0,
-   "comparable": 732,
+   "fair_price": 28800.0,
+   "low": 25500.0,
+   "high": 34400.0,
+   "typical_low": 27300.0,
+   "typical_high": 32200.0,
+   "comparable": 730,
    "verdict": "fair",
-   "difference": 3100.0,
+   "difference": 2700.0,
    "drivers": [
     {
      "factor": "Age",
      "detail": "first registered 2020",
-     "eur": 4318.0
+     "eur": 4965.0
     },
     {
      "factor": "Mileage",
      "detail": "110,568 km",
-     "eur": -2808.0
+     "eur": -2836.0
     },
     {
      "factor": "Generation",
      "detail": "A5 F5, facelift",
-     "eur": 2375.0
+     "eur": 2293.0
     },
     {
      "factor": "Model",
      "detail": "Audi A5",
-     "eur": 1674.0
+     "eur": 2131.0
     }
    ]
   }
@@ -116,134 +116,134 @@
   {
    "kind": "suv",
    "label": "SUV",
-   "count": 104952
+   "count": 102003
   },
   {
    "kind": "hatchback",
    "label": "Hatchback",
-   "count": 88238
+   "count": 87612
   },
   {
    "kind": "sedan",
    "label": "Sedan",
-   "count": 52437
+   "count": 51381
   },
   {
    "kind": "estate",
    "label": "Estate",
-   "count": 33563
+   "count": 32790
   },
   {
    "kind": "coupe",
    "label": "Coupe",
-   "count": 23444
+   "count": 23058
   },
   {
    "kind": "convertible",
    "label": "Convertible",
-   "count": 15161
+   "count": 14985
   },
   {
    "kind": "mpv",
    "label": "MPV",
-   "count": 14363
+   "count": 14206
   },
   {
    "kind": "van",
    "label": "Van",
-   "count": 11613
+   "count": 11026
   },
   {
    "kind": "pickup",
    "label": "Pickup",
-   "count": 1373
+   "count": 1358
   },
   {
    "kind": "supercar",
    "label": "Supercar",
-   "count": 660
+   "count": 653
   }
  ],
  "brands": [
   {
    "make": "BMW",
-   "listings": 55997,
+   "listings": 55512,
    "models": 29,
-   "low": 16600.0,
-   "high": 37900.0
+   "low": 16800.0,
+   "high": 37400.0
   },
   {
    "make": "Mercedes-Benz",
-   "listings": 41468,
+   "listings": 39169,
    "models": 46,
-   "low": 17500.0,
-   "high": 58500.0
+   "low": 16900.0,
+   "high": 56200.0
   },
   {
    "make": "Audi",
-   "listings": 34317,
+   "listings": 32777,
    "models": 28,
-   "low": 19900.0,
-   "high": 59000.0
+   "low": 19500.0,
+   "high": 49600.0
   },
   {
    "make": "Volkswagen",
-   "listings": 32781,
+   "listings": 32562,
    "models": 47,
-   "low": 8200.0,
-   "high": 24800.0
+   "low": 8400.0,
+   "high": 24200.0
   },
   {
    "make": "Porsche",
-   "listings": 27986,
+   "listings": 27480,
    "models": 9,
    "low": 49900.0,
-   "high": 125000.0
+   "high": 124800.0
   },
   {
    "make": "Opel",
-   "listings": 19474,
+   "listings": 19430,
    "models": 30,
-   "low": 7600.0,
-   "high": 19300.0
+   "low": 7900.0,
+   "high": 18900.0
   },
   {
    "make": "Ford",
-   "listings": 18090,
+   "listings": 17979,
    "models": 44,
-   "low": 10000.0,
-   "high": 25500.0
+   "low": 10300.0,
+   "high": 24800.0
   },
   {
    "make": "Skoda",
-   "listings": 13174,
+   "listings": 13104,
    "models": 14,
-   "low": 14000.0,
-   "high": 28000.0
+   "low": 14300.0,
+   "high": 27100.0
   },
   {
    "make": "Seat",
-   "listings": 11074,
+   "listings": 11037,
    "models": 14,
-   "low": 16000.0,
-   "high": 26700.0
+   "low": 16200.0,
+   "high": 25800.0
   },
   {
-   "make": "Alfa Romeo",
-   "listings": 8326,
-   "models": 25,
-   "low": 12300.0,
-   "high": 36000.0
+   "make": "Renault",
+   "listings": 7990,
+   "models": 34,
+   "low": 10000.0,
+   "high": 21100.0
   }
  ],
  "factors": {
-  "per_year_pct": -7.8,
+  "per_year_pct": -7.2,
   "per_10k_km_pct": -3.0,
-  "petrol_kept_pct": 65,
+  "petrol_kept_pct": 70,
   "diesel_kept_pct": 54,
-  "fuel_lines_compared": 45,
-  "diesel_kept_more_share_pct": 18,
+  "fuel_lines_compared": 44,
+  "diesel_kept_more_share_pct": 5,
   "automatic_premium_pct": 18,
-  "gearbox_cells": 1255
+  "gearbox_cells": 1247
  }
 }

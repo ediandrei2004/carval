@@ -190,7 +190,7 @@ export default async function HomePage() {
             ))}
           </div>
           <p className="t-meta mt-5">
-            Asking prices in Western Europe (2023 and 2025). Private sales and other markets, Romania included, often
+            Asking prices in Western Europe, at 2025 levels (the 2023 listings are adjusted by how much prices moved since). Private sales and other markets, Romania included, often
             land lower.
           </p>
         </div>

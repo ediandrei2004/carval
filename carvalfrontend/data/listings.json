@@ -20,294 +20,294 @@
   "interior": "Black",
   "country": "DE",
   "price": 31490.0,
-  "fair_price": 28400.0,
-  "low": 25000.0,
-  "high": 32700.0,
-  "typical_low": 25400.0,
-  "typical_high": 31800.0,
-  "comparable": 732,
+  "fair_price": 28800.0,
+  "low": 25500.0,
+  "high": 34400.0,
+  "typical_low": 27300.0,
+  "typical_high": 32200.0,
+  "comparable": 730,
   "verdict": "fair",
-  "difference": 3100.0,
+  "difference": 2700.0,
   "drivers": [
    {
     "factor": "Age",
     "detail": "first registered 2020",
-    "eur": 4318.0
+    "eur": 4965.0
    },
    {
     "factor": "Mileage",
     "detail": "110,568 km",
-    "eur": -2808.0
+    "eur": -2836.0
    },
    {
     "factor": "Generation",
     "detail": "A5 F5, facelift",
-    "eur": 2375.0
+    "eur": 2293.0
    },
    {
     "factor": "Model",
     "detail": "Audi A5",
-    "eur": 1674.0
+    "eur": 2131.0
    }
   ],
   "body_type": "Sedan",
   "age": 5,
   "listing_year": 2025,
-  "baseline": 22757.0,
+  "baseline": 22234.0,
   "drivers_all": [
    {
     "factor": "Age",
     "detail": "first registered 2020",
-    "effect_eur": 4318.0,
-    "effect_pct": 18.5
+    "effect_eur": 4965.0,
+    "effect_pct": 21.6
    },
    {
     "factor": "Mileage",
     "detail": "110,568 km",
-    "effect_eur": -2808.0,
-    "effect_pct": -10.4
+    "effect_eur": -2836.0,
+    "effect_pct": -10.6
    },
    {
     "factor": "Generation",
     "detail": "A5 F5, facelift",
-    "effect_eur": 2375.0,
-    "effect_pct": 9.8
+    "effect_eur": 2293.0,
+    "effect_pct": 9.5
    },
    {
     "factor": "Model",
     "detail": "Audi A5",
-    "effect_eur": 1674.0,
-    "effect_pct": 6.8
+    "effect_eur": 2131.0,
+    "effect_pct": 8.8
    },
    {
     "factor": "Gearbox",
     "detail": "Automatic",
-    "effect_eur": 687.0,
+    "effect_eur": 677.0,
     "effect_pct": 2.7
    },
    {
     "factor": "Version",
     "detail": "standard A5",
-    "effect_eur": -640.0,
+    "effect_eur": -631.0,
     "effect_pct": -2.5
    },
    {
     "factor": "Drivetrain",
     "detail": "4WD",
-    "effect_eur": 556.0,
-    "effect_pct": 2.2
+    "effect_eur": 444.0,
+    "effect_pct": 1.8
    },
    {
     "factor": "Market",
     "detail": "asking prices of the 2025 market",
-    "effect_eur": -552.0,
-    "effect_pct": -2.1
-   },
-   {
-    "factor": "Fuel",
-    "detail": "Diesel",
-    "effect_eur": 159.0,
-    "effect_pct": 0.6
+    "effect_eur": -375.0,
+    "effect_pct": -1.5
    },
    {
     "factor": "Engine",
     "detail": "2.0L engine · 190 HP",
-    "effect_eur": -87.0,
-    "effect_pct": -0.3
+    "effect_eur": -251.0,
+    "effect_pct": -1.0
+   },
+   {
+    "factor": "Fuel",
+    "detail": "Diesel",
+    "effect_eur": 107.0,
+    "effect_pct": 0.4
    },
    {
     "factor": "Colours",
     "detail": "Grey / Black",
-    "effect_eur": -5.0,
-    "effect_pct": -0.0
+    "effect_eur": 22.0,
+    "effect_pct": 0.1
    }
   ],
   "curve": [
    {
     "mileage": 0,
-    "price": 38433.33,
-    "low": 32183.05,
-    "high": 42922.74
+    "price": 37455.99,
+    "low": 36395.65,
+    "high": 49162.08
    },
    {
     "mileage": 10000,
-    "price": 34571.55,
-    "low": 32183.05,
-    "high": 39155.71
+    "price": 35835.25,
+    "low": 32998.12,
+    "high": 40755.53
    },
    {
     "mileage": 20000,
-    "price": 32712.06,
-    "low": 31514.12,
-    "high": 39155.71
+    "price": 34715.0,
+    "low": 30631.95,
+    "high": 40755.53
    },
    {
     "mileage": 30000,
-    "price": 32211.22,
-    "low": 31360.4,
-    "high": 39155.71
+    "price": 34305.58,
+    "low": 30631.95,
+    "high": 40102.01
    },
    {
     "mileage": 40000,
-    "price": 31902.8,
-    "low": 30342.02,
-    "high": 39112.23
+    "price": 32919.53,
+    "low": 30172.19,
+    "high": 40102.01
    },
    {
     "mileage": 50000,
-    "price": 31086.57,
-    "low": 29967.7,
-    "high": 37077.74
+    "price": 32626.41,
+    "low": 29648.92,
+    "high": 39399.14
    },
    {
     "mileage": 60000,
-    "price": 30299.55,
-    "low": 28221.32,
-    "high": 36495.16
+    "price": 32044.32,
+    "low": 29242.96,
+    "high": 37874.57
    },
    {
     "mileage": 70000,
-    "price": 29770.38,
-    "low": 27773.12,
-    "high": 35741.78
+    "price": 31031.39,
+    "low": 28136.11,
+    "high": 37039.19
    },
    {
     "mileage": 80000,
-    "price": 29351.14,
-    "low": 27455.98,
-    "high": 35480.33
+    "price": 30242.36,
+    "low": 27522.88,
+    "high": 36545.08
    },
    {
     "mileage": 90000,
-    "price": 28889.91,
-    "low": 26504.33,
-    "high": 34573.7
+    "price": 29929.15,
+    "low": 26873.08,
+    "high": 36095.48
    },
    {
     "mileage": 100000,
-    "price": 28543.84,
-    "low": 25729.7,
-    "high": 33841.19
+    "price": 28957.82,
+    "low": 26873.08,
+    "high": 35326.62
    },
    {
     "mileage": 110000,
-    "price": 28433.55,
-    "low": 25049.94,
-    "high": 32662.69
+    "price": 28781.28,
+    "low": 25534.42,
+    "high": 34369.59
    },
    {
     "mileage": 120000,
-    "price": 28180.47,
-    "low": 24740.41,
-    "high": 32318.03
+    "price": 28440.58,
+    "low": 25489.74,
+    "high": 34195.52
    },
    {
     "mileage": 130000,
-    "price": 28020.21,
-    "low": 24176.89,
-    "high": 31978.63
+    "price": 28257.44,
+    "low": 24960.5,
+    "high": 33257.39
    },
    {
     "mileage": 140000,
-    "price": 27093.62,
-    "low": 24176.89,
-    "high": 30804.41
+    "price": 27714.84,
+    "low": 24550.6,
+    "high": 32860.83
    },
    {
     "mileage": 150000,
-    "price": 25659.69,
-    "low": 23082.16,
-    "high": 29467.07
+    "price": 26662.21,
+    "low": 23416.87,
+    "high": 30173.87
    },
    {
     "mileage": 160000,
-    "price": 25406.15,
-    "low": 22684.14,
-    "high": 28771.96
+    "price": 26409.49,
+    "low": 22618.2,
+    "high": 28810.35
    },
    {
     "mileage": 170000,
-    "price": 24075.54,
-    "low": 22516.92,
-    "high": 28064.5
+    "price": 25627.41,
+    "low": 22346.96,
+    "high": 27963.39
    },
    {
     "mileage": 180000,
-    "price": 23505.04,
-    "low": 21568.9,
-    "high": 27127.65
+    "price": 25041.37,
+    "low": 21969.54,
+    "high": 27585.61
    },
    {
     "mileage": 190000,
-    "price": 22969.33,
-    "low": 20693.85,
-    "high": 26084.64
+    "price": 24600.56,
+    "low": 21205.7,
+    "high": 26930.5
    },
    {
     "mileage": 200000,
-    "price": 22359.56,
-    "low": 19823.88,
-    "high": 25507.1
+    "price": 23654.37,
+    "low": 20593.68,
+    "high": 26930.5
    },
    {
     "mileage": 210000,
-    "price": 22359.56,
-    "low": 19527.77,
-    "high": 25507.1
+    "price": 23654.37,
+    "low": 20071.9,
+    "high": 26930.5
    },
    {
     "mileage": 220000,
-    "price": 22359.56,
-    "low": 19527.77,
-    "high": 25507.1
+    "price": 23387.14,
+    "low": 20071.9,
+    "high": 26930.5
    },
    {
     "mileage": 230000,
-    "price": 22042.51,
-    "low": 19460.23,
-    "high": 25507.1
+    "price": 23021.02,
+    "low": 20061.87,
+    "high": 26930.5
    },
    {
     "mileage": 240000,
-    "price": 21735.57,
-    "low": 19460.23,
-    "high": 25507.1
+    "price": 22887.31,
+    "low": 20061.87,
+    "high": 26930.5
    },
    {
     "mileage": 250000,
-    "price": 21735.57,
-    "low": 19460.23,
-    "high": 25507.1
+    "price": 22887.31,
+    "low": 20061.87,
+    "high": 26930.5
    },
    {
     "mileage": 260000,
-    "price": 21494.49,
-    "low": 19460.23,
-    "high": 25507.1
+    "price": 22215.84,
+    "low": 20061.87,
+    "high": 26930.5
    },
    {
     "mileage": 270000,
-    "price": 21494.49,
-    "low": 19460.23,
-    "high": 25507.1
+    "price": 22126.13,
+    "low": 20061.87,
+    "high": 26792.36
    },
    {
     "mileage": 280000,
-    "price": 20938.47,
-    "low": 19367.17,
-    "high": 25507.1
+    "price": 22126.13,
+    "low": 20061.87,
+    "high": 26792.36
    },
    {
     "mileage": 290000,
-    "price": 20443.19,
-    "low": 18790.87,
-    "high": 25507.1
+    "price": 21711.13,
+    "low": 20061.87,
+    "high": 25617.97
    },
    {
     "mileage": 300000,
-    "price": 20205.78,
-    "low": 17798.08,
-    "high": 24316.59
+    "price": 20927.04,
+    "low": 19647.04,
+    "high": 25138.56
    }
   ],
   "generations": [
@@ -338,15 +338,15 @@
      },
      {
       "label": "Listed in Germany, 2023",
-      "listings": 824,
-      "median": 16300.0,
+      "listings": 821,
+      "median": 16700.0,
       "km": 150000,
       "years": [
        2007,
        2015
       ],
-      "low": 13000.0,
-      "high": 19700.0
+      "low": 13400.0,
+      "high": 20000.0
      }
     ],
     "examples": [
@@ -363,9 +363,9 @@
       "hp": 211,
       "liters": 2.0,
       "price": 12995.0,
-      "fair_price": 12700.0,
+      "fair_price": 13300.0,
       "verdict": "fair",
-      "difference": 300.0,
+      "difference": -300.0,
       "country": "NL"
      },
      {
@@ -381,9 +381,9 @@
       "hp": 177,
       "liters": 2.0,
       "price": 13440.0,
-      "fair_price": 12200.0,
+      "fair_price": 13400.0,
       "verdict": "fair",
-      "difference": 1300.0,
+      "difference": 0.0,
       "country": "DE"
      }
     ]
@@ -405,7 +405,7 @@
     "market": [
      {
       "label": "Listed in 2025",
-      "listings": 362,
+      "listings": 361,
       "median": 30000.0,
       "km": 87000,
       "years": [
@@ -417,15 +417,15 @@
      },
      {
       "label": "Listed in Germany, 2023",
-      "listings": 875,
+      "listings": 872,
       "median": 30000.0,
       "km": 67000,
       "years": [
        2016,
        2023
       ],
-      "low": 25800.0,
-      "high": 36500.0
+      "low": 25900.0,
+      "high": 36000.0
      }
     ],
     "examples": [
@@ -442,9 +442,9 @@
       "hp": 163,
       "liters": 2.0,
       "price": 29990.0,
-      "fair_price": 26700.0,
+      "fair_price": 29000.0,
       "verdict": "fair",
-      "difference": 3300.0,
+      "difference": 1000.0,
       "country": "BE"
      },
      {
@@ -460,9 +460,9 @@
       "hp": 150,
       "liters": 2.0,
       "price": 29960.0,
-      "fair_price": 31800.0,
+      "fair_price": 33200.0,
       "verdict": "good deal",
-      "difference": -1800.0,
+      "difference": -3200.0,
       "country": "DE"
      }
     ]
@@ -484,35 +484,35 @@
     "market": [
      {
       "label": "Listed in 2025",
-      "listings": 650,
-      "median": 65700.0,
-      "km": 5000,
+      "listings": 529,
+      "median": 65400.0,
+      "km": 6000,
       "years": [
        2025,
        2025
       ],
-      "low": 62300.0,
-      "high": 70000.0
+      "low": 62000.0,
+      "high": 69900.0
      }
     ],
     "examples": [
      {
-      "id": "0ae80530-af80-4967-a25a-e8b2e228a542",
+      "id": "6eec6a1f-cd87-4216-80a7-983fb80dbe01",
       "make": "Audi",
       "model": "A5",
-      "version": "berlina 2.0 tdi mhev+ s line edition quattro 204cv",
+      "version": "TFSI quattro S tronic",
       "segment": "D",
       "year": 2025,
-      "mileage": 5000,
-      "fuel": "Electric/Diesel",
+      "mileage": 6001,
+      "fuel": "Gasoline",
       "gearbox": "Automatic",
       "hp": 204,
       "liters": 2.0,
-      "price": 65900.0,
-      "fair_price": 64000.0,
+      "price": 65400.0,
+      "fair_price": 63600.0,
       "verdict": "fair",
-      "difference": 1900.0,
-      "country": "IT"
+      "difference": 1800.0,
+      "country": "DE"
      }
     ]
    }
@@ -530,9 +530,9 @@
     "gearbox": "Automatic",
     "hp": 190,
     "price": 29950.0,
-    "fair_price": 28300.0,
+    "fair_price": 29100.0,
     "verdict": "fair",
-    "difference": 1700.0,
+    "difference": 800.0,
     "country": "ES"
    },
    {
@@ -547,9 +547,9 @@
     "gearbox": "Automatic",
     "hp": 190,
     "price": 32000.0,
-    "fair_price": 27900.0,
-    "verdict": "overpriced",
-    "difference": 4100.0,
+    "fair_price": 28700.0,
+    "verdict": "fair",
+    "difference": 3300.0,
     "country": "BE"
    },
    {
@@ -564,9 +564,9 @@
     "gearbox": "Automatic",
     "hp": 190,
     "price": 26360.0,
-    "fair_price": 27900.0,
-    "verdict": "fair",
-    "difference": -1500.0,
+    "fair_price": 29000.0,
+    "verdict": "good deal",
+    "difference": -2600.0,
     "country": "DE"
    },
    {
@@ -581,9 +581,9 @@
     "gearbox": "Automatic",
     "hp": 190,
     "price": 36979.0,
-    "fair_price": 28500.0,
+    "fair_price": 29300.0,
     "verdict": "overpriced",
-    "difference": 8500.0,
+    "difference": 7600.0,
     "country": "AT"
    },
    {
@@ -598,9 +598,9 @@
     "gearbox": "Automatic",
     "hp": 190,
     "price": 37900.0,
-    "fair_price": 28300.0,
+    "fair_price": 28800.0,
     "verdict": "overpriced",
-    "difference": 9600.0,
+    "difference": 9100.0,
     "country": "AT"
    },
    {
@@ -615,9 +615,9 @@
     "gearbox": "Automatic",
     "hp": 190,
     "price": 28800.0,
-    "fair_price": 27800.0,
+    "fair_price": 28800.0,
     "verdict": "fair",
-    "difference": 1000.0,
+    "difference": 0.0,
     "country": "IT"
    }
   ],

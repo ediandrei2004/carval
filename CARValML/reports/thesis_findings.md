@@ -97,6 +97,26 @@ Median % error, full form:
 - **Implication.** More data helps where it fills gaps (rare models, old cars, new markets such as Romania), not as raw volume. A million more listings like the current ones would move the overall error from 7.7% to about 7.5%. More *information per car* (condition, equipment, country) would lower the floor itself.
 - **Caveat.** The model size was fixed. Finding 3 shows that much more data also needs a bigger model.
 
+**Follow-up (2026-12-05, eu_v9): bringing the 2023 listings to 2025 prices.** `listing_year` lets the model tell the
+markets apart, but the app and the thesis still showed "2023 and 2025" prices. `src/price_index.py` measures the
+2023→2025 shift on matched cells (same make, line, variant tier, age at listing, fuel, 25k km band; at least 3
+listings on each side; training rows only), per fuel group × age band, shrunk toward the overall shift, and rescales
+the 2023 prices with it:
+
+| fuel | 0-1 y | 2-4 y | 5-8 y | 9-14 y | 15+ y |
+|---|---|---|---|---|---|
+| petrol | −7.7% | −1.3% | +4.2% | +5.2% | −7.6% |
+| diesel | −2.7% | −6.2% | +0.1% | −0.8% | +10.1% |
+| electric | −9.0% | −14.3% | −4.3% | | |
+| plug-in hybrid | −7.4% | −4.3% | −4.7% | | |
+
+Overall −2.2% (1,390 cells, 43,202 listings), in line with DAT's −1.6% for 2025. Electric cars lost the most, as the
+EV price war would predict; nearly-new cars got cheaper, older petrol cars dearer. Accuracy stays the same (eu_v8 vs
+eu_v9: AS24 test MAE 5,021 vs 5,025; Germany 2023 at the listed prices 2,774 vs 2,758), so the point is honesty, not
+accuracy: every training price is now a 2025 price. Pitfall worth a sentence in the thesis: scored against the
+*adjusted* 2023 prices, eu_v9 looks 8.7% better than eu_v8, purely because only eu_v9 learned the adjustment.
+(`reports/compare_eu_v8_eu_v9.md`, `data/processed/eu_v9_price_index.csv`.)
+
 ## 5. "More km never raises the price": a constraint that didn't hold, and a fix that did (2026-10-26)
 
 *Reports: `monotone_experiment.md`, `mileage_smoothing.md`. Code: `src/mileage_curve.py`.*

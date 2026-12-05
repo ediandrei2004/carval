@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-14T23:13:05",
+ "generated": "2026-12-05T18:32:17",
  "market_year": 2025,
  "cars": [
   {
@@ -25,10 +25,10 @@
     "fuel_type": "Gasoline",
     "generation": "C8"
    },
-   "fair_price": 108200.0,
-   "typical_low": 101600.0,
-   "typical_high": 118000.0,
-   "comparable": 213
+   "fair_price": 106100.0,
+   "typical_low": 104900.0,
+   "typical_high": 118300.0,
+   "comparable": 209
   },
   {
    "slug": "porsche-911-carrera-s-992",
@@ -53,10 +53,10 @@
     "fuel_type": "Gasoline",
     "generation": "992"
    },
-   "fair_price": 130400.0,
-   "typical_low": 126400.0,
-   "typical_high": 143800.0,
-   "comparable": 1122
+   "fair_price": 132800.0,
+   "typical_low": 127900.0,
+   "typical_high": 142900.0,
+   "comparable": 1117
   },
   {
    "slug": "bmw-m3-competition-g80",
@@ -81,9 +81,9 @@
     "fuel_type": "Gasoline",
     "generation": "G20"
    },
-   "fair_price": 82800.0,
-   "typical_low": 76600.0,
-   "typical_high": 96500.0,
+   "fair_price": 80600.0,
+   "typical_low": 72800.0,
+   "typical_high": 92400.0,
    "comparable": 173
   },
   {
@@ -108,10 +108,10 @@
     "fuel_type": "Gasoline",
     "generation": "W205"
    },
-   "fair_price": 65400.0,
-   "typical_low": 56500.0,
-   "typical_high": 68600.0,
-   "comparable": 110
+   "fair_price": 66100.0,
+   "typical_low": 62200.0,
+   "typical_high": 67600.0,
+   "comparable": 108
   },
   {
    "slug": "aston-martin-vantage-2020",
@@ -135,9 +135,9 @@
     "drivetrain": "Rear Wheel Drive",
     "fuel_type": "Gasoline"
    },
-   "fair_price": 127900.0,
-   "typical_low": 117800.0,
-   "typical_high": 136600.0,
+   "fair_price": 129700.0,
+   "typical_low": 121900.0,
+   "typical_high": 133700.0,
    "comparable": 61
   },
   {
@@ -163,10 +163,10 @@
     "fuel_type": "Gasoline",
     "generation": "Mk8"
    },
-   "fair_price": 35500.0,
-   "typical_low": 33000.0,
-   "typical_high": 39900.0,
-   "comparable": 67
+   "fair_price": 38600.0,
+   "typical_low": 33500.0,
+   "typical_high": 40100.0,
+   "comparable": 66
   },
   {
    "slug": "porsche-718-cayman-gts-40",
@@ -191,9 +191,9 @@
     "fuel_type": "Gasoline",
     "generation": "982"
    },
-   "fair_price": 95400.0,
-   "typical_low": 87300.0,
-   "typical_high": 101900.0,
+   "fair_price": 97400.0,
+   "typical_low": 82400.0,
+   "typical_high": 99700.0,
    "comparable": 164
   },
   {
@@ -218,9 +218,9 @@
     "fuel_type": "Gasoline",
     "generation": "G30"
    },
-   "fair_price": 72100.0,
-   "typical_low": 68000.0,
-   "typical_high": 81600.0,
+   "fair_price": 71300.0,
+   "typical_low": 67000.0,
+   "typical_high": 80100.0,
    "comparable": 188
   }
  ]
