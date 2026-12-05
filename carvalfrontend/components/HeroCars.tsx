@@ -3,14 +3,15 @@
 import Link from "next/link"
 import { useEffect, useState } from "react"
 
-// The home page's big photo, Cars & Bids style: real cars, one at a time, our own listings first and the
-// featured cars after them. Each slide links to its car. It moves on by itself every few seconds, stops while
+// The home page's big photo, Cars & Bids style: one hero car's photos (outside, inside, details), or, while
+// no listing has photos, the featured cars one by one. Each slide links to its car. It moves on by itself every few seconds, stops while
 // the pointer or keyboard focus is on it, and never moves on its own for people who asked for less motion.
 
 export type HeroSlide = {
   key: string
   href: string
   title: string // "2017 Audi A5"
+  alt?: string // the photo's description, when it differs from the title ("2017 Audi A5, photo 2")
   facts: string // one line under the title
   chipLabel: string // "Asking" / "Fair price"
   chipValue: string
@@ -20,7 +21,7 @@ export type HeroSlide = {
 
 const EVERY_MS = 7000
 
-export default function HeroCars({ slides }: { slides: HeroSlide[] }) {
+export default function HeroCars({ slides, unit = "car" }: { slides: HeroSlide[]; unit?: "car" | "photo" }) {
   const [shown, setShown] = useState(0)
   const [paused, setPaused] = useState(false)
 
@@ -49,7 +50,7 @@ export default function HeroCars({ slides }: { slides: HeroSlide[] }) {
           <img
             key={x.key}
             src={x.photo.src}
-            alt={i === shown ? x.title : ""}
+            alt={i === shown ? (x.alt ?? x.title) : ""}
             className={i === shown ? "opacity-100" : "opacity-0"}
             loading={i === 0 ? "eager" : "lazy"}
             draggable={false}
@@ -88,13 +89,13 @@ export default function HeroCars({ slides }: { slides: HeroSlide[] }) {
         </div>
         {slides.length > 1 ? (
           <div className="flex shrink-0 items-center gap-1">
-            <button type="button" className="icon-btn" aria-label="Previous car" onClick={() => go(-1)}>
+            <button type="button" className="icon-btn" aria-label={`Previous ${unit}`} onClick={() => go(-1)}>
               <Arrow flip />
             </button>
             <span className="t-meta w-12 text-center tabular-nums" aria-live="polite">
               {shown + 1} / {slides.length}
             </span>
-            <button type="button" className="icon-btn" aria-label="Next car" onClick={() => go(1)}>
+            <button type="button" className="icon-btn" aria-label={`Next ${unit}`} onClick={() => go(1)}>
               <Arrow />
             </button>
           </div>

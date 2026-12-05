@@ -6,7 +6,7 @@ import Topbar from "../components/Topbar"
 import home from "../data/home.json"
 import { featuredCars, featuredMarketYear, featuredPhoto, valuationLink } from "../lib/featured"
 import { eur, num } from "../lib/format"
-import { ListingPage, listingName, VERDICT_TEXT } from "../lib/listings"
+import { Listing, ListingPage, listingName, VERDICT_TEXT } from "../lib/listings"
 
 // The home page has one job: get anyone, a grandma included, to their car's value in one click.
 // Everything below the button is for browsing. The numbers come from data/home.json and
@@ -24,25 +24,34 @@ export const revalidate = 60
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL
 
-// Our own published listings with a photo, newest first. If the API is down the page still works, with the
-// featured cars only.
-async function listingSlides(): Promise<HeroSlide[]> {
+// The hero car: the newest published listing with photos, shown photo by photo (outside, inside, details),
+// like the top of a Cars & Bids listing. Without one, or if the API is down, the featured cars take its place.
+async function heroCarSlides(): Promise<HeroSlide[]> {
   try {
     const res = await fetch(`${API_URL}/listings`, { next: { revalidate: 60 } })
     if (!res.ok) return []
     const page: ListingPage = await res.json()
-    return page.items
-      .filter((l) => l.cover_url)
-      .slice(0, 5)
-      .map((l) => ({
-        key: `listing-${l.id}`,
+    const first = page.items.find((l) => l.cover_url)
+    if (!first) return []
+    const full = await fetch(`${API_URL}/listings/${first.id}`, { next: { revalidate: 60 } })
+    if (!full.ok) return []
+    const l: Listing = await full.json()
+    const title = `${l.year} ${listingName(l)}`
+    return [...l.photos]
+      .sort((x, y) => x.position - y.position)
+      .slice(0, 12)
+      .map((p, i) => ({
+        key: `photo-${p.id}`,
         href: `/cars/${l.id}`,
-        title: `${l.year} ${listingName(l)}`,
+        title,
+        alt: `${title}, photo ${i + 1}`,
         facts: [l.title_line || l.engine, `${num(l.mileage)} km`, l.city].filter(Boolean).join(", "),
         chipLabel: "Asking",
         chipValue: eur(l.asking_price),
-        note: l.verdict ? `${VERDICT_TEXT[l.verdict] ?? l.verdict}, says our model · for sale on CarVal` : "For sale on CarVal",
-        photo: { src: `${API_URL}${l.cover_url}`, credit: null, creditUrl: null },
+        note: l.valuation.verdict
+          ? `${VERDICT_TEXT[l.valuation.verdict] ?? l.valuation.verdict}, says our model · for sale on CarVal`
+          : "For sale on CarVal",
+        photo: { src: `${API_URL}${p.url}`, credit: null, creditUrl: null },
       }))
   } catch {
     return []
@@ -67,7 +76,8 @@ function featuredSlides(): HeroSlide[] {
 }
 
 export default async function HomePage() {
-  const slides = [...(await listingSlides()), ...featuredSlides()]
+  const carSlides = await heroCarSlides()
+  const slides = carSlides.length ? carSlides : featuredSlides()
   const f = home.factors
   const pct = (x: number) => `${x > 0 ? "+" : "−"}${Math.abs(Math.round(x))}%`
   const facts: [string, string, string][] = [
@@ -111,7 +121,7 @@ export default async function HomePage() {
             ))}
           </ol>
         </div>
-        <HeroCars slides={slides} />
+        <HeroCars slides={slides} unit={carSlides.length ? "photo" : "car"} />
       </section>
 
       {/* cars worth looking at, each with our price for it */}
