@@ -192,10 +192,16 @@ export const listings = {
   update: (id: number, data: Partial<ReturnType<typeof toPayload>> & { status?: ListingStatus }) =>
     api<Listing>(`/listings/${id}`, jsonBody("PATCH", data)),
   remove: (id: number) => api<void>(`/listings/${id}`, { method: "DELETE" }),
-  addPhotos: (id: number, files: File[]) => {
-    const body = new FormData()
-    files.forEach((f) => body.append("photos", f))
-    return api<Photo[]>(`/listings/${id}/photos`, { method: "POST", body })
+  // one photo per request: the site passes requests on to the API (next.config.ts) only up to 16 MB each, and
+  // a phone's photos together easily pass that. Returns the new photos, in the order they were picked.
+  addPhotos: async (id: number, files: File[]) => {
+    const added: Photo[] = []
+    for (const f of files) {
+      const body = new FormData()
+      body.append("photos", f)
+      added.push(...(await api<Photo[]>(`/listings/${id}/photos`, { method: "POST", body })))
+    }
+    return added
   },
   reorderPhotos: (id: number, photoIds: number[]) => api<Photo[]>(`/listings/${id}/photos/order`, jsonBody("PUT", photoIds)),
   removePhoto: (id: number, photoId: number) => api<void>(`/listings/${id}/photos/${photoId}`, { method: "DELETE" }),

@@ -1,6 +1,6 @@
 // Accounts: talks to the API's /auth routes. The login itself lives in an httpOnly cookie the API sets, so this
 // code never sees or stores a token; every request just says credentials: "include" so the browser sends it.
-// That only works when the site and the API use the same host name (localhost:3000 and localhost:8000, see .env.local).
+// The browser reaches the API through the site's own /api address (see API_URL below), so the cookie is first-party.
 
 export type User = {
   id: number
@@ -9,7 +9,16 @@ export type User = {
   created_at: string
 }
 
-export const API_URL = process.env.NEXT_PUBLIC_API_URL
+/** The API's address. In the browser it's the site's own /api, which next.config.ts passes on to the API
+ *  (localhost:8000). So the site works from any device that can open it (a phone on the same Wi-Fi only needs the
+ *  site's port, and the API stays private to this PC), and the login cookie is always the site's own. On the
+ *  server (pages rendered by Next) it's the API itself, from .env.local. */
+function resolveApiUrl(): string {
+  if (typeof window !== "undefined") return "/api"
+  return process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000"
+}
+
+export const API_URL = resolveApiUrl()
 
 /** fetch against the API with the login cookie, turning error answers into readable messages */
 export async function api<T>(path: string, init: RequestInit = {}): Promise<T> {

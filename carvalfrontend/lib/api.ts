@@ -1,3 +1,5 @@
+import { API_URL } from "./account"
+
 export type PredictionRequest = {
   manufacturer: string
   model: string
@@ -65,7 +67,6 @@ export type IdentifyResponse = {
   candidates: { make: string; model: string; confidence: number }[] // three different model lines, best first
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL
 
 export async function identifyPhoto(photo: File, signal?: AbortSignal): Promise<IdentifyResponse> {
   const body = new FormData()

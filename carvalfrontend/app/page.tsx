@@ -51,7 +51,8 @@ async function heroCarSlides(): Promise<HeroSlide[]> {
         note: l.valuation.verdict
           ? `${VERDICT_TEXT[l.valuation.verdict] ?? l.valuation.verdict}, says our model · for sale on CarVal`
           : "For sale on CarVal",
-        photo: { src: `${API_URL}${p.url}`, credit: null, creditUrl: null },
+        // relative, so it works on a phone too: next.config.ts passes /uploads on to the API
+        photo: { src: p.url, credit: null, creditUrl: null },
       }))
   } catch {
     return []
