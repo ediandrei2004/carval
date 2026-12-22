@@ -73,7 +73,8 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
         4. the split, on EVERY row: a row's split never depends on what is dropped later,
            so eu_v7's and eu_v8's splits agree on every car that both keep
         5. `drop_unused_stock`: brand-new ads → <log_dir>/new_prices.csv, out of the frame
-        6. `clean_rows`: the plausibility rules → <log_dir>/<version>_dropped_rows.csv
+        6. `country_index`: NL / AT / FR prices to German level (src/country_index.py)
+        7. `clean_rows`: the plausibility rules → <log_dir>/<version>_dropped_rows.csv
     `df.attrs["prep"]` records the counts; `log_dir=None` writes no CSVs."""
     from .cleaning import clean_frame, repair_power, split_unused_stock
     from .data_loading_eu import load_eu_enriched
@@ -100,6 +101,12 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
         df = apply_price_index(df, latest_market_year(cfg.sources),
                                (log_dir / f"{cfg.version_tag}_price_index.csv") if log_dir else None)
         prep["price_index"] = df.attrs["price_index"]
+    if getattr(cfg, "country_index", False):
+        # after the year index (Germany 2023 is then on 2025 level, so it can serve as the
+        # German reference) and before the cleaning (its peer medians then compare one market)
+        from .country_index import apply as apply_country_index
+        df = apply_country_index(df, (log_dir / f"{cfg.version_tag}_country_index.csv") if log_dir else None)
+        prep["country_index"] = {"rows_adjusted": df.attrs["country_index"].get("rows_adjusted", 0)}
     if cfg.clean_rows:
         df = clean_frame(df, (log_dir / f"{cfg.version_tag}_dropped_rows.csv") if log_dir else None,
                          cheap_rule=cfg.cheap_outliers)

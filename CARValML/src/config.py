@@ -60,6 +60,10 @@ class TrainingConfig:
     # src/price_index.py: older listings' prices brought to the newest market's level with factors
     # measured on matching cars (train rows only); the listed price stays in `price_listed`
     price_index: bool = False
+    # ── eu_v10 candidates (2026-12-22) ──
+    # src/country_index.py: Dutch, Austrian and French listings brought to German level, per
+    # country x fuel x power band (their registration taxes); the listed price stays in `price_listed`
+    country_index: bool = False
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
