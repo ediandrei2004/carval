@@ -207,6 +207,8 @@ def engine_variant(make, source_make, source_model, clean_model, line, model_tok
     label = str(label)
     if line in {"918", "Carrera GT"}:
         return line, 3
+    if make == "Audi" and str(source_model).strip().lower() == "a1 quattro":
+        return "A1 quattro", 3                          # 2012, 333 built
     if make == "Mercedes-Benz":
         amg = (source_make == "Mercedes-AMG" or "AMG" in source_model.upper() or re.search(r"\bAMG\b", label)
                # AMGs listed under plain entries (C 63 under "C-Klasse T-Modell"): 450+ hp outside

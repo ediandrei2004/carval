@@ -63,7 +63,12 @@ class TrainingConfig:
     # ── eu_v10 candidates (2026-12-22) ──
     # src/country_index.py: Dutch, Austrian and French listings brought to German level, per
     # country x fuel x power band (their registration taxes); the listed price stays in `price_listed`
-    country_index: bool = False
+    # (True = all three, or a tuple of the countries to adjust)
+    country_index: object = False
+    # src/size_features.py: catalog length / width / height / weight and hp per tonne
+    size_features: bool = False
+    # src/cleaning.py "price over twice similar cars", the other side of cheap_outliers
+    pricey_outliers: bool = False
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -174,6 +179,9 @@ IDENTITY_FEATURES = [
     "gen_code", "gen_index", "gen_start", "design_age", "facelift",
     "listing_year",       # not identity, but always known: the API prices in the newest market
 ]
+# the car's size comes from its identity (eu_v10); power per tonne comes and goes with the engine
+IDENTITY_FEATURES += ["length_mm", "width_mm", "height_mm", "curb_weight_kg"]
+FORM_OPTIONAL_FEATURES += ["hp_per_ton"]
 FORM_REQUIRED_FEATURES += IDENTITY_FEATURES
 FORM_FEATURES = FORM_REQUIRED_FEATURES + FORM_OPTIONAL_FEATURES
 
@@ -260,6 +268,20 @@ EU_V9_NOYEAR_CONFIG = replace(
     version_tag="eu_v9_noyear",
 )
 
+# eu_v10 (prepared 2026-12-23, NOT trained yet): meant as the final model. eu_v9 without
+# `listing_year` (it gave brands with few 2025 listings a false discount), plus the car's size,
+# NL / AT / FR prices on German level, and listings over twice similar cars out.
+EU_V10_CONFIG = replace(
+    EU_V9_NOYEAR_CONFIG,
+    numeric_features=EU_V9_NOYEAR_CONFIG.numeric_features
+                     + ["length_mm", "width_mm", "height_mm", "curb_weight_kg", "hp_per_ton"],
+    size_features=True,
+    taxonomy_rules=3,          # 2 + the A1 quattro as a halo version
+    country_index=True,
+    pricey_outliers=True,
+    version_tag="eu_v10",
+)
+
 CONFIGS = {
     "eu_v1": EU_CONFIG,
     "eu_v2": EU_V2_CONFIG,
@@ -272,4 +294,5 @@ CONFIGS = {
     "eu_v9": EU_V9_CONFIG,
     "eu_v9_noindex": EU_V9_NOINDEX_CONFIG,
     "eu_v9_noyear": EU_V9_NOYEAR_CONFIG,
+    "eu_v10": EU_V10_CONFIG,
 }

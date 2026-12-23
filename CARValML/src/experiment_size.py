@@ -32,50 +32,13 @@ import pandas as pd
 
 from . import evaluation as E
 from . import ranges as R
-from .catalog_link import _line_key, load_catalog_engines
 from .config import EU_V9_CONFIG
 from .data_sources import load_frame
+from .size_features import SIZE_COLS, add_size
 from .train_eu import fit_eu_model, predict_point
 
-SIZE_COLS = ["length_mm", "width_mm", "height_mm", "curb_weight_kg"]
-YEAR_GRACE = 1
 REPORT = Path("reports/size_experiment.md")
 RESULTS = Path("data/processed/size_experiment.json")
-
-
-def size_table() -> dict:
-    """(line key, year, tier) -> median size, from the catalog engines on sale that year."""
-    eng = load_catalog_engines()
-    eng["key"] = _line_key(eng["make"], eng["model_line"])
-    eng["phase_end"] = eng["phase_end"].fillna(2100)
-    return {k: g[["phase_start", "phase_end", "variant_tier"] + SIZE_COLS].to_numpy(float)
-            for k, g in eng.groupby("key")}
-
-
-def add_size(df: pd.DataFrame) -> pd.DataFrame:
-    table = size_table()
-    key = _line_key(df["manufacturer"], df["model_line"])
-    combos = pd.DataFrame({"key": key, "year": df["year"], "tier": df["variant_tier"].fillna(0)})
-    out = {}
-    for k, y, t in combos.drop_duplicates().itertuples(index=False):
-        arr = table.get(k)
-        val = [np.nan] * len(SIZE_COLS)
-        if arr is not None and y == y:
-            for grace in (0, YEAR_GRACE):
-                on = (arr[:, 0] - grace <= y) & (y <= arr[:, 1] + grace)
-                if on.any():
-                    same = on & (arr[:, 2] == t)
-                    pick = arr[same if same.any() else on, 3:]
-                    with np.errstate(all="ignore"):
-                        val = list(np.nanmedian(pick, axis=0)) if np.isfinite(pick).any() else val
-                    break
-        out[(k, y, t)] = val
-    vals = np.array([out[r] for r in combos.itertuples(index=False, name=None)], float)
-    df = df.copy()
-    for i, c in enumerate(SIZE_COLS):
-        df[c] = vals[:, i]
-    df["hp_per_ton"] = df["engine_hp"] / df["curb_weight_kg"] * 1000
-    return df
 
 
 def _metrics(part, pred) -> dict:

@@ -105,12 +105,16 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
         # after the year index (Germany 2023 is then on 2025 level, so it can serve as the
         # German reference) and before the cleaning (its peer medians then compare one market)
         from .country_index import apply as apply_country_index
-        df = apply_country_index(df, (log_dir / f"{cfg.version_tag}_country_index.csv") if log_dir else None)
+        only = {} if cfg.country_index is True else {"countries": tuple(cfg.country_index)}
+        df = apply_country_index(df, (log_dir / f"{cfg.version_tag}_country_index.csv") if log_dir else None, **only)
         prep["country_index"] = {"rows_adjusted": df.attrs["country_index"].get("rows_adjusted", 0)}
     if cfg.clean_rows:
         df = clean_frame(df, (log_dir / f"{cfg.version_tag}_dropped_rows.csv") if log_dir else None,
-                         cheap_rule=cfg.cheap_outliers)
+                         cheap_rule=cfg.cheap_outliers, pricey_rule=cfg.pricey_outliers)
         prep["dropped"] = df.attrs["dropped"]
+    if cfg.size_features:
+        from .size_features import add_size
+        df = add_size(df)
     prep["rows_kept"] = int(len(df))
     df = df.reset_index(drop=True)
     df.attrs["prep"] = prep

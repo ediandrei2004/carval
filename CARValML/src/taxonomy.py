@@ -114,6 +114,8 @@ def _audi(model, mv, rules=1):
         return "TT", 2
     if m == "S2":
         return "S2", 1                 # 1990s coupe, its own car
+    if rules >= 3 and m == "A1" and _has(t, r" 1 of 333 | a1 quattro "):
+        return "A1", 3                 # the 2012 A1 quattro (256 hp, 333 built), not an A1 with four-wheel drive
     hit = re.match(r"^RS ?Q(\d)$", m)
     if hit:
         return f"Q{hit.group(1)}", 2

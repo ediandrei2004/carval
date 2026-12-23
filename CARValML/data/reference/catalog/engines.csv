@@ -549,7 +549,7 @@ Audi,A1,A1,base,0,2012,1.4L TFSI CoD 6MT FWD (140 HP),Gasoline,4.0,1395.0,140.0,
 Audi,A1,A1,base,0,2012,1.4L TFSI CoD 7AT FWD (140 HP),Gasoline,4.0,1395.0,140.0,249.0,7-speed automatic (S TRONIC),Front Wheel Drive,3952.0,1740.0,1415.0,1220.0,False,A1
 Audi,A1,A1,base,0,2012,2.0L TDI 6MT FWD (143 HP),Diesel,4.0,1968.0,143.0,320.0,6-speed manual,Front Wheel Drive,3952.0,1740.0,1415.0,1290.0,False,A1
 Audi,A1,A1,base,0,2012,1.4L TFSI 7AT FWD (185 HP),Gasoline,4.0,1390.0,185.0,249.0,7-speed automatic (S TRONIC),Front Wheel Drive,3952.0,1740.0,1415.0,1290.0,False,A1
-Audi,A1,A1,base,0,2012,2.0 TSI 6MT (250 HP),Gasoline,4.0,1984.0,250.0,350.0,6 speed manual,All Wheel Drive,3955.0,1740.0,1415.0,1390.0,True,A1 Quattro
+Audi,A1,A1 quattro,halo,3,2012,2.0 TSI 6MT (250 HP),Gasoline,4.0,1984.0,250.0,350.0,6 speed manual,All Wheel Drive,3955.0,1740.0,1415.0,1390.0,True,A1 Quattro
 Audi,A1,A1,base,0,2015,1.6L TDI 7AT FWD (90 HP),Diesel,3.0,1442.0,90.0,230.0,7-speed automatic,Front Wheel Drive,3973.0,1745.0,1422.0,1120.0,False,A1
 Audi,A1,A1,base,0,2015,1.0L TFSI 5MT FWD (95 HP),Gasoline,3.0,999.0,95.0,160.0,5-Speed manual,Front Wheel Drive,3973.0,1745.0,1422.0,1035.0,False,A1
 Audi,A1,A1,base,0,2015,1.0L TFSI 7AT FWD (95 HP),Gasoline,3.0,999.0,95.0,160.0,7-speed automatic,Front Wheel Drive,3973.0,1745.0,1422.0,1065.0,False,A1

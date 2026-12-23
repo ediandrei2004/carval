@@ -147,7 +147,7 @@ def mask_to_form(X: pd.DataFrame, keep_optional: bool = True) -> pd.DataFrame:
 
 # Optional form fields blanked together (the engine dropdown sets hp + liters).
 DROPOUT_GROUPS = [
-    ["engine_hp", "engine_liters"],
+    ["engine_hp", "engine_liters", "hp_per_ton"],
     ["transmission"],
     ["drivetrain"],
     ["fuel_type"],

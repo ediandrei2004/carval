@@ -1,0 +1,8 @@
+make,model_line,generation,gen_start,gen_end,facelift_year,start_month,facelift_month,note
+Opel,Agila,A,2000,2007,2003,,,DRAFT: check that 2003 is a facelift; the catalog only starts a new phase there
+Opel,Agila,B,2008,2015,,,,DRAFT: check the end (2014 or 2015)
+Opel,Antara,A,2006,2015,2010,,,DRAFT: catalog says 2007-2017; check start and end and whether the facelift is 2010 or 2011
+Opel,Signum,A,2003,2008,2005,,,DRAFT
+Opel,Vectra,A,1988,1995,1992,,,DRAFT
+Opel,Vectra,B,1995,2002,1999,,,DRAFT
+Opel,Vectra,C,2002,2008,2005,,,DRAFT

@@ -19,6 +19,7 @@ from src.config import CONFIGS
 from src.generation_detection import extract_model_family, _lookup_generation
 from src.generations import assign_generations, load_generations, pinned_path
 from src.catalog_link import LineResolver
+from src.size_features import add_size, size_table
 from src.taxonomy import VARIANT_NAMES, line_and_variant, load_brand_tiers, segment_lookup, segment_of
 
 # Which trained model the API serves. Older versions (eu_v1 … eu_v4) are kept on
@@ -61,6 +62,8 @@ _BRAND_TIER = load_brand_tiers().set_index("brand")["tier"].to_dict()
 _SEGMENT = segment_lookup()
 # eu_v6+ were trained on catalog spellings of the model lines ("Model S", "Hatch", "Tucson")
 _RESOLVE = LineResolver() if _CFG.sources else None
+# eu_v10+: length, width, height and weight per line, version tier and year, from the catalog
+_SIZE = size_table() if _CFG.size_features else None
 # the generation table this model was trained with (falls back to the live one for old models)
 _GENERATIONS = load_generations(pinned_path(_CFG.version_tag))
 # (make, line, variant tier) → the old-style model_family eu_v4 still uses as a feature
@@ -119,7 +122,7 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
 
     engine_text = car_data.engine or ""
 
-    return {
+    row = {
         # what the car is (eu_v4)
         "brand_tier": _BRAND_TIER.get(car_data.manufacturer, np.nan),
         "variant_tier": variant_tier,
@@ -166,6 +169,9 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
         "interior_color": car_data.interior_color or np.nan,
         "country_code": np.nan,
     }
+    if _CFG.size_features:
+        row = add_size(pd.DataFrame([row]), _SIZE).iloc[0].to_dict()
+    return row
 
 
 _SUPPORT_NOTES = {

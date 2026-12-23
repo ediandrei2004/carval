@@ -1,0 +1,603 @@
+﻿source,split,manufacturer,model_line,variant_tier,model_version,year,mileage,engine_hp,fuel_type,price,similar,ratio
+de2023,train,BMW,2 Series,0,i Cabrio NAVI/SHZ/PDC/Dakota Leder/,2016,114041.0,136.0,Gasoline,52120.0,11894.0,4.38
+de2023,train,Audi,A1,0,30 TFSI S line Klima LED Alu Einpar,2018,68283.0,116.0,Gasoline,85364.0,19754.0,4.32
+de2023,val,Audi,A3,0,Sportback 1.5 TFSI design AHK Panorama Navi,2018,86670.0,150.0,Gasoline,89628.0,20929.0,4.28
+de2023,train,Volkswagen,Golf,0,Comfortline 2.0 TDI SCR DSG*Navi* Comfortline,2020,70684.0,150.0,Diesel,81517.0,19694.0,4.14
+de2023,val,Mercedes-Benz,A-Class,0,L First Class  GSC 4 Sitzer 22 Mansory,2013,107210.0,122.0,Gasoline,57877.0,14206.0,4.07
+de2023,val,Mercedes-Benz,V-Class,0,d AVANTGARDE*DISTR*LED-ILS*KAM*LEDER*BURM,2016,185000.0,190.0,Diesel,150110.0,37477.0,4.01
+de2023,train,Mercedes-Benz,CLA,0,Urban Navi Pano FOX-Auspuff 8-Fach Alu 1.6l 115...,2016,129500.0,156.0,Gasoline,81308.0,20327.0,4.0
+de2023,val,Audi,A5,0,Sportback advanced 40 TDI Quattro S-tronic,2022,28000.0,204.0,Diesel,172251.0,43674.0,3.94
+de2023,test,BMW,1 Series,0,1er 116i Urban Line,2012,144000.0,136.0,Gasoline,40777.0,10471.0,3.89
+de2023,test,Volkswagen,Beetle,0,Design Lim. (5C1),2014,141000.0,105.0,Diesel,44156.0,11360.0,3.89
+de2023,train,BMW,5 Series,0,520d Aut.,2013,222000.0,184.0,Diesel,46626.0,12106.0,3.85
+de2023,val,Audi,A1,0,Sportback*SHZ*PDC*Klimaaut.*Steuerkette neu*,2014,120000.0,86.0,Gasoline,44092.0,11565.0,3.81
+de2023,test,Mercedes-Benz,E-Class,0,360Kamera Park-Paket Multibeam Spiegel-Pak,2018,95992.0,184.0,Gasoline,122996.0,32732.0,3.76
+de2023,train,Mercedes-Benz,C-Class,0,(BlueTEC) d,2015,173000.0,136.0,Diesel,59984.0,16012.0,3.75
+de2023,train,Volkswagen,T-Roc,0,1.0 TSI Navi|Kamera|Pano|LED,2019,37886.0,116.0,Gasoline,73877.0,19721.0,3.75
+de2023,train,Volkswagen,Golf,0,1.4 tsi Comfortline 125cv E6,2017,60000.0,125.0,Gasoline,69822.0,18753.0,3.72
+de2023,train,Audi,A6,0,3.0TDI qu. AIR|Bose|AHK|Pano|HuD|Matrix,2018,106906.0,272.0,Diesel,130122.0,35039.0,3.71
+de2023,train,Mercedes-Benz,CLA,0,Shooting Brake SCORE NAVI PARKPILOT LED,2016,100400.0,156.0,Gasoline,75053.0,20327.0,3.69
+de2023,test,Audi,TT,0,Coupé 40 TFSI S tronic 2x S line LED Navi 19,2020,24000.0,197.0,Gasoline,131986.0,35898.0,3.68
+de2023,train,Volkswagen,Golf,0,1.6 TDI BlueMotion Technology Lounge,2015,164550.0,110.0,Diesel,38334.0,10505.0,3.65
+de2023,train,Toyota,Aygo,0,X Explore,2022,10.0,72.0,Gasoline,63966.0,17583.0,3.64
+de2023,train,Mercedes-Benz,E-Class,0,4Matic LED NAVI KAMERA GSD,2019,59500.0,184.0,Gasoline,131211.0,36404.0,3.6
+de2023,test,BMW,3 Series,0,Aut|PANO|LED|HUD|KEYLESS|NAVI,2018,184650.0,190.0,Diesel,62988.0,17650.0,3.57
+de2023,train,Mercedes-Benz,A-Class,0,"""SPORTPAKET""+Schiebedach ✅+LEDER+NAVi+XENON+1.HD",2015,108800.0,122.0,Gasoline,57333.0,16118.0,3.56
+de2023,train,BMW,2 Series,0,D  Active Tourer Luxury Line,2015,100840.0,150.0,Diesel,46966.0,13300.0,3.53
+de2023,train,Audi,A5,0,Coupe S Line quatro LED Sound DAB STDHZ Leder,2014,118237.0,245.0,Diesel,73418.0,21135.0,3.47
+de2023,train,Audi,A6,0,quattro/SHZ/LED/BOSE/Head-up/Kamera,2014,204990.0,245.0,Diesel,54565.0,15826.0,3.45
+de2023,train,Volkswagen,Golf,0,VII Lim. Cup BMT Open Sky Euro6,2014,210000.0,150.0,Diesel,34719.0,10096.0,3.44
+de2023,train,BMW,X1,0,20 d xDrive xLine LED*Kamera*Komfortzugang,2017,75836.0,190.0,Diesel,80012.0,23350.0,3.43
+de2023,train,Mercedes-Benz,CLA,0,CLA 180 Urban,2014,88500.0,122.0,Gasoline,71505.0,21041.0,3.4
+de2023,train,Porsche,Cayenne,1,CAYENNE GTS*ADVENTURE EDITION*LAZER*BOSE*LED,2008,160110.0,405.0,Gasoline,48858.0,14448.0,3.38
+de2023,train,Mercedes-Benz,E-Class,0,T CDI  AVANTGARDE 7G STANDHEIZUNG NAVI,2009,219880.0,224.0,Diesel,35225.0,10419.0,3.38
+de2023,val,Mercedes-Benz,A-Class,0,Style,2016,73018.0,122.0,Gasoline,62525.0,18545.0,3.37
+de2023,train,Fiat,500,0,Lim. 1.0 Hybrid GSE DolceVita *SOFORT VERFÜGBAR*,2021,10.0,71.0,Gasoline,51300.0,15292.0,3.35
+de2023,val,Ford,Focus,0,Turnier Titanium Aut. Kamera B&0 LED Navi,2018,83877.0,120.0,Diesel,49870.0,14891.0,3.35
+de2023,train,Audi,A3,0,1.5 TFSI cylinder on demand Sportback S tronic des,2017,78000.0,150.0,Gasoline,67747.0,20270.0,3.34
+de2023,train,Mercedes-Benz,C-Class,0,Coupe *AMG Line*Park-Paket*LED*,2016,75000.0,156.0,Gasoline,78025.0,23585.0,3.31
+de2023,train,Audi,A4,0,Avant 45 TDI quattro S line+LED+PanoDach+Navi,2020,64612.0,231.0,Diesel,104102.0,31409.0,3.31
+de2023,train,Volvo,V40,0,"V40 Inscription/Facelift 2,0d/VOLLLEDER/NAVI/TOP",2018,143720.0,120.0,Diesel,43060.0,13100.0,3.29
+de2023,train,Audi,A4,0,Avant 35 TDI Advanced S-tronic LED Navi ACC AHK PD,2020,34661.0,163.0,Diesel,84426.0,25700.0,3.29
+de2023,train,Volvo,V40,0,T2 Kinetic BUSINESS NAVI LM,2017,60014.0,122.0,Gasoline,46909.0,14302.0,3.28
+de2023,train,Hyundai,i20,0,1.0 T-GDI Select Bluetooth/Klima/LichtAt uvm.,2022,5002.0,101.0,Gasoline,60605.0,18454.0,3.28
+de2023,train,BMW,3 Series,0,318d GT Luxury Line,2019,84000.0,150.0,Diesel,65483.0,20000.0,3.27
+de2023,val,smart,fortwo,0,cabrio TailorMade*BRABUS*122PS*185V-max*,2019,13600.0,90.0,Gasoline,48341.0,14836.0,3.26
+de2023,train,Mercedes-Benz,E-Class,0,CDI T Elegance NAVIGATION+LED+SCHIEBEDACH Navi,2015,164000.0,170.0,Diesel,61576.0,19027.0,3.24
+de2023,val,Ford,Focus,0,Turnier Business,2018,174000.0,120.0,Diesel,36551.0,11316.0,3.23
+de2023,train,Volkswagen,Polo,0,VI 1.6 TDI Highline,2018,50358.0,95.0,Diesel,52016.0,16157.0,3.22
+de2023,train,Ford,Fiesta,0,Cool & Connect Klima 33.000km,2020,33000.0,95.0,Gasoline,49327.0,15474.0,3.19
+de2023,train,Mercedes-Benz,E-Class,0,"E350 CDI Coupe BlueEfficiency-AMG-line 19"" Euro5",2011,175000.0,231.0,Diesel,52074.0,16372.0,3.18
+de2023,train,Mercedes-Benz,A-Class,0,BlueEfficiency+AHK+8xRäder+Garantie+PTS+Sitzheizu,2011,74490.0,116.0,Gasoline,34621.0,10982.0,3.15
+de2023,train,Audi,A6,0,Avant 40 TDI sport *LED*AHK*NAVI*PDC*,2020,69300.0,204.0,Diesel,100382.0,31990.0,3.14
+de2023,train,Porsche,718 Boxster/Cayman,0,718 PDLS+ SAGA NAVI BOSE 20'',2018,29900.0,299.0,Gasoline,187636.0,60000.0,3.13
+de2023,train,Renault,ZOE,0,Experience R110 Z.E. 50 INKL. BATTERIE ☀️SONDERAKT,2021,12136.0,69.0,Electric,58668.0,18824.0,3.12
+de2023,train,Volkswagen,T-Cross,0,Life,2021,7049.0,110.0,Gasoline,71900.0,23127.0,3.11
+de2023,train,Kia,Stonic,0,1.0 T-GDI Vision PDC ALU LENKRAD HEIZBAR,2020,98413.0,101.0,Gasoline,42401.0,13614.0,3.11
+de2023,train,Mercedes-Benz,Sprinter,0,519 MINIBUS TRAVEL 75 EVOBUS REISEBUS Distronic,2022,1300.0,190.0,Diesel,194330.0,62518.0,3.11
+de2023,train,Volkswagen,T-Cross,0,1.0TSI DSG Style LED Navi AHK Kamera ACC LaneAs...,2022,5000.0,110.0,Gasoline,71166.0,23005.0,3.09
+de2023,test,Audi,A5,0,Coupe 2.0 TFSI Sline Sport Leder PDC,2009,192000.0,179.0,Gasoline,36621.0,11906.0,3.08
+de2023,val,Mercedes-Benz,A-Class,0,"7G-TRONIC Navi ,Bi-Xenon-Scheinwerfer, Le",2013,84576.0,122.0,Gasoline,48385.0,15711.0,3.08
+de2023,test,Mercedes-Benz,C-Class,0,"Navi, Klimaautomatik, Bi- Xenon",2012,188641.0,204.0,Gasoline,41830.0,13628.0,3.07
+de2023,train,Volkswagen,Polo,0,"R-Line 1.0 TSI IQ.Light Navi Keyless ACC 17""",2023,1250.0,95.0,Gasoline,68203.0,22234.0,3.07
+de2023,train,Volkswagen,Taigo,0,SOFORT VERFÜGBAR 1.0 TSI LED ACC SHZ PDC AID,2023,60.0,110.0,Gasoline,82050.0,26748.0,3.07
+de2023,val,Volkswagen,T-Roc,0,1.0 TSI OPF Life,2022,9654.0,110.0,Gasoline,73834.0,24025.0,3.07
+de2023,val,Volkswagen,Taigo,0,1.0 TSI Life SHZ LED Lane Assist,2023,6000.0,95.0,Gasoline,67797.0,22110.0,3.07
+de2023,train,Volkswagen,Passat,0,"2.0 TDI HIGHLINE LED+NAVI+ACC+17""",2018,95000.0,150.0,Diesel,62337.0,20348.0,3.06
+as24,train,Mercedes-Benz,V-Class,0,d Aut. VIP extralang,2024,1000.0,237.0,Diesel,284410.0,92995.0,3.06
+de2023,train,Mercedes-Benz,C-Class,0,C-Klasse Lim. C 220 AVANTGARDE LED HEAD-UP NAVI,2014,177000.0,170.0,Diesel,48571.0,15875.0,3.06
+de2023,val,BMW,1 Series,0,118i M Sport LED Navi Sitzheizung,2018,53902.0,136.0,Gasoline,57333.0,18753.0,3.06
+de2023,val,Volkswagen,Polo,0,beats 1.0 TSI NAVI+KLIMA+SOUNDSYSTEM,2018,41373.0,95.0,Gasoline,49457.0,16157.0,3.06
+de2023,train,Audi,A1,0,1.0 TFSI sport Einparkhi/Multilenk/,2018,51050.0,82.0,Gasoline,49932.0,16332.0,3.06
+de2023,val,BMW,2 Series,0,Advantage|H&K|PDC|SHZ|AUTOM.,2017,133400.0,136.0,Gasoline,45283.0,14850.0,3.05
+de2023,train,Audi,A3,0,TFSI Sportback * NAVI * LED * KLIMA * EURO 6,2017,107000.0,116.0,Gasoline,50756.0,16668.0,3.05
+de2023,test,Volvo,V40,0,/Navi/Sitzh./Parksen,2018,121000.0,120.0,Diesel,39786.0,13100.0,3.04
+de2023,train,Volkswagen,T-Roc,0,Life 1.0 TSI digitales Cockpit LED ACC 2-Zonen-Kli,2022,0.0,110.0,Gasoline,73068.0,24025.0,3.04
+de2023,val,Audi,A4,0,2.0 TDi Avant **Navi*SHZ*PDC*Xenon**,2017,142000.0,150.0,Diesel,62057.0,20409.0,3.04
+de2023,train,Audi,A3,0,"*Navi, PDC, Tempomat, SHZ, Xenon*",2018,143200.0,116.0,Diesel,50069.0,16538.0,3.03
+de2023,train,BMW,X1,0,"Roadster sDrive 30i 1.Hd*19""LM*Bi-Xe*Leder*",2010,125000.0,150.0,Gasoline,31548.0,10419.0,3.03
+de2023,train,Mercedes-Benz,A-Class,0,CDI (BlueEFFICIENCY) Style,2013,153700.0,109.0,Diesel,39641.0,13081.0,3.03
+de2023,train,Volkswagen,Taigo,0,"Style 1,0TSI DSG MATRIX KEYLESS PARKLENK",2022,10.0,110.0,Gasoline,75228.0,24842.0,3.03
+de2023,test,Volkswagen,Golf,0,VII Comfortline 1.6 TDI Navi Alu DSG,2019,38185.0,116.0,Diesel,53623.0,17818.0,3.01
+de2023,train,Volkswagen,Polo,0,Highline 1.0 TSI LED+ACTIVE INFO+NAV+ACC+BT+PDC+SI,2018,29810.0,95.0,Gasoline,52111.0,17372.0,3.0
+as24,train,Porsche,Cayenne,1,S LIVREA ROTHMANS,2007,185024.0,385.0,Gasoline,45000.0,15000.0,3.0
+de2023,train,Peugeot,108,0,Hybrid4 300 GT Pack 1.6 Plug-In*ACC*360°*AHK*Stahz,2021,17300.0,72.0,Gasoline,38466.0,12815.0,3.0
+de2023,train,Porsche,Cayenne,1,S Diesel *Pano *Luft *Bose *AHK *Kamera*,2013,197000.0,382.0,Diesel,89304.0,29733.0,3.0
+de2023,train,Audi,A1,0,Sportback 30 TFSI S line,2022,1015.0,110.0,Gasoline,77532.0,25973.0,2.99
+de2023,train,Audi,A3,0,"SPORTBACK ""Attraction"" - NAVI/KLIMA/XENON/PDC",2013,162000.0,122.0,Gasoline,37882.0,12732.0,2.98
+de2023,val,Mercedes-Benz,E-Class,0,E 200/BESTATTUNGSWAGEN/LEICHENWAGEN/EURO6/1.HAND,2018,20000.0,184.0,Gasoline,117846.0,39612.0,2.98
+de2023,test,Audi,A3,0,Limousine 35 TDI NAVI ACC Kamera DAB Advanced,2022,27049.0,150.0,Diesel,96799.0,32558.0,2.97
+de2023,train,Mercedes-Benz,E-Class,0,d Coupe Avantgarde 4Mat*Burmester*PANO*LED*Night*,2019,129000.0,194.0,Diesel,93622.0,31508.0,2.97
+de2023,train,Mercedes-Benz,C-Class,0,"h T 3x AMG NIGHT HEADUP,BURMESTER,KEYLESS",2018,63521.0,231.0,Electric/Diesel,113276.0,38306.0,2.96
+de2023,train,Volkswagen,Caddy,0,2.0 TDI NAVI AHK PDC GUMMIBODEN,2022,15773.0,102.0,Diesel,87542.0,29615.0,2.96
+de2023,train,Volkswagen,Caddy,0,Basis KO 75 CRD SG6,2022,1179.0,102.0,Diesel,87552.0,29615.0,2.96
+de2023,test,Mercedes-Benz,B-Class,0,B 200 CDI DPF BlueEff. CHROM-PAKET 7G-DCT  *2-HAND,2014,121480.0,136.0,Diesel,39641.0,13415.0,2.95
+de2023,train,Peugeot,208,0,ACTIVE PACK PT 75PS *sofort verfürbar*,2023,1450.0,75.0,Gasoline,55297.0,18740.0,2.95
+de2023,val,Audi,A1,0,1.0 TFSI Sportback Sport PDC/SHZ/S-Dach/8Fach,2018,48000.0,95.0,Gasoline,52090.0,17648.0,2.95
+de2023,val,Porsche,Cayenne,1,S Diesel 385PS- PANO- 21 TURBOFELGEN- LUFTFEDERUNG,2016,103000.0,385.0,Diesel,140195.0,47566.0,2.95
+de2023,train,Ford,Fiesta,0,ST-Line 125PS/Cool&Sound-P./Winter-P./PDC,2019,47561.0,125.0,Gasoline,49298.0,16762.0,2.94
+de2023,train,Porsche,Panamera,1,4S Sport Turismo,2018,60500.0,441.0,Gasoline,203180.0,69790.0,2.91
+as24,test,BMW,X4,0,xDrive 30 d*B4+*PROTECTION*GEPANZERT*ARMORED*,2019,119000.0,265.0,Diesel,99960.0,34359.0,2.91
+de2023,train,Ford,EcoSport,0,1.0 **Klima*AHK*PDC*Bluetooth**,2019,95000.0,125.0,Gasoline,45371.0,15584.0,2.91
+as24,val,BMW,X4,0,xDrive 30 d*B4+*SECURITY*GEPANZERT*ARMORED*,2019,137000.0,265.0,Diesel,99960.0,34359.0,2.91
+de2023,train,BMW,5 Series,0,Lim. SHZ / NAVI / KLIMA / BTH / TEMPOMAT /,2014,233329.0,218.0,Diesel,38946.0,13445.0,2.9
+de2023,test,Audi,A4,0,design Avant (8W5),2018,122000.0,150.0,Diesel,58021.0,20027.0,2.9
+de2023,test,Audi,A4,0,QUATTRO+SHZ+KLIMA+SPORTPAKET+XENON,2013,180000.0,177.0,Diesel,36664.0,12646.0,2.9
+de2023,test,Volkswagen,Polo,0,1.0 TSI Comfortline Navi SHZ 2-Zonen-Klimaautom BT,2018,52100.0,95.0,Gasoline,46904.0,16157.0,2.9
+de2023,train,Volkswagen,Golf,0,"SportsvanVII Comfortline BMT/Start-Stopp1,4",2016,30649.0,110.0,Gasoline,47941.0,16575.0,2.89
+de2023,train,Mercedes-Benz,B-Class,0,Autom/69TKM/Navi/Sitzh/Temp/2x PDC/NSW,2010,69567.0,116.0,Gasoline,29980.0,10408.0,2.88
+de2023,test,Porsche,Taycan,0,I Wärmepumpe I Performancebatterie Plus I,2021,31897.0,476.0,Electric,185865.0,64623.0,2.88
+de2023,train,BMW,1 Series,0,d NAVI LED GSD HK Steptronic Sportsitze,2018,72244.0,190.0,Diesel,66072.0,22932.0,2.88
+de2023,train,BMW,i3,0,S Business Navi-Professional LED CarPlay RF-Cam,2019,41100.0,184.0,Electric,59011.0,20481.0,2.88
+de2023,train,Mercedes-Benz,C-Class,0,T CDI Avantgarde*Aut*Klimaaut*Comand*PDC,2014,191825.0,170.0,Diesel,45544.0,15875.0,2.87
+de2023,val,Volkswagen,Taigo,0,"R-Line 1.0 TSI DSG / Pano, Navi, Matrix",2022,11000.0,110.0,Gasoline,70991.0,24842.0,2.86
+as24,train,Mercedes-Benz,V-Class,0,d Aut. VIP extralang,2025,1000.0,237.0,Diesel,257040.0,89800.0,2.86
+de2023,test,Audi,A4,0,2.0 TFSI ultra S-Tronic NAVI+XENON+ACC+PDC,2016,79500.0,190.0,Gasoline,67758.0,23663.0,2.86
+de2023,train,Fiat,Tipo,0,1.3 Mirror*Carplay*Klimaautomatik*Tempomat*,2020,56908.0,95.0,Diesel,37522.0,13101.0,2.86
+de2023,train,Volkswagen,T-Cross,0,Life 1.0 TSI DSD #Navi #Climatronic #PDC,2022,30302.0,110.0,Gasoline,61472.0,21583.0,2.85
+de2023,val,Skoda,Fabia,0,"Combi 1.4 TDI Style, Service buch Skoda",2017,145000.0,90.0,Diesel,31994.0,11213.0,2.85
+de2023,test,Volkswagen,Golf,0,VII 1.0TSI Join LED+NAVI+SITZHZ+++,2018,117600.0,116.0,Gasoline,44814.0,15788.0,2.84
+de2023,val,Mercedes-Benz,GLC,0,d 4Matic 9G-TRONIC Exclusive,2019,81000.0,258.0,Diesel,131247.0,46150.0,2.84
+de2023,train,BMW,3 Series,0,e LASER+ACC+RFK+HiFi+KOMFZ+SHZ+LC PROF,2020,49000.0,292.0,Electric/Gasoline,90941.0,32000.0,2.84
+de2023,test,Renault,Clio,0,Energy TCe 90 Start & Stop LIMITED,2018,38500.0,90.0,Gasoline,35430.0,12499.0,2.83
+de2023,train,Mercedes-Benz,E-Class,0,E220 Lim Avantgarde SitzHeiz PDC Leder Xenon KA,2010,167699.0,170.0,Diesel,38688.0,13686.0,2.83
+de2023,test,Jaguar,XE,0,D180 R-Dynamic SE WINTER-PAKET MERIDIAN 19,2020,41500.0,179.0,Diesel,90779.0,32108.0,2.83
+de2023,train,Mercedes-Benz,C-Class,0,d T Navi Keyless GO ( LED) Elektrisch-Heck,2019,177800.0,194.0,Diesel,63802.0,22509.0,2.83
+de2023,val,Volvo,V40,0,"D2 Kinetic Klimaautom., 5 Jahre Garantie",2018,78700.0,120.0,Diesel,41809.0,14834.0,2.82
+de2023,train,BMW,X1,0,sDrive20i Sport Line DAB LED Navi Komfortzg.,2022,25375.0,178.0,Gasoline,97393.0,34517.0,2.82
+de2023,train,Porsche,Cayenne,1,GTS V 8 Sport / LEDER / NAVI /KAMERA/ PANORAMA,2013,100200.0,420.0,Gasoline,103863.0,36900.0,2.81
+de2023,train,Mercedes-Benz,B-Class,0,(BlueEFFICIENCY) 7G-DCT,2013,73143.0,122.0,Gasoline,41040.0,14596.0,2.81
+de2023,train,Mercedes-Benz,A-Class,0,d/AMG-Line/Kamera/Navi/Sitz-Heiz/Alcantara,2019,99000.0,150.0,Diesel,66609.0,23676.0,2.81
+de2023,train,Volkswagen,Golf,0,VII 1.2 TSI DSG LOUNGE PANO/NAVI/EPH/,2016,68977.0,110.0,Gasoline,41687.0,14866.0,2.8
+de2023,train,Mercedes-Benz,CLA,0,CDI Shooting Brake Urban-Navi-Kamera-,2016,139500.0,136.0,Diesel,53064.0,18976.0,2.8
+de2023,train,Audi,Q3,0,2.0 TDI Sport AHK Navi Xenon Sitzheiz. Tempom,2018,82550.0,150.0,Diesel,70097.0,24992.0,2.8
+de2023,train,Audi,A6,0,2.0 TDI ultra S tronic Top-Ausstattung tauschen,2017,129500.0,190.0,Diesel,72326.0,25936.0,2.79
+de2023,train,Mercedes-Benz,E-Class,0,7G-TRONIC Elegance,2014,97000.0,184.0,Gasoline,68390.0,24554.0,2.79
+de2023,train,Ford,Focus,0,1.0 EcoBoost Trend PDC*DynLi*Lane Assist*,2019,40260.0,101.0,Gasoline,44395.0,16026.0,2.77
+de2023,train,Ford,Fiesta,0,Titanium 1.0 EcoBoost*PANO+NAVI+KAMERA*,2017,42600.0,101.0,Gasoline,37423.0,13556.0,2.76
+de2023,train,Volkswagen,Golf,0,2.0 TDI DSG 4Motion Highline Navi LED AHK,2019,75300.0,150.0,Diesel,51587.0,18695.0,2.76
+de2023,train,Skoda,Citigo,0,1.0 MPI Monte Carlo*KLIMA*DAB*BLUETOOTH*PDC*SCHECK,2018,45000.0,75.0,Gasoline,30229.0,10935.0,2.76
+as24,val,Mercedes-Benz,V-Class,0,d Aut. Luxury extralang,2024,500.0,237.0,Diesel,257040.0,92995.0,2.76
+de2023,train,Hyundai,i10,0,YES! (IA) 1.Hand*SH gepfl.*Euro6*Finanzier mögl,2019,51419.0,67.0,Gasoline,34125.0,12372.0,2.76
+de2023,train,Volkswagen,Taigo,0,1.0 TSI Life DSG Navi LED PDC,2022,6074.0,110.0,Gasoline,68203.0,24842.0,2.75
+de2023,train,BMW,1 Series,0,118d Aut. Sport Line Sitzheizung PDC Navi Bi-Xenon,2014,170000.0,143.0,Diesel,28676.0,10448.0,2.74
+de2023,train,Volkswagen,Golf,0,1.6 TDI BMT DSG Sound * AHK *,2017,78500.0,116.0,Diesel,42509.0,15517.0,2.74
+de2023,test,Audi,A1,0,Sportback 25 TFSI advanced S-tronic Dynamik LED VC,2021,14935.0,95.0,Gasoline,64609.0,23594.0,2.74
+de2023,val,Mercedes-Benz,E-Class,0,/BESTATTUNGSWAGEN/LEICHENWAGEN/EURO6/1.HAND,2018,138000.0,194.0,Diesel,85119.0,31033.0,2.74
+de2023,val,Renault,Megane,0,TCe140 LED EasyLink AAC PDC Alu,2023,18.0,140.0,Gasoline,73852.0,27085.0,2.73
+de2023,train,Toyota,Yaris,0,"1,0 Comfort Neues Modell",2023,2.0,72.0,Gasoline,48549.0,17771.0,2.73
+de2023,test,BMW,1 Series,0,d Schiebedach Xenon Navi Leder,2011,148850.0,177.0,Diesel,32545.0,11932.0,2.73
+de2023,train,Volkswagen,Golf,0,VIII 1.5 eTSI DSG *2x R LINE*STHZG*IQ*PANO*,2020,20900.0,150.0,Gasoline,67953.0,24865.0,2.73
+de2023,val,Mercedes-Benz,A-Class,0,STYLE LED SPURHALTE TEMPOMAT GESCHW PARK,2019,31200.0,163.0,Gasoline,71999.0,26509.0,2.72
+de2023,train,Volkswagen,T-Cross,0,"1.5 TSI DSG Active, Navi, Kamera, LED KL",2022,7380.0,150.0,Gasoline,69227.0,25412.0,2.72
+de2023,train,Volkswagen,Passat,0,"2.0 TDI SCR  Comfortline Navi , L",2015,159980.0,190.0,Diesel,43511.0,15972.0,2.72
+de2023,train,Mercedes-Benz,C-Class,0,CDI DPF (BlueEFFICIENCY) Elegance,2011,179000.0,136.0,Diesel,29272.0,10815.0,2.71
+de2023,train,Audi,Q4 e-tron,0,40 Sportback,2022,6000.0,204.0,Electric,132899.0,49070.0,2.71
+de2023,test,Volkswagen,Golf,0,"VIII Style 1.5 TSI, Matrix-LED, Navi, Climatronic,",2021,5225.0,150.0,Gasoline,77839.0,28748.0,2.71
+as24,train,Mercedes-Benz,V-Class,0,d Aut. VIP extralang,2025,1000.0,237.0,Diesel,243000.0,89800.0,2.71
+de2023,train,Porsche,Macan,1,"S PDK *ALCANTARA*NAVI*21"" ALU*PDC*CAM*",2019,86425.0,354.0,Gasoline,140880.0,51990.0,2.71
+as24,test,Porsche,911,0,Carrera Cabrio,2000,155000.0,300.0,Gasoline,84999.0,31400.0,2.71
+de2023,train,Toyota,Yaris,0,Hybrid Style Selection,2018,61900.0,75.0,Electric/Gasoline,36107.0,13338.0,2.71
+de2023,train,Ford,Focus,0,FOCUS TURNIER ECOBLUE NAVI PDC ALU SPURHALTEASS.,2019,146181.0,120.0,Diesel,35645.0,13225.0,2.7
+de2023,train,Ford,Focus,0,Lim. Titanium *ZAHNRIEMEN NEU*TEMPOMAT*NAVI*PDC*,2013,99999.0,125.0,Gasoline,28412.0,10522.0,2.7
+de2023,train,Ford,Kuga,0,Kuga 1.5 EcoBoost 4x4 Aut. Vignale,2018,45000.0,175.0,Gasoline,63588.0,23513.0,2.7
+de2023,val,Audi,Q3,0,35 TDI 150 S tronic S line LED Nav,2023,10.0,150.0,Diesel,115766.0,42812.0,2.7
+de2023,train,Volkswagen,Golf,0,"Sportsvan VII 1,4 TSI Allstar FINANZIERUNG",2016,84200.0,150.0,Gasoline,44823.0,16627.0,2.7
+de2023,train,Volkswagen,Caddy,0,5 2.0 TDI Klima/Sitzheizung Einparkhilfe,2021,6612.0,75.0,Diesel,65445.0,24316.0,2.69
+de2023,train,Renault,Clio,0,V ZEN 1.0 TCe 90 NAVI+LED+TEMPOMAT+PDC+DAB,2022,20590.0,91.0,Gasoline,44755.0,16608.0,2.69
+de2023,train,Audi,A5,0,2.0 TDI Sportback DPF,2012,255000.0,177.0,Diesel,33737.0,12523.0,2.69
+de2023,train,Volkswagen,Polo,0,Polo 1.0 TSI DSG OPF Highline,2019,30000.0,95.0,Gasoline,47680.0,17728.0,2.69
+de2023,train,Volkswagen,T-Cross,0,T-CROSS 1.5 TSI DSG STYLE LED BLIND SPOT ACC SICHT,2022,25.0,150.0,Gasoline,68171.0,25412.0,2.68
+de2023,train,Porsche,718 Boxster/Cayman,1,Cayman S PDK,2014,83000.0,325.0,Gasoline,157847.0,58959.0,2.68
+de2023,test,Audi,A6,0,Allroad QUATTRO 3.0 TDI LED ACC STHZ AHK BOSE,2018,158514.0,272.0,Diesel,80012.0,29922.0,2.67
+de2023,train,Audi,Q5,0,2.0 TDI S-Line Quattro S tronic,2013,161000.0,177.0,Diesel,51597.0,19348.0,2.67
+de2023,train,BMW,X1,0,"xDrive 18d M SPORT KAMERA,HIFI,PANO,AHK,LED",2017,61300.0,150.0,Diesel,52072.0,19500.0,2.67
+de2023,train,BMW,1 Series,0,d Advantage 1.Hand LED Navigation Sportsitze,2019,102979.0,116.0,Diesel,41275.0,15500.0,2.66
+de2023,train,Mercedes-Benz,E-Class,0,Coupe AMG*7G*LED*MASSAGE*TEMPO*NAVI*LEDER,2016,45741.0,184.0,Gasoline,78077.0,29302.0,2.66
+de2023,test,Porsche,Cayenne,0,*8xAlu*Panorama*AHK*Bi-Xenon*,2016,132400.0,262.0,Diesel,102543.0,38500.0,2.66
+de2023,train,BMW,X2,0,1.8i Headup/NAVIPlus/Kamera/LED/ActiveGuard,2019,51150.0,140.0,Gasoline,63018.0,23825.0,2.65
+de2023,train,Audi,A3,0,Cabriolet Sport TFSI Navi 8-fach Alu Leder,2016,106500.0,150.0,Gasoline,47743.0,18015.0,2.65
+de2023,train,Land Rover,Discovery Sport,0,2.0 TD4 Aut SE Dynamic AWD RFK,2019,86400.0,179.0,Diesel,79275.0,30016.0,2.64
+de2023,train,Land Rover,Range Rover Evoque,0,RR Evoque 2.0 D180 R-Dyn. HSE AWD Nav Pano Kam,2018,67776.0,179.0,Diesel,87012.0,33016.0,2.64
+de2023,train,Seat,Ibiza,0,1.0 MPI Style PDC KLIMA SITZHEIZUNG,2019,17169.0,80.0,Gasoline,37480.0,14192.0,2.64
+de2023,val,Fiat,500,0,(150) Lim. Pop Star Klima & Radio,2019,33862.0,69.0,Gasoline,32555.0,12320.0,2.64
+de2023,train,Volkswagen,Golf,0,"VII Comfortline 1.6 TDI , Navi, Klima, ACC,",2019,56040.0,116.0,Diesel,47054.0,17818.0,2.64
+de2023,test,Volvo,XC40,0,D3 AUTOMATIK / NAVI / KAMERA / SITZHEIZUNG / LED,2018,77800.0,150.0,Diesel,64080.0,24324.0,2.63
+as24,train,Porsche,911,2,911 Turbo Cabrio/MANUALE/ KIT GEMBALLA AVALANCHE 1,2008,69000.0,480.0,Gasoline,230000.0,87315.0,2.63
+de2023,train,Volkswagen,Touran,0,1.6 TDI Trendline*Navi*LED*PDC*Klimatroni,2018,86500.0,116.0,Diesel,57046.0,21726.0,2.63
+de2023,test,BMW,5 Series,0,d xDrive ModernLine LEDER NAVIGATION XENON,2013,229930.0,258.0,Diesel,37607.0,14363.0,2.62
+de2023,train,Volkswagen,Polo,0,"Style IQ.LIGHT MATRIX+KAMERA+16"" ALU+SHZ+PDC+KLIMA",2023,10.0,110.0,Gasoline,67797.0,25838.0,2.62
+de2023,train,Ford,Focus,0,"1.0 ""ST-Line"" Xenon-Navi-PDC-SRA-Klimaauto.-Sit...",2017,59823.0,125.0,Gasoline,41697.0,15928.0,2.62
+de2023,train,Audi,A1,0,Sportback 30 TFSI S LINE LED SOUND SYSTEM 18 Zoll,2021,8199.0,110.0,Gasoline,64077.0,24428.0,2.62
+de2023,train,Porsche,Macan,0,Macan PDK 19 Zoll Kamera PDLS Lenkradhzg.,2018,69690.0,252.0,Gasoline,112060.0,42738.0,2.62
+de2023,val,Hyundai,i10,0,Trend+NaviP*RKam*SitzHeiz*LenkrHeiz*Klima*Pa,2023,1500.0,84.0,Gasoline,45770.0,17508.0,2.61
+de2023,val,Ford,Focus,0,"Trend Turnier 1.5 CDTI,Klima-2Z,PDC,MFL,SHZ,TOP",2017,111308.0,95.0,Diesel,26938.0,10313.0,2.61
+de2023,train,Mercedes-Benz,C-Class,0,Coupe C 180 Night Edition AMG Line,2017,108000.0,156.0,Gasoline,60356.0,23126.0,2.61
+de2023,test,Porsche,Cayenne,1,S Diesel Tiptronic,2013,209850.0,382.0,Diesel,63991.0,24600.0,2.6
+de2023,val,Audi,A5,0,Sportback Sport AKK,2019,71900.0,190.0,Gasoline,74948.0,28834.0,2.6
+de2023,test,Volkswagen,up!,0,move up! BMT 2.HD*KLIMA*S-HEFT*TOP ZUSTAND*,2016,55000.0,60.0,Gasoline,27040.0,10393.0,2.6
+de2023,train,Audi,Q3,0,SPORTBACK S-LINE 35 TFSI S TRONIC (+LEDER+NAVI+,2022,11300.0,150.0,Gasoline,95076.0,36635.0,2.6
+de2023,train,Mercedes-Benz,C-Class,0,Avantgarde Lim. 9G LED~NAVI~KAMERA~SHZ,2019,71000.0,156.0,Gasoline,66089.0,25518.0,2.59
+de2023,test,Volkswagen,Passat,0,Business~R-Line~LED~ACC~,2020,58500.0,150.0,Gasoline,63129.0,24384.0,2.59
+de2023,train,Mercedes-Benz,B-Class,0,BlueEFFICIENCY Klima-Xenon-Chrompaket  Sitzhzg.,2013,84000.0,122.0,Gasoline,37830.0,14596.0,2.59
+de2023,val,Volkswagen,T-Cross,0,Active TSi DSG Rückfahrkamera /ACC-Tempo,2021,16100.0,150.0,Gasoline,69039.0,26627.0,2.59
+de2023,train,Mercedes-Benz,C-Class,0,T CDI BlueEfficiency Automatik Navi PDC,2015,85181.0,136.0,Diesel,51552.0,20014.0,2.58
+de2023,train,Audi,A4,0,quattro 2.0 TFSI S tronic Navi 8-fach,2018,50000.0,252.0,Gasoline,83342.0,32314.0,2.58
+de2023,val,Opel,Crossland,0,"x2020 1,2Turbo+Kamera+beheiz.Lenkrad+sitzheizung",2021,59460.0,131.0,Gasoline,45381.0,17610.0,2.58
+de2023,train,Audi,A3,0,Limousine Limo S-Line 30 TFSI 110PS S-Tronic LE...,2023,2.0,110.0,Gasoline,76149.0,29504.0,2.58
+de2023,train,Volkswagen,Taigo,0,"Life lang 2.0 TSI DSG LÜ, lang, 7-Sitzer, Kamer...",2022,16100.0,95.0,Gasoline,53354.0,20725.0,2.57
+de2023,val,BMW,5 Series,0,d*MPERFORMANCE*MPAKET*KAMERA*CARBON*R19*LED*,2010,154115.0,190.0,Diesel,33231.0,12954.0,2.57
+de2023,train,Ford,Fiesta,0,1.1 Cool&Connect NAVI PDC,2019,24800.0,71.0,Gasoline,32048.0,12480.0,2.57
+de2023,train,Mercedes-Benz,E-Class,0,Cabrio Sportpaket*Navi*Leder*Spur*Totwink,2014,75000.0,184.0,Gasoline,63139.0,24554.0,2.57
+de2023,train,Mercedes-Benz,S-Class,0,BlueTEC / d 4Matic Leder Panorama Head Up 1.Hd,2014,120000.0,258.0,Diesel,99225.0,38599.0,2.57
+de2023,train,Volkswagen,Caddy,0,NAVI AHK HECKFLÜGELTÜREN Bluetooth Klima,2022,20542.0,102.0,Diesel,75877.0,29615.0,2.56
+de2023,train,Toyota,C-HR,0,LED ASSI CarPlay LEDER KLIMA DAB PDCv+h,2022,15000.0,98.0,Electric/Gasoline,68354.0,26744.0,2.56
+de2023,train,Ford,Puma,0,"1.0 EB Hybrid Aut. ST-LINE, Navi, Gjr",2022,12176.0,155.0,Gasoline,62636.0,24469.0,2.56
+de2023,val,Volkswagen,Golf,0,"BMT VII Lim. 2xPDC/17""Alu-Felgen",2017,67846.0,86.0,Gasoline,36412.0,14280.0,2.55
+de2023,val,Volkswagen,Golf,0,VII 2.0 TDI Comfortline ACC Navi PDC,2019,52993.0,150.0,Diesel,55330.0,21694.0,2.55
+de2023,train,Volvo,V40,0,Inscription AWD Navi Leder LED HeadUp AHK,2017,131000.0,120.0,Diesel,27989.0,10990.0,2.55
+de2023,train,BMW,1 Series,0,Baureihe 1 Lim. 5-trg. 116i Xenon Sitzheiz.,2014,126223.0,136.0,Gasoline,28623.0,11207.0,2.55
+de2023,train,BMW,X2,0,xDrive 20d M-Sport LED W-LAN HUD AHK PANO,2018,59167.0,190.0,Diesel,69046.0,27193.0,2.54
+de2023,train,Ford,Focus,0,ST-LINE 1.0 Hybrid iACC/LED/Navi/,2021,19995.0,155.0,Electric/Gasoline,63177.0,24860.0,2.54
+de2023,train,Audi,A1,0,25TFSI MMi Smartph-Int Sitzh Einpa,2022,7300.0,95.0,Gasoline,54402.0,21382.0,2.54
+de2023,train,Volkswagen,Golf,0,2.0 TDI BlueMotion Technology DSG Lounge,2015,112000.0,150.0,Diesel,36942.0,14542.0,2.54
+de2023,train,Audi,A1,0,Sport Navi Bi-Xenon Sitzheig. Allwetter,2015,93800.0,125.0,Gasoline,39909.0,15736.0,2.54
+de2023,train,Mercedes-Benz,A-Class,0,B.Tec 4Matic |AMG-LINE|ACC|K-GO|7-SITZER|,2013,95000.0,156.0,Gasoline,47344.0,18626.0,2.54
+de2023,val,Ford,Focus,0,Focus 1.0 EcoBoost Start-Stopp-System COOL,2018,54840.0,125.0,Gasoline,44793.0,17711.0,2.53
+de2023,val,Renault,Twingo,0,1.0 SCe Limited *LIM*ALU*GARANTIE*,2018,42243.0,69.0,Gasoline,26049.0,10315.0,2.53
+de2023,test,Volkswagen,Taigo,0,R-Line 1.5 TSI +DSG+KAMERA+PARKLENKASS.+KEYLESS+LE,2023,652.0,150.0,Gasoline,73820.0,29158.0,2.53
+de2023,train,Volkswagen,Golf,0,e-Golf Navi LED e-Sound,2018,22500.0,136.0,Electric,49696.0,19650.0,2.53
+de2023,train,Volvo,V60,0,D3 Momentum,2019,63042.0,150.0,Diesel,54411.0,21562.0,2.52
+de2023,train,BMW,X3,0,xDrive20d ZA Advantage HiFi LED AHK Shz,2019,78956.0,190.0,Diesel,77876.0,30922.0,2.52
+de2023,train,Volkswagen,T-Cross,0,"1,0 TSI Life + Navi + ACC + Rear View",2019,36900.0,116.0,Gasoline,52021.0,20706.0,2.51
+as24,train,Mercedes-Benz,V-Class,0,d Aut. VIP extralang,2024,1000.0,237.0,Diesel,233240.0,92995.0,2.51
+de2023,test,Audi,A1,0,A1 1.0 TFSI ultra Sportback design,2018,35000.0,95.0,Gasoline,44240.0,17648.0,2.51
+de2023,train,Hyundai,i10,0,1.2 Trend *1.Hd*Top Zustand*,2018,32558.0,87.0,Gasoline,30001.0,11987.0,2.5
+de2023,test,Ford,Tourneo,0,300 L1H1 VA Trend,2015,110000.0,101.0,Diesel,36351.0,14542.0,2.5
+de2023,train,Ford,Focus,0,Turnier Business 1.5 TDCi +GRA+Ambiente+My Key,2018,41500.0,120.0,Diesel,37007.0,14791.0,2.5
+de2023,train,Mercedes-Benz,C-Class,0,"h T 3x AMG NIGHT HEADUP,BURMESTER,KEYLESS",2018,63521.0,204.0,Diesel,70839.0,28320.0,2.5
+de2023,train,Mercedes-Benz,V-Class,0,V300 4Matic extralang ©Rovelver Premium Plus VIP,2021,100.0,238.0,Diesel,170833.0,68250.0,2.5
+de2023,train,Mitsubishi,Space Star,0,Select + 1.2 CVT *Klima*Bluetooth*Alu*Multif.Lenkr,2023,10.0,71.0,Gasoline,36917.0,14770.0,2.5
+de2023,train,Mercedes-Benz,C-Class,0,T CDI*BlueEfficiency*Automatik*Avantgarde*,2014,196524.0,170.0,Diesel,39681.0,15875.0,2.5
+de2023,val,Fiat,Tipo,0,1.4 16V Pop,2017,67573.0,95.0,unknown,27093.0,10841.0,2.5
+de2023,train,BMW,i3,0,(120 Ah) Navi Glasdach Sitzhz 2J-BPS.GARANTIE,2021,24002.0,170.0,Electric,59534.0,23788.0,2.5
+as24,test,Porsche,718 Boxster/Cayman,2,718 4.0 RS pdk WEISSACH PACK (718),2024,100.0,500.0,Gasoline,449999.0,179900.0,2.5
+de2023,train,Porsche,718 Boxster/Cayman,0,718 PDK+PCM+SPORTABGASAN.+1.HAND+17.000KM,2017,17500.0,299.0,Gasoline,149057.0,59939.0,2.49
+de2023,train,Jeep,Compass,0,80th  Anniversary  150PS,2021,17.0,150.0,Gasoline,78727.0,31560.0,2.49
+de2023,train,BMW,2 Series,0,I A Navi Mehrzonenklima 2-Zonen-Klimaautom Klimaau,2016,60000.0,136.0,Gasoline,46638.0,18714.0,2.49
+de2023,train,Volkswagen,Golf,0,Lounge BMT VI*Automatik*2.Hand*Scheckheft gepflegt,2015,139023.0,140.0,Diesel,33546.0,13552.0,2.48
+de2023,train,BMW,3 Series,0,"i Lim. MODERN mit TÜV/AU-Neu,BMW-Scheckheft…",2013,128000.0,184.0,Gasoline,40935.0,16530.0,2.48
+de2023,train,Porsche,Macan,1,S Diesel Leder beige Panorama 1.Hand,2016,71566.0,258.0,Diesel,107751.0,43551.0,2.47
+de2023,val,Mercedes-Benz,B-Class,0,"Klima , Navigation , Anhängerkupplung",2013,87000.0,156.0,Gasoline,38820.0,15774.0,2.46
+de2023,test,Volkswagen,T-Cross,0,1.0 TSI DSG ACTIVE | NAVI | ACC | SITZH.,2022,10855.0,110.0,Gasoline,56664.0,23005.0,2.46
+as24,train,Mercedes-Benz,V-Class,0,d  4M XLVIP MASSA SKY STARS TV LUXURY STHZG,2024,23500.0,237.0,Diesel,228880.0,92995.0,2.46
+de2023,val,Volkswagen,Golf,0,1.5 TSI Join Navi AHK,2019,24350.0,131.0,Gasoline,47354.0,19264.0,2.46
+de2023,train,Volkswagen,Golf,0,VII 1.5 TSI DSG Navi Stdhz P-Dach Dig.Cockp,2019,22517.0,131.0,Gasoline,47335.0,19264.0,2.46
+de2023,train,Volkswagen,Passat,0,BlueMotion DSG Standheizung AHK,2013,169000.0,140.0,Diesel,26692.0,10915.0,2.45
+de2023,train,Renault,Clio,0,TCe 90 ZEN inkl. Winterkompletträder,2022,2064.0,91.0,Gasoline,40609.0,16608.0,2.45
+de2023,val,Renault,Clio,0,Limited,2020,88854.0,76.0,Gasoline,27604.0,11286.0,2.45
+de2023,train,Ford,Puma,0,"ST-Line*Hybrid-1,0-92kW*NAVI*Ab.TEMP*LED*6d-T.*",2020,22920.0,125.0,Gasoline,53076.0,21680.0,2.45
+de2023,train,Audi,A1,0,"1.4 TFSI sport, HU 04/25, unfallfrei, Scheckheft ✔",2016,53100.0,125.0,Gasoline,42727.0,17486.0,2.44
+de2023,train,Audi,A3,0,Sportback 40 TFSI e advanced Matrix-LED Navi,2021,31100.0,204.0,Electric/Gasoline,65913.0,27065.0,2.44
+de2023,train,Volkswagen,Taigo,0,Style 1.5 l TSI DSG PDC/App-Connect/ALU,2022,10000.0,150.0,Gasoline,69699.0,28572.0,2.44
+de2023,val,Mercedes-Benz,V-Class,0,L Edt. AMG/Night/AHK/Sthzg/MBux/Burmester,2021,39631.0,190.0,Diesel,149074.0,61116.0,2.44
+de2023,train,Ford,Fiesta,0,1.1 Cool&Connect 1Hd.+PDC+AppLink+EcoCoach,2019,55367.0,86.0,Gasoline,33296.0,13688.0,2.43
+de2023,train,Mercedes-Benz,V-Class,0,d AVANTGARDE Lang LED/Klima/AHK/Kamera Basic/Navi,2021,34900.0,190.0,Diesel,148491.0,61116.0,2.43
+de2023,train,Volvo,V40,0,R-Line#Panorama#Parkpilot#8-fach bereift#,2015,131999.0,150.0,Diesel,34047.0,14000.0,2.43
+de2023,train,Renault,Clio,0,Energy TCe 90 eco Start+Stop,2019,22820.0,90.0,Gasoline,30968.0,12727.0,2.43
+de2023,val,Mercedes-Benz,C-Class,0,"Aut.Sportcoupe,Kompr.,Pano,Bi-Xenon",2008,82376.0,143.0,Gasoline,25860.0,10622.0,2.43
+de2023,test,Volkswagen,Taigo,0,1.0 TSI Style IQ.LIGHT*IQ.DRIVE*VIR.C*KAM,2022,5500.0,110.0,Gasoline,60458.0,24842.0,2.43
+de2023,train,Volkswagen,T-Roc,0,1.5 TSI Sport Klima Navi Sitzheizung Leder,2019,45621.0,150.0,Gasoline,57210.0,23667.0,2.42
+de2023,train,BMW,X1,0,X1 sDrive18i xLine,2014,132000.0,150.0,Gasoline,31568.0,13036.0,2.42
+de2023,train,Audi,A3,0,Sportback Ambition,2015,153732.0,150.0,Gasoline,33868.0,14019.0,2.42
+de2023,train,Ford,Focus,0,Turnier 1.5 EcoBoost Aut. ST-LINE X LED,2021,21477.0,150.0,Gasoline,60278.0,24860.0,2.42
+de2023,train,Mercedes-Benz,B-Class,0,"Cabrio 7G-TR*Nav*Sport*Airscarf*1.Hand*ab4,99%*",2015,63800.0,122.0,Gasoline,40644.0,16803.0,2.42
+de2023,train,Peugeot,208,0,Active Pack 75Sitzheizung Carplay/Android Auto,2022,70.0,75.0,Gasoline,40610.0,16792.0,2.42
+de2023,train,Audi,A7,0,Sportback 55 TFSIe quattro S tronic PANO HEAD KAM,2020,46871.0,367.0,Electric/Gasoline,123281.0,51175.0,2.41
+de2023,train,Porsche,Cayenne,1,S ''21-Zoll Panorama Luftfederung BOSE'',2018,67820.0,441.0,Gasoline,151151.0,62600.0,2.41
+de2023,val,Ford,Fiesta,0,1.1 Cool & Connect Navi Sitzh Klima Einpa,2020,24990.0,86.0,Gasoline,34894.0,14512.0,2.4
+de2023,train,Seat,Ibiza,0,1.0 TSI FR LED/PDC/FULL LINK/SHZ/ALU,2022,14783.0,95.0,Gasoline,41911.0,17462.0,2.4
+de2023,train,Mercedes-Benz,E-Class,0,BlueTEC 9G-TRONIC Avantgarde,2014,201000.0,170.0,Diesel,37607.0,15678.0,2.4
+de2023,train,Mercedes-Benz,E-Class,0,BINZ Bestattungswagen / Leichenwagen,2009,188104.0,170.0,Diesel,29718.0,12393.0,2.4
+de2023,train,Audi,A3,0,Limousine 35 TDI S line PDC SHZ KAMERA LED,2022,8828.0,150.0,Diesel,77823.0,32558.0,2.39
+de2023,train,Audi,A3,0,Limousine 35 TDI NAVI AHK Virtual Advanced,2022,9948.0,150.0,Diesel,77823.0,32558.0,2.39
+de2023,test,Ford,Fiesta,0,Active HYBRID TOP-AUSSTATTUNG,2020,34509.0,125.0,Electric/Gasoline,40113.0,16762.0,2.39
+de2023,val,Porsche,Cayenne,0,Matrix Bose Standheizung Panorama RüKamera,2019,62100.0,340.0,Gasoline,140880.0,59000.0,2.39
+de2023,train,Audi,A3,0,Sportback 35 TFSI Standheizung 1. HAnd,2020,175000.0,150.0,Gasoline,54694.0,22903.0,2.39
+de2023,train,Volkswagen,Golf,0,VIII Variant 1.5TSI Life LEDmatrix AHK Pano Key...,2022,10000.0,150.0,Gasoline,70788.0,29785.0,2.38
+de2023,train,Ford,Puma,0,Titanium*NAVI*ALU*PDC*Winterpaket*,2020,40500.0,155.0,Gasoline,53244.0,22331.0,2.38
+de2023,train,Ford,Fiesta,1,"Fiesta 1.5 EcoBoost ST- Vollausstat,Garantie,Leder",2019,19240.0,200.0,Gasoline,49318.0,20708.0,2.38
+de2023,val,Citroen,C3,0,Shine Pack 1.2 SHZ PDC KAMERA DAB,2022,25720.0,110.0,Gasoline,47543.0,20005.0,2.38
+de2023,train,Volkswagen,Golf,0,VII Variant 1.4+TGI+TRENDL.+NAVI+MFL+SHZ+,2018,38383.0,110.0,CNG,42719.0,17930.0,2.38
+de2023,test,Audi,A3,1,Cabriolet 2.0 TFSI S tronic quattro B&O,2020,42413.0,300.0,Gasoline,86708.0,36500.0,2.38
+de2023,train,Kia,Stonic,0,1.0 T-GDI Vision PDC ALU LENKRAD HEIZBAR,2020,96073.0,101.0,Gasoline,32383.0,13614.0,2.38
+de2023,train,Volkswagen,T-Roc,0,"T-ROC 1.0TSI +SONDERLEASING o. 3,99% FINANZIERUN",2022,16157.0,110.0,Gasoline,56904.0,24025.0,2.37
+de2023,train,Audi,A1,0,25 TFSI advanced Smartphone-Interfa,2021,21384.0,95.0,Gasoline,55918.0,23594.0,2.37
+de2023,val,Volkswagen,Golf,0,"United VIII 1,0 TSI United Garnatie bis 05.2025",2021,9000.0,110.0,Gasoline,56628.0,23914.0,2.37
+de2023,train,Ford,Focus,0,1.5EcoBlue*KAMERA*NAVI*KLIMA*TEMP*PDC*SZ*TÜVneu,2019,67000.0,120.0,Diesel,35541.0,14980.0,2.37
+de2023,val,Seat,Ibiza,0,S/S - Style- SHZ-PDC-Multi-Alu-BT,2018,58050.0,75.0,Gasoline,32409.0,13692.0,2.37
+de2023,train,Volkswagen,Caddy,0,TDI*DSG AHK Tempom Panodach SHZ PDCv+h Alu,2022,5488.0,122.0,Diesel,79759.0,33663.0,2.37
+de2023,train,Audi,A1,0,Sportback Attraction Klima Sitzheizung  APS,2014,106000.0,122.0,Gasoline,30507.0,12880.0,2.37
+de2023,test,BMW,X1,0,"sDrive20i M-Sport Aut Nav HuD PDC+RFK HiFi 19""",2020,18764.0,192.0,Gasoline,78914.0,33489.0,2.36
+de2023,train,Audi,A3,0,2.0 TDI S tronic Ambition,2013,143000.0,150.0,Diesel,32745.0,13892.0,2.36
+de2023,train,Volkswagen,T-Roc,0,1.5 TSI DSG Style Navi LED AHK ACC,2022,26400.0,150.0,Gasoline,69514.0,29504.0,2.36
+de2023,train,Fiat,Tipo,0,Kombi T-Jet 88KW Mirror Benzin Schalter,2020,43160.0,120.0,Gasoline,39452.0,16722.0,2.36
+de2023,val,Nissan,Qashqai,0,1.3 DIG-T Shiro Navi Kamera SHZ DAB Assist,2021,84950.0,140.0,Gasoline,46358.0,19613.0,2.36
+de2023,train,Porsche,Panamera,0,"4 Sport Turismo *Luft, BOSE, Panorama*",2019,78300.0,330.0,Gasoline,150843.0,63925.0,2.36
+de2023,train,Seat,Leon,0,1.6 TDI Start&Stop Style,2017,141057.0,110.0,Diesel,31844.0,13469.0,2.36
+de2023,train,Renault,Twingo,0,SCe 70 Life R & GO-Klima-Paket SERVO 5-Türen,2019,12800.0,69.0,Gasoline,25542.0,10842.0,2.36
+de2023,test,Ford,Focus,0,1.0 EcoBoost Turnier Titanium SHZ LHZ,2020,76080.0,125.0,Gasoline,40439.0,17235.0,2.35
+de2023,train,Peugeot,2008,0,Allure 1.2 PureTech EU6d-T ALL PURTECH 130 Navi Ap,2018,46683.0,131.0,Gasoline,40132.0,17096.0,2.35
+de2023,val,Volkswagen,Golf,0,VI Plus 1.4 TSI Match DSG SHZ PDC V+H,2012,96200.0,122.0,Gasoline,27234.0,11570.0,2.35
+de2023,train,Volkswagen,Caddy,0,2.0 TDI DSG Kombi AHK GRA Bluetooth Allwetterre...,2021,6889.0,122.0,Diesel,74218.0,31616.0,2.35
+de2023,train,BMW,5 Series,0,d xDrive Touring *Pano*Navi*Bi-Xenon*,2013,296000.0,258.0,Diesel,33727.0,14363.0,2.35
+de2023,train,Volkswagen,Passat,0,1.4 TSI ActiveInfo LED Navi ACC,2018,77912.0,150.0,Gasoline,47627.0,20348.0,2.34
+de2023,train,Volkswagen,T-Roc,0,2.0 TDI DSG R-Line,2019,96012.0,150.0,Diesel,52684.0,22500.0,2.34
+de2023,train,Opel,Corsa,0,F AUTOMATIK NAV LED DIG-DISPLAY TEMPOMAT APPLE/AND,2022,12247.0,101.0,Gasoline,40333.0,17254.0,2.34
+de2023,train,Volkswagen,Caddy,0,Maxi behindertengerechter Umbau,2013,196000.0,102.0,Diesel,29763.0,12746.0,2.34
+de2023,train,Mercedes-Benz,C-Class,0,CGI Coupe Edition C Garantie* AMG* TÜV Neu,2014,58144.0,156.0,Gasoline,53658.0,22888.0,2.34
+de2023,train,Volkswagen,Taigo,0,1.5 TSI DSG R-Line,2023,50.0,150.0,Gasoline,67797.0,29158.0,2.33
+de2023,train,Volkswagen,up!,0,sound up! BMT/Start-Stopp PDC KLIMA SHZ,2018,49900.0,75.0,Gasoline,26895.0,11540.0,2.33
+de2023,train,Opel,Corsa,0,F Edition Navi Regensensor Rückfahrkamera,2023,5.0,101.0,Gasoline,48457.0,20819.0,2.33
+de2023,train,Mercedes-Benz,C-Class,0,"T 4M AVANTGARDE BURMESTER,ILS,SITZKLIMA,SH",2015,99341.0,204.0,Diesel,58071.0,24914.0,2.33
+de2023,train,Toyota,Yaris,0,"1,5-l-Dual-VVT-iE *Klimaautomatik*Tempomat",2019,35700.0,111.0,Gasoline,34421.0,14769.0,2.33
+de2023,test,Porsche,Panamera,0,4 E-Hybrid LED Bose Pano Spur InnoDrive ACC Kmera,2018,104280.0,462.0,Electric/Gasoline,132417.0,56890.0,2.33
+de2023,train,Audi,Q3,0,2.0 TDI NAVI SHZ PDC MFL TOP ZUSTAND 1.HAND,2013,118000.0,140.0,Diesel,35523.0,15251.0,2.33
+de2023,val,Volkswagen,Golf,0,VII Lim.2.0TDI R-Line Paket !! 145TKM Tüv,2016,145000.0,150.0,Diesel,37051.0,15917.0,2.33
+de2023,val,Ford,Focus,0,Lim. Champ. Navi Park Assist SHZ +WR uvm.,2013,75400.0,125.0,Gasoline,24508.0,10522.0,2.33
+de2023,train,Mercedes-Benz,E-Class,0,E 350 T CDI 4MATIC MIT AMG-SPORTPAKET !!!,2010,190000.0,231.0,Diesel,32249.0,13892.0,2.32
+de2023,train,Volkswagen,Golf,0,Trendline 1.0 TSI,2019,69167.0,116.0,Gasoline,36497.0,15744.0,2.32
+de2023,test,BMW,5 Series,0,d Touring Inno-Paket * Business-Paket * UVM,2019,80700.0,190.0,Diesel,64732.0,27951.0,2.32
+de2023,val,Mercedes-Benz,C-Class,0,T CDI DPF 4Matic (BlueEFFICIENCY) 7G-TRONIC Avantg,2011,292800.0,231.0,Diesel,24410.0,10513.0,2.32
+de2023,val,Ford,Focus,0,Turnier 1.5 Bi-Xenon/Kamera/Navi/SHZ/LHZ,2017,109980.0,150.0,Gasoline,33253.0,14355.0,2.32
+de2023,train,Opel,Crossland,0,"1.2T Edition Navi,PDC,RückfahrK",2022,13750.0,131.0,Gasoline,48927.0,21131.0,2.32
+de2023,train,Porsche,Cayenne,1,"S 4,2 V8 D*Chrono*Pano*ACC*Bose*Carbon*",2017,146890.0,385.0,Diesel,111055.0,47817.0,2.32
+de2023,train,Porsche,Macan,0,T blau-sw/Pano/1BK/LED/360/ACC/Bose/Spu/20,2022,8700.0,265.0,Gasoline,161461.0,69938.0,2.31
+de2023,val,Land Rover,Defender 110,0,110 X-Dynamic S,2023,15.0,249.0,Diesel,189405.0,82103.0,2.31
+de2023,train,Audi,A4,0,Avant 2.0 TFSI quattro design AHK SHZ NAVI,2018,68900.0,252.0,Gasoline,69722.0,30230.0,2.31
+de2023,train,Toyota,C-HR,0,"Hybrid Team D 2,0  + AHK + Garantie + + +",2020,40180.0,184.0,Electric/Gasoline,59348.0,25811.0,2.3
+de2023,val,Audi,A3,0,1.5 TFSI cylinder on demand Sportback,2018,50000.0,150.0,Gasoline,55123.0,23960.0,2.3
+de2023,train,Mercedes-Benz,C-Class,0,BT d AVANTGARDE *COMAND*LED*LEDER*PDC*,2014,184000.0,170.0,Diesel,36515.0,15875.0,2.3
+de2023,val,BMW,X1,0,xDrive20d,2015,84078.0,190.0,Diesel,44923.0,19504.0,2.3
+de2023,train,Opel,Astra,0,K 5t 2020 NAVI AHK SITZHEIZUNG KAMERA LED,2020,43699.0,131.0,Gasoline,39283.0,17235.0,2.28
+de2023,train,Seat,Leon,0,ST Style 1.2 TSI Lichtsensor Klimaautomatik Start-,2016,100200.0,110.0,Gasoline,25435.0,11160.0,2.28
+de2023,val,Ford,Fiesta,0,Vignale ACC/EASY/WINTER/LED/B&O/SICHERH.,2019,15000.0,140.0,Gasoline,39354.0,17265.0,2.28
+de2023,train,Volkswagen,Passat,0,1.5 TSI Highline R-Line DSG LED / ACC / Navigation,2019,44590.0,150.0,Gasoline,52435.0,23040.0,2.28
+de2023,train,Jeep,Compass,0,Limited 1.4l MultiAir 170PS 4x4,2020,41793.0,170.0,Gasoline,60277.0,26390.0,2.28
+de2023,val,Volkswagen,Caddy,0,Style 2.0 TDI *KAMERA*SHZ*NAV*LED*PDC*VC*,2022,13172.0,122.0,Diesel,76762.0,33663.0,2.28
+de2023,train,Audi,A4,0,"MMI Navi,SHZ,Virtual Cockpit,PDC,GRA",2018,99700.0,190.0,Electric/Gasoline,59066.0,25936.0,2.28
+de2023,test,Volkswagen,T-Roc,0,1.5TSI DSG Style LED Navi AHK Massagesitz Lane+...,2022,8015.0,150.0,Gasoline,67344.0,29504.0,2.28
+de2023,val,Volkswagen,Tiguan,0,2.0 TDI DSG Highline,2018,78822.0,150.0,Diesel,56980.0,24980.0,2.28
+de2023,train,Volkswagen,Golf,0,ZV- Sitzh.- LED-Tagfahrlicht- Temp.- Automatik !!!,2017,66269.0,150.0,Diesel,41959.0,18436.0,2.28
+de2023,train,Ford,Fiesta,0,Cool & Connect,2017,63780.0,86.0,Gasoline,23402.0,10320.0,2.27
+de2023,train,Audi,A1,0,allstreet 30 TFSI basis *LED*PDC*VIRT.C*,2023,1500.0,110.0,Gasoline,62027.0,27353.0,2.27
+de2023,train,Volkswagen,Tiguan,0,1.5 TSI DSG Life | NAVI | AHK | LED |,2021,3319.0,150.0,Gasoline,76645.0,33728.0,2.27
+de2023,train,Ford,Fiesta,0,Titanium (CCN) Original 7.200 km,2017,7500.0,101.0,Gasoline,37006.0,16304.0,2.27
+de2023,train,Volkswagen,Polo,0,1.2 / SITZHEIZUNG/ KLIMA,2013,84700.0,69.0,Gasoline,23151.0,10207.0,2.27
+de2023,train,Volkswagen,Caddy,0,"""PanAmericana"" KO Life 90 CRD SG6",2022,5366.0,122.0,Diesel,76552.0,33663.0,2.27
+de2023,test,BMW,1 Series,0,118d xDrive Urban Line Navi Sitzheizung,2014,195792.0,143.0,Diesel,23765.0,10448.0,2.27
+de2023,test,BMW,5 Series,0,"d ""M Sport"" - HEAD-UP/360°/LEDER/19ZOLL/BLACK",2018,169000.0,190.0,Diesel,43060.0,19000.0,2.27
+de2023,val,Volkswagen,Caddy,0,2.0 TDI *AHK *NAVI *SHZ *KLIMA *KEYLESS *,2022,6437.0,122.0,Diesel,76271.0,33663.0,2.27
+de2023,train,Opel,Corsa,0,Corsa 1.4 Turbo (ecoFLEX) Start/Stop Color Edition,2018,63521.0,101.0,Gasoline,26060.0,11456.0,2.27
+de2023,val,Porsche,Cayenne,1,"Cayenne S Diesel Tiptronic S  4,2 Liter. V8",2017,162500.0,385.0,Diesel,87022.0,38498.0,2.26
+de2023,test,Ford,Fiesta,0,"Celebration 1,0 Fenster el.",2017,99307.0,101.0,Gasoline,27093.0,11998.0,2.26
+de2023,train,Mercedes-Benz,C-Class,0,CGI BlueEfficiency C -Klasse Lim. (BM 204),2013,62500.0,156.0,Gasoline,41514.0,18405.0,2.26
+de2023,train,Skoda,Fabia,0,Combi Cool Edition,2017,49600.0,90.0,Gasoline,28135.0,12508.0,2.25
+de2023,test,Audi,A5,0,Sportback 3.0 TDI Quattro 3x S-line,2010,236900.0,239.0,Diesel,25700.0,11410.0,2.25
+de2023,train,Kia,Rio,0,Spirit 1.2 SitzHZG Klimaauto PDC Freisprecheinrich,2016,64931.0,84.0,Gasoline,22932.0,10210.0,2.25
+de2023,train,Renault,Kadjar,0,TCe 140 EDC GPF INTENS + Sitzheizung,2022,16607.0,140.0,Gasoline,49620.0,22045.0,2.25
+de2023,test,Volkswagen,Golf,0,VIII Variant 1.0 TSI Life NAVI ACC LED,2021,6335.0,110.0,Gasoline,53742.0,23914.0,2.25
+de2023,train,Skoda,Scala,0,1.5 TSI Ambition NAVI PDC KLIMA SHZ,2023,503.0,150.0,Gasoline,58621.0,26028.0,2.25
+de2023,train,Opel,Corsa,0,"1.2T Edition LED,Navi,2xKamera,SHZ,PDC,DAB",2022,7330.0,101.0,Gasoline,38773.0,17254.0,2.25
+de2023,train,Ford,Mondeo,0,2.0 TDCi Autom. Business +AHK+LED+SHZ+NAVI+,2017,83655.0,150.0,Diesel,38954.0,17284.0,2.25
+de2023,val,Audi,Q2,0,1.0 TFSI sport ultra,2018,48943.0,116.0,Gasoline,51047.0,22676.0,2.25
+de2023,val,Volkswagen,Golf,0,"VII 2,0 TDI BMT ""Lounge"" AHK Navi",2015,200000.0,150.0,Diesel,27428.0,12217.0,2.25
+de2023,train,Mercedes-Benz,B-Class,0,B -Klasse B 180,2014,75952.0,122.0,Gasoline,33673.0,14966.0,2.25
+de2023,train,Volkswagen,Touran,0,1.5 TSI United OPF EURO 6d-TEMP ACC,2020,45670.0,150.0,Gasoline,59055.0,26390.0,2.24
+de2023,train,Dodge,Ram,0,1500 TRX Hellcat 6.2 - Klappe & Bügel,2021,12500.0,401.0,Gasoline,127946.0,57121.0,2.24
+de2023,train,Renault,ZOE,0,R110 Life LIMITED Z.E. 40 PDC NAV Mietba.,2019,49500.0,72.0,Electric,27839.0,12404.0,2.24
+de2023,train,BMW,i3,0,s Navi Prof.*PDC*Comfortpaket*Sitzheizung,2020,53060.0,184.0,Electric,48818.0,21770.0,2.24
+de2023,train,Porsche,Macan,1,S 3.0 V6 PDK-Panorama-Navi-Leder Weiss-Camera,2016,35000.0,340.0,Gasoline,109444.0,48890.0,2.24
+de2023,train,BMW,3 Series,0,Cabrio 635d / M PAKET,2010,182000.0,170.0,Gasoline,25771.0,11516.0,2.24
+de2023,test,Seat,Ibiza,0,1.0 EcoTSI CLIMATRONIC/SITZHEIZUNG/PDC/GRA,2017,60000.0,95.0,Gasoline,33305.0,14844.0,2.24
+de2023,train,Jeep,Compass,0,"Limited 4WD, Navi, Xenon, Tech-Paket",2020,56940.0,170.0,Diesel,59018.0,26390.0,2.24
+de2023,train,Volkswagen,Taigo,0,1.0 TSI Life ACC Lane LED Digital ACC,2022,6900.0,110.0,Gasoline,55759.0,24842.0,2.24
+de2023,test,Mercedes-Benz,C-Class,0,C -Klasse T-Modell C 180 CGI T*Navi*Euro6*,2015,138050.0,156.0,Gasoline,46492.0,20847.0,2.23
+de2023,test,Audi,A3,0,Lim. 35 TFSI advanced LED KAM NAVI SHZ PDC,2021,23111.0,150.0,Gasoline,71969.0,32277.0,2.23
+de2023,train,Renault,Clio,0,IV Collection 0.9 TCe 90 eco NAV+SHZ+PDC,2019,34890.0,90.0,Gasoline,28600.0,12815.0,2.23
+de2023,val,Porsche,Cayenne,0,3.0 V6*Memory*Pano*Luft*Navi*Approved,2016,91000.0,262.0,Diesel,107751.0,48278.0,2.23
+de2023,train,Audi,A4,0,2.0 TDI Multitronic S-Linie EURO6/LEDER/NAVI/SHZ/P,2014,152000.0,190.0,Diesel,33638.0,15117.0,2.23
+de2023,train,Mercedes-Benz,B-Class,0,"B -Klasse,Xenon,Leder,Navi,PDC,Shz,Tel,R-Kamera,CD",2012,124500.0,156.0,Gasoline,30507.0,13675.0,2.23
+de2023,val,Audi,Q3,0,40 TFSI quattro S-line,2022,9725.0,190.0,Gasoline,100532.0,45129.0,2.23
+de2023,train,Volkswagen,Golf,0,"1.6 TDI DSG Comfortline,33000 km",2015,33000.0,110.0,Diesel,33947.0,15209.0,2.23
+de2023,train,Hyundai,i10,0,Passion Klima Sitzhg Tempo Bluetooth,2016,93000.0,87.0,Gasoline,22411.0,10060.0,2.23
+de2023,train,Volkswagen,Golf,0,1.4 TSI Variant Lounge*XENON*NAVI*SHZ*PDC*,2015,146500.0,125.0,Gasoline,30229.0,13552.0,2.23
+de2023,test,Toyota,Yaris,0,1.5 Dual-VVT-iE Y20 Club FLA SpurH KAM LM,2019,20101.0,111.0,Gasoline,33424.0,15075.0,2.22
+de2023,train,BMW,X1,0,xDrive 20d Aut~Navi~Bi-Xenon~Pano~Tempo.~PDC,2011,142000.0,177.0,Diesel,26444.0,11906.0,2.22
+de2023,test,Mercedes-Benz,GLC,0,GLC -Klasse Coupe GLC 300 de 4Matic,2021,16990.0,194.0,Electric/Diesel,105302.0,47461.0,2.22
+de2023,train,Mercedes-Benz,B-Class,0,CDI Style LED NAVI FINANZIERUNG,2015,122628.0,109.0,Diesel,33997.0,15324.0,2.22
+de2023,val,Volkswagen,Golf,0,Golf VII Variant Comfortline BMT 1.4 TSI,2015,51462.0,150.0,Gasoline,39602.0,17946.0,2.21
+de2023,train,Kia,Picanto,0,1.0 Vision,2023,10.0,67.0,Gasoline,32614.0,14761.0,2.21
+de2023,train,Audi,Q2,0,"S-Line 35TFSI S-Tronic 110KW Matrix LED, SHZ, B...",2023,20.0,150.0,Gasoline,78874.0,35634.0,2.21
+de2023,train,Ford,Mondeo,0,Turnier ST-Line,2018,109820.0,179.0,Diesel,43060.0,19527.0,2.21
+de2023,train,Hyundai,i10,0,"1,2 Prime Navi Keyless Sitz-/Lenkradheizung uvm.",2023,254.0,84.0,Gasoline,38763.0,17508.0,2.21
+de2023,train,Audi,A3,0,35 TFSI S tr. NAVI XENON PDC STDHZG,2019,37350.0,150.0,Gasoline,52177.0,23648.0,2.21
+de2023,train,Renault,Kangoo,0,1.2 TCe 115 EU6 Limited rollstuhlgerecht,2017,48200.0,114.0,Gasoline,33337.0,15139.0,2.2
+de2023,train,Audi,A4,0,Avant 30 TDI advanced PDC AHK NAVI LED,2020,45500.0,136.0,Diesel,57188.0,25988.0,2.2
+de2023,val,Audi,Q5,0,"Sportback S line NAVI+KAMERA+MATRIX-LED+19"" ALU",2022,10.0,204.0,Diesel,116662.0,52970.0,2.2
+de2023,train,Opel,Astra,0,K 1.5 CDTI Sports Tourer 2020,2020,57528.0,122.0,Diesel,36452.0,16554.0,2.2
+de2023,train,Opel,Crossland,0,ULTIMATE+NAVI+HEAD-UP-DISPLAY+LED-SCHW+SITZ-/LENKR,2023,1999.0,110.0,Gasoline,48789.0,22142.0,2.2
+de2023,train,Audi,Q3,0,"S-line 2.0 TFSI quattro AHK, LEDER, ACC, MATR",2019,66700.0,190.0,Gasoline,67954.0,31066.0,2.19
+de2023,train,Volkswagen,Caddy,0,5 Life 2.0 TDI KLIMA PDC STHZ DAB+ GRA,2021,7993.0,122.0,Diesel,69339.0,31616.0,2.19
+de2023,train,Seat,Ibiza,0,1.0TSI Style ParkPilot|Sitzhzg,2020,32042.0,95.0,Gasoline,34528.0,15750.0,2.19
+de2023,train,BMW,2 Series,0,/SPORT LINE/NAVI/SHZ/DAB,2014,139354.0,150.0,Diesel,34719.0,15856.0,2.19
+de2023,train,Skoda,Rapid,0,"Pano,Klimatr.,Temp.,PDC,ESP,ALU,Tiefer!!",2017,100000.0,116.0,Diesel,29431.0,13437.0,2.19
+de2023,train,Ford,Focus,0,Turnier Business Kombi Klima *ab 99€ p.M.,2016,98000.0,101.0,Gasoline,25008.0,11416.0,2.19
+de2023,train,Ford,Focus,0,1.5 EcoBoost ST-LINE*LED+KAMERA+18ZOLL*,2019,45900.0,150.0,Gasoline,45380.0,20708.0,2.19
+de2023,train,Volkswagen,Tiguan,0,1.5 TSI DSG Life | NAVI | AHK | LED |,2021,3319.0,150.0,Gasoline,73686.0,33728.0,2.18
+de2023,val,Citroen,C1,0,Feel,2019,18500.0,72.0,Gasoline,24663.0,11335.0,2.18
+de2023,train,Porsche,Cayenne,0,Coupe Platinum Edition LED~ACC~KAMERA~,2022,13457.0,340.0,Gasoline,203003.0,93148.0,2.18
+de2023,train,Toyota,Aygo,0,x-play club CarPlay R.Cam PDC Klimaauto.,2019,30871.0,72.0,Gasoline,22681.0,10408.0,2.18
+as24,test,Mercedes-Benz,S-Class,0,4Matic 9G-Tronic Largo,2024,6800.0,503.0,Gasoline,266000.0,121840.0,2.18
+de2023,train,Hyundai,i30,0,1.0 T-GDI DCT EDITION 30+ (PD),2022,8900.0,120.0,Gasoline,44293.0,20319.0,2.18
+de2023,train,Audi,Q8 e-tron,0,55 Q S line Luft Technology Sel,2022,8050.0,408.0,Electric,132448.0,60736.0,2.18
+de2023,test,Audi,A1,0,Sportback design DSG Klimaaut. Glasdach Xenon,2018,56015.0,95.0,Gasoline,38465.0,17648.0,2.18
+de2023,test,Ford,Focus,0,Turnier 1.0 EcoBoost TITANIUM*RFK*iACC*NAVI*LED,2020,66390.0,125.0,Gasoline,37380.0,17235.0,2.17
+de2023,train,Mercedes-Benz,C-Class,0,"Lim. CGI BlueEfficiency, AUS 1. HAND",2012,168144.0,156.0,Gasoline,27350.0,12627.0,2.17
+de2023,train,Volkswagen,Passat,0,Comfortline 2.0 TDI DSG LED Navi ACC+FrontAssist,2018,45015.0,150.0,Diesel,49039.0,22616.0,2.17
+de2023,train,Volkswagen,Passat,0,"Comfortline 4Motion 2.0 TDI 7-G-DSG LED, Navigatio",2018,134801.0,190.0,Diesel,47016.0,21646.0,2.17
+de2023,train,BMW,X3,0,"xDrive 20dA Advantage T.Leder,SpSi,Navi,LED",2018,81215.0,190.0,Diesel,65041.0,29994.0,2.17
+de2023,train,Seat,Ibiza,0,"FR 1,0TSI 81KW Navi, ACC, Full LED, 18"" 81 kW (...",2023,20.0,110.0,Gasoline,46149.0,21223.0,2.17
+de2023,test,Mercedes-Benz,A-Class,0,AMG Line,2019,19000.0,136.0,Gasoline,56036.0,25818.0,2.17
+de2023,train,Mini,Hatch,0,5-TÜRER|BLACKYARD|LICHTPAKET|KLIMA|PDC|,2020,32312.0,102.0,Gasoline,38367.0,17649.0,2.17
+as24,val,Suzuki,Jimny,0,PickUp Winterdienst-Umbau HILLTIP Schild & Streuer,2024,125.0,102.0,Gasoline,74360.0,34375.0,2.16
+de2023,test,Porsche,Cayenne,1,S Diesel,2016,141000.0,385.0,Diesel,102543.0,47566.0,2.16
+de2023,train,Audi,A3,0,35 TFSI S-TR S-LINE SEL LED+NAV+PDC,2019,53358.0,150.0,Gasoline,51172.0,23648.0,2.16
+de2023,val,Audi,A4,0,Avant 40 TDI advanced LED Navi ACC Kamera,2021,25725.0,204.0,Diesel,80214.0,37075.0,2.16
+de2023,train,Audi,A1,0,25 TFSI advanced Sportback 1.0  SHZ PDC,2022,2922.0,95.0,Gasoline,46231.0,21382.0,2.16
+de2023,train,Toyota,Aygo,0,X Pulse sofort verfügbar*CarPlay*ACC*DAB+,2023,750.0,72.0,Gasoline,38210.0,17699.0,2.16
+de2023,train,Mercedes-Benz,A-Class,0,AMG 360° Pano Multibeam Burmester HUD Night,2018,52361.0,224.0,Gasoline,69717.0,32305.0,2.16
+de2023,train,Mercedes-Benz,E-Class,0,Lim*Exclusive*LEDER*NAVI*Multibeam*Dist+,2018,55900.0,211.0,Gasoline,69842.0,32345.0,2.16
+de2023,train,Opel,Corsa,0,Color Edition SHZ TEMPOMAT LHZ APPLE/ANDROID ALU P,2018,32356.0,101.0,Gasoline,28114.0,13030.0,2.16
+de2023,train,Kia,Stonic,0,1.2 Edition 7 Emotion SHZ|Lenkradhzg.|PDC,2023,15.0,84.0,Gasoline,39687.0,18404.0,2.16
+de2023,test,Volkswagen,Caddy,0,"1,2TSI Maxi Behindertengerecht-Rampe",2011,110000.0,105.0,Gasoline,26203.0,12106.0,2.16
+de2023,test,Ford,Fiesta,0,1.0 Active Klimaauto|CarPlay|GJR|Sitzheiz,2019,21196.0,101.0,Gasoline,35496.0,16416.0,2.16
+de2023,val,Kia,Rio,0,1.2 Vision Connect|RFK|SHZ,2023,15.0,84.0,Gasoline,33694.0,15684.0,2.15
+de2023,val,Volkswagen,Touran,0,1.4 TSI DSG MATCH,2012,100986.0,140.0,Gasoline,25782.0,11996.0,2.15
+de2023,train,Mercedes-Benz,B-Class,0,CDI BlueEFFICIENCY Edition,2014,157000.0,109.0,Diesel,25700.0,11926.0,2.15
+de2023,test,Mercedes-Benz,E-Class,0,d 4M Coupe AMG PANO+NIGHT+MEMORY+360°KAMER,2020,33055.0,330.0,Diesel,86214.0,40161.0,2.15
+de2023,train,Audi,Q2,0,35 TDI quattro S-tronic advanced LED/Navi,2022,18733.0,150.0,Diesel,63190.0,29430.0,2.15
+de2023,train,Renault,Twingo,0,TCe 90 EDC Le Coq Sportif,2019,15405.0,92.0,Gasoline,27614.0,12816.0,2.15
+de2023,test,Opel,Corsa,0,E 1.4 Cool & Sound Bluetooth,2019,24101.0,90.0,Gasoline,28403.0,13220.0,2.15
+de2023,train,Volkswagen,Golf,1,8 1.4 TSI DSG,2022,20000.0,150.0,Electric/Gasoline,69428.0,32261.0,2.15
+de2023,train,Volkswagen,T-Roc,0,Cabrio 1.5 TSI OPF DSG R-Line,2023,1500.0,150.0,Gasoline,73844.0,34358.0,2.15
+de2023,train,Toyota,Aygo,0,X S-CVT Pulse,2023,15.0,72.0,Gasoline,37831.0,17699.0,2.14
+de2023,train,Audi,A4,0,Avant 1.8 Ambiente*BIXENON*NAVI*GARANTIE*8FB*,2010,133490.0,160.0,Gasoline,23150.0,10816.0,2.14
+de2023,train,Hyundai,Bayon,0,INTRO EDITION PDC Vorne & Hinten+Kamera*Sitz+Le...,2022,10.0,101.0,Gasoline,41450.0,19377.0,2.14
+de2023,train,Ford,Focus,0,ST-Line | 1.5l 182 PS Automatik | Vollausstattung,2019,55000.0,182.0,Gasoline,46368.0,21694.0,2.14
+de2023,val,Volkswagen,Caddy,0,1.5 TSI KLIMA PDC SHZ,2022,6400.0,114.0,Gasoline,72186.0,33663.0,2.14
+de2023,train,Volkswagen,T-Cross,0,1.0 TSI ACTIVE*ACC*AHK*NAVI*PDC,2022,12700.0,95.0,Gasoline,45318.0,21196.0,2.14
+de2023,train,BMW,3 Series,0,d M Sport PANO AHK NAVI.-Prof.,2014,224230.0,184.0,Diesel,25599.0,11948.0,2.14
+de2023,train,Volkswagen,Caddy,0,"Maxi 1.4 TSI DSG Highline, Xenon, Navi, ACC",2019,47700.0,131.0,Gasoline,55237.0,25936.0,2.13
+de2023,test,Audi,A6,0,Avant 40TDI Quattro Sport S-Tronic S-Line Leder,2020,95000.0,204.0,Diesel,68007.0,31990.0,2.13
+de2023,train,BMW,1 Series,0,d xDrive Sport Line,2013,120823.0,143.0,Diesel,24309.0,11401.0,2.13
+de2023,val,Audi,A3,0,35 TFSI SB S-tronic +Xenon+Navi+ACC+Spur,2018,104143.0,150.0,Gasoline,39184.0,18422.0,2.13
+de2023,train,Audi,A6,0,Lim. 2.0 TDI Lim. 1-Hd.,2012,226000.0,177.0,Diesel,26791.0,12552.0,2.13
+de2023,train,Citroen,C3 Aircross,0,Shine 1.2 PureTech 110 EU6d-T Navi Apple CarPlay A,2019,37330.0,110.0,Gasoline,34134.0,16056.0,2.13
+as24,train,BMW,4 Series,0,420i Coupe auto,2014,220000.0,184.0,Gasoline,28500.0,13400.0,2.13
+de2023,val,Audi,Q3,0,2.0 TFSI quattro PDC SHZ ACC KLIMA NAVI,2019,68000.0,190.0,Gasoline,66069.0,31066.0,2.13
+de2023,train,Opel,Corsa,0,F 1.2 Start/Stop Klima/Bluetooth/E-Fenster,2020,15663.0,75.0,Gasoline,29287.0,13802.0,2.12
+de2023,train,Volkswagen,Golf,0,VII Lim. Lounge BMT PDC Sitzheitzung Euro6,2015,111700.0,125.0,Gasoline,28667.0,13552.0,2.12
+de2023,test,Mercedes-Benz,SLK,0,*AMG-Styling*Navi*Airscarf*,2011,141063.0,184.0,Gasoline,37873.0,17836.0,2.12
+de2023,train,Volkswagen,Caddy,0,Basis KO 84 TSI SG6,2022,8753.0,114.0,Gasoline,71222.0,33663.0,2.12
+de2023,train,Audi,A4,0,"Avant Ambiente Bi-Xenon,Navi,ACC,SitzHz,Spurh",2014,234981.0,150.0,Diesel,23765.0,11212.0,2.12
+de2023,train,Land Rover,Range Rover Velar,0,P250 R-Dynamic HSE HEAD-UP STANDHEIZUNG PANORAMA 2,2019,32400.0,250.0,Gasoline,104071.0,48979.0,2.12
+de2023,train,Volkswagen,Passat,0,2.0 TDI DSG Comfortline NAVI PRO LED DIG.COCKPIT K,2019,38990.0,150.0,Diesel,48744.0,23040.0,2.12
+de2023,train,Hyundai,i10,0,Select 1.0 Klima Mp3 wenig KM,2019,11600.0,67.0,Gasoline,27120.0,12815.0,2.12
+de2023,val,Fiat,Panda,0,"1.0 GSE Hybrid MY23 Tech-Paket,FlexLight-Paket",2023,10.0,69.0,Gasoline,31101.0,14651.0,2.12
+de2023,train,Fiat,Panda,0,Cross City Plus Hybrid,2023,3000.0,69.0,Gasoline,31101.0,14651.0,2.12
+de2023,train,Mercedes-Benz,C-Class,0,COUPÉ AMG-LINE KAMERA NAVI SPUR PDC LED,2019,43836.0,156.0,Gasoline,55987.0,26486.0,2.11
+de2023,test,Mercedes-Benz,C-Class,0,Avantgarde LED+Navi+SHZ+Kamera+PDC v+h,2019,35700.0,184.0,Gasoline,65103.0,30800.0,2.11
+de2023,test,Land Rover,Discovery Sport,0,2.0 TD4 SE AHK SpurH BiXenon,2018,71500.0,179.0,Diesel,61075.0,28948.0,2.11
+de2023,train,Volkswagen,T-Roc,0,T-ROC 1.0 TSI Life DAB+ LED RearView T-ROC 1.0,2022,14418.0,110.0,Gasoline,50663.0,24025.0,2.11
+de2023,test,Ford,B-Max,0,Titanium+NAVI+PDC+EURO6+AUTOMATIK,2017,35000.0,105.0,Gasoline,30637.0,14506.0,2.11
+de2023,train,Hyundai,i10,0,FIFA World Cup Edition * 1. HAND * SHZ *,2015,100000.0,87.0,Gasoline,21880.0,10372.0,2.11
+de2023,train,Hyundai,i20,0,48V 1.0 T-GDI N Line mit Dachpaket,2023,10.0,101.0,Gasoline,40591.0,19252.0,2.11
+de2023,train,Audi,A1,0,40 TFSI S line Navi Alu Einparkhilf,2020,56937.0,200.0,Gasoline,57664.0,27364.0,2.11
+de2023,train,Hyundai,Kona,0,1.0 T-Gdi 48V Trend Navi LED CarPlay eCall,2022,41026.0,120.0,Electric/Gasoline,41416.0,19654.0,2.11
+de2023,val,Ford,Mondeo,0,Turnier 2.0 TDCi Aut. Trend+Navi+AHK+PDC+Klima+ISO,2017,133960.0,150.0,Diesel,31043.0,14811.0,2.1
+de2023,train,Volkswagen,Caddy,0,2.0 TDI DSG Style,2022,8510.0,122.0,Diesel,70613.0,33663.0,2.1
+de2023,train,Audi,A1,0,Sportback Facelift S-tronic/2PDC/1.Ha./Gar./,2018,46500.0,95.0,Gasoline,36996.0,17648.0,2.1
+de2023,train,Volkswagen,Golf,1,Golf 7 2.0 TDI DSG GTD Sport/Sound Paket VOLL,2016,65000.0,184.0,Diesel,39956.0,19017.0,2.1
+de2023,train,Audi,A1,0,A1 1.0 TFSI ultra Sportback sport,2015,81900.0,95.0,Gasoline,28667.0,13640.0,2.1
+de2023,train,Volkswagen,Tiguan,0,Trend & Fun 1.4 TSI XENON TEMPOMAT 2X-PDC,2015,61700.0,122.0,Gasoline,31221.0,14902.0,2.1
+de2023,train,Hyundai,i20,0,1.0 T-GDI,2021,19060.0,101.0,Gasoline,40439.0,19228.0,2.1
+de2023,train,Audi,A1,0,Citycarver 25 TFSI,2022,6750.0,95.0,Gasoline,45004.0,21382.0,2.1
+de2023,train,Volkswagen,Golf,0,Golf VII Variant1.5TSI HIGHLINE LED+NAV+AID+PANO,2019,41918.0,150.0,Gasoline,45569.0,21694.0,2.1
+de2023,val,Ford,Focus,0,1.5 EcoBlue Start-Stopp-System ST-LINE,2021,20615.0,120.0,Diesel,45871.0,21806.0,2.1
+de2023,train,Renault,Twingo,0,SCe 65 Life Klima Ganzjahresreifen HU/AU + Wartung,2020,76000.0,65.0,Gasoline,21201.0,10106.0,2.1
+de2023,test,Mercedes-Benz,CLA,0,AMG-Line 4Matic *MBUX*Pano*,2021,7000.0,224.0,Gasoline,83709.0,39844.0,2.1
+de2023,train,Seat,Leon,0,Style 1.5 TGI*Navi*Apple Car Play*Panorama*,2019,37847.0,131.0,Gasoline,37480.0,17966.0,2.09
+de2023,train,Porsche,Macan,1,"S *LUFTFAHRWERK, AHK, 360GRAD-CAM, PCM*",2018,62500.0,340.0,Gasoline,108402.0,51913.0,2.09
+de2023,train,Toyota,Aygo X,0,Air Style Navi Sitzheizung Faltdach,2023,3500.0,72.0,Gasoline,35994.0,17198.0,2.09
+de2023,train,Ford,Focus,0,1.0 EcoBoost Trend*PDC*SHZ*ALU*,2017,60385.0,101.0,Gasoline,26780.0,12798.0,2.09
+de2023,train,Skoda,Fabia,0,Ambition 1.0 TSI NEW TIME TO DRIVE,2022,12669.0,95.0,Gasoline,38450.0,18414.0,2.09
+de2023,train,Porsche,Macan,1,S Diesel Xenon/Navi/Leder/Alu21/Kamera/ACC,2016,116148.0,258.0,Diesel,79101.0,37900.0,2.09
+de2023,train,Audi,A3,0,Limousine 35 TDI NAVI ACC Kamera DAB S line,2022,27604.0,150.0,Diesel,68191.0,32558.0,2.09
+de2023,train,Skoda,Kamiq,0,CLEVER 1.0 TSI NAVI ACC Klima Rückfahrkamera,2021,50000.0,110.0,Gasoline,44296.0,21162.0,2.09
+de2023,train,Volkswagen,Caddy,0,Maxi Life 2.0 TDI + 7 Sitze + Navi + LED +,2022,16135.0,122.0,Diesel,69951.0,33663.0,2.08
+de2023,test,BMW,4 Series,2,Gpower,2014,109000.0,431.0,Gasoline,78924.0,38000.0,2.08
+de2023,val,Ford,Focus,0,"1.0 EB ST-Line BLIS Navi RFK 18""Alu",2018,43800.0,140.0,Gasoline,36902.0,17711.0,2.08
+de2023,train,BMW,3 Series,0,Gran Turismo (F34),2014,274000.0,184.0,Diesel,24807.0,11948.0,2.08
+de2023,train,Ford,Fiesta,0,1.0 EcoBoost ACC|Navi|SHZ|PDC,2019,37595.0,101.0,Gasoline,32004.0,15356.0,2.08
+de2023,train,Ford,Focus,0,Titanium Lim. Leder Polster,2017,76400.0,182.0,Gasoline,39925.0,19181.0,2.08
+de2023,train,BMW,3 Series,0,i M Sport Aut. LED~KAMERA~DIGITAL~NAVI PROF.~,2017,123000.0,136.0,Gasoline,33358.0,16000.0,2.08
+de2023,test,Mercedes-Benz,GLK,0,GLK 220 CDI DPF 4Matic BlueEFFICIENCY 7G-TRONIC,2011,275092.0,170.0,Diesel,25799.0,12403.0,2.08
+de2023,test,Volkswagen,Caddy,0,MAXI STYLE TSI DSG (+ACC-RADAR+7 SITZE+NAVI+,2022,4000.0,114.0,Gasoline,70068.0,33663.0,2.08
+de2023,test,Ford,Kuga,0,1.5 EcoBlue Cool&Connect SHZ*Navi*4xSHZ*LED,2021,82433.0,120.0,Diesel,42082.0,20214.0,2.08
+de2023,train,Ford,Kuga,0,Trend,2018,33635.0,175.0,Gasoline,48963.0,23513.0,2.08
+de2023,train,Audi,A3,0,35 TFSI 2xS-LINE MATRIX+PANO+B&O+VC,2022,9708.0,150.0,Gasoline,67843.0,32558.0,2.08
+de2023,test,Audi,A4,0,"35 TFSI Advanced, LED, Kamera, Navi, Le",2021,30442.0,150.0,Gasoline,66582.0,32014.0,2.08
+de2023,train,Audi,A5,0,A5 Sportback 2.0 TDI quattro S tronic sport,2018,92000.0,190.0,Diesel,61075.0,29364.0,2.08
+de2023,train,Opel,Corsa,0,Turbo Edition LED|Nav|Kamera|Apple CarPlay,2022,8606.0,101.0,Gasoline,35911.0,17254.0,2.08
+de2023,train,Nissan,Qashqai,0,"N-Connecta 1,3 DIG AUTOMATIK Mild Hybrid",2023,10.0,158.0,Electric/Gasoline,69335.0,33316.0,2.08
+de2023,train,Renault,Clio,0,IV Limited 1.5 DCI LED Org 65'km Alu,2019,65000.0,90.0,Diesel,24395.0,11740.0,2.08
+de2023,train,Opel,Corsa,0,1.2 Start/Stop SHZ~180~LED~NAVI~DAB~ALU~PDC,2023,100.0,75.0,Gasoline,35994.0,17355.0,2.07
+de2023,train,Audi,A1,0,allstreet 25 TFSI LED SW,2022,7934.0,95.0,Gasoline,44247.0,21382.0,2.07
+de2023,val,Mercedes-Benz,C-Class,0,CDI BlueEfficiency,2015,85000.0,170.0,Diesel,46555.0,22501.0,2.07
+de2023,train,Seat,Arona,0,Style 1.0 TGI Style,2022,3600.0,90.0,CNG,39994.0,19317.0,2.07
+de2023,train,Volkswagen,Tiguan,0,Life 1.5 TSI DSG *LED*APP*SH*ACC*KAM*LS*RS*5J.Gar*,2022,7900.0,150.0,Gasoline,68489.0,33012.0,2.07
+de2023,train,Volkswagen,Caddy,0,Maxi Trendline *Rollstuhlrampe*Flexrampe,2019,88900.0,102.0,Diesel,34698.0,16762.0,2.07
+de2023,train,Land Rover,Range Rover Evoque,0,D180 S/LED/Black/Kamera/Apple,2019,26940.0,179.0,Diesel,77784.0,37522.0,2.07
+de2023,train,Hyundai,i10,0,"Passion+,Top-Ausstattung Nur 8686 KM",2019,8689.0,87.0,Gasoline,27466.0,13299.0,2.07
+de2023,train,Volkswagen,Caddy,0,Basis 2.0 TDI *APP*GRA*LANE*R-KAM*PDC*SHZ*,2022,10400.0,75.0,Diesel,56711.0,27436.0,2.07
+de2023,val,Mercedes-Benz,E-Class,0,E -Klasse T-Modell E 200 CGI 1.HAND,2010,123000.0,184.0,Gasoline,31464.0,15193.0,2.07
+de2023,val,Mercedes-Benz,C-Class,0,AVANTGARDE Interieur / Exterieur,2014,155000.0,156.0,Gasoline,39988.0,19358.0,2.07
+de2023,test,Ford,Fiesta,0,ST-LINE STYLE KLIMAAUTOMATIK+SONY+ALU+TÜV,2017,96900.0,140.0,Gasoline,29141.0,14068.0,2.07
+de2023,val,Ford,Fiesta,0,1.0 EcoBoost S&S TITANIUM,2018,46000.0,101.0,Gasoline,32294.0,15626.0,2.07
+de2023,train,Mercedes-Benz,GLC,0,4Matic GLC -Klasse*Automatik*Leder*Navi*Kamera*Alu,2017,93210.0,211.0,Gasoline,70770.0,34122.0,2.07
+de2023,train,Mercedes-Benz,A-Class,0,CDI BlueEf*Style*SHZ*Tempomat*,2012,193200.0,109.0,Diesel,23715.0,11468.0,2.07
+de2023,test,Volkswagen,Passat,0,Highline 2.0l TDI 4Motion DSG,2016,147000.0,190.0,Diesel,40946.0,19758.0,2.07
+as24,test,BMW,1 Series,0,f40 118i Msport 5p auto edizione limitata,2016,40000.0,136.0,Gasoline,34000.0,16522.0,2.06
+de2023,test,Audi,A4,0,Avant 35 TDI *Navi*LED*Rückfahrkamera*Sitzheizung,2020,93921.0,163.0,Diesel,50666.0,24563.0,2.06
+de2023,val,Volkswagen,Caddy,0,1.5TSI Life NAVI LED Klimaautomatik Fronts. beheiz,2022,4750.0,114.0,Gasoline,69280.0,33663.0,2.06
+de2023,train,Skoda,Fabia,0,Ambition,2023,555.0,95.0,Gasoline,39650.0,19294.0,2.06
+de2023,train,Skoda,Fabia,0,1.0 MPI DAB Klima el. Fensterheber,2018,42454.0,60.0,Gasoline,22402.0,10882.0,2.06
+de2023,train,Ford,Fiesta,0,1.0 EcoBoost S&S VIGNALE,2020,35603.0,140.0,Gasoline,34480.0,16762.0,2.06
+de2023,test,Renault,Kangoo,0,1.2 TCe 115 EU6  Limited rollstuhlgerecht,2017,46100.0,114.0,Gasoline,31252.0,15139.0,2.06
+de2023,val,Jeep,Renegade,0,Limited 1.0l T-GDI DAB ACC SHZ LHZ,2020,12000.0,120.0,Gasoline,44345.0,21650.0,2.05
+de2023,train,Opel,Corsa,0,Corsa 1.4 Turbo (ecoFLEX) Start/Stop Innovation,2017,99400.0,101.0,Gasoline,22881.0,11144.0,2.05
+de2023,val,Audi,A4,0,Avant 40 TDI S tronic sport 3xS-Line ACC LED,2018,164251.0,190.0,Diesel,37943.0,18475.0,2.05
+de2023,train,Peugeot,108,0,Style Klima,2019,56050.0,72.0,Gasoline,22188.0,10842.0,2.05
+de2023,val,Volkswagen,T-Cross,0,"Life 1.0 TSI DSG ACC,Kamera,APP",2022,5295.0,110.0,Gasoline,47072.0,23005.0,2.05
+de2023,train,Kia,Stonic,0,"1.0 T-GDI 6-Gang Platinum Edition, Navi, Schiebeda",2019,11720.0,120.0,Gasoline,38377.0,18730.0,2.05
+de2023,train,Audi,A3,0,1.4 TFSI Attraction*TÜV&SERVICE NEU,2012,127000.0,125.0,Gasoline,24729.0,12091.0,2.05
+de2023,train,Toyota,Aygo,0,X Explore Navi Sitzheizung Bi-LED PDC v&h 18 Zoll,2022,5.0,72.0,Gasoline,35994.0,17583.0,2.05
+de2023,val,BMW,5 Series,0,Touring M-Paket Leder Gr.Service+Reifen Neu,2011,268000.0,204.0,Diesel,22325.0,10900.0,2.05
+de2023,train,Ford,Focus,0,EcoBlue Turnier ST-Line *NAV*LED*RFK*GJR*,2020,75922.0,120.0,Diesel,31573.0,15403.0,2.05
+de2023,train,BMW,2 Series,0,225xe iPerformance Active Tourer Advantage,2017,68000.0,136.0,Electric/Gasoline,36469.0,17850.0,2.04
+de2023,train,BMW,5 Series,0,525d xDrive Luxury-Navi-Leder-Panorama-ACC-H&K-Kam,2014,249542.0,218.0,Diesel,27386.0,13445.0,2.04
+de2023,val,Ford,Focus,0,"ST-Line 1.5 EcoBoost ST Line 1,5 182PS",2017,80119.0,182.0,Gasoline,39049.0,19181.0,2.04
+de2023,val,Ford,Focus,0,Turnier 2.0 TDCI  Business ACC AHK Kamera,2018,118500.0,150.0,Diesel,28790.0,14120.0,2.04
+de2023,train,Audi,A4,0,S line 40TFSI Stronic Navi LED Panorama,2019,47980.0,190.0,Gasoline,57901.0,28327.0,2.04
+de2023,train,Jaguar,E-Pace,0,D180 AWD SE LED Navi Rückfahrkam. Fernlichtass. El,2019,76300.0,179.0,Diesel,61593.0,30129.0,2.04
+de2023,test,Mercedes-Benz,A-Class,0,d Urban/Panorama/Navi/Leder/LED/ALU/SHZ,2016,138999.0,109.0,Diesel,35048.0,17190.0,2.04
+de2023,train,Mercedes-Benz,C-Class,0,4Matic T Aut. *NAVI*LED*HEAD-UP*AHK*KAMER*,2016,71674.0,184.0,Gasoline,50954.0,24924.0,2.04
+de2023,train,Mercedes-Benz,B-Class,0,Progressive+MBUX High+BusinessPaket+Touch,2020,8215.0,136.0,Gasoline,56232.0,27515.0,2.04
+de2023,train,Hyundai,i10,0,1.0 Classic Plus-Paket Klima,2017,23315.0,67.0,Gasoline,22923.0,11248.0,2.04
+de2023,train,Hyundai,Tucson,0,Premium 1.6 T-GDi 4WD Automatik *Leder*,2019,112.0,177.0,Gasoline,54259.0,26627.0,2.04
+de2023,train,Opel,Corsa,0,Edition 1.2 Inkl. BigDeal Inspektionspaket,2023,8000.0,75.0,Gasoline,35311.0,17355.0,2.03
+de2023,train,Ford,Fiesta,0,Fiesta 1.0 EcoBoost S&S ACTIVE,2020,33264.0,125.0,Gasoline,33987.0,16762.0,2.03
+de2023,train,BMW,X1,0,sDrive18i Advantage,2021,24228.0,140.0,Gasoline,54014.0,26670.0,2.03
+as24,train,Porsche,718 Boxster/Cayman,0,,2003,110000.0,228.0,Gasoline,45689.0,22500.0,2.03
+de2023,train,Audi,A3,0,Limousine 30 TFSI Advanced ACC Businessp. LM17 ...,2022,24960.0,110.0,Gasoline,58141.0,28599.0,2.03
+de2023,val,Volkswagen,Passat,0,2.0 TDI (BlueMotion Technology) R Line,2015,238000.0,150.0,Diesel,22231.0,10955.0,2.03
+de2023,train,Land Rover,Range Rover Evoque,0,D180 aut. R-Dynamic SE Pano,2019,55923.0,179.0,Diesel,75062.0,37062.0,2.03
+de2023,train,Audi,A4,0,Avant 2.0 TDI quattro sport *MATRIX*VIRTUAL*SHZ*,2017,149999.0,190.0,Diesel,44763.0,22011.0,2.03
+de2023,train,Volkswagen,Golf,1,1.4 eHybrid OPF DSG GTE 180KW NAVI+LED+CARPLAY,2021,21204.0,245.0,Electric/Gasoline,61081.0,30070.0,2.03
+de2023,train,Renault,Clio,0,V TCe 90 Business Edition Navi Sitzheizung Allwett,2022,15000.0,91.0,Gasoline,33648.0,16608.0,2.03
+de2023,train,Mercedes-Benz,A-Class,0,"e AMG,Night,PDC,Navi,SHZ,MBUX,LED,LM,KlimaA",2021,13422.0,160.0,Electric/Gasoline,61687.0,30492.0,2.02
+de2023,train,Volkswagen,Caddy,0,"Style 2,0TDI 90kW NAVI LED PDC",2022,15148.0,122.0,Diesel,68006.0,33663.0,2.02
+de2023,train,Citroen,C1,0,Airscape 1.0 VTi Aispace Feel Faltdach,2020,28882.0,72.0,Gasoline,24654.0,12233.0,2.02
+de2023,test,Volkswagen,Golf,0,Sportsvan VII Sound BMT/Start-Stopp,2017,99950.0,125.0,Gasoline,34921.0,17252.0,2.02
+de2023,test,Volkswagen,Caddy,0,DSG Maxi Behindertengerecht-Spacedrive,2013,168000.0,102.0,Diesel,25700.0,12746.0,2.02
+de2023,val,Volkswagen,Golf,0,Golf 1.4 TSI BlueMotion Technology DSG Comfortline,2016,49500.0,125.0,Gasoline,35338.0,17487.0,2.02
+de2023,val,Opel,Corsa,0,F 1.2 Elegance *Stylepaket*SZH*LHZ*RFK*PDC,2023,100.0,75.0,Gasoline,35071.0,17355.0,2.02
+de2023,train,Hyundai,i10,0,1.2 Trend Komfortpaket,2023,100.0,84.0,Gasoline,35255.0,17508.0,2.01
+de2023,test,Volkswagen,Polo,0,1.0 TSI OPF Highline Highline Tempomat PDC,2020,27886.0,95.0,Gasoline,35200.0,17482.0,2.01
+de2023,train,Renault,Kadjar,0,Black Edition TCe 140  NAVI SHZ PDC ALLW.,2022,7095.0,140.0,Gasoline,44302.0,22045.0,2.01
+de2023,val,Seat,Ibiza,0,Style°Navi°Touch°MFL°S-Heft°AUX°USB,2017,67142.0,75.0,Gasoline,20838.0,10367.0,2.01
+de2023,train,Renault,Clio,0,IV 0.9 TCe 75 Grandtour Limited KLIMA DAB,2020,83400.0,76.0,Gasoline,22679.0,11286.0,2.01
+de2023,train,Porsche,Cayenne,0,3.0 V6 Platinum SPORTDES/ACC/LUFT/PANO,2022,12900.0,340.0,Gasoline,187400.0,93148.0,2.01
+de2023,train,Alfa Romeo,Tonale,0,Edizione Speziale 1.5VGT 118kW 48V-Hybrid,2023,6.0,160.0,Gasoline,59996.0,29900.0,2.01
+de2023,val,Mercedes-Benz,A-Class,0,d AMG AT Navi+SHZ+Leder+Pano+ACC+Parktronic,2019,75969.0,190.0,Diesel,57967.0,28784.0,2.01
+de2023,train,BMW,X1,0,xDrive 20d *Bi-Xenon*Pano*AHK*SHZ*PDC*,2010,187000.0,177.0,Diesel,20828.0,10340.0,2.01
+de2023,train,Mercedes-Benz,A-Class,0,BlueEfficiency A -Klasse (BM 176),2014,134000.0,156.0,Gasoline,34726.0,17306.0,2.01
+de2023,test,Audi,A3,0,Sportback S line 30 TDI Nav/sound/Temp/17''/Klimaa,2022,6602.0,116.0,Diesel,57326.0,28599.0,2.0
+de2023,val,Skoda,Fabia,0,1.0 MPI Ambition,2016,78271.0,75.0,Gasoline,20838.0,10414.0,2.0
+de2023,val,Mercedes-Benz,GLC,0,GLC -Klasse GLC 220 d 4Matic,2018,64200.0,170.0,Diesel,66994.0,33486.0,2.0
+de2023,train,Mercedes-Benz,GLE,0,GLE -Klasse GLE 350 d 4Matic,2015,163000.0,258.0,Diesel,78099.0,38954.0,2.0
+de2023,train,Volkswagen,Passat,0,Variant 2.0 TDI DSG Comfortline | NAVI |,2019,89545.0,190.0,Diesel,46895.0,23410.0,2.0
+de2023,train,Porsche,Macan,1,S Panoramadach BOSE Entry&Drive Klimasitze,2020,40600.0,354.0,Gasoline,123220.0,62900.0,1.96
+as24,train,Mercedes-Benz,Sprinter,0,"317/319 3,5to Luxury VIP Business VAN",2024,6001.0,190.0,Diesel,198880.0,,
+de2023,train,Audi,A6,0,Avant 2.7 TDI,2010,161000.0,190.0,Diesel,31742.0,,

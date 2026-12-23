@@ -17,6 +17,11 @@ inputs it was trained with: its own generation table and its own badge-rule
 version. For a comparison the old model cannot have an edge on, read the
 "test under both splits" rows: cars in the test set under the old split as
 well, so neither model saw them in training.
+
+From eu_v10 NL / AT / FR listings are trained at German level (src/country_index.py). They are
+scored here at their own country's price: the indexed model's predictions are multiplied back
+by the listing's factor, the other model's stay as they are. The indexed model thereby learns
+the country at scoring time, so the fair headline is the "German cars" row.
 """
 import json
 import sys
@@ -93,6 +98,12 @@ def main(old: str, new: str):
     test.attrs["config"] = new
     preds = {tag: _predict(tag, test) for tag in (old, new)}
     y = test["price"].to_numpy()
+    if "country_factor" in test.columns:
+        back = test["country_factor"].to_numpy()
+        y = y * back
+        for tag in (old, new):
+            if CONFIGS[tag].country_index:
+                preds[tag] = {scen: cal * back[:, None] for scen, cal in preds[tag].items()}
 
     co = _changeover(load_generations(pinned_path(new)))
     is_co = np.array([(m, l, int(yr)) in co for m, l, yr in zip(test["manufacturer"], test["model_line"], test["year"])])
@@ -103,6 +114,8 @@ def main(old: str, new: str):
         # rows that are test under the by-ad split too: the old model never trained on them
         both = (assign_split(test["id"]) == "test").to_numpy()
         slices.append(("test under both splits (fair for both models)", both))
+    german = (test["source"] == "de2023") | (test["country_code"].astype(str) == "DE")
+    slices.append(("German cars (what the site quotes)", german.to_numpy()))
     slices += [(f"dataset {s}", (test["source"] == s).to_numpy()) for s in sorted(test["source"].unique())]
     slices += [(g, group == g) for g in ["VW / Skoda / Seat / Opel", "BMW / Mercedes / Audi / Porsche", "other brands"]]
     slices += [("changeover-year cars, all brands", is_co),
