@@ -1,0 +1,67 @@
+id,manufacturer,filed_as,correct_model,ad_title,year,mileage,engine_hp,fuel_type,asking_price,reason
+cf32c87c-0f3d-4e60-8c7f-1903f8fc47c9,Audi,A1,S e-tron GT,e-tron GT Audi S e-tron GT      kW,2025,50.0,591.0,Electric,122900.0,engine exists only in the title model
+de2023-16357,Audi,Allroad,A6,A6  quattro 3.0 TDI S-tronic Bluetooth Navi,2018,56800.0,218.0,Diesel,31990.0,engine exists only in the title model
+de2023-17773,Audi,Allroad,A6,A6  AVANT QUATTRO 55 TDI TIPTRONIC (+EURO6),2019,31700.0,349.0,Diesel,57100.0,"engine says title, price says filed"
+a936375c-4dfc-464e-88be-4d942e692a38,Audi,Cabriolet,RS7,A7 Sportback RS7 4.0 mhev quattro tiptronic,2020,141322.0,600.0,Electric/Gasoline,79900.0,engine exists only in the title model
+de2023-11410,Audi,Cabriolet,A3,A3 1.4 TFSI Cabrio S line Sportpaket,2016,85900.0,125.0,Gasoline,21450.0,engine exists only in the title model
+de2023-11816,Audi,Cabriolet,A5,A5 Cab.q. TDI 2.0 R4140  6- GQ,2016,58250.0,190.0,Diesel,22990.0,engine exists only in the title model
+de2023-17121,Audi,Cabriolet,A3,A3 40 TFSI Cabrio quattro S tronic sport,2019,47000.0,190.0,Gasoline,32300.0,engine exists only in the title model
+d7334ed0-7329-48fb-8f51-2e3d7b71eccf,Audi,Cabriolet,A5,A5 35TDI S-line SHZ LED AHK Kamera,2020,65017.0,163.0,Diesel,29990.0,engine exists only in the title model
+de2023-19056,Audi,Cabriolet,A5,A5 Cabrio Advanced 35 TDI S-Tronic,2020,40000.0,163.0,Diesel,37400.0,engine exists only in the title model
+de2023-22232,Audi,Quattro,A5,A5 Coupé 40 TFSI S line quattro S tronic Matrix,2023,4998.0,204.0,Gasoline,63555.0,engine exists only in the title model
+de2023-2984,Audi,Quattro,A3,A3 / S3 Quattro Sportback,2006,219000.0,250.0,Gasoline,10000.0,"engine says title, price says filed"
+de2023-20027,Audi,unknown,RS e-tron GT,e-tron GT LASER LUFT HuD CARBON B&O NACHT,2021,9868.0,598.0,Electric,117879.0,engine exists only in the title model
+483a2cda-aa8e-42e6-b467-4de059810e74,BMW,X1,X6,bmw x6 m uitvoering,2014,139750.0,306.0,Gasoline,30000.0,engine exists only in the title model
+9192ec08-34a3-402f-af2e-379efe1e4eb8,BMW,X1,X6,X6 350D,2016,200000.0,381.0,Diesel,31999.0,engine exists only in the title model
+de2023-44752,Citroen,C3 Picasso,C4 Picasso,C4 PICASSO 1.2 PT130  Navi/Klima/MF-Lenkrad/BC/NSW,2017,70952.0,131.0,Gasoline,18990.0,engine exists only in the title model
+de2023-52080,Ferrari,430 Scuderia,F430,F430 F1,2007,54300.0,489.0,Gasoline,106000.0,engine exists only in the title model
+de2023-58021,Ford,Focus,C-Max,C-MAX Ghia * 1.HAND * SERVICE NEU*TÜV NEU*,2004,76100.0,120.0,Gasoline,5990.0,engine exists only in the title model
+de2023-58030,Ford,Focus,C-Max,"C-MAX*17""Wolf Alufelgen*Wolf Umbau*Klima*",2004,152327.0,120.0,Gasoline,3999.0,engine exists only in the title model
+de2023-57742,Ford,Focus,C-Max,C-MAX Trend,2003,152240.0,120.0,Gasoline,1990.0,engine exists only in the title model
+de2023-58769,Ford,Focus,C-Max,"C-MAX Trend ""VOM RENTNER"" GARANTIE",2007,97500.0,136.0,Diesel,6990.0,"both had this engine, price fits title"
+de2023-68213,Ford,Tourneo,Transit Connect,Transit Connect Trend 220 L1 Automatik  5-sitzer,2018,106000.0,101.0,Diesel,20990.0,"both had this engine, price fits title"
+de2023-70321,Ford,Tourneo,Transit Connect,Transit Connect Trend 1.0,2019,169000.0,101.0,Gasoline,13999.0,"both had this engine, price fits title"
+de2023-70692,Ford,Tourneo,Transit Connect,Transit Connect Kombi lang 1.5 TDCI 5-Sitzer/EU6,2019,166000.0,120.0,Diesel,15890.0,"both had this engine, price fits title"
+de2023-72101,Ford,Tourneo,Transit Connect,"/Transit Connect 1,5 TdCI",2020,34600.0,101.0,Diesel,22800.0,"both had this engine, price fits title"
+de2023-77477,Hyundai,Tucson,ix35,ix35 Premium AWD / LEDER / KAMERA / NAVI,2011,225000.0,184.0,Diesel,4499.0,"engine says title, price says filed"
+de2023-95831,Land Rover,Range Rover Velar,Range Rover Evoque,RANGE ROVER EVOQUE D180 AWD*BLACK PACK*MILD HYB*,2019,29500.0,179.0,Diesel,42990.0,"both had this engine, price fits title"
+de2023-101449,Mazda,CX-3,CX-5,CX-5 Skyactiv 165 AT LED Navi SHZ 360°Kam,2023,5.0,165.0,Gasoline,36990.0,engine exists only in the title model
+de2023-101581,Mazda,CX-3,CX-5,CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,3.0,194.0,Gasoline,37990.0,engine exists only in the title model
+de2023-101608,Mazda,CX-3,CX-5,CX-5 Skyactiv 165 AT LED Navi SHZ 360°Kam,2023,6.0,165.0,Gasoline,36990.0,engine exists only in the title model
+de2023-101678,Mazda,CX-3,CX-5,CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,32.0,194.0,Gasoline,37990.0,engine exists only in the title model
+de2023-101691,Mazda,CX-3,CX-5,CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,6.0,194.0,Gasoline,37990.0,engine exists only in the title model
+072a4fbd-4eba-401b-ab63-2bf3f81bae34,Mercedes-Benz,unknown,Sprinter,Sprinter 319 luxe dubbelcabine. BPM vrij!,2024,200.0,190.0,Diesel,90750.0,engine exists only in the title model
+de2023-135465,Nissan,NP300,Navara,Tekna Double Cab 4x4 Navara (D23M),2016,269012.0,190.0,Diesel,15490.0,engine exists only in the title model
+de2023-136277,Nissan,NP300,Navara,Tekna Double Cab 4x4 Navara (D23M),2019,68500.0,190.0,Diesel,34980.0,engine exists only in the title model
+de2023-137621,Nissan,NV250,Townstar,Townstar Kombi DIG-T  Tekna,2023,1200.0,131.0,Gasoline,29990.0,engine exists only in the title model
+de2023-156435,Opel,Campo,Combo,COMBO LIFE Automatik +7 Sitzer+langer Radstand,2022,4000.0,131.0,Gasoline,34990.0,engine exists only in the title model
+de2023-140898,Opel,Combo,Astra,opel astra,2008,146000.0,116.0,Gasoline,3200.0,engine exists only in the title model
+de2023-160733,Peugeot,Expert,Traveller,Traveller L3H1 2.0 HDI FAP 1HND 9SITZ AHK,2018,66904.0,150.0,Diesel,28999.0,"both had this engine, price fits title"
+de2023-171943,Renault,Rapid,Kangoo,/ Kangoo Extra BT|Würth|Einparkhilfe|Euro6,2017,35000.0,114.0,Gasoline,12890.0,engine exists only in the title model
+de2023-172996,Renault,Rapid,Kangoo,"/ Kangoo Extra 1,5 Holzboden Trenngitter B",2018,35100.0,90.0,Diesel,13890.0,engine exists only in the title model
+de2023-183218,Seat,Altea,Ateca,Ateca 4Drive*DSG*19-Zoll*Navi*Leder*1.Hand*Mwst.,2019,102000.0,300.0,Gasoline,26980.0,engine exists only in the title model
+de2023-235254,Volkswagen,Bus,T6 California,T6 California Ocean 4 Motion,2017,19400.0,204.0,Diesel,59999.0,engine exists only in the title model
+de2023-227937,Volkswagen,Multivan,T5 California,T5 California 4MOTION 4x4 Edition 25 Bluemotion,2014,108000.0,140.0,Diesel,47000.0,"both had this engine, price fits title"
+de2023-229092,Volkswagen,Multivan,T5 California,VW T5 California 2.0 TDI Comfortline (Küche),2014,84146.0,179.0,Diesel,49999.0,"both had this engine, price fits title"
+de2023-240571,Volkswagen,T-Cross,T-Roc,T-Roc 1.6 TDI SCR IQ.DRIVE PDC Sitzhzg. Klima,2020,51456.0,116.0,Diesel,19390.0,engine exists only in the title model
+13cad447-fe89-49bc-908a-0308ecf26fd4,Mercedes-Benz,CL 220,CLE,220 d 197ch AMG Line 9G-Tronic,2025,4500.0,200.0,Others,75890.0,2024+ CL is the CLE coupe / cabriolet
+3b44b257-bff8-42cb-9fe1-00e17cd56867,Mercedes-Benz,CL 200,CLE,200 204ch AMG Line 9G Tronic,2025,5500.0,,Electric/Gasoline,68999.0,2024+ CL is the CLE coupe / cabriolet
+4c9e7873-7caa-47c7-bfc8-d0b0f33ba0e9,Mercedes-Benz,CL,CLE,A 350 Cp. 4M AMG Distr. LED Memory,2025,9900.0,354.0,Electric,57900.0,2024+ CL is the CLE coupe / cabriolet
+4eec03b9-6a59-48c8-913e-6fb57b86d83f,Mercedes-Benz,CL,CLE,A 350 Cp. 4M AMG Distr. LED Memory,2025,9900.0,354.0,Electric,57500.0,2024+ CL is the CLE coupe / cabriolet
+87bffcea-985b-44be-9360-2eb5b99e695a,Mercedes-Benz,CL 220,CLE,220 d 197ch AMG Line 9G-Tronic,2025,11000.0,200.0,Others,64500.0,2024+ CL is the CLE coupe / cabriolet
+b77174b9-4acc-45a5-b58d-6493a7e3cd29,Mercedes-Benz,CL 220,CLE,CLE Coupe 220 d AMG Line Premium Plus auto,2025,1.0,197.0,Electric/Diesel,68900.0,2024+ CL is the CLE coupe / cabriolet
+bacfda47-0e8b-4609-9920-d26db9e160a5,Mercedes-Benz,CL,CLE,A 350 Cp. 4M AMG Multibeam Keyl-GO Memory Temp,2025,2001.0,354.0,Electric,63550.0,2024+ CL is the CLE coupe / cabriolet
+bdf33a69-4585-40ef-9a04-728a30a94776,Mercedes-Benz,CL 200,CLE,200 204ch AMG Line 9G Tronic,2025,5500.0,207.0,Others,75900.0,2024+ CL is the CLE coupe / cabriolet
+bf979dd6-c023-4dc3-8005-f79568439abf,Mercedes-Benz,CL,CLE 53 AMG,4M Premium *2.H *20 *Schale*Pano*H&R,2024,13000.0,449.0,Gasoline,88700.0,2024+ CL is the CLE coupe / cabriolet
+ca277469-6d5b-4fde-985e-3126f1ce08b2,Mercedes-Benz,CL 200,CLE,200 204ch AMG Line 9G Tronic,2025,5895.0,207.0,Others,65990.0,2024+ CL is the CLE coupe / cabriolet
+de2023-103223,Mercedes-Benz,CL 200,C 200,"K Sportcoupe, Leder, Pano, Klima",2001,180375.0,163.0,Gasoline,4440.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-103578,Mercedes-Benz,CL 200,C 200,-2.Hand gepflegt,2002,171000.0,129.0,Gasoline,2950.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-103745,Mercedes-Benz,CL 180,C 180,Kompressor Sportcoupe,2002,255000.0,143.0,Gasoline,1200.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-103843,Mercedes-Benz,CL 180,C 180,Kompressor Avantgarde,2003,240000.0,148.0,Gasoline,4600.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-103912,Mercedes-Benz,CL 220,C 220,CDI Sportcoupé Automatik Klima Alu AHK,2003,173000.0,143.0,Diesel,3649.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-104461,Mercedes-Benz,CL 180,C 180,Kompressor,2004,263748.0,143.0,Gasoline,4199.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-105189,Mercedes-Benz,CL 180,C 180,"Kompressor, Sport-Paket, Klimaautomatik",2005,122000.0,143.0,Gasoline,6950.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-105274,Mercedes-Benz,CL 180,C 180,W203 Kompressor Sportcoupé Schwarz,2005,202484.0,143.0,Gasoline,3650.0,2001-2005 CL 1xx/2xx is the C-Class sport coupe
+de2023-122523,Mercedes-Benz,CL,CLA,A Shooting Brake 220 4Matic 7G-DCT Urban LED,2018,75900.0,184.0,Gasoline,26430.0,a CLA by engine and title
+de2023-122802,Mercedes-Benz,CL,CLA,Urban,2018,69432.0,122.0,Gasoline,21890.0,a CLA by engine and title
+de2023-123509,Mercedes-Benz,CL,CLA 35 AMG,4Matic*PANO*KAMERA*LED*HEADUP*NIGHT*,2019,53043.0,306.0,Gasoline,48990.0,a CLA by engine and title

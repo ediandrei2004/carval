@@ -106,6 +106,8 @@ def _audi(model, mv, rules=1):
         return "Q8 e-tron", 1
     if m == "e-tron GT":
         return "e-tron GT", 0
+    if rules >= 3 and m == "S e-tron GT":
+        return "e-tron GT", 1
     if m == "RS e-tron GT":
         return "e-tron GT", 2
     if m == "TTS":
@@ -207,6 +209,8 @@ def _mercedes(model, mv, rules=1):
     first = tokens[0]
     if first.isdigit() or first in {"Marco"}:
         line = "V-Class" if first == "Marco" else "unknown"
+    elif rules >= 3 and first == "CL" and (len(tokens) == 1 or re.match(r"[4-6]\d\d$|[56][35]$", tokens[1])):
+        line = "CL"                    # the big S-Class coupe (CL 500, CL 63 AMG), a CLA until rules 3
     elif first in {"EQE", "EQS"} and len(tokens) > 1 and tokens[1] == "SUV":
         line = f"{first} SUV"
     else:

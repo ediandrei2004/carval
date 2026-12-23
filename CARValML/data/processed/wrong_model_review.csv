@@ -1,608 +1,608 @@
 ﻿correct_model,manufacturer,filed_as,title_says,price_fits,ad_title,year,mileage,engine_hp,fuel_type,asking_price,typical_filed,typical_title,id
-,Audi,A1,e-tron GT,title model,e-tron GT Audi S e-tron GT      kW,2025,50.0,591.0,Electric,122900.0,71440.0,109890.0,cf32c87c-0f3d-4e60-8c7f-1903f8fc47c9
-,Audi,Cabriolet,A7,title model,A7 Sportback RS7 4.0 mhev quattro tiptronic,2020,141322.0,600.0,Electric/Gasoline,79900.0,35092.0,47500.0,a936375c-4dfc-464e-88be-4d942e692a38
-,Audi,TT,A4,title model,A4 Cabriolet 2.5 TDI,2003,100000.0,179.0,Gasoline,5000.0,6692.0,4185.0,de2023-2227
-,BMW,1 Series,X3,title model,Baureihe X3 3.0i|Autom|XENON|SZH|PANO|NAVI|,2003,73000.0,116.0,Gasoline,5000.0,3234.0,4617.0,de2023-24369
-,BMW,X1,X5,title model,xDrive30i Edition 10 Jahre X5,2010,173900.0,177.0,Diesel,13650.0,10468.0,14879.0,de2023-28652
-,BMW,X1,X6,title model,bmw x6 m uitvoering,2014,139750.0,306.0,Gasoline,30000.0,13173.0,25900.0,483a2cda-aa8e-42e6-b467-4de059810e74
-,BMW,X1,X6,title model,X6 350D,2016,200000.0,381.0,Diesel,31999.0,18495.0,33370.0,9192ec08-34a3-402f-af2e-379efe1e4eb8
-,Citroen,Jumper,Berlingo,title model,Berlingo L2 1.6 HDi 90 FAP Transline,2013,200000.0,131.0,Diesel,9999.0,11808.0,8578.0,de2023-44131
-,Fiat,500L,Panda,title model,Panda 0.9 Lounge,2015,113083.0,105.0,Gasoline,8490.0,11514.0,7808.0,de2023-53592
-,Fiat,Ducato,Doblo,title model,Doblo Cargo SX 1.4 T-Jet Natural Power 88 kW 6-Gan,2011,210000.0,101.0,Diesel,6700.0,9921.0,5656.0,de2023-52996
-,Ford,C-Max,Fiesta,title model,Fiesta 1.3 Ambiente,2007,240000.0,136.0,Diesel,1800.0,3879.0,2766.0,de2023-58698
-,Ford,Fiesta,Transit Connect,title model,Transit Connect 1.8 TDCi Kasten*TÜV bis 09/2024*,2008,140000.0,60.0,Gasoline,4000.0,2862.0,4383.0,de2023-58820
-,Ford,Focus,C-Max,title model,"C-MAX Trend ""VOM RENTNER"" GARANTIE",2007,97500.0,136.0,Diesel,6990.0,2753.0,3879.0,de2023-58769
-,Ford,Kuga,Ranger,title model,Ranger Limited,2015,98900.0,179.0,Diesel,22500.0,14588.0,21830.0,de2023-62885
-,Ford,Mondeo,C-Max,title model,C-MAX Fun *PDC*Klima*8-Fach*,2006,57626.0,110.0,Gasoline,5750.0,2037.0,3463.0,de2023-58475
-,Ford,Tourneo,Transit Connect,title model,Transit Connect Trend 220 L1 Automatik  5-sitzer,2018,106000.0,101.0,Diesel,20990.0,24774.0,17925.0,de2023-68213
-,Ford,Tourneo,Transit Connect,title model,Transit Connect Trend 1.0,2019,169000.0,101.0,Gasoline,13999.0,31179.0,17874.0,de2023-70321
-,Ford,Tourneo,Transit Connect,title model,Transit Connect Kombi lang 1.5 TDCI 5-Sitzer/EU6,2019,166000.0,120.0,Diesel,15890.0,31179.0,17874.0,de2023-70692
-,Ford,Tourneo,Transit Connect,title model,"/Transit Connect 1,5 TdCI",2020,34600.0,101.0,Diesel,22800.0,39661.0,20074.0,de2023-72101
-,Ford,Transit,C-Max,title model,Focus C-MAX 1.8 TDCi Ambiente,2005,135500.0,86.0,Diesel,2800.0,7423.0,1971.0,de2023-58131
-,Kia,Picanto,Sportage,title model,Sportage 1.6 GDI 2WD Dream-Team Edition,2014,26100.0,69.0,Gasoline,11700.0,7650.0,13936.0,de2023-88196
-,Kia,Sorento,Ceed,title model,pro Ceed 1.6 T-GDI GT-Track,2014,199000.0,197.0,Diesel,10500.0,18010.0,11565.0,de2023-88188
-,Land Rover,Range Rover Velar,Range Rover Evoque,title model,RANGE ROVER EVOQUE D180 AWD*BLACK PACK*MILD HYB*,2019,29500.0,179.0,Diesel,42990.0,51549.0,37062.0,de2023-95831
-,Mercedes-Benz,unknown,Sprinter,title model,Sprinter 319 luxe dubbelcabine. BPM vrij!,2024,200.0,190.0,Diesel,90750.0,155900.0,96740.0,072a4fbd-4eba-401b-ab63-2bf3f81bae34
-,Nissan,NV200,Qashqai,title model,Qashqai 2 1.5 dCi DPF acenta,2012,149000.0,110.0,Gasoline,13999.0,6192.0,11244.0,de2023-134813
-,Nissan,Pathfinder,X-Trail,title model,X-Trail 2.2 dCi 4x4 Columbia,2006,300000.0,174.0,Diesel,4550.0,8042.0,4983.0,de2023-134549
-,Opel,Combo,Corsa,title model,CORSA F *GS-LINE* AUT.+LED+PANO+NAVI+8-FACH!,2020,130393.0,131.0,Diesel,18480.0,23416.0,15907.0,de2023-153848
-,Opel,Movano,Vivaro,title model,Vivaro Kasten 1.9 CDTI L2H1 AHK* STANDHEIZUNG*,2005,340000.0,114.0,Diesel,7700.0,6993.0,9444.0,de2023-139774
-,Opel,Zafira,Corsa,title model,Corsa 1.4 16V Catch me TÜV NEU,2007,270000.0,140.0,Gasoline,3500.0,4295.0,2951.0,de2023-140498
-,Opel,Zafira,Corsa,title model,Corsa 1.0 12V,2009,173000.0,150.0,Gasoline,3499.0,5582.0,3788.0,de2023-141025
-,Peugeot,Expert,Partner,title model,Partner 1.6 e-HDI 90 FAP L2 Komfort,2013,230000.0,128.0,Diesel,7200.0,10766.0,7624.0,de2023-159823
-,Peugeot,Expert,Traveller,title model,Traveller L3H1 2.0 HDI FAP 1HND 9SITZ AHK,2018,66904.0,150.0,Diesel,28999.0,19027.0,30041.0,de2023-160733
-,Porsche,Cayenne,Panamera,title model,Panamera Diesel,2011,117000.0,299.0,Gasoline,29000.0,21495.0,29999.0,de2023-164949
-,Renault,Clio,Laguna,title model,Laguna Grandtour dCi 150 FAP Dynamique,2010,75390.0,75.0,Gasoline,6700.0,4420.0,6835.0,de2023-169382
-,Renault,Megane,Clio,title model,Clio 1.5 dCi Edition Dynamique,2005,206000.0,135.0,Gasoline,1000.0,2762.0,1755.0,de2023-168657
-,Rolls-Royce,Dawn,Wraith,title model,"Wraith Dawn 6.6 V12 HUD+KAM+LED+SITZKLIMA+21""",2017,32460.0,571.0,Gasoline,269999.0,379500.0,265000.0,d111e607-f089-4a01-b61b-a4d47045e37c
-,Toyota,Auris,Aygo,title model,Aygo AYGO Cool+KLIMAANLAGE+5 TÜRE,2012,260000.0,90.0,Diesel,6499.0,8618.0,4840.0,de2023-206137
-,Toyota,Corolla,Land Cruiser,title model,Land Cruiser Wohnmobil Wohnkabine Safari-Edition,2005,111600.0,116.0,Diesel,48700.0,4041.0,18502.0,de2023-205524
-,Toyota,iQ,Aygo,title model,Aygo Cool,2009,171500.0,68.0,Gasoline,3550.0,5251.0,3366.0,de2023-205788
-,Volkswagen,CC,Passat,title model,Passat CC 2.0 TSI Automatik,2008,202517.0,200.0,Gasoline,7000.0,7841.0,5403.0,de2023-218741
-,Volkswagen,Golf,Lupo,title model,Lupo 1.0 College /sehr sparsam/TÜV/fahrbereit,2000,185000.0,116.0,Gasoline,1600.0,2192.0,1385.0,de2023-214243
-,Volkswagen,Golf,Lupo,title model,Lupo 1.0 Comfortline,2003,197000.0,75.0,Gasoline,2000.0,2402.0,1592.0,de2023-215331
-,Volkswagen,Multivan,T5 California,title model,T5 California 4MOTION 4x4 Edition 25 Bluemotion,2014,108000.0,140.0,Diesel,47000.0,28751.0,40632.0,de2023-227937
-,Volkswagen,Multivan,T5 California,title model,VW T5 California 2.0 TDI Comfortline (Küche),2014,84146.0,179.0,Diesel,49999.0,28751.0,40632.0,de2023-229092
-,Volkswagen,Passat,Jetta,title model,Jetta 1.4 TSI DSG Highline,2009,191450.0,160.0,Gasoline,4900.0,6450.0,4735.0,de2023-220550
-,Volkswagen,Phaeton,Golf,title model,Golf 1.4 TSI Style,2011,219573.0,239.0,Diesel,9999.0,12510.0,8886.0,de2023-222875
-,Volkswagen,Polo,Caddy,title model,Caddy 2.0 SDI (5-Si.),2007,235000.0,64.0,Gasoline,5000.0,3641.0,5474.0,de2023-218361
-,Volkswagen,Polo,Touran,title model,Touran 1.4 TSI DSG Freestyle,2009,60000.0,60.0,Gasoline,5990.0,5156.0,7360.0,de2023-220554
-,Volkswagen,Polo,Tiguan,title model,Tiguan 2.0 TDI DPF BlueMotion Technology Trend,2014,67261.0,86.0,Gasoline,12495.0,10150.0,15259.0,de2023-228838
-,Volkswagen,Sharan,Golf,title model,Golf 1.6 Champ,2002,254563.0,116.0,Gasoline,2700.0,3139.0,2108.0,de2023-215036
-,Aston Martin,Vantage,DB11,can't tell (similar prices),"DB11  Volante Magnetic Silver, Technology Pack",2020,9360.0,510.0,Gasoline,179900.0,134900.0,147956.0,de2023-1629
-,Aston Martin,Vantage,DB11,can't tell (similar prices),DB11  Volante Aston Martin Hamburg,2022,21731.0,536.0,Gasoline,153007.0,166164.0,179099.0,e5f0bbb8-050e-475a-8def-5fc012ea17a5
-,Aston Martin,Vantage,DB11,can't tell (similar prices),"DB11  Volante Ion Blue, Signature Metallic",2022,12050.0,510.0,Gasoline,199900.0,166164.0,179099.0,de2023-1656
-,Aston Martin,Vantage,DB11,can't tell (similar prices),"DB11  Satin Jet Black, Interior Carbon",2022,8400.0,510.0,Gasoline,174900.0,166164.0,179099.0,de2023-1684
-,Audi,A1,A4,can't tell (similar prices),A4 Avant 2.0 TDI DPF clean diesel quattro S tronic,2015,91370.0,95.0,Gasoline,12970.0,15268.0,17975.0,de2023-11134
-,Audi,A3,A6,can't tell (similar prices),A6 2.5 TDI Avant (4B5),2004,204500.0,102.0,Gasoline,4994.0,3408.0,3694.0,de2023-2540
-,Audi,A3,A4,can't tell (similar prices),A4 Avant 2.5 TDI,2005,339000.0,190.0,Diesel,2999.0,4614.0,4688.0,de2023-2677
-,Audi,A3,A6,can't tell (similar prices),A6 Avant 2.7 TDI DPF quattro tiptronic,2007,288098.0,102.0,Gasoline,3900.0,5837.0,6320.0,de2023-3314
-,Audi,A3,A6,can't tell (similar prices),"BOSE / Tausch möglich (BMW E60, Passat, A6 etc)",2008,220000.0,265.0,Gasoline,7500.0,7315.0,7380.0,de2023-4065
-,Audi,A3,A5,can't tell (similar prices),A5 3.0 TDI Sportback quattro DPF S tronic,2013,103000.0,140.0,Gasoline,17000.0,14602.0,18416.0,de2023-8246
-,Audi,A3,A1,can't tell (similar prices),A1 1.0 TFSI ultra Sportback design,2016,94260.0,150.0,Electric/Gasoline,19900.0,18607.0,15605.0,de2023-12640
-,Audi,A3,Q3,can't tell (similar prices),Q3 SPORTBACK 2.0 35 TDI S TRONIC BLACK LINE 5P,2020,70725.0,150.0,Diesel,33990.0,24700.0,31290.0,efece5c7-973c-45af-a25a-60e84242800a
-,Audi,A4,A3,can't tell (similar prices),Audi A3 S3 3.2 DSG Lpg S-Line Tüv 04/25 KW V2 R32,2005,122300.0,131.0,Gasoline,7299.0,4688.0,4614.0,de2023-2813
-,Audi,A4,A3,can't tell (similar prices),A3 2.0 TDI DPF quattro Ambition,2006,219000.0,179.0,Diesel,2300.0,5507.0,4956.0,de2023-2951
-,Audi,A4,A6,can't tell (similar prices),A6 Avant 2.7 TDI DPF multitronic,2011,350000.0,120.0,Diesel,8500.0,10404.0,13197.0,de2023-5988
-,Audi,A4,A5,can't tell (similar prices),A5 Sportback 2.0 TFSI S tronic,2019,52580.0,190.0,Gasoline,31446.0,26990.0,32306.0,de2023-17931
-,Audi,A4,A6,can't tell (similar prices),A6 Avant 45 TFSI quattro S tronic Business Advanc,2020,90000.0,245.0,Electric/Gasoline,28990.0,26900.0,35994.0,dd3544f4-fad9-44da-aac0-b3052e1a5dbe
-,Audi,A5,Q7,can't tell (similar prices),Q7 3.0 TDI DPF quattro tiptronic,2009,261000.0,190.0,Diesel,9900.0,13396.0,16867.0,de2023-4466
-,Audi,A5,A3,can't tell (similar prices),A3 1.4 TFSI cylinder on demand Sportback S tronic,2013,164212.0,143.0,Diesel,16490.0,18416.0,14602.0,de2023-8245
-,Audi,A5,A6,can't tell (similar prices),A6 Avant 3.0 TDI DPF quattro tiptronic,2013,150000.0,177.0,Diesel,17890.0,18416.0,18158.0,de2023-8249
-,Audi,A5,A3,can't tell (similar prices),A3 2.0 TDI Sportback (clean diesel) Ambiente,2016,162000.0,150.0,Diesel,17400.0,22932.0,18607.0,de2023-11232
-,Audi,A5,A6,can't tell (similar prices),40 TDI sport A6 Avant (4 ),2019,52000.0,204.0,Diesel,41000.0,32306.0,38476.0,de2023-18265
-,Audi,A5,A6,can't tell (similar prices),45 TFSI quattro sport A6 Avant (4 ),2021,37000.0,265.0,Gasoline,42250.0,44418.0,49209.0,de2023-19755
-,Audi,A6,A3,can't tell (similar prices),A3 1.6 Ambition,2001,190000.0,170.0,Gasoline,3300.0,2643.0,2578.0,de2023-1933
-,Audi,A6,A4,can't tell (similar prices),A4 Avant 2.0 TDI DPF quattro S line Sportpaket,2009,215000.0,239.0,Diesel,10500.0,9426.0,8945.0,de2023-4461
-,Audi,A6,A5,can't tell (similar prices),A5 2.0 TDI DPF (clean diesel) quattro S tronic,2015,156170.0,190.0,Diesel,19899.0,24028.0,21931.0,de2023-11071
-,Audi,A8,A5,can't tell (similar prices),A5 1.8 TFSI,2009,240000.0,326.0,Diesel,10499.0,11470.0,13396.0,de2023-4459
-,Audi,Allroad,A6,can't tell (similar prices),A6  quattro 3.0 TDI S-tronic Bluetooth Navi,2018,56800.0,218.0,Diesel,31990.0,32035.0,33995.0,de2023-16357
-,Audi,Cabriolet,A3,can't tell (similar prices),A3 1.4 TFSI Cabrio S line Sportpaket,2016,85900.0,125.0,Gasoline,21450.0,22691.0,18607.0,de2023-11410
-,Audi,Cabriolet,A5,can't tell (similar prices),A5 Cab.q. TDI 2.0 R4140  6- GQ,2016,58250.0,190.0,Diesel,22990.0,22691.0,22932.0,de2023-11816
-,Audi,Cabriolet,A3,can't tell (similar prices),A3 40 TFSI Cabrio quattro S tronic sport,2019,47000.0,190.0,Gasoline,32300.0,31866.0,24170.0,de2023-17121
-,Audi,Cabriolet,A5,can't tell (similar prices),A5 35TDI S-line SHZ LED AHK Kamera,2020,65017.0,163.0,Diesel,29990.0,35092.0,32990.0,d7334ed0-7329-48fb-8f51-2e3d7b71eccf
-,Audi,Cabriolet,A5,can't tell (similar prices),A5 Cabrio Advanced 35 TDI S-Tronic,2020,40000.0,163.0,Diesel,37400.0,35092.0,32990.0,de2023-19056
-,Audi,Q4 e-tron,Q3,can't tell (similar prices),Q3 35 TFSI S TRONIC OPF S LINE NAVI LED EHECKKLAPP,2022,8999.0,204.0,Electric,54880.0,44780.0,39280.0,de2023-21178
-,Audi,Q4 e-tron,Q3,can't tell (similar prices),Q3 35 TDI DPF S-TRONIC ADVANCED NAVI LED KAMERA LM,2022,13.0,299.0,Electric,79088.0,44780.0,39280.0,de2023-21289
-,Audi,Q5,A5,can't tell (similar prices),A5 2.0 TDI Sportback DPF S-Line,2011,253421.0,239.0,Diesel,12490.0,14835.0,14596.0,de2023-5430
-,Audi,Q5,A7,can't tell (similar prices),"SPB   QTDI2,0  L4150    A7 MY 25",2025,10200.0,204.0,Electric/Diesel,66900.0,70980.0,79990.0,db95ce3f-b89a-4c20-8520-5e9da4ef77ee
-,Audi,Q7,A8,can't tell (similar prices),quat.    4.0  V8373    A8 MY 24,2025,0.0,507.0,Gasoline,125000.0,81920.0,93930.0,ef5fc830-1391-4f5e-830a-b19c2f495adc
-,Audi,Q8,A8,can't tell (similar prices),SUV RSQ8 quat. 4.0 V8441 A8,2020,120255.0,600.0,Gasoline,78690.0,64169.0,54925.0,2d8c90eb-4054-4c70-b56d-cf9f02efcfb6
-,Audi,Quattro,A5,can't tell (similar prices),A5 Coupé 40 TFSI S line quattro S tronic Matrix,2023,4998.0,204.0,Gasoline,63555.0,58671.0,64575.0,de2023-22232
-,Audi,unknown,e-tron GT,can't tell (similar prices),e-tron GT LASER LUFT HuD CARBON B&O NACHT,2021,9868.0,598.0,Electric,117879.0,100975.0,78794.0,de2023-20027
-,BMW,1 Series,X2,can't tell (similar prices),M SPORT FULL LED NAVY ANDROID AUTO SENS PARK X2,2020,39000.0,140.0,Gasoline,21500.0,20990.0,23995.0,101404d5-e99b-4f33-a2a4-c57f6ae3c107
-,BMW,2 Series,X1,can't tell (similar prices),Baureihe X1 sDrive 16d/AHK/Klimaautomatik/,2015,70000.0,190.0,Diesel,21499.0,16912.0,16034.0,de2023-34030
-,BMW,3 Series,X1,can't tell (similar prices),Baureihe X1 xDrive 18d,2010,165000.0,245.0,Diesel,11000.0,10908.0,10468.0,de2023-28764
-,BMW,3 Series,X3,can't tell (similar prices),Baureihe X3 xDrive30d /2.Hd/SHZ/Head-Up/Cam.,2015,170933.0,313.0,Diesel,23000.0,15991.0,20499.0,de2023-33187
-,BMW,3 Series,X1,can't tell (similar prices),X1 sDrive18d M Sport,2017,168000.0,190.0,Diesel,20999.0,18990.0,19590.0,de2023-35894
-,BMW,5 Series,X3,can't tell (similar prices),X3 xDrive20d Aut. Beschdigt,2009,148000.0,177.0,Diesel,8950.0,8629.0,8137.0,de2023-27496
-,BMW,5 Series,X1,can't tell (similar prices),Baureihe X1 sDrive 18d,2013,205000.0,258.0,Diesel,19999.0,16819.0,14175.0,de2023-31558
-,BMW,X4,X3,can't tell (similar prices),"X3 M40d 20"" Navi Leder Ad. LED AHK Mem. ACC",2021,124800.0,340.0,Diesel,35950.0,44090.0,34290.0,77b4c577-e567-42ab-be84-db24a1666d61
-,Bentley,Continental,Flying Spur,can't tell (similar prices),Flying Spur 1.Hand/Scheckheft/Massag,2007,112569.0,560.0,Gasoline,29990.0,44056.0,42485.0,de2023-22911
-,Bentley,Continental,Flying Spur,can't tell (similar prices),Flying Spur,2007,87950.0,560.0,Gasoline,27900.0,44056.0,42485.0,de2023-22919
-,Citroen,Berlingo,Jumpy,can't tell (similar prices),Jumpy HDi 125 FAP 29 Proline L2H1 Kasten *TÜV*+,2013,158000.0,90.0,Diesel,5990.0,8578.0,8880.0,de2023-44128
-,Citroen,C3 Aircross,Berlingo,can't tell (similar prices),Berlingo XL BlueHDi 130 LIVE,2020,15125.0,110.0,Gasoline,19500.0,17255.0,22143.0,de2023-46173
-,Citroen,C3 Picasso,C4 Picasso,can't tell (similar prices),C4 PICASSO 1.2 PT130  Navi/Klima/MF-Lenkrad/BC/NSW,2017,70952.0,131.0,Gasoline,18990.0,14047.0,16548.0,de2023-44752
-,Citroen,C4,Berlingo,can't tell (similar prices),Berlingo L2 1.6 BlueHDi 100 Business,2015,125000.0,92.0,Diesel,9400.0,10007.0,11716.0,de2023-44414
-,Citroen,C5 Aircross,Jumpy,can't tell (similar prices),Jumpy M BlueHDi 150 Club Transline Solution,2020,34463.0,224.0,Electric/Gasoline,27900.0,25838.0,23410.0,de2023-46177
-,Citroen,E-C4 Electric,Berlingo,can't tell (similar prices),Berlingo M BlueHDi 100 LIVE PACK,2023,20.0,136.0,Electric,33880.0,25354.0,30339.0,de2023-47531
-,Citroen,Jumper,Jumpy,can't tell (similar prices),Jumpy Kasten Business M*Automatik*Standhzg.*,2018,23600.0,163.0,Diesel,27990.0,23478.0,19868.0,de2023-45232
-,Citroen,Jumpy,C4 Picasso,can't tell (similar prices),C4 PICASSO PURE TECH 130 FEEL,2017,95000.0,116.0,Diesel,19995.0,17464.0,16548.0,de2023-44726
-,Dacia,Lodgy,Sandero,can't tell (similar prices),Sandero 1.2 16V LPG 75 Laureate,2014,115000.0,116.0,Gasoline,8900.0,9150.0,6944.0,de2023-47924
-,Dacia,Lodgy,Dokker,can't tell (similar prices),Dokker SCe 110 LPG Essential,2018,120000.0,109.0,Gasoline,10350.0,13524.0,14062.0,de2023-48999
-,Dacia,Logan,Sandero,can't tell (similar prices),Sandero 1.2 16V 75 Ambiance,2014,138000.0,90.0,Gasoline,6490.0,7566.0,6944.0,de2023-47921
-,Dacia,Pick Up,Duster,can't tell (similar prices),Duster Pick Up *4WD*KLIMA*TEMPOMAT*,2017,164600.0,109.0,Diesel,13990.0,14010.0,12499.0,de2023-48410
-,Ferrari,430 Scuderia,F430,can't tell (similar prices),F430 F1,2007,54300.0,489.0,Gasoline,106000.0,97901.0,115847.0,de2023-52080
-,Ferrari,F8 Spider,F8 Tributo,can't tell (similar prices),F8 Tributo |VOLL*CARBON|AIRLIFT|P.DISPLAY|D-FZG,2021,5000.0,721.0,Gasoline,375000.0,364037.0,320111.0,de2023-52461
-,Ferrari,Portofino,Roma,can't tell (similar prices),ROMA TAILORMADE ISPIRAZIONI OF 250LM,2022,467.0,620.0,Gasoline,309980.0,262902.0,239920.0,de2023-52527
-,Fiat,500,Panda,can't tell (similar prices),My Panda 5Turen*Klima*Servo*El-Fesnter,2014,69954.0,69.0,Gasoline,8350.0,9428.0,7335.0,de2023-53386
-,Fiat,500,Scudo,can't tell (similar prices),Scudo 12 SX L1H1 130 Multijet.75836Km,2016,26000.0,69.0,Gasoline,11500.0,11362.0,13919.0,de2023-53704
-,Fiat,500,Tipo,can't tell (similar prices),TIPO 1.6 MULTIJET  LOUNGE NAVI LEDER PDC AHK,2019,55181.0,69.0,Gasoline,9999.0,12815.0,13811.0,de2023-54763
-,Fiat,500,Tipo,can't tell (similar prices),Tipo Kombi 1.4 16V Street,2019,45890.0,86.0,Gasoline,13890.0,12815.0,13811.0,de2023-54847
-,Fiat,500,Tipo,can't tell (similar prices),Tipo 1.4 16V Pop,2019,48500.0,69.0,Gasoline,11500.0,12815.0,13811.0,de2023-55010
-,Fiat,Fiorino,Punto,can't tell (similar prices),Punto 1.2 8V Classic,2009,274000.0,75.0,Diesel,3799.0,3770.0,3052.0,de2023-52744
-,Fiat,Grande Punto,Fiorino,can't tell (similar prices),Fiorino Multijet DPF Basis,2009,148600.0,77.0,Gasoline,3490.0,3078.0,3770.0,de2023-52743
-,Ford,C-Max,Fiesta,can't tell (similar prices),Fiesta 1.4 Ghia,2005,217000.0,109.0,Diesel,1050.0,1971.0,1982.0,de2023-58075
-,Ford,C-Max,Mondeo,can't tell (similar prices),Mondeo Turnier 2.0 TDCi Titanium X,2007,210270.0,90.0,Diesel,2100.0,3879.0,3855.0,de2023-58701
-,Ford,C-Max,Focus,can't tell (similar prices),Focus 1.6 16V,2011,139402.0,125.0,Gasoline,7990.0,7356.0,6514.0,de2023-60031
-,Ford,C-Max,Focus,can't tell (similar prices),Focus Turnier 2.0 TDCi DPF Aut. SYNC Edition,2013,118000.0,125.0,Gasoline,9950.0,9308.0,7786.0,de2023-61246
-,Ford,C-Max,Focus,can't tell (similar prices),Focus Turnier 2.0 TDCi DPF Start-Stopp-System Aut.,2016,47900.0,101.0,Gasoline,11300.0,14479.0,13368.0,de2023-64560
-,Ford,EcoSport,B-Max,can't tell (similar prices),B-MAX 1.0 EcoBoost Titanium,2016,20000.0,111.0,Gasoline,10000.0,11852.0,13025.0,de2023-64038
-,Ford,EcoSport,Kuga,can't tell (similar prices),Kuga 2.0 TDCi 4x4 Aut. ST-Line Garantie/Pano,2018,17800.0,101.0,Gasoline,14690.0,17508.0,20744.0,de2023-68192
-,Ford,EcoSport,Focus,can't tell (similar prices),Focus 1.0 EcoBoost Start-Stopp-System Trend,2018,3700.0,101.0,Gasoline,16596.0,17508.0,16231.0,de2023-68198
-,Ford,Fiesta,Galaxy,can't tell (similar prices),Galaxy TDI Ghia,2002,395800.0,75.0,Gasoline,2588.0,1616.0,1377.0,de2023-57685
-,Ford,Fiesta,Focus,can't tell (similar prices),Focus,2003,195000.0,60.0,Gasoline,1690.0,1641.0,2034.0,de2023-57752
-,Ford,Fiesta,Focus,can't tell (similar prices),Focus Turnier Trend,2004,125000.0,69.0,Gasoline,1890.0,1801.0,2192.0,de2023-58013
-,Ford,Fiesta,C-Max,can't tell (similar prices),Ford C-MAX 1.8lt 85kw TDCI Titanium,2009,52200.0,97.0,Gasoline,11900.0,4920.0,4476.0,de2023-59491
-,Ford,Fiesta,Focus,can't tell (similar prices),FOCUS TURNIER 1.6 TDCI STYLE,2010,141300.0,82.0,Gasoline,4490.0,5630.0,4664.0,de2023-59665
-,Ford,Fiesta,Focus,can't tell (similar prices),Focus Turnier 1.6 TDCi ECOnetic 99g Start-Stopp-Sy,2014,144200.0,101.0,Gasoline,6999.0,8297.0,9460.0,de2023-61832
-,Ford,Fiesta,Focus,can't tell (similar prices),Focus 1.0 EcoBoost Trend,2016,84500.0,101.0,Gasoline,12650.0,10216.0,13368.0,de2023-64505
-,Ford,Fiesta,EcoSport,can't tell (similar prices),EcoSport Titanium/NAVI/PDC/DAB,2020,47200.0,200.0,Gasoline,18950.0,16762.0,18402.0,de2023-71196
-,Ford,Focus,C-Max,can't tell (similar prices),"C-MAX Trend 1,6 *KIEN TÜV*",2004,150229.0,101.0,Gasoline,780.0,2192.0,2148.0,a2dd0259-a27c-4f82-942b-1b7cd64e6f91
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend Klima/PDC/Alu,2004,143000.0,125.0,Gasoline,2999.0,2192.0,2148.0,de2023-57894
-,Ford,Focus,C-Max,can't tell (similar prices),"1,6 C-MAX *2HAND*KLIMA*TÜV 07-2024*EXPORT",2004,174286.0,101.0,Gasoline,1990.0,2192.0,2148.0,de2023-57911
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend TÜV BIS 9.23 MOTOR RAUCHT,2004,147000.0,125.0,Gasoline,1300.0,2192.0,2148.0,de2023-57937
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend Klima 8-Fach bereift,2004,250000.0,101.0,Gasoline,1290.0,2192.0,2148.0,de2023-57965
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend,2004,153000.0,125.0,Gasoline,3990.0,2192.0,2148.0,de2023-57981
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Ghia * 1.HAND * SERVICE NEU*TÜV NEU*,2004,76100.0,120.0,Gasoline,5990.0,2192.0,2148.0,de2023-58021
-,Ford,Focus,C-Max,can't tell (similar prices),"C-MAX*17""Wolf Alufelgen*Wolf Umbau*Klima*",2004,152327.0,120.0,Gasoline,3999.0,2192.0,2148.0,de2023-58030
-,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta,2005,95000.0,80.0,Gasoline,4000.0,2262.0,1982.0,de2023-58063
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Ghia,2005,116000.0,109.0,Diesel,3690.0,2262.0,1971.0,de2023-58077
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX 1.6,2006,161466.0,116.0,Gasoline,3990.0,3232.0,3463.0,de2023-58282
-,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.4 Connection,2006,211569.0,109.0,Diesel,4999.0,3232.0,2471.0,de2023-58406
-,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.3 Fun,2006,245000.0,116.0,Gasoline,2300.0,3232.0,2471.0,de2023-58407
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend/TüV &AU 06-2025,2006,151400.0,101.0,Gasoline,3200.0,3232.0,3463.0,de2023-58426
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX|LPG|Automatik|Navi|AHK|Klima,2006,100000.0,125.0,LPG,5950.0,3232.0,3463.0,de2023-58430
-,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend 1.8 Aut. * PDC * SHZ *,2006,163400.0,125.0,Gasoline,1990.0,3232.0,3463.0,de2023-58509
-,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.4 Titanium,2012,103000.0,105.0,Gasoline,8500.0,7365.0,6277.0,de2023-60852
-,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.5 TDCi Titanium,2015,43000.0,150.0,Gasoline,11990.0,11988.0,9173.0,de2023-62641
-,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.25 Ambiente,2015,20000.0,86.0,Gasoline,6350.0,11988.0,9173.0,de2023-62916
-,Ford,Galaxy,C-Max,can't tell (similar prices),C-MAX Fun / SHZ / Klima/ Tüv neu,2006,200000.0,131.0,Diesel,3300.0,3634.0,3463.0,de2023-58470
-,Ford,Kuga,C-Max,can't tell (similar prices),C-Max 2.0 TDCi Start-Stop-System Business Edition,2015,93600.0,150.0,Diesel,15900.0,14588.0,11987.0,de2023-63070
-,Ford,Kuga,C-Max,can't tell (similar prices),C-Max 1.0 EcoBoost Start-Stopp-System Business Edi,2016,49468.0,150.0,Gasoline,16899.0,16518.0,14479.0,de2023-63549
-,Ford,Kuga,Transit Connect,can't tell (similar prices),Transit Connect Kasten lang Klima FordScheckheft,2016,98000.0,150.0,Diesel,18750.0,16518.0,13990.0,de2023-64866
-,Ford,Mondeo,Fiesta,can't tell (similar prices),Fiesta Courier,2001,186000.0,110.0,Gasoline,1700.0,1708.0,2212.0,de2023-57648
-,Ford,Mondeo,Focus,can't tell (similar prices),Focus 1.6 Ti-VCT Titanium,2008,288620.0,140.0,Diesel,3450.0,4955.0,4155.0,de2023-59010
-,Ford,Mondeo,Focus,can't tell (similar prices),Focus Coupe-Cabriolet 2.0 16V Black Magic,2008,198000.0,145.0,Gasoline,5900.0,4955.0,4155.0,de2023-59015
-,Ford,Ranger,F-150,can't tell (similar prices),F-150 Raptor 6 Wheeler Einzelstück 1x in Europa!,2019,2813.0,457.0,Gasoline,240000.0,32830.0,43951.0,de2023-69999
-,Ford,Tourneo,Focus,can't tell (similar prices),FOCUS 1.5 TDCI TITANIUM NAVI KEY-FREE SCHECKHEFT,2016,45500.0,101.0,Diesel,15990.0,17523.0,13368.0,de2023-63547
-,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom 310 L1 Doppelklima,2017,50000.0,131.0,Diesel,29900.0,21856.0,23532.0,de2023-66398
-,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom BEHINDERTENGER RFK,2017,42800.0,131.0,Diesel,36990.0,21856.0,23532.0,de2023-66524
-,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom Bus 320 L 1,2019,68100.0,105.0,Diesel,28950.0,31179.0,27139.0,de2023-70455
-,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom Kombi #9Sitze #beh. Frontsch,2019,23500.0,131.0,Diesel,36370.0,31179.0,27139.0,de2023-70480
-,Ford,Transit,Focus,can't tell (similar prices),Focus Turnier 1.6 16V Concept,2011,66000.0,86.0,Diesel,11990.0,7740.0,6514.0,de2023-60023
-,Ford,Transit,Mondeo,can't tell (similar prices),Mondeo,2015,199600.0,125.0,Diesel,12300.0,14908.0,15021.0,de2023-62883
-,Ford,Transit Connect,Focus,can't tell (similar prices),Focus 1.6 16V Style,2008,210800.0,75.0,Diesel,3980.0,4383.0,4155.0,de2023-58822
-,Ford,Transit Custom,Kuga,can't tell (similar prices),Kuga 2.0 TDCi 4x4 Titanium,2014,221000.0,101.0,Diesel,8490.0,11808.0,13886.0,de2023-61826
-,Honda,Civic,Jazz,can't tell (similar prices),Jazz 1.5 i-VTEC Dynamic,2018,57000.0,182.0,Gasoline,21797.0,21782.0,16622.0,de2023-76640
-,Hyundai,Santa Fe,Kona,can't tell (similar prices),"KONA Premium Elektro, Leder",2018,61000.0,188.0,Gasoline,21990.0,25736.0,19754.0,de2023-80395
-,Hyundai,Tucson,ix35,can't tell (similar prices),ix35 Aut.Premium AWD 4x4 Leder Xenon AHK Kamera,2014,68298.0,184.0,Diesel,14990.0,12024.0,11450.0,3d04a730-73e4-44c9-a2d0-9a9be49d7764
-,Hyundai,Tucson,ix35,can't tell (similar prices),1.6i GDI Business Ed ix35,2014,148500.0,135.0,Gasoline,11450.0,12024.0,11450.0,cdf397c4-2586-4179-919c-25212b109158
-,Hyundai,Tucson,ix35,can't tell (similar prices),ix35 FIFA World Cup Edition 2WD,2014,64721.0,135.0,Gasoline,11449.0,12024.0,11450.0,de2023-77989
-,Hyundai,Tucson,ix35,can't tell (similar prices),ix35,2016,36068.0,177.0,Gasoline,18650.0,18190.0,13719.0,de2023-78684
-,Hyundai,Tucson,ix35,can't tell (similar prices),ix35 blue Classic 2WD,2016,74000.0,132.0,Gasoline,13999.0,18190.0,13719.0,de2023-78813
-,Hyundai,Tucson,Santa Fe,can't tell (similar prices),"SANTA FE Style blue 2WD 2.2 CRDI Xenon, Sitzheiz",2017,124950.0,141.0,Diesel,20700.0,19379.0,22776.0,de2023-79380
-,Hyundai,i30,ix35,can't tell (similar prices),ix35 1.6 2WD 5 Star Edition,2013,74785.0,99.0,Gasoline,12990.0,9470.0,11740.0,de2023-77817
-,Hyundai,ix35,Tucson,can't tell (similar prices),TUCSON | 2.0 CRDi 4WD Automatik Trend,2014,108000.0,184.0,Diesel,15200.0,11450.0,12024.0,8560f56b-a917-4a88-b02a-79b1bbc15ef4
-,Hyundai,ix35,Tucson,can't tell (similar prices),Tucson 1te Hand FIFA World Cup Edition 2WD,2014,64721.0,135.0,Gasoline,10900.0,11450.0,12024.0,de2023-77972
-,Hyundai,ix35,Tucson,can't tell (similar prices),Tucson 4WD Trend,2014,107000.0,166.0,Gasoline,14250.0,11450.0,12024.0,de2023-78031
-,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd GT 1.6 T-GDI OPF,2021,9960.0,204.0,Gasoline,33680.0,22681.0,28285.0,de2023-91404
-,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd GT 1.6 T-GDI,2021,23760.0,204.0,Gasoline,34260.0,22681.0,28284.0,de2023-91633
-,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd 1.6 T-GDI GT Panoramadach,2022,12540.0,204.0,Gasoline,30880.0,22590.0,30363.0,de2023-92242
-,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd GT 1.6 T-GDI OPF,2022,10733.0,204.0,Gasoline,33980.0,22590.0,30363.0,de2023-92373
-,Kia,Ceed,Stonic,can't tell (similar prices),STONIC 1.0 T-GDI 100 DCT VISION MJ23,2023,5.0,160.0,Gasoline,27990.0,27736.0,21823.0,de2023-92691
-,Kia,Pro cee'd,Soul,can't tell (similar prices),Soul 1.6 CVVT,2009,241465.0,116.0,Diesel,3800.0,3771.0,4841.0,de2023-87738
-,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 CVVT Spirit,2011,172000.0,125.0,Gasoline,4800.0,6209.0,6763.0,de2023-87798
-,Kia,Pro cee'd,Ceed,can't tell (similar prices),Ceed 1.6 TGDI GT-Track Klimaauto Kamera Navi,2013,113000.0,135.0,Gasoline,8490.0,10101.0,9355.0,de2023-88006
-,Kia,Pro cee'd,Ceed,can't tell (similar prices),Ceed pro Ceed 1.6 T-GDI GT,2014,170500.0,204.0,LPG,10800.0,12260.0,11565.0,de2023-88124
-,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 T-GDI GT-Track,2014,155750.0,204.0,Gasoline,12500.0,12260.0,11565.0,de2023-88181
-,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 GDI Spirit,2015,89000.0,135.0,Gasoline,10999.0,11987.0,12488.0,de2023-88338
-,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 T-GDI GT,2016,41000.0,204.0,Gasoline,16950.0,16012.0,13008.0,de2023-88545
-,Kia,Rio,Ceed,can't tell (similar prices),Ceed 1.5 T-GDI AT AAC Kamera Temp Android/Apple Al,2021,12990.0,120.0,Gasoline,19970.0,19701.0,22681.0,de2023-91704
-,Kia,Sportage,Ceed,can't tell (similar prices),pro Ceed 1.6 T-GDI GT-Cup,2014,135000.0,116.0,Diesel,12600.0,13936.0,11565.0,de2023-88191
-,Kia,Sportage,Carens,can't tell (similar prices),Carens 1.7 CRDi 141 Edition 7,2016,97950.0,136.0,Diesel,17400.0,18638.0,14540.0,de2023-88450
-,Kia,Sportage,Ceed,can't tell (similar prices),Ceed SW 1.4 TGDI 140 DCT Platinum Ed. SchiebeD,2018,69947.0,177.0,Gasoline,22750.0,20796.0,16668.0,de2023-89704
-,Kia,Sportage,Ceed,can't tell (similar prices),Ceed 1.6 Spirit*Mildhybrid*Navi*Kamera*,2020,34300.0,136.0,Diesel,21950.0,25136.0,19721.0,de2023-90953
-,Kia,Sportage,XCeed,can't tell (similar prices),XCEED 1.6 T-GDI PLATINUM EDITION *PANORAMADACH*,2022,6635.0,150.0,Gasoline,28980.0,30917.0,27716.0,de2023-92219
-,Kia,Stonic,Ceed,can't tell (similar prices),CEED Sportswagon SPIRIT,2022,13490.0,101.0,Gasoline,18800.0,20753.0,22590.0,de2023-92224
-,Kia,XCeed,Sportage,can't tell (similar prices),SPORTAGE 1.6 T-GDI MILD-HYBRID SPIRIT *LEDER-PA...,2022,10000.0,204.0,Gasoline,32890.0,27716.0,30917.0,de2023-92220
-,Lada,Urban,Niva,can't tell (similar prices),Niva 4x4 OFFROAD Legend Klima Sitzhzg. SOFORT!,2021,2280.0,83.0,Gasoline,19450.0,19188.0,16762.0,de2023-93525
-,Mazda,6,CX-5,can't tell (similar prices),Mazda CX-5 CX-5 SKYACTIV-G 192 Drive AWD Sp,2015,66735.0,175.0,Diesel,18990.0,15011.0,17199.0,de2023-98361
-,Mazda,6,MX-5,can't tell (similar prices),MX-5 SKYACTIV-G 131,2018,83233.0,194.0,Gasoline,25985.0,21520.0,23757.0,de2023-99431
-,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 SKYACTIV-D 175 Drive AWD Sports-Line,2018,46500.0,120.0,Gasoline,16990.0,19566.0,24484.0,de2023-99080
-,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 165 AT LED Navi SHZ 360°Kam,2023,5.0,165.0,Gasoline,36990.0,35071.0,34139.0,de2023-101449
-,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,3.0,194.0,Gasoline,37990.0,35071.0,34139.0,de2023-101581
-,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 165 AT LED Navi SHZ 360°Kam,2023,6.0,165.0,Gasoline,36990.0,35071.0,34139.0,de2023-101608
-,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,32.0,194.0,Gasoline,37990.0,35071.0,34139.0,de2023-101678
-,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,6.0,194.0,Gasoline,37990.0,35071.0,34139.0,de2023-101691
-,Mercedes-Benz,CLA,Sprinter,can't tell (similar prices),Sprinter II Koffer CDI/KAMERA/BLUETOOTH/1.HAND,2016,61687.0,122.0,Gasoline,23860.0,21971.0,25105.0,de2023-117487
-,Mercedes-Benz,CLK,VANEO,can't tell (similar prices),Vaneo Trend,2003,150000.0,170.0,Gasoline,3500.0,7380.0,6057.0,de2023-103845
-,Mercedes-Benz,E-Class,Sprinter,can't tell (similar prices),313 CDI Sprinter,2014,118500.0,585.0,Gasoline,39800.0,21959.0,17365.0,de2023-115135
-,Mercedes-Benz,M-Class,VIANO,can't tell (similar prices),Viano 2.0 CDI kompakt Function DPF,2008,222091.0,224.0,Diesel,11000.0,12664.0,17070.0,de2023-108246
-,Mercedes-Benz,T-Class,Citan,can't tell (similar prices),T180 Style Citan Autom Rollstuhlrampe MBUX Kam LED,2023,6800.0,131.0,Gasoline,47850.0,34154.0,28307.0,de2023-128671
-,Mercedes-Benz,Vito,Sprinter,can't tell (similar prices),Sprinter II Pritsche/DoKa 310/311/313/314/316 CD,2012,138200.0,95.0,Diesel,16500.0,12304.0,14239.0,de2023-111747
-,Mercedes-Benz,Vito,Sprinter,can't tell (similar prices),313 CDI Sprinter 906.635 EEV,2012,302000.0,136.0,Diesel,9900.0,12304.0,14239.0,de2023-112421
-,Mercedes-Benz,Vito,Sprinter,can't tell (similar prices),"Sprinter 313 CDI Maxi lang,Klima,TÜV 11/2024",2012,163350.0,136.0,Diesel,8650.0,12304.0,14239.0,de2023-112428
-,Mini,Clubman,Hatch,can't tell (similar prices),Hatch Yours H/K Pano HUD ACC Parkass Navi adLED Ko,2022,5354.0,136.0,Gasoline,26390.0,30872.0,26990.0,de2023-133347
-,Nissan,Juke,Qashqai+2,can't tell (similar prices),Qashqai+2 1.5 dCi DPF acenta,2012,123900.0,110.0,Diesel,10990.0,9366.0,11270.0,de2023-134814
-,Nissan,NP300,Navara,can't tell (similar prices),Tekna Double Cab 4x4 Navara (D23M),2016,269012.0,190.0,Diesel,15490.0,19698.0,22031.0,de2023-135465
-,Nissan,NP300,Navara,can't tell (similar prices),Tekna Double Cab 4x4 Navara (D23M),2019,68500.0,190.0,Diesel,34980.0,32821.0,31892.0,de2023-136277
-,Nissan,NV250,Townstar,can't tell (similar prices),Townstar Kombi DIG-T  Tekna,2023,1200.0,131.0,Gasoline,29990.0,27686.0,25378.0,de2023-137621
-,Nissan,NV300,Primastar,can't tell (similar prices),Primastar L2H1 Tekna 9-Sitzer Automatik Design,2023,250.0,170.0,Diesel,49995.0,43719.0,43953.0,de2023-138065
-,Opel,Agila,Corsa,can't tell (similar prices),Corsa GSi,2001,115000.0,58.0,Gasoline,2150.0,1754.0,1801.0,de2023-138443
-,Opel,Agila,Tigra,can't tell (similar prices),Opel Tigra Cabrio- HU Aug.2024- Preis VB,2008,120000.0,65.0,Gasoline,2998.0,3800.0,4152.0,de2023-140784
-,Opel,Antara,Astra,can't tell (similar prices),Astra 1.6 Edition,2010,125500.0,140.0,Gasoline,7990.0,7882.0,6261.0,de2023-141755
-,Opel,Antara,Astra,can't tell (similar prices),ASTRA J 1.4 TURBO SPORTS TOURER EDITION NAVI+Gro,2014,116000.0,184.0,Diesel,9990.0,11658.0,8940.0,de2023-144328
-,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.0 12V Comfort,2001,100000.0,84.0,Gasoline,3999.0,2300.0,1801.0,de2023-138445
-,Opel,Astra,Tigra,can't tell (similar prices),Tigra Twin Top 1.8 Sport,2004,137000.0,90.0,Gasoline,3999.0,2817.0,3279.0,de2023-139026
-,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.2 16V,2007,195000.0,140.0,Gasoline,4800.0,3693.0,2951.0,de2023-140157
-,Opel,Astra,Tigra,can't tell (similar prices),Tigra Twin Top 1.4 Edition,2008,203474.0,90.0,Gasoline,1900.0,3676.0,4152.0,de2023-140710
-,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.2 16V Energy,2014,76776.0,116.0,Gasoline,8980.0,8940.0,7288.0,de2023-144545
-,Opel,Astra,Zafira,can't tell (similar prices),ZAFIRA C BUSINESS EDITION LED CAM NAVI SITZHEIZ.,2018,74710.0,125.0,Gasoline,14990.0,14727.0,17014.0,de2023-150016
-,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.4 Turbo Start/Stop 120 Jahre,2019,32200.0,136.0,Diesel,12980.0,15735.0,12805.0,de2023-152200
-,Opel,Campo,Combo,can't tell (similar prices),COMBO LIFE Automatik +7 Sitzer+langer Radstand,2022,4000.0,131.0,Gasoline,34990.0,32301.0,27686.0,de2023-156435
-,Opel,Combo,Corsa,can't tell (similar prices),opel Corsa,2004,240000.0,75.0,Diesel,700.0,1561.0,1940.0,de2023-139086
-,Opel,Combo,Corsa,can't tell (similar prices),Kasten (Corsa C) CNG Gas LKW,2006,146705.0,94.0,CNG,2388.0,2812.0,2278.0,de2023-140096
-,Opel,Combo,Astra,can't tell (similar prices),opel astra,2008,146000.0,116.0,Gasoline,3200.0,4170.0,3676.0,de2023-140898
-,Opel,Combo,Corsa,can't tell (similar prices),Kasten (Corsa C) Erdgas CNG,2011,125981.0,94.0,CNG,4999.0,4863.0,5335.0,de2023-142577
-,Opel,Combo,Corsa,can't tell (similar prices),Kasten (Corsa C) aus 1.Hand+AHK,2012,190000.0,75.0,Diesel,5375.0,7492.0,6303.0,de2023-143181
-,Opel,Combo,Grandland,can't tell (similar prices),Grandland Opel 2020 NAVI+KLIMA+SHZ-HINTEN+PDC+BC,2020,44398.0,102.0,Diesel,16990.0,23416.0,24377.0,de2023-153837
-,Opel,Corsa,Omega,can't tell (similar prices),Omega Caravan 2.2 16 V,2001,169900.0,75.0,Gasoline,1900.0,1801.0,1708.0,de2023-138467
-,Opel,Corsa,Meriva,can't tell (similar prices),Opel Meriva 1.4 Innovation 110 Jahren ( Neue TÜV,2009,140000.0,60.0,Gasoline,2550.0,3788.0,4208.0,de2023-141027
-,Opel,Corsa,Astra,can't tell (similar prices),Astra 1.7 CDTI DPF Sports Tourer Edition,2012,105000.0,69.0,Gasoline,5990.0,6303.0,7366.0,de2023-143145
-,Opel,Corsa,Crossland,can't tell (similar prices),INNOVATION Crossland  Innovation Navi LED DAB,2020,20000.0,75.0,Gasoline,13790.0,15908.0,17748.0,de2023-153492
-,Opel,Corsa,Crossland,can't tell (similar prices),Crossland 1.2 T  Edition *AHK*Kamera*IntelliLink,2021,36444.0,101.0,Gasoline,14180.0,17255.0,19608.0,de2023-155223
-,Opel,Insignia,Meriva,can't tell (similar prices),Meriva 1.4 Automatik Edition,2014,59271.0,170.0,Gasoline,12475.0,10667.0,10120.0,de2023-144083
-,Opel,Meriva,Astra,can't tell (similar prices),Astra 1.6 Caravan Njoy,2003,193100.0,125.0,Gasoline,950.0,2355.0,2078.0,de2023-138799
-,Opel,Meriva,Corsa,can't tell (similar prices),Corsa D Sport (inkl. integrietem Fahrradträger),2007,150000.0,101.0,Diesel,2980.0,3228.0,2951.0,de2023-140154
-,Opel,Meriva,Astra,can't tell (similar prices),"Opel Astra J 1.6, Viele extras, TÜV/Service NEU",2010,102939.0,140.0,Gasoline,7999.0,6350.0,6261.0,de2023-141757
-,Opel,Meriva,Insignia,can't tell (similar prices),Insignia 2.0 CDTI Sports Tourer Edition,2012,95000.0,101.0,Diesel,9990.0,7340.0,7874.0,de2023-143068
-,Opel,Mokka,Adam,can't tell (similar prices),Opel Adam *NAVI * Sitzheizung,2018,45000.0,152.0,Gasoline,18900.0,17711.0,13548.0,de2023-150586
-,Opel,Tigra,Astra,can't tell (similar prices),"Astra 1.7 CDTI, A-H",2007,159715.0,125.0,Gasoline,2500.0,3181.0,3693.0,de2023-140135
-,Opel,Tigra,Astra,can't tell (similar prices),Astra GTC,2008,200000.0,90.0,Gasoline,4500.0,4152.0,3676.0,de2023-140785
-,Opel,Zafira,Meriva,can't tell (similar prices),Meriva 1.6 16V,2009,171210.0,150.0,Gasoline,7590.0,5582.0,4208.0,de2023-141382
-,Opel,Zafira,Corsa,can't tell (similar prices),Corsa GL,2010,293000.0,150.0,Diesel,3999.0,5767.0,4630.0,de2023-141764
-,Peugeot,2008,RIFTER,can't tell (similar prices),Rifter PureTech 110 L1 Active,2019,94726.0,110.0,Gasoline,14590.0,16574.0,22044.0,de2023-161650
-,Peugeot,207,Partner,can't tell (similar prices),"Partner 1,6 Behindertengerecht-Rampe",2011,89060.0,156.0,Gasoline,7850.0,6209.0,8329.0,de2023-159616
-,Peugeot,308,Partner,can't tell (similar prices),Partner Tepee HDi FAP 90 Tendance,2011,108000.0,120.0,Gasoline,3990.0,6303.0,8329.0,de2023-159619
-,Peugeot,Expert,Boxer,can't tell (similar prices),BOXER 2.2 HDI L4H2 MAXI LANG KLIMA NAVI KAMERA,2021,42887.0,150.0,Diesel,32990.0,25334.0,28120.0,de2023-163181
-,Porsche,Cayenne,Panamera,can't tell (similar prices),PANAMERA GTS *KAMERA*BOSE*SPORTABGAS*LUFT*SSD*20,2012,179600.0,299.0,Gasoline,24999.0,24499.0,29900.0,de2023-165024
-,Renault,Clio,Kangoo,can't tell (similar prices),Kangoo 1.5dCi Rapid Klima*Servo*EU4*TÜV NEU*,2006,85000.0,88.0,Gasoline,3890.0,2632.0,3482.0,de2023-168746
-,Renault,Grand Scenic,Megane,can't tell (similar prices),Megane 1.6 Grandtour Avantage,2007,332000.0,131.0,Diesel,1300.0,3509.0,3223.0,de2023-168883
-,Renault,Kangoo,Modus,can't tell (similar prices),Modus 1.5 dCi Dynamique,2007,178000.0,86.0,Diesel,2650.0,2822.0,3131.0,de2023-168877
-,Renault,Megane,Scenic,can't tell (similar prices),Scenic TCe 115 Start .Stop.Navi.Klima.PDC,2013,42920.0,116.0,Gasoline,10950.0,9418.0,8162.0,de2023-169867
-,Renault,Megane,Trafic,can't tell (similar prices),TRAFIC 113/1-HAND/NAVI/KLIMA/AHK,2013,142000.0,110.0,Diesel,5900.0,9418.0,10414.0,de2023-169982
-,Renault,Megane,Trafic,can't tell (similar prices),TRAFIC 115 2.0 DCI +KETTE+INJEKTOREN NEU L1,2013,106000.0,131.0,Gasoline,8999.0,9418.0,10414.0,de2023-169986
-,Renault,Megane,Scenic,can't tell (similar prices),Scenic dCi Bose Automatik+NAV+BiXENON+AHK,2014,143800.0,150.0,Diesel,12945.0,10192.0,9366.0,de2023-170047
-,Renault,Megane,Kangoo,can't tell (similar prices),KANGOO MAXI SEHR GEPFLEGT-1HAND,2017,45000.0,101.0,Gasoline,12900.0,14016.0,12507.0,de2023-171791
-,Renault,Modus,Megane,can't tell (similar prices),"Megane Scenic II Emotion 1.6 Klima,EFH 2.Hand",2004,121000.0,75.0,Gasoline,2300.0,2163.0,2444.0,de2023-168567
-,Renault,Rapid,Kangoo,can't tell (similar prices),/ Kangoo Extra BT|Würth|Einparkhilfe|Euro6,2017,35000.0,114.0,Gasoline,12890.0,13437.0,12507.0,de2023-171943
-,Renault,Rapid,Kangoo,can't tell (similar prices),"/ Kangoo Extra 1,5 Holzboden Trenngitter B",2018,35100.0,90.0,Diesel,13890.0,12713.0,13967.0,de2023-172996
-,Renault,Scenic,Modus,can't tell (similar prices),Modus 1.2 16V Authentique,2004,127000.0,113.0,Gasoline,2150.0,2678.0,2163.0,de2023-168566
-,Renault,Scenic,Megane,can't tell (similar prices),Megane TCe 130 Coupe-Cabriolet Dynamique,2010,195000.0,110.0,Diesel,4700.0,5556.0,6303.0,de2023-169377
-,Seat,Altea,Ateca,can't tell (similar prices),Ateca 4Drive*DSG*19-Zoll*Navi*Leder*1.Hand*Mwst.,2019,102000.0,300.0,Gasoline,26980.0,26617.0,23917.0,de2023-183218
-,Seat,Leon,Ibiza,can't tell (similar prices),Ibiza SC 1.2 12V,2011,97000.0,265.0,Gasoline,15200.0,6946.0,6543.0,de2023-177695
-,Skoda,Rapid,Octavia,can't tell (similar prices),Octavia Combi 1.4 TSI Style,2017,95600.0,110.0,Gasoline,12900.0,13124.0,17711.0,de2023-193192
-,Skoda,Superb,Octavia,can't tell (similar prices),Octavia 2.0 TDI DSG *STHZ* *PANO* *AHK* *SCHECKH*,2013,214326.0,170.0,Diesel,11990.0,10667.0,11037.0,de2023-190373
-,Suzuki,XL7,Grand Vitara,can't tell (similar prices),Grand Vitara 2.7 V6 Airco 4x4 Automaat NW APK 7 pe,2004,246679.0,184.0,Gasoline,6149.0,6149.0,4750.0,02b17148-62d8-474d-857f-ba905d711d1a
-,Toyota,Auris,RAV4,can't tell (similar prices),RAV4 Executive Leder Navi,2012,177000.0,99.0,Gasoline,5990.0,8618.0,10816.0,de2023-206229
-,Toyota,Auris,Yaris,can't tell (similar prices),Yaris Hybrid 1.5 VVT-i Team Deutschland Tokio-Rot,2018,47750.0,136.0,Electric/Gasoline,22500.0,17062.0,15063.0,de2023-207565
-,Toyota,Avensis,Auris,can't tell (similar prices),"Auris Edition 2,0-l-D-4D*AHK*Navi*Kamera*PDC*",2015,84000.0,124.0,Diesel,13990.0,16478.0,14090.0,de2023-206548
-,Toyota,Corolla,C-HR,can't tell (similar prices),C-HR 2.0-l-VVTi Hybrid LED Navi Tempomat PDC,2022,6316.0,184.0,Gasoline,28820.0,27734.0,26645.0,de2023-210850
-,Toyota,Corolla,Yaris,can't tell (similar prices),GR Yaris *HighPerformancePaket*KW V3*Milltek*,2022,3268.0,179.0,Electric/Gasoline,28890.0,27734.0,22198.0,de2023-211502
-,Toyota,Hilux,Auris,can't tell (similar prices),Auris 1.4 VVT-i,2007,143092.0,171.0,Diesel,3200.0,3524.0,3855.0,de2023-205636
-,Toyota,Mirai,RAV4,can't tell (similar prices),RAV4 2.5lHybrid Style Selection JBL Soundsystem,2020,57256.0,154.0,Others,23480.0,26874.0,34370.0,de2023-209010
-,Toyota,RAV4,Camry,can't tell (similar prices),Camry Executive,2020,41290.0,197.0,Electric/Gasoline,38790.0,34370.0,30626.0,de2023-209096
-,Toyota,Yaris,Aygo,can't tell (similar prices),Aygo AYGO x-play club/Klima/Tempomat/Bluetooth,2019,41600.0,101.0,Electric/Gasoline,16900.0,15282.0,11360.0,de2023-208581
-,Toyota,Yaris,Aygo X,can't tell (similar prices),"Aygo X Pulse 1,0L 5-trg -Komfort *8-FachBereift*",2022,1600.0,116.0,Electric/Gasoline,24990.0,22198.0,17171.0,de2023-210375
-,Volkswagen,Beetle,Golf,can't tell (similar prices),Golf Cabrio 2.0 Classic Edition,1998,221950.0,116.0,Gasoline,3000.0,2170.0,1939.0,de2023-213916
-,Volkswagen,Beetle,Golf,can't tell (similar prices),Golf 1.6 Edition,2000,231000.0,116.0,Gasoline,2499.0,2308.0,2192.0,de2023-214233
-,Volkswagen,Beetle,Golf,can't tell (similar prices),Golf VII 1.4 TSI Variant Highline Navi Xenon,2014,106600.0,105.0,Gasoline,9960.0,15364.0,13396.0,de2023-229041
-,Volkswagen,Bus,T6 California,can't tell (similar prices),T6 California Ocean 4 Motion,2017,19400.0,204.0,Diesel,59999.0,60083.0,52472.0,de2023-235254
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TDI Individual,2009,153000.0,170.0,Diesel,9699.0,8308.0,6450.0,de2023-220052
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TSI Individual,2009,170000.0,200.0,Gasoline,9800.0,8308.0,6450.0,de2023-220082
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG Individual,2009,222500.0,160.0,Gasoline,7900.0,8308.0,6449.0,de2023-220173
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG,2009,85000.0,160.0,Gasoline,13000.0,8308.0,6449.0,de2023-220305
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 3.6 V6 4Motion DSG Individual,2009,163000.0,299.0,Gasoline,9900.0,8308.0,6450.0,de2023-220444
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC Highline*Kamera*4xSitzheinzung*PDC*,2009,233000.0,170.0,Diesel,8990.0,8308.0,6450.0,de2023-220446
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG Individual,2009,206000.0,160.0,Gasoline,9100.0,8308.0,6450.0,de2023-220654
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TSI Automatik,2009,180000.0,200.0,Gasoline,7500.0,8308.0,6450.0,de2023-220841
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0TDI 4Motion BMT Navi/Klimaaut/6Gang,2011,193000.0,140.0,Diesel,8999.0,11461.0,9460.0,de2023-222518
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG Exclusive,2011,100964.0,160.0,Gasoline,10350.0,11461.0,9460.0,de2023-222740
-,Volkswagen,CC,Passat,can't tell (similar prices),"Passat Automatik 155 kW (211 PS), Automatik, Fr...",2011,99500.0,211.0,Gasoline,11900.0,11461.0,9460.0,de2023-222827
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat 2.0 TDI 4Motion DSG BlueMotion Technolog Ex,2011,150000.0,170.0,Diesel,15000.0,11461.0,9460.0,de2023-223517
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TDI DSG BMT R-Line *Navi*Leder*Alu,2011,200000.0,170.0,Diesel,11999.0,11461.0,9460.0,de2023-223591
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TSI DSG Exclusive,2012,246000.0,211.0,Gasoline,12000.0,12628.0,10502.0,de2023-224108
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC  Sport BMT Navi Kamera Xenon Assist 18,2012,259000.0,140.0,Diesel,11750.0,12628.0,10502.0,de2023-225218
-,Volkswagen,CC,Passat,can't tell (similar prices),"Passat 2.0 TDI BMT, DSG, Navi, Pano, u.v.m.Top!",2013,165500.0,177.0,Diesel,12950.0,14189.0,11798.0,de2023-225728
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0TDI *DSG*Bi-Xenon*Navi*Alcantara*,2014,195000.0,177.0,Diesel,19948.0,14636.0,13495.0,de2023-228265
-,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TDI BMT EU6,2018,51242.0,184.0,Diesel,21995.0,21966.0,20674.0,de2023-237421
-,Volkswagen,Caddy,Passat,can't tell (similar prices),Passat AlltrackDCC HUD AHK STHZ 360°Virtual ACC,2018,81450.0,102.0,Diesel,24990.0,22972.0,20674.0,de2023-237324
-,Volkswagen,Eos,Golf,can't tell (similar prices),Golf Plus 1.2 TSI Comfortline,2010,140000.0,122.0,Gasoline,8800.0,9242.0,7839.0,de2023-221206
-,Volkswagen,Eos,Golf,can't tell (similar prices),Golf 1.2 TSI Team,2010,214720.0,122.0,Gasoline,5980.0,9242.0,7839.0,de2023-221667
-,Volkswagen,Eos,Golf,can't tell (similar prices),Golf 6 TDI Team,2011,102000.0,160.0,Gasoline,11900.0,10910.0,8886.0,de2023-223068
-,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 2.3 VR5 Highline,1998,112000.0,101.0,Gasoline,4400.0,1939.0,1653.0,de2023-213913
-,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 1.8 5V 4Motion,1999,220000.0,75.0,Gasoline,1299.0,1838.0,1662.0,de2023-213985
-,Volkswagen,Golf,Polo,can't tell (similar prices),VW Polo 135000 km -5 Tür -Neue Tüv -Anhä,2001,157500.0,116.0,Gasoline,5500.0,2205.0,1801.0,de2023-214446
-,Volkswagen,Golf,Passat,can't tell (similar prices),Passat 2.0i Kombi Family,2002,191000.0,75.0,Gasoline,3790.0,2108.0,2532.0,de2023-214709
-,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 Goal,2004,130600.0,75.0,Gasoline,4500.0,3218.0,3510.0,de2023-215678
-,Volkswagen,Golf,Caddy,can't tell (similar prices),Life Volks Caddy,2005,244585.0,105.0,Diesel,3000.0,3602.0,4736.0,de2023-216195
-,Volkswagen,Golf,Touran,can't tell (similar prices),Touran 2.0 FSI Highline,2005,245000.0,102.0,Gasoline,1250.0,3602.0,3370.0,de2023-216197
-,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 2.0 TDI DPF R-Line Edition,2009,70000.0,160.0,Gasoline,10800.0,6936.0,6450.0,de2023-219668
-,Volkswagen,Golf,Polo,can't tell (similar prices),Polo 1.2 Black/Silver Edition,2009,93000.0,102.0,Gasoline,7999.0,6936.0,5156.0,de2023-220357
-,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 TDI Blue Motion Comfortline,2010,206130.0,102.0,Gasoline,4799.0,7839.0,10545.0,de2023-221100
-,Volkswagen,Golf,Caddy,can't tell (similar prices),Caddy 2.0 TDI Life maxi,2011,98700.0,105.0,Diesel,11650.0,8886.0,10816.0,de2023-222442
-,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 TSI DSG VOLLAUSSTATTUNG,2011,137500.0,122.0,Gasoline,16500.0,8886.0,11902.0,de2023-222868
-,Volkswagen,Golf,Tiguan,can't tell (similar prices),Tiguan 2.0 TDI DPF 4Motion Team,2011,145974.0,105.0,Gasoline,7490.0,8886.0,11410.0,de2023-223049
-,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 1.4 TSI DSG BlueMotion Technology Trendline,2011,159000.0,105.0,Gasoline,11750.0,8886.0,11902.0,de2023-223216
-,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 TDI Blue Motion Style,2011,98500.0,160.0,Gasoline,12500.0,8886.0,11902.0,de2023-223594
-,Volkswagen,Golf,Beetle,can't tell (similar prices),New Beetle Lim.*SHZ*LICHT+SICHT*ISOFIX*TÜV NEU*,2012,265000.0,105.0,Diesel,5900.0,9470.0,10418.0,de2023-225115
-,Volkswagen,Golf,Scirocco,can't tell (similar prices),Scirocco 1.4 TSI (BlueMotion Technology),2015,86000.0,110.0,Diesel,15300.0,14826.0,15615.0,de2023-230139
-,Volkswagen,Golf,Caddy,can't tell (similar prices),Caddy  Kasten EcoProfi 1-Hand 107640Km Klima,2015,90696.0,,Others,14400.0,14827.0,15020.0,de2023-230938
-,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 2.0 TDI SCR 4Motion DSG (BMT) Highl,2016,140000.0,184.0,Diesel,18600.0,16158.0,18547.0,de2023-231854
-,Volkswagen,Golf,Polo,can't tell (similar prices),Polo 1.0 Blue Motion Technology beats,2017,7022.0,245.0,Gasoline,21990.0,18015.0,14072.0,de2023-234533
-,Volkswagen,Golf,Beetle,can't tell (similar prices),"Beetle 1.2 TSI BMT Klima, Alu 19"" Scheckheft",2017,54598.0,116.0,Diesel,16490.0,18015.0,22926.0,de2023-234598
-,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 1.4 TSI Plug-In-Hybrid DSG GTE,2017,117000.0,150.0,Electric/Gasoline,19980.0,18015.0,19577.0,de2023-235229
-,Volkswagen,Golf,Polo,can't tell (similar prices),Polo 2.0 TSI OPF GTI,2019,78431.0,290.0,Gasoline,18890.0,20112.0,16367.0,de2023-239145
-,Volkswagen,Jetta,Passat,can't tell (similar prices),Passat 1.9 Variant Trendline SHZ KLIMAAUTOMATIK,2008,185000.0,140.0,Gasoline,3200.0,4394.0,5403.0,de2023-218554
-,Volkswagen,LT,Golf,can't tell (similar prices),golf  4      1.9  TDI,1998,366000.0,75.0,Diesel,1450.0,1597.0,1939.0,de2023-213902
-,Volkswagen,Lupo,Polo,can't tell (similar prices),Polo 1.4,2002,49000.0,50.0,Gasoline,3990.0,1847.0,1846.0,de2023-214707
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf Cabrio 1.8 Trendline Aktion,2000,444000.0,131.0,Diesel,2200.0,2309.0,2192.0,de2023-214239
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf Cabrio 2.0,2001,330885.0,101.0,Diesel,1000.0,2309.0,2205.0,de2023-214519
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf Cabrio Automatik Coast,2001,126000.0,102.0,Gasoline,3000.0,2309.0,2205.0,de2023-214574
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf 1.4 Special,2002,219000.0,131.0,Gasoline,1600.0,2532.0,2108.0,de2023-214698
-,Volkswagen,Passat,Caddy,can't tell (similar prices),Life Familien Caddy 1.9 TDI*KLIMA*8-FACH*,2007,285000.0,140.0,Diesel,2500.0,4185.0,5474.0,de2023-217819
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf 1.6 Comfortline,2009,71000.0,122.0,Gasoline,11999.0,6450.0,6936.0,de2023-219898
-,Volkswagen,Passat,Polo,can't tell (similar prices),Polo 1.2 TSI,2012,155000.0,160.0,Gasoline,13490.0,10502.0,8134.0,de2023-224510
-,Volkswagen,Passat,Polo,can't tell (similar prices),Polo 1.2 TSI Style,2012,94750.0,160.0,Gasoline,10500.0,10502.0,8134.0,de2023-225095
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf  Cup 1.6 16V TDI/Navi/PDC/,2014,149000.0,140.0,Diesel,13900.0,13495.0,13396.0,de2023-229048
-,Volkswagen,Passat,Beetle,can't tell (similar prices),The Beetle Cabriolet 1.2 TSI BlueMotion Technology,2015,41521.0,150.0,Gasoline,16879.0,17011.0,16158.0,de2023-230067
-,Volkswagen,Passat,Golf,can't tell (similar prices),Golf VII GTD DSG BMT PANO Sport and Sound,2016,163530.0,190.0,Diesel,15480.0,18547.0,16158.0,de2023-231853
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Function,2001,47000.0,50.0,Gasoline,7000.0,1801.0,2205.0,de2023-214604
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.4 Trendline,2002,181200.0,75.0,Gasoline,2250.0,1846.0,2108.0,de2023-214708
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.4,2003,221000.0,75.0,Gasoline,1699.0,2147.0,2402.0,de2023-215112
-,Volkswagen,Polo,Golf,can't tell (similar prices),VW Golf 4 mit TÜV bis 11/24,2003,83000.0,75.0,Gasoline,2900.0,2147.0,2402.0,de2023-215153
-,Volkswagen,Polo,Passat,can't tell (similar prices),Passat 3BG Variant 1.9TDI Highline+AHK,2003,126704.0,75.0,Gasoline,4999.0,2147.0,2771.0,de2023-215434
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Variant 1.6 Ocean,2005,125875.0,54.0,Gasoline,3490.0,2725.0,3602.0,de2023-216439
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.4 Goal,2006,111407.0,54.0,Gasoline,3890.0,3139.0,4147.0,de2023-217439
-,Volkswagen,Polo,Golf,can't tell (similar prices),V Plus Cross Golf,2007,143800.0,69.0,Gasoline,3790.0,3641.0,4526.0,de2023-217727
-,Volkswagen,Polo,Passat,can't tell (similar prices),Passat 2.0 TDI DPF DSG Comfortline,2009,159000.0,80.0,Gasoline,4000.0,5156.0,6450.0,de2023-219779
-,Volkswagen,Polo,Golf,can't tell (similar prices),"GOLF VI ""GTD"" - KLIMA/8FACH ALU/SITZH/PDC V&H",2010,118500.0,86.0,Gasoline,6500.0,6840.0,7839.0,de2023-221120
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.6 TDI DPF Comfortline,2010,184315.0,105.0,Diesel,6700.0,6840.0,7839.0,de2023-221358
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Cabrio 1.4 TSI DSG,2011,142700.0,69.0,Gasoline,5900.0,7387.0,8886.0,de2023-223045
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf VIPlusMatch/Navi/1. Hand/HU/AU Neu/Garantie,2012,126000.0,105.0,Gasoline,10950.0,8134.0,9470.0,de2023-224151
-,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Plus 1.2 TSI Style,2012,94300.0,60.0,Gasoline,8880.0,8134.0,9470.0,de2023-224209
-,Volkswagen,Polo,Taigo,can't tell (similar prices),"Taigo R-Line 1,0 l TSI 110 PS DSG Navi, AHK",2023,6000.0,110.0,Gasoline,23333.0,25105.0,27598.0,de2023-245842
-,Volkswagen,Scirocco,Golf,can't tell (similar prices),Golf Plus 1.4 TSI Style,2011,91607.0,211.0,Gasoline,9499.0,10785.0,8886.0,de2023-222390
-,Volkswagen,Sharan,Passat,can't tell (similar prices),Passat Variant 2.0 TDI DPF Individual Chrom dunkel,2007,233744.0,140.0,Diesel,4200.0,5452.0,4185.0,de2023-217818
-,Volkswagen,T-Cross,T-Roc,can't tell (similar prices),T-Roc 1.6 TDI SCR IQ.DRIVE PDC Sitzhzg. Klima,2020,51456.0,116.0,Diesel,19390.0,20274.0,25222.0,de2023-240571
-,Volkswagen,Tiguan,Golf,can't tell (similar prices),Golf Variant 1.6 TDI DPF Style,2010,139500.0,140.0,Diesel,14900.0,10522.0,7839.0,de2023-221212
-,Volkswagen,Tiguan,Sharan,can't tell (similar prices),Sharan 2.0 TDI DSG BlueMotion Technology Highline,2013,91000.0,177.0,Diesel,18990.0,14106.0,17365.0,de2023-226120
-,Volkswagen,Tiguan,Golf,can't tell (similar prices),Golf 1.6 TDI BlueMotion Technology DSG Comfortline,2013,119000.0,160.0,Gasoline,13000.0,14106.0,11679.0,de2023-226607
-,Volkswagen,Touran,Polo,can't tell (similar prices),Polo 1.2 Goal,2006,306000.0,140.0,Diesel,2950.0,3764.0,3140.0,de2023-216838
-,Volkswagen,Touran,Caddy,can't tell (similar prices),Caddy,2007,114750.0,170.0,Gasoline,8999.0,5832.0,5474.0,de2023-218347
-,Volkswagen,Touran,Passat,can't tell (similar prices),Passat Variant 2.0 TDI DPF Comfortline,2009,221000.0,140.0,Diesel,7900.0,7361.0,6450.0,de2023-220676
-,Volkswagen,Touran,Phaeton,can't tell (similar prices),Phaeton 3.0 V6 TDI DPF 4MOTION Automatik (5 Sitzer,2011,95000.0,140.0,Gasoline,10499.0,9913.0,12510.0,de2023-222874
-,Volkswagen,Touran,Polo,can't tell (similar prices),Polo 1.2 TDI Trendline,2011,211100.0,105.0,Diesel,8500.0,9913.0,7387.0,de2023-223524
-,Volkswagen,Touran,Golf,can't tell (similar prices),Golf 1.6 TDI VI Plus Style-PDC-ALU-AHK-,2012,190000.0,170.0,Diesel,12990.0,10776.0,9470.0,de2023-224285
-,Volkswagen,Touran,Golf,can't tell (similar prices),Golf VI Style,2012,139898.0,150.0,CNG,12900.0,10776.0,9470.0,de2023-225101
-,Volkswagen,Transporter,Tiguan,can't tell (similar prices),Tiguan 1.4 TSI BlueMotion Technology Trend,2012,191727.0,140.0,Diesel,15400.0,14874.0,12892.0,de2023-225324
-,Volkswagen,Transporter,Caddy,can't tell (similar prices),Caddy 1.6 TDI,2012,384500.0,114.0,Diesel,6000.0,14874.0,11203.0,de2023-225417
-,Volkswagen,Transporter,Golf,can't tell (similar prices),Golf 1.6 TDI BlueMotion Technology Cup,2014,163000.0,140.0,Diesel,25000.0,16867.0,13396.0,de2023-227419
-,Volkswagen,up!,Polo,can't tell (similar prices),Cross Polo mit Scheckheft & Automatik,2012,151255.0,60.0,Gasoline,2349.0,6313.0,8134.0,de2023-224415
-,Volvo,XC40,XC60,can't tell (similar prices),XC60 D4 A. Momentum Pro LED NAV AHK,2020,28779.0,163.0,Gasoline,33000.0,26500.0,34544.0,de2023-250014
-,smart,fortwo,forfour,can't tell (similar prices),forfour Basis*Nur135TKM*Klima*Tüv03/2023,2004,168000.0,41.0,Diesel,2100.0,1981.0,2217.0,de2023-203438
-,smart,fortwo,forfour,can't tell (similar prices),smart forfour passion,2019,19500.0,56.0,Electric,12750.0,14812.0,13309.0,de2023-204787
-,Alfa Romeo,Junior,Brera,no data for one of them,Rosso Brera con tetto nero,2025,9430.0,136.0,Electric/Gasoline,29790.0,31110.0,,7da2a4a8-88cb-426a-8f03-8c973125f4c4
-,Alfa Romeo,Junior,Brera,no data for one of them,ROSSO BRERA MET-LED MATRIX-PACK SPECIALE,2025,100.0,136.0,Electric/Gasoline,32900.0,31110.0,,8e4fa701-13b6-4992-b907-fd467a50fc51
-,BMW,1 Series,X2,no data for one of them,"M SPORT LED 18"" VETRI SCURI SENS PARK X2",2016,72500.0,184.0,Gasoline,18100.0,14499.0,,7122bc9b-d639-4b84-a55c-afab0933dc07
-,Bentley,Flying Spur,Continental,no data for one of them,Continental,2006,168000.0,559.0,Gasoline,33500.0,35281.0,,de2023-22906
-,Ford,Focus,C-Max,no data for one of them,C-MAX Trend,2003,152240.0,120.0,Gasoline,1990.0,2034.0,,de2023-57742
-,Ford,Fusion European,EcoSport,no data for one of them,"Ecosport 1,4L Blau-metallic",2009,75000.0,80.0,Gasoline,3900.0,4209.0,,de2023-59138
-,Hyundai,Tucson,ix35,no data for one of them,ix35 4WD Aut.*NAVI*TEMP*REAR-CAM*SHZ VO+HI,2019,127400.0,177.0,Gasoline,23900.0,23574.0,,de2023-81097
-,Mazda,CX-5,CX-3,no data for one of them,"Mazda CX-3, 2.2 SKYACTIV-D AWD Aut. Sports-Line",2013,127000.0,175.0,Diesel,14200.0,13594.0,,de2023-98168
-,Mercedes-Benz,SLS,AMG GT,no data for one of them,AMG GT Coupe *TOP*,2013,25900.0,591.0,Gasoline,309000.0,275696.0,,de2023-113593
-,Nissan,NV300,Primastar,no data for one of them,"Primastar Kastenwagen L2H1 2,9t COMFORT",2019,45690.0,120.0,Diesel,23850.0,24372.0,,de2023-136335
-,Peugeot,Boxer,Traveller,no data for one of them,Globe Traveller Explorer Z,2016,15467.0,150.0,Diesel,49950.0,20018.0,,de2023-160244
-,Seat,Altea XL,Toledo,no data for one of them,"1.6 Seat Toledo, LPG Gas, Scheckheft, tüv neu",2008,171000.0,102.0,Gasoline,4400.0,3597.0,,de2023-177486
-,Toyota,RAV4,Aygo X,no data for one of them,AYGO X 1.0 **Klimaanlage*Bluetooth**,2016,98134.0,155.0,Electric/Gasoline,21990.0,21817.0,,de2023-206721
-,Alfa Romeo,147,Brera,filed model,Brera 2.4 JTDM 20V DPF Sky View,2007,217000.0,120.0,Gasoline,1390.0,2000.0,7250.0,de2023-227
-,Audi,A1,A6,filed model,A6 allroad quattro 3.0 TDI DPF tiptronic,2011,147000.0,86.0,Gasoline,7999.0,9050.0,13197.0,de2023-5984
-,Audi,A3,Q7,filed model,Q7 3.0 TDI DPF quattro tiptronic,2007,199500.0,140.0,Diesel,7299.0,5837.0,12390.0,de2023-3309
-,Audi,A3,Q5,filed model,Q5 3.0 TDI Quattro / Getriebe Neu / TÜV Neu,2012,276306.0,105.0,Diesel,8500.0,11410.0,16645.0,de2023-6910
-,Audi,A4,Q7,filed model,Q7 4.2 TDI DPF quattro tiptronic,2007,232000.0,140.0,Diesel,4600.0,6603.0,12390.0,de2023-3360
-,Audi,A4,A5,filed model,A5 Cabrio 2.0 TFSI,2009,186000.0,160.0,Gasoline,7500.0,8945.0,13396.0,de2023-4546
-,Audi,A5,A6,filed model,A6 2.0 TDI DPF,2007,121000.0,354.0,Gasoline,21000.0,11013.0,6320.0,de2023-3354
-,Audi,A5,A1,filed model,A1 1.2 TFSI S line Sportpaket,2011,152000.0,239.0,Diesel,17990.0,14596.0,9050.0,de2023-5986
-,Audi,A5,A7,filed model,A7 3.0 TDI quattro tiptronic,2015,171510.0,245.0,Diesel,20900.0,21931.0,30992.0,de2023-11068
-,Audi,A6,A3,filed model,A3 1.8 T Ambition,2000,394000.0,340.0,Gasoline,4500.0,2678.0,1935.0,de2023-1845
-,Audi,A8,A4,filed model,Audi A4 Allroad 3.0TDi ACC/AHK/B&O/PANO/SIDE/SHZ,2015,132000.0,385.0,Diesel,37990.0,36000.0,17975.0,de2023-10750
-,Audi,Allroad,A6,filed model,A6 Allroad Quattro 2.5 TDI,2003,291000.0,179.0,Diesel,6250.0,4736.0,3233.0,de2023-2251
-,Audi,Allroad,A6,filed model,A6  AVANT QUATTRO 55 TDI TIPTRONIC (+EURO6),2019,31700.0,349.0,Diesel,57100.0,53576.0,38476.0,de2023-17773
-,Audi,Q4 e-tron,Q2,filed model,Q2 35 TFSI S-TRONIC S LINE NAVI LED PDC LM17,2022,8999.0,204.0,Electric,55080.0,44780.0,29284.0,de2023-21189
-,Audi,Q5,Q7,filed model,Q7 50TDI S-Line Luft Allradl. AHK HUD STHZ 360°,2019,48758.0,163.0,Diesel,34900.0,37526.0,56245.0,de2023-18256
-,Audi,Q7,A5,filed model,A5 1.8 TFSI Sportback multitronic,2015,92191.0,245.0,Diesel,37500.0,34949.0,21931.0,de2023-11127
-,Audi,Quattro,A3,filed model,A3 / S3 Quattro Sportback,2006,219000.0,250.0,Gasoline,10000.0,9236.0,4956.0,de2023-2984
-,BMW,1 Series,X3,filed model,X3 xDrive20d Aut.,2013,114500.0,136.0,Gasoline,10700.0,11900.0,17355.0,de2023-31506
-,BMW,1 Series,X5,filed model,X5 xDrive40d,2017,52136.0,136.0,Gasoline,21000.0,17000.0,32977.0,de2023-36003
-,BMW,2 Series,X6,filed model,BMW X6 M50d *ACC - HeadUp - KeylessGo*,2015,138472.0,190.0,Diesel,18999.0,16912.0,31999.0,de2023-34259
-,BMW,3 Series,X5,filed model,Baureihe X5 3.0d*M-Paket*Panoramadach*Navi*,2008,162000.0,143.0,Gasoline,5399.0,8774.0,13205.0,de2023-27142
-,BMW,3 Series,X5,filed model,X5 xDrive30d Edition 10 Jahre,2009,271000.0,143.0,Diesel,3399.0,9129.0,13842.0,de2023-27492
-,BMW,3 Series,X6,filed model,"X6 xDrive50i, Vollausstattung, Head-Up, Soft-Close",2010,143500.0,184.0,Diesel,12500.0,10908.0,19845.0,de2023-28127
-,BMW,3 Series,X5,filed model,X5 xDrive40d M Sport Edition HUD*AHK*PANO*FACEL,2013,269000.0,184.0,Diesel,8450.0,14383.0,24706.0,de2023-31560
-,BMW,4 Series,X1,filed model,Baureihe X1 sDrive 18d/2. Hand/Euro 5,2014,173000.0,184.0,Diesel,25000.0,21980.0,13173.0,de2023-32953
-,BMW,5 Series,X1,filed model,Baureihe X1 sDrive 18 d M  Paket +Led+Head-Up,2017,94000.0,190.0,Diesel,28299.0,28144.0,19590.0,de2023-36005
-,BMW,7 Series,X1,filed model,X1 xDrive20d,2010,75030.0,408.0,Gasoline,23990.0,16447.0,10468.0,de2023-28368
-,Bentley,Flying Spur,Continental,filed model,Continental 6.0 Unfallfrei,2009,107000.0,559.0,Gasoline,36000.0,42040.0,68295.0,de2023-22939
-,Bentley,Flying Spur,Continental,filed model,Continental Unfallfrei,2012,94000.0,582.0,Gasoline,50900.0,68869.0,103022.0,de2023-22975
-,Citroen,Berlingo,Jumper,filed model,Jumper 6 Sitze Doka AHK L3H2 HDi 150 FAP Heavy,2013,128700.0,75.0,Diesel,8700.0,8578.0,11808.0,de2023-44134
-,Citroen,Berlingo,Jumper,filed model,"Jumper 2.0 HDi 33 L1H1 AHK KLIMA 3SITZ CAM 2,99%",2017,77000.0,110.0,Gasoline,10500.0,13008.0,18972.0,de2023-44791
-,Citroen,C3,Grand C4 Picasso,filed model,Grand C4 Picasso/SpaceTourer Aut. 7-Sitzer Pano.,2017,100000.0,99.0,Diesel,10999.0,11650.0,17071.0,de2023-44718
-,Citroen,Spacetourer,Jumpy,filed model,JUMPY Feel M XENON-LED KLIMA,2017,100000.0,179.0,Diesel,29999.0,27438.0,17464.0,de2023-44874
-,Dacia,Pick Up,Duster,filed model,Duster Pickup dCi 115 4x4 *Klima*AHK*APP,2023,20.0,116.0,Diesel,30690.0,29274.0,21639.0,de2023-50368
-,Dacia,Pick Up,Duster,filed model,Duster Pickup dCi 115 4x4 *Klima*AHK*APP,2023,20.0,116.0,Diesel,30190.0,29274.0,21639.0,de2023-50878
-,Dacia,Pick Up,Duster,filed model,Duster II 1.5 BLUE dCi 115  Comfort *PDC*,2023,10.0,116.0,Diesel,28990.0,29274.0,21639.0,de2023-50930
-,Dacia,Pick Up,Duster,filed model,Duster Pickup dCi 115 4x4 *Klima*AHK*APP,2023,20.0,116.0,Diesel,29990.0,29274.0,21639.0,de2023-50968
-,Daihatsu,Sirion,Cuore,filed model,Cuore 1.0 Chili,2007,87713.0,87.0,Gasoline,4200.0,3233.0,1838.0,de2023-51236
-,Dodge,Caliber,Charger,filed model,Dodge Charger (Modell wurde nicht angezeigt),2008,104000.0,204.0,Gasoline,2600.0,4147.0,6003.0,de2023-51336
-,Ferrari,F8 Spider,Roma,filed model,"ROMA EXKLUSIV IROKO LEDER/KAMERA/20""DIAMOND",2021,8200.0,721.0,Gasoline,364900.0,364037.0,233615.0,de2023-52479
-,Fiat,500,Punto,filed model,Punto 75 ELX,2011,55000.0,69.0,Gasoline,8499.0,7882.0,4683.0,de2023-53080
-,Fiat,500,Punto,filed model,"Punto MyStyle 1.2 8v, Klima, 17"" LM, Winterräder",2015,117000.0,69.0,Gasoline,7850.0,9851.0,6150.0,de2023-53503
-,Fiat,Ducato,Grande Punto,filed model,Grande Punto 1.3 Multijet 16V DPF Dynamic,2011,206000.0,120.0,Diesel,11499.0,9921.0,3175.0,de2023-53094
-,Fiat,Ducato,Talento,filed model,Talento 1.6 Multijet 120 Turbo L2H1 Klima PDC,2016,157500.0,116.0,Diesel,16590.0,18015.0,12510.0,de2023-53853
-,Fiat,Ducato,Doblo,filed model,Doblo Cargo SX 1.6 JTD Kasten Hochdach Navi PDC,2017,60000.0,150.0,Diesel,58700.0,22176.0,11010.0,de2023-53936
-,Fiat,Qubo,Panda,filed model,"Panda 1.2 Dynamic 1. Hd., Garagenwagen",2009,184000.0,73.0,Gasoline,4200.0,4420.0,2972.0,de2023-52738
-,Ford,C-Max,Focus,filed model,"FOCUS 1,4 KLIMA SITZHEIZUNG 8*BEREIFT TÜV 07/24",2007,213000.0,136.0,Diesel,4499.0,3879.0,2753.0,de2023-58669
-,Ford,C-Max,Mustang,filed model,Mustang GT/Leder/V8/Schalter/2.Ha/TOP/,2007,153615.0,101.0,Gasoline,4490.0,3879.0,25851.0,de2023-58692
-,Ford,Fiesta,Focus,filed model,Focus Turnier 1.6 16V Style,2008,245000.0,75.0,Gasoline,1200.0,2862.0,4155.0,de2023-59021
-,Ford,Fiesta,Ranger,filed model,"Ranger 2,0 l EcoBlue Autm. Wildtrak 125 kW, 4-türi",2023,100.0,101.0,Gasoline,20990.0,22556.0,51530.0,de2023-75608
-,Ford,Focus,C-Max,filed model,C-MAX+Tüv+Au NEU+Klimaautomatik+,2007,195000.0,125.0,Gasoline,3300.0,2753.0,3879.0,de2023-58666
-,Ford,Focus,Fiesta,filed model,"FIESTA ""TREND"" - KLIMA/ALU/TÜV NEU/1.HAND/AHK",2008,185000.0,116.0,Gasoline,3999.0,4155.0,2862.0,de2023-59011
-,Ford,Focus,Transit Custom,filed model,Transit Custom 320 L1H2 VA Autm. Nugget,2020,43423.0,150.0,Gasoline,22980.0,20905.0,32080.0,de2023-71200
-,Ford,Galaxy,Focus,filed model,Focus Turnier 1.6 16V Style,2007,360000.0,140.0,Diesel,3650.0,4956.0,2753.0,de2023-58688
-,Ford,Galaxy,Fiesta,filed model,Fiesta 1.6 EcoBoost mit Leder-Sport-Paket ST,2014,130000.0,140.0,Diesel,10850.0,11956.0,8297.0,de2023-62025
-,Ford,Ka,Focus,filed model,Focus,2004,120000.0,69.0,Gasoline,1375.0,914.0,2192.0,de2023-57950
-,Ford,Ka,S-Max,filed model,S-Max/Aut./BT Frspr/Standh/Shz/PDC/Tempom/Alu/BC,2011,69000.0,69.0,Gasoline,5150.0,4204.0,9681.0,de2023-60040
-,Ford,Ka,Focus,filed model,"Focus Turnier Titanium Autom. , Xenon, Leder,  TOP",2017,73000.0,86.0,Gasoline,8990.0,10262.0,14593.0,de2023-66620
-,Ford,Kuga,Mustang,filed model,Mustang Cabrio 5.0 Ti-VCT V8 GT,2016,49713.0,150.0,Gasoline,17980.0,16518.0,35650.0,de2023-64027
-,Ford,Mustang,Kuga,filed model,Kuga 2.5 Duratec PHEV ST-LINE X,2020,11500.0,466.0,Gasoline,41999.0,49106.0,28304.0,de2023-70928
-,Ford,Mustang MACH-E,EcoSport,filed model,"ECOSPORT 1.0 EB TITANIUM, LED, Gjr",2022,9668.0,269.0,Electric,58980.0,48933.0,20770.0,de2023-74062
-,Ford,Tourneo,Fiesta,filed model,Fiesta 1.5 EcoBoost S,2018,102000.0,131.0,Diesel,24490.0,24774.0,14490.0,de2023-68194
-,Ford,Transit,Fiesta,filed model,Fiesta Futura,2001,205000.0,101.0,Diesel,3650.0,4020.0,2212.0,de2023-57646
-,Ford,Transit,Focus,filed model,Focus 1.6,2010,228872.0,116.0,Diesel,6300.0,7442.0,4664.0,de2023-59820
-,Ford,Transit Connect,Fiesta,filed model,Fiesta 1.25 Trend,2016,99800.0,116.0,Diesel,14880.0,13990.0,10216.0,de2023-64869
-,Hyundai,Tucson,ix35,filed model,ix35 Premium AWD / LEDER / KAMERA / NAVI,2011,225000.0,184.0,Diesel,4499.0,5652.0,9860.0,de2023-77477
-,Hyundai,i10,Tucson,filed model,TUCSON 1.7 CRDI AUT 2WD NAVI XENON *SCHECKHEFT*,2016,54700.0,87.0,Gasoline,8000.0,10242.0,18190.0,de2023-78636
-,Kia,Ceed,Sportage,filed model,SPORTAGE 1.6 T-GDI MILD HYBRID 2WD GT-LINE *NAV...,2023,15.0,160.0,Gasoline,27490.0,27736.0,37480.0,de2023-93090
-,Kia,Picanto,Ceed,filed model,pro Ceed 1.6 GDI Edition 7,2014,112000.0,69.0,Gasoline,5190.0,7650.0,11565.0,de2023-88185
-,Kia,Pro cee'd,Ceed,filed model,pro Ceed 1.6 CRDi EX,2009,185000.0,116.0,Diesel,2699.0,3771.0,5251.0,de2023-87695
-,Kia,Pro cee'd,Picanto,filed model,Picanto 1.0 Edition 7,2013,71707.0,204.0,Gasoline,13950.0,10101.0,6303.0,de2023-88022
-,Kia,Rio,Sorento,filed model,Sorento 2.2 CRDi AWD Aut. Platinum Edition,2015,144000.0,84.0,Gasoline,7490.0,9480.0,20899.0,de2023-88365
-,Kia,Rio,Optima,filed model,OPTIMA SW 1.6 CRDI AT SPIRIT FULL-LED EL.SITZE,2018,54300.0,99.0,Gasoline,13950.0,15553.0,21880.0,de2023-89666
-,Kia,Sportage,Ceed,filed model,pro Ceed 1.6 CVVT Edition 7,2013,86717.0,184.0,Diesel,14999.0,13882.0,9355.0,de2023-88013
-,Kia,Sportage,Ceed,filed model,CEED SW 1.5 T-GDI DCT7 VISION MJ23 KOMFORT NAVI,2023,20.0,179.0,Gasoline,47450.0,37480.0,27736.0,de2023-93089
-,Kia,Venga,Sportage,filed model,"Sportage 2,0 CRDI Euro6, TÜV Neu, Scheckheft,",2016,80000.0,125.0,Gasoline,12900.0,13500.0,18638.0,de2023-88449
-,Lada,Taiga,Niva,filed model,Niva  4x4,2014,35205.0,83.0,Gasoline,14999.0,15784.0,3994.0,de2023-93428
-,Mercedes-Benz,A-Class,Sprinter,filed model,Sprinter 318 CDi VIP 7+2 Sitzer L4H2 135KW Eu4,2007,171000.0,109.0,Diesel,3000.0,4526.0,13761.0,de2023-106641
-,Mercedes-Benz,B-Class,VIANO,filed model,VIANO 2.2 CDI MARCO POLO STANDH.|AHK|GSHD|COMAND,2005,212000.0,116.0,Gasoline,2200.0,4609.0,14262.0,de2023-105547
-,Mercedes-Benz,B-Class,VIANO,filed model,Viano 2.2 CDI kompakt Automatik Trend Activity,2007,225000.0,109.0,Diesel,5950.0,5541.0,11288.0,de2023-107291
-,Mercedes-Benz,M-Class,Sprinter,filed model,Sprinter 313 CDI *MAXI-HOCH-LANG*1-HAND*,2012,102072.0,204.0,Diesel,22480.0,24757.0,14239.0,de2023-112106
-,Mercedes-Benz,V-Class,Sprinter,filed model,313 CDI Sprinter 903.612 Sprintshift,2001,323000.0,122.0,Diesel,5300.0,5837.0,13106.0,de2023-103009
-,Mercedes-Benz,V-Class,Sprinter,filed model,"Sprinter 316 CDI KASTEN L2H2 XENON,STANDHEIZUNG",2015,63700.0,163.0,Diesel,27880.0,39956.0,19022.0,de2023-115618
-,Mercedes-Benz,VIANO,Sprinter,filed model,Sprinter II Kasten 316 CDI,2011,156000.0,163.0,Diesel,18990.0,21160.0,12800.0,de2023-111247
-,Mitsubishi,Space Gear,Space Star,filed model,Space Star 1300,2000,167978.0,113.0,Gasoline,2990.0,3690.0,716.0,de2023-133547
-,Nissan,Leaf,Navara,filed model,"Navara N-Guard. Standheizung, Rollcover",2021,14321.0,150.0,Electric,25480.0,22246.0,43616.0,de2023-136706
-,Nissan,Micra,Qashqai,filed model,Qashqai 2.0 dCi 4 x 4 DPF Aut. I-Way,2011,113048.0,80.0,Gasoline,5400.0,5835.0,9570.0,de2023-134785
-,Nissan,Navara,NV300,filed model,NV300 L1H1 Premium (9-Si.) *Rückfahrkamera*NAVI*,2018,85000.0,190.0,Diesel,32000.0,30037.0,15196.0,de2023-135901
-,Opel,Ampera,Corsa,filed model,Corsa 1.4 16V 150 Jahre Opel,2012,74510.0,151.0,Electric,13560.0,13259.0,6303.0,de2023-143176
-,Opel,Astra,Corsa,filed model,Corsa 1.2 16V Cool,2005,211000.0,101.0,Diesel,2850.0,2762.0,1940.0,de2023-139519
-,Opel,Cascada,Astra,filed model,Astra TÜVNEUshzPDCnaviXENONklimaautoCHECKHEFT,2014,125000.0,170.0,Gasoline,12300.0,15353.0,8940.0,de2023-144079
-,Opel,Combo,Corsa,filed model,Edition (Corsa C) CNG GAS,2005,176000.0,97.0,CNG,4000.0,3694.0,1940.0,de2023-139705
-,Opel,Combo,Corsa,filed model,Basis Combi (Corsa C) (mit Erdgas & Benzin),2007,93281.0,94.0,CNG,5900.0,4240.0,2951.0,de2023-140211
-,Opel,Combo,Corsa,filed model,Kasten (Corsa C) HU/AU NEU*Viele Neuteile,2009,117889.0,90.0,Gasoline,5499.0,5761.0,3788.0,de2023-141003
-,Opel,Corsa,Meriva,filed model,Meriva 1.4,2004,130000.0,60.0,Gasoline,1600.0,1940.0,2771.0,de2023-139013
-,Opel,Corsa,Meriva,filed model,Meriva 1.4,2006,198000.0,80.0,Gasoline,2600.0,2278.0,3233.0,de2023-140046
-,Opel,Corsa,Zafira,filed model,Zafira 1.9 CDTI Automatik Cosmo,2007,115400.0,80.0,Gasoline,3000.0,2951.0,4295.0,de2023-140158
-,Opel,Corsa,Zafira,filed model,Zafira C Tourer 2.0 CDTI Edition - 1.Hand* AHK*,2012,117378.0,101.0,Gasoline,5990.0,6303.0,8944.0,de2023-143163
-,Opel,Corsa,Cascada,filed model,Cascada 1.6 ECOTEC DI Turbo ecotec Start/Stop Edi,2014,146531.0,75.0,Diesel,5990.0,7287.0,15353.0,de2023-144078
-,Opel,Corsa,Zafira,filed model,Zafira Tourer 2.0 CDTI Innovation,2014,87300.0,101.0,Gasoline,7800.0,7287.0,10419.0,de2023-144443
-,Opel,Corsa,Mokka,filed model,Mokka 1.4 Turbo Automatik Edition,2015,82000.0,101.0,Gasoline,7900.0,9381.0,12784.0,de2023-145642
-,Opel,Corsa,Mokka,filed model,Mokka 1.4 Turbo Automatik Edition,2016,116500.0,75.0,Diesel,7990.0,10003.0,14490.0,de2023-146473
-,Opel,GT,Corsa,filed model,Corsa 1.7 CDTI Sport,2008,29000.0,264.0,Gasoline,20499.0,15608.0,3226.0,de2023-140780
-,Opel,GT,Tigra,filed model,Tigra Twin Top 1.4 Edition,2008,114900.0,264.0,Gasoline,16800.0,15608.0,4152.0,de2023-140793
-,Opel,Insignia,Astra,filed model,Astra 1.8 Caravan Innovation 110 Jahre,2009,141450.0,220.0,LPG,9700.0,6450.0,4408.0,de2023-140947
-,Opel,Insignia,Astra,filed model,Astra 1.9 CDTI Caravan DPF Automatik Sport,2009,93000.0,325.0,Gasoline,15480.0,6450.0,4408.0,de2023-141266
-,Opel,Meriva,Corsa,filed model,Corsa 1.4 16V Edition 111 Jahre,2010,136000.0,101.0,Gasoline,5200.0,6350.0,4630.0,de2023-142012
-,Opel,Meriva,Mokka,filed model,"MOKKA SELECTION~ 1,6 116PS~ AHK",2012,153000.0,131.0,Diesel,7999.0,7339.0,10055.0,de2023-143152
-,Opel,Movano,Corsa,filed model,Corsa 1.4 16V Edition,2012,170000.0,125.0,Diesel,8900.0,11610.0,6303.0,de2023-142747
-,Opel,Tigra,Corsa,filed model,Corsa 1.2  80Ps,2005,137311.0,90.0,Gasoline,3400.0,2771.0,1940.0,de2023-139622
-,Opel,Vectra,Corsa,filed model,Corsa 1.4 16V Elegance,2000,83000.0,101.0,Gasoline,3000.0,2494.0,1653.0,de2023-138400
-,Opel,Zafira,Vectra,filed model,Vectra 1.8 Selection,2001,173451.0,101.0,Gasoline,2990.0,2309.0,1062.0,de2023-138439
-,Opel,Zafira,Corsa,filed model,Corsa Edition 100 Cool,2012,120854.0,165.0,Diesel,11980.0,8944.0,6303.0,de2023-142745
-,Peugeot,206,Partner,filed model,Partner L1 1.6 Kasten Komfort Klima/82Tkm/MwSt.,2010,132000.0,60.0,Gasoline,2499.0,3446.0,8408.0,de2023-159377
-,Peugeot,207,Partner,filed model,Peugeot Partner OD. Ranch *Klima*Nichtraucher*,2008,147600.0,120.0,Gasoline,4500.0,3685.0,6927.0,de2023-159035
-,Peugeot,308,Partner,filed model,Partner L1 Komfort,2010,127000.0,156.0,Gasoline,5499.0,5870.0,8408.0,de2023-159376
-,Peugeot,Traveller,Expert,filed model,Expert Kombi L3,2018,124000.0,150.0,Diesel,25900.0,30041.0,19027.0,de2023-160988
-,Porsche,718 Boxster/Cayman,Cayenne,filed model,Cayenne Tiptronic S,2011,138000.0,256.0,Gasoline,30999.0,39990.0,21495.0,de2023-164948
-,Porsche,911,Cayenne,filed model,Cayenne S Tiptronic S,2018,78593.0,581.0,Gasoline,167900.0,145840.0,55998.0,de2023-167051
-,Porsche,911,Taycan,filed model,Taycan 1.Hand dt.Fzg.,2021,8680.0,581.0,Gasoline,229980.0,169900.0,68178.0,de2023-167824
-,Porsche,911,Taycan,filed model,TAYCAN TURBO S CROSS TURISMO*360°*SPORTCHRONO*,2021,3199.0,450.0,Gasoline,238911.0,169900.0,68178.0,de2023-167876
-,Renault,Clio,Modus,filed model,Modus 1.2 16V Cite,2005,342000.0,86.0,Diesel,1100.0,1755.0,2494.0,de2023-168658
-,Renault,Clio,Twingo,filed model,Renault Twingo 2013 Neue Reifen/Kupplung,2013,184000.0,75.0,Diesel,8950.0,7945.0,5777.0,de2023-169990
-,Renault,Clio,Master,filed model,"Master Kipper dCi 165 L3H1 4,5t",2019,31879.0,101.0,Gasoline,15365.0,12824.0,23302.0,de2023-173983
-,Renault,Kadjar,Twingo,filed model,TWINGO Limited Red Edition*KLIMA+DAB+PDC*,2019,44485.0,140.0,Gasoline,18486.0,19065.0,11434.0,de2023-173545
-,Renault,Master,Twingo,filed model,Twingo 1.2 LEV 16V 75 Paris,2014,116000.0,101.0,Diesel,25000.0,12701.0,6840.0,de2023-170063
-,Renault,Megane,Trafic,filed model,Trafic Kasten L1H1 AHK TüvServiceNeu 1JGarantie,2004,200000.0,113.0,Gasoline,2000.0,2444.0,8535.0,de2023-168617
-,Renault,Megane,Modus,filed model,Modus 1.5 dCi FAP Dynamique,2010,60000.0,131.0,Gasoline,8900.0,6303.0,4520.0,de2023-169378
-,Renault,Megane,Kangoo,filed model,Grand Kangoo 1.5 dCi **7-Sitze*PDC*Klima***,2016,72000.0,110.0,Diesel,15490.0,12818.0,9428.0,de2023-170906
-,Renault,Scenic,Master,filed model,Master dCi 150 FAP L2H2 Quickshift,2014,89500.0,116.0,Gasoline,9500.0,9366.0,12701.0,de2023-170073
-,Renault,Twingo,Megane,filed model,Megane Grandtour ENERGY dCi 110 Start,2013,152830.0,75.0,Gasoline,3400.0,5777.0,9418.0,de2023-169981
-,Skoda,Superb,Citigo,filed model,Citigo 1.0 MPI Ambition,2013,181000.0,160.0,Gasoline,9500.0,10667.0,7156.0,de2023-190383
-,SsangYong,Korando,Rexton,filed model,Rexton Sapphire 2.2 D 8AT 4WD,2022,4990.0,163.0,Gasoline,29890.0,29090.0,47380.0,de2023-205310
-,SsangYong,Korando,Rexton,filed model,"Rexton Sapphire 2.2 E-XDI Elegance+7 Sitze+20""",2022,350.0,190.0,Electric,38900.0,29090.0,47380.0,de2023-205314
-,SsangYong,XLV,Tivoli,filed model,"e-XGi 160 2WD Tivoli Sondermodell, nur 1460 km!",2018,1460.0,128.0,Gasoline,17450.0,16104.0,10680.0,de2023-205167
-,Toyota,Auris,Aygo,filed model,Aygo AYGO x-play touch -Tempomat-Kamera,2017,49580.0,136.0,Electric/Gasoline,17950.0,15563.0,10408.0,de2023-207096
-,Toyota,Avensis,RAV4,filed model,RAV4 2.0 Sol Aut. 4x4 Klima AHK Navi Tempomat,2007,180000.0,177.0,Diesel,2999.0,3303.0,7086.0,de2023-205633
-,Toyota,Aygo,Yaris,filed model,Yaris 1.0 VVT-i Cool,2009,29252.0,68.0,Gasoline,2990.0,3366.0,4835.0,de2023-205794
-,Toyota,Aygo,Yaris,filed model,Yaris Hybrid 1.5 VVT-i Comfort mit Design Paket,2018,33151.0,69.0,Gasoline,9995.0,10925.0,15063.0,de2023-207575
-,Toyota,C-HR,Aygo,filed model,Aygo AYGO x-play ERSTE HAND KLIMA,2018,63308.0,122.0,Electric/Gasoline,20750.0,19997.0,10925.0,de2023-207570
-,Toyota,C-HR,Aygo,filed model,Aygo AYGO x-play club*KAMERA*BLUETOOTH*LED*KLIMA,2019,95619.0,122.0,Electric/Gasoline,19990.0,21254.0,11360.0,de2023-208498
-,Toyota,C-HR,Aygo,filed model,Aygo 1.0 Spurhalteass.SafeySens Klimaaut.DAB Alu,2020,30250.0,122.0,Electric/Gasoline,24900.0,25370.0,12312.0,de2023-209217
-,Toyota,Corolla,RAV4,filed model,Sol RAV4 (A3)   AWD - TOP Auto,2006,260000.0,116.0,Diesel,2650.0,4599.0,8249.0,de2023-205597
-,Toyota,Corolla,RAV4,filed model,RAV4 2.5 VVT-i Hybrid Lounge *schnell verfügbar*,2019,68563.0,179.0,Electric/Gasoline,21980.0,22872.0,31493.0,de2023-207912
-,Toyota,Corolla,RAV4,filed model,RAV4 RAV 4 2.5 4x2 Hybrid Team Deutschland,2020,5800.0,184.0,Electric/Gasoline,25950.0,23839.0,34370.0,de2023-209151
-,Toyota,Corolla,Aygo,filed model,"Aygo x-cite*Kamera,Alu,Klima,Teilleder",2021,5.0,116.0,Gasoline,23990.0,25361.0,11839.0,de2023-209659
-,Toyota,Hilux,Auris,filed model,Auris 1.8 VVT-i Hybrid Automatik Touring Sports Ed,2016,138968.0,150.0,Diesel,24900.0,26882.0,14907.0,de2023-206726
-,Toyota,Mirai,Aygo,filed model,Aygo AYGO x-play club KAMERA~KLIMA~TEMPOMAT~USB,2019,5443.0,154.0,Others,27840.0,24826.0,11360.0,de2023-208461
-,Toyota,RAV4,Aygo,filed model,"Aygo 1,0",2012,210101.0,150.0,Diesel,8999.0,10816.0,4840.0,de2023-206230
-,Toyota,RAV4,Yaris Cross,filed model,Yaris Cross Hybrid 1.5 VVT-i Elegant,2022,18000.0,306.0,Electric/Gasoline,47200.0,46178.0,26146.0,de2023-211509
-,Toyota,Verso,Aygo,filed model,"Aygo AYGO x-play touch,5-TÜRIG,KLIMA,GARANTIE,BL",2017,43000.0,147.0,Gasoline,18390.0,17951.0,10408.0,de2023-207271
-,Toyota,Yaris,Aygo,filed model,Aygo AYGO x-play touch Klima SHZ Tempomat,2017,22558.0,111.0,Gasoline,14990.0,14510.0,10408.0,de2023-207273
-,Toyota,Yaris,Aygo,filed model,Aygo AYGO x-play Team D,2018,40959.0,75.0,Electric/Gasoline,15500.0,15063.0,10925.0,de2023-207576
-,Toyota,Yaris,Aygo,filed model,"Aygo AYGO x-play, Klima,Tel,Efh,Led,Allwetter",2018,45000.0,75.0,Electric/Gasoline,15250.0,15063.0,10925.0,de2023-207796
-,Volkswagen,Arteon,Golf,filed model,Golf Sportsvan 1.5 TSI ACT DSG Join,2018,79000.0,190.0,Diesel,31980.0,27936.0,19269.0,de2023-236683
-,Volkswagen,Beetle,Polo,filed model,Polo 1.2,2005,155000.0,102.0,Gasoline,3900.0,4341.0,2725.0,de2023-216246
-,Volkswagen,Beetle,Golf,filed model,Golf V 1.4 TSI Tour *Standheizung*Schiebedach*KA,2007,35598.0,150.0,Gasoline,13990.0,6271.0,4526.0,de2023-218338
-,Volkswagen,CC,Passat,filed model,Passat CC 1.8 TSI,2008,150000.0,160.0,Gasoline,7900.0,7841.0,5403.0,de2023-218566
-,Volkswagen,CC,Passat,filed model,Passat CC 2.0 TDI,2010,159472.0,140.0,Diesel,8000.0,9429.0,6577.0,de2023-221110
-,Volkswagen,Caddy,Crafter,filed model,Crafter 35 TDI DPF,2007,258570.0,69.0,Diesel,2500.0,5474.0,11012.0,de2023-218362
-,Volkswagen,Caddy,Crafter,filed model,Crafter 35 TDI,2012,219200.0,102.0,Diesel,8490.0,11203.0,15355.0,de2023-225423
-,Volkswagen,Caddy,Polo,filed model,Polo 1.0 TSI DSG Highline,2017,112000.0,150.0,Diesel,19200.0,22016.0,14072.0,de2023-234613
-,Volkswagen,Crafter,Caddy,filed model,Caddy 2.0 SDI,2010,116000.0,88.0,Diesel,10000.0,11807.0,8086.0,de2023-221084
-,Volkswagen,Golf,Passat,filed model,Passat 1.8 5V Comfortline,1997,92356.0,75.0,Gasoline,1985.0,1932.0,1385.0,de2023-213726
-,Volkswagen,Golf,Lupo,filed model,Lupo 1.7 SDI,2000,186647.0,101.0,Gasoline,3500.0,2192.0,1385.0,de2023-214241
-,Volkswagen,Golf,Sharan,filed model,Vw Sharan 1.9TDI   (Sitze 7),2005,233300.0,105.0,Diesel,2990.0,3602.0,5264.0,de2023-216607
-,Volkswagen,Golf,Tiguan,filed model,Tiguan 2.0 TDI DPF 4Motion Trend,2012,105115.0,105.0,Gasoline,9850.0,9470.0,12892.0,de2023-224206
-,Volkswagen,Golf,Polo,filed model,Polo 1.2 TSI Life,2013,97650.0,184.0,Diesel,18490.0,11679.0,8576.0,de2023-227036
-,Volkswagen,Golf,Sharan,filed model,Sharan 1.4 TSI BMT Comfortline+1HAND+SPORTPAKET+,2018,153000.0,150.0,Diesel,14000.0,19269.0,28144.0,de2023-236686
-,Volkswagen,Jetta,Golf,filed model,VW Bora Variant Sport 1.9 TDI Pumpe-Düse Golf 4,2002,100000.0,101.0,Diesel,9900.0,3256.0,2108.0,de2023-214859
-,Volkswagen,Lupo,Golf,filed model,Golf Cabrio 1.8,1998,235300.0,75.0,Gasoline,650.0,1178.0,1939.0,de2023-213922
-,Volkswagen,Lupo,Golf,filed model,Golf Variant 2.0 Special,2001,176726.0,50.0,Gasoline,2000.0,1616.0,2205.0,de2023-214562
-,Volkswagen,Multivan,Golf,filed model,Golf 1.4,1998,400000.0,102.0,Diesel,6500.0,9462.0,1939.0,de2023-213837
-,Volkswagen,Multivan,Golf,filed model,Golf 1.6 Highline,1999,288000.0,140.0,Gasoline,15500.0,13767.0,1838.0,de2023-213987
-,Volkswagen,Multivan,Golf,filed model,Golf 2.0 TDI Edition,2008,260000.0,131.0,Diesel,16999.0,17071.0,4943.0,de2023-218514
-,Volkswagen,Multivan,Tiguan,filed model,Tiguan 1.4 TSI BlueMotion Technology Trend,2012,210060.0,140.0,Diesel,34500.0,25799.0,12892.0,de2023-225161
-,Volkswagen,Multivan,Passat,filed model,Passat Var. 1.4TSI DSG GTE NAVI+KAM+LED+MEMO+ACC,2017,92606.0,204.0,Diesel,48450.0,42960.0,19577.0,de2023-234604
-,Volkswagen,Multivan,Golf,filed model,Golf Variant 1.6 TDI (BlueMotion Technology) Trend,2017,104000.0,204.0,Diesel,39999.0,42960.0,18015.0,de2023-234607
-,Volkswagen,Passat,Golf,filed model,Golf 1.4 Joker,1997,221500.0,101.0,Gasoline,1650.0,1385.0,1932.0,de2023-213736
-,Volkswagen,Passat,Polo,filed model,Polo 1.2 United,2008,300100.0,105.0,Diesel,5550.0,5403.0,3550.0,de2023-218541
-,Volkswagen,Polo,Golf,filed model,Golf 1.4 Europe,1996,140000.0,75.0,Gasoline,1550.0,1362.0,2193.0,de2023-213692
-,Volkswagen,Polo,Golf,filed model,Golf 1.9 TDI Trendline,2004,190000.0,54.0,Gasoline,1490.0,2078.0,3218.0,de2023-215666
-,Volkswagen,Polo,Golf,filed model,Golf 2.0 TDI DPF MATCH,2013,61700.0,69.0,Gasoline,8700.0,8576.0,11679.0,de2023-226346
-,Volkswagen,Polo,Golf,filed model,Golf 1.4 TSI BlueMotion Technology Highline,2013,125000.0,69.0,Gasoline,7990.0,8576.0,11679.0,de2023-226933
-,Volkswagen,Polo,Passat,filed model,Passat  Comfortline Navi LED Pano Virtual ACC,2015,38000.0,60.0,Gasoline,9500.0,11602.0,17011.0,de2023-230065
-,Volkswagen,Sharan,Golf,filed model,Golf IV 1.6,1998,198000.0,110.0,Diesel,1199.0,1321.0,1939.0,de2023-213931
-,Volkswagen,Sharan,Polo,filed model,POLO V HIGHLINE / AUTOMATIK,2013,86450.0,140.0,Diesel,16940.0,17365.0,8576.0,de2023-226604
-,Volkswagen,T5 California,Golf,filed model,Golf 1.6 FSI Individual,2005,213000.0,174.0,Diesel,25000.0,29626.0,3602.0,de2023-216253
-,Volkswagen,T5 California,Touran,filed model,"Touran 2.0 TDI, Cup BlueMotion, AHK, Glasdach",2014,198000.0,116.0,Diesel,26500.0,40632.0,13643.0,de2023-229035
-,Volkswagen,Tiguan,Golf,filed model,Golf Variant 1.6 TDI DPF Trendline (2009 - 2013),2012,187000.0,140.0,Diesel,12490.0,12892.0,9470.0,de2023-225113
-,Volkswagen,Touareg,Golf,filed model,Golf VI Plus Style PDC SH BT ALU TÜV Euro 5,2011,176748.0,204.0,Diesel,19100.0,14883.0,8886.0,de2023-223048
-,Volkswagen,Touareg,Passat,filed model,Volkswagen Passat BlueMotion*EURO5*2.HAND*NAVI*,2012,200000.0,245.0,Diesel,15300.0,19200.0,10502.0,de2023-224287
-,Volkswagen,Touran,Lupo,filed model,Lupo 1.0 Cambridge,2003,206410.0,116.0,Gasoline,3890.0,2771.0,1592.0,de2023-215318
-,Volkswagen,Touran,Polo,filed model,Polo 1.4 Comfortline,2007,221081.0,105.0,Diesel,5850.0,5832.0,3641.0,de2023-218287
-,Volkswagen,Transporter,Sharan,filed model,Sharan 1.9 TDI Comfortline,1998,420000.0,102.0,Diesel,8200.0,8800.0,1321.0,de2023-213930
-,Volkswagen,Transporter,Golf,filed model,Golf 1.4 Champ,2002,320000.0,102.0,Diesel,6500.0,8701.0,2108.0,de2023-214934
-,Volkswagen,Transporter,Golf,filed model,Golf 1.6 Champ,2002,190320.0,102.0,Diesel,21950.0,8701.0,2108.0,de2023-215038
-,Volkswagen,Transporter,Touran,filed model,Touran 1.6 FSI Trendline,2004,300000.0,131.0,Diesel,8900.0,7709.0,3161.0,de2023-215676
-,Volkswagen,Transporter,Touran,filed model,Touran 1.6 TDI DPF Trendline,2011,230000.0,102.0,Diesel,18500.0,15827.0,9913.0,de2023-223534
-,Volkswagen,up!,Sharan,filed model,Sharan 2.0 TDI DSG BlueMotion Comfortline,2015,58800.0,60.0,Gasoline,9690.0,7975.0,21354.0,de2023-229513
+e tron,Audi,A1,e-tron GT,title model,e-tron GT Audi S e-tron GT      kW,2025,50,591,Electric,122900,71440,109890,cf32c87c-0f3d-4e60-8c7f-1903f8fc47c9
+rs7,Audi,Cabriolet,A7,title model,A7 Sportback RS7 4.0 mhev quattro tiptronic,2020,141322,600,Electric/Gasoline,79900,35092,47500,a936375c-4dfc-464e-88be-4d942e692a38
+a4,Audi,TT,A4,title model,A4 Cabriolet 2.5 TDI,2003,100000,179,Gasoline,5000,6692,4185,de2023-2227
+1 series,BMW,1 Series,X3,title model,Baureihe X3 3.0i|Autom|XENON|SZH|PANO|NAVI|,2003,73000,116,Gasoline,5000,3234,4617,de2023-24369
+x1,BMW,X1,X5,title model,xDrive30i Edition 10 Jahre X5,2010,173900,177,Diesel,13650,10468,14879,de2023-28652
+x6,BMW,X1,X6,title model,bmw x6 m uitvoering,2014,139750,306,Gasoline,30000,13173,25900,483a2cda-aa8e-42e6-b467-4de059810e74
+x6,BMW,X1,X6,title model,X6 350D,2016,200000,381,Diesel,31999,18495,33370,9192ec08-34a3-402f-af2e-379efe1e4eb8
+not sure just skip,Citroen,Jumper,Berlingo,title model,Berlingo L2 1.6 HDi 90 FAP Transline,2013,200000,131,Diesel,9999,11808,8578,de2023-44131
+500l,Fiat,500L,Panda,title model,Panda 0.9 Lounge,2015,113083,105,Gasoline,8490,11514,7808,de2023-53592
+,Fiat,Ducato,Doblo,title model,Doblo Cargo SX 1.4 T-Jet Natural Power 88 kW 6-Gan,2011,210000,101,Diesel,6700,9921,5656,de2023-52996
+,Ford,C-Max,Fiesta,title model,Fiesta 1.3 Ambiente,2007,240000,136,Diesel,1800,3879,2766,de2023-58698
+,Ford,Fiesta,Transit Connect,title model,Transit Connect 1.8 TDCi Kasten*TÜV bis 09/2024*,2008,140000,60,Gasoline,4000,2862,4383,de2023-58820
+,Ford,Focus,C-Max,title model,"C-MAX Trend ""VOM RENTNER"" GARANTIE",2007,97500,136,Diesel,6990,2753,3879,de2023-58769
+,Ford,Kuga,Ranger,title model,Ranger Limited,2015,98900,179,Diesel,22500,14588,21830,de2023-62885
+,Ford,Mondeo,C-Max,title model,C-MAX Fun *PDC*Klima*8-Fach*,2006,57626,110,Gasoline,5750,2037,3463,de2023-58475
+,Ford,Tourneo,Transit Connect,title model,Transit Connect Trend 220 L1 Automatik  5-sitzer,2018,106000,101,Diesel,20990,24774,17925,de2023-68213
+,Ford,Tourneo,Transit Connect,title model,Transit Connect Trend 1.0,2019,169000,101,Gasoline,13999,31179,17874,de2023-70321
+,Ford,Tourneo,Transit Connect,title model,Transit Connect Kombi lang 1.5 TDCI 5-Sitzer/EU6,2019,166000,120,Diesel,15890,31179,17874,de2023-70692
+,Ford,Tourneo,Transit Connect,title model,"/Transit Connect 1,5 TdCI",2020,34600,101,Diesel,22800,39661,20074,de2023-72101
+,Ford,Transit,C-Max,title model,Focus C-MAX 1.8 TDCi Ambiente,2005,135500,86,Diesel,2800,7423,1971,de2023-58131
+,Kia,Picanto,Sportage,title model,Sportage 1.6 GDI 2WD Dream-Team Edition,2014,26100,69,Gasoline,11700,7650,13936,de2023-88196
+,Kia,Sorento,Ceed,title model,pro Ceed 1.6 T-GDI GT-Track,2014,199000,197,Diesel,10500,18010,11565,de2023-88188
+,Land Rover,Range Rover Velar,Range Rover Evoque,title model,RANGE ROVER EVOQUE D180 AWD*BLACK PACK*MILD HYB*,2019,29500,179,Diesel,42990,51549,37062,de2023-95831
+,Mercedes-Benz,unknown,Sprinter,title model,Sprinter 319 luxe dubbelcabine. BPM vrij!,2024,200,190,Diesel,90750,155900,96740,072a4fbd-4eba-401b-ab63-2bf3f81bae34
+,Nissan,NV200,Qashqai,title model,Qashqai 2 1.5 dCi DPF acenta,2012,149000,110,Gasoline,13999,6192,11244,de2023-134813
+,Nissan,Pathfinder,X-Trail,title model,X-Trail 2.2 dCi 4x4 Columbia,2006,300000,174,Diesel,4550,8042,4983,de2023-134549
+,Opel,Combo,Corsa,title model,CORSA F *GS-LINE* AUT.+LED+PANO+NAVI+8-FACH!,2020,130393,131,Diesel,18480,23416,15907,de2023-153848
+,Opel,Movano,Vivaro,title model,Vivaro Kasten 1.9 CDTI L2H1 AHK* STANDHEIZUNG*,2005,340000,114,Diesel,7700,6993,9444,de2023-139774
+,Opel,Zafira,Corsa,title model,Corsa 1.4 16V Catch me TÜV NEU,2007,270000,140,Gasoline,3500,4295,2951,de2023-140498
+,Opel,Zafira,Corsa,title model,Corsa 1.0 12V,2009,173000,150,Gasoline,3499,5582,3788,de2023-141025
+,Peugeot,Expert,Partner,title model,Partner 1.6 e-HDI 90 FAP L2 Komfort,2013,230000,128,Diesel,7200,10766,7624,de2023-159823
+,Peugeot,Expert,Traveller,title model,Traveller L3H1 2.0 HDI FAP 1HND 9SITZ AHK,2018,66904,150,Diesel,28999,19027,30041,de2023-160733
+,Porsche,Cayenne,Panamera,title model,Panamera Diesel,2011,117000,299,Gasoline,29000,21495,29999,de2023-164949
+,Renault,Clio,Laguna,title model,Laguna Grandtour dCi 150 FAP Dynamique,2010,75390,75,Gasoline,6700,4420,6835,de2023-169382
+,Renault,Megane,Clio,title model,Clio 1.5 dCi Edition Dynamique,2005,206000,135,Gasoline,1000,2762,1755,de2023-168657
+,Rolls-Royce,Dawn,Wraith,title model,"Wraith Dawn 6.6 V12 HUD+KAM+LED+SITZKLIMA+21""",2017,32460,571,Gasoline,269999,379500,265000,d111e607-f089-4a01-b61b-a4d47045e37c
+,Toyota,Auris,Aygo,title model,Aygo AYGO Cool+KLIMAANLAGE+5 TÜRE,2012,260000,90,Diesel,6499,8618,4840,de2023-206137
+,Toyota,Corolla,Land Cruiser,title model,Land Cruiser Wohnmobil Wohnkabine Safari-Edition,2005,111600,116,Diesel,48700,4041,18502,de2023-205524
+,Toyota,iQ,Aygo,title model,Aygo Cool,2009,171500,68,Gasoline,3550,5251,3366,de2023-205788
+,Volkswagen,CC,Passat,title model,Passat CC 2.0 TSI Automatik,2008,202517,200,Gasoline,7000,7841,5403,de2023-218741
+,Volkswagen,Golf,Lupo,title model,Lupo 1.0 College /sehr sparsam/TÜV/fahrbereit,2000,185000,116,Gasoline,1600,2192,1385,de2023-214243
+,Volkswagen,Golf,Lupo,title model,Lupo 1.0 Comfortline,2003,197000,75,Gasoline,2000,2402,1592,de2023-215331
+,Volkswagen,Multivan,T5 California,title model,T5 California 4MOTION 4x4 Edition 25 Bluemotion,2014,108000,140,Diesel,47000,28751,40632,de2023-227937
+,Volkswagen,Multivan,T5 California,title model,VW T5 California 2.0 TDI Comfortline (Küche),2014,84146,179,Diesel,49999,28751,40632,de2023-229092
+,Volkswagen,Passat,Jetta,title model,Jetta 1.4 TSI DSG Highline,2009,191450,160,Gasoline,4900,6450,4735,de2023-220550
+,Volkswagen,Phaeton,Golf,title model,Golf 1.4 TSI Style,2011,219573,239,Diesel,9999,12510,8886,de2023-222875
+,Volkswagen,Polo,Caddy,title model,Caddy 2.0 SDI (5-Si.),2007,235000,64,Gasoline,5000,3641,5474,de2023-218361
+,Volkswagen,Polo,Touran,title model,Touran 1.4 TSI DSG Freestyle,2009,60000,60,Gasoline,5990,5156,7360,de2023-220554
+,Volkswagen,Polo,Tiguan,title model,Tiguan 2.0 TDI DPF BlueMotion Technology Trend,2014,67261,86,Gasoline,12495,10150,15259,de2023-228838
+,Volkswagen,Sharan,Golf,title model,Golf 1.6 Champ,2002,254563,116,Gasoline,2700,3139,2108,de2023-215036
+,Aston Martin,Vantage,DB11,can't tell (similar prices),"DB11  Volante Magnetic Silver, Technology Pack",2020,9360,510,Gasoline,179900,134900,147956,de2023-1629
+,Aston Martin,Vantage,DB11,can't tell (similar prices),DB11  Volante Aston Martin Hamburg,2022,21731,536,Gasoline,153007,166164,179099,e5f0bbb8-050e-475a-8def-5fc012ea17a5
+,Aston Martin,Vantage,DB11,can't tell (similar prices),"DB11  Volante Ion Blue, Signature Metallic",2022,12050,510,Gasoline,199900,166164,179099,de2023-1656
+,Aston Martin,Vantage,DB11,can't tell (similar prices),"DB11  Satin Jet Black, Interior Carbon",2022,8400,510,Gasoline,174900,166164,179099,de2023-1684
+,Audi,A1,A4,can't tell (similar prices),A4 Avant 2.0 TDI DPF clean diesel quattro S tronic,2015,91370,95,Gasoline,12970,15268,17975,de2023-11134
+,Audi,A3,A6,can't tell (similar prices),A6 2.5 TDI Avant (4B5),2004,204500,102,Gasoline,4994,3408,3694,de2023-2540
+,Audi,A3,A4,can't tell (similar prices),A4 Avant 2.5 TDI,2005,339000,190,Diesel,2999,4614,4688,de2023-2677
+,Audi,A3,A6,can't tell (similar prices),A6 Avant 2.7 TDI DPF quattro tiptronic,2007,288098,102,Gasoline,3900,5837,6320,de2023-3314
+,Audi,A3,A6,can't tell (similar prices),"BOSE / Tausch möglich (BMW E60, Passat, A6 etc)",2008,220000,265,Gasoline,7500,7315,7380,de2023-4065
+,Audi,A3,A5,can't tell (similar prices),A5 3.0 TDI Sportback quattro DPF S tronic,2013,103000,140,Gasoline,17000,14602,18416,de2023-8246
+,Audi,A3,A1,can't tell (similar prices),A1 1.0 TFSI ultra Sportback design,2016,94260,150,Electric/Gasoline,19900,18607,15605,de2023-12640
+,Audi,A3,Q3,can't tell (similar prices),Q3 SPORTBACK 2.0 35 TDI S TRONIC BLACK LINE 5P,2020,70725,150,Diesel,33990,24700,31290,efece5c7-973c-45af-a25a-60e84242800a
+,Audi,A4,A3,can't tell (similar prices),Audi A3 S3 3.2 DSG Lpg S-Line Tüv 04/25 KW V2 R32,2005,122300,131,Gasoline,7299,4688,4614,de2023-2813
+,Audi,A4,A3,can't tell (similar prices),A3 2.0 TDI DPF quattro Ambition,2006,219000,179,Diesel,2300,5507,4956,de2023-2951
+,Audi,A4,A6,can't tell (similar prices),A6 Avant 2.7 TDI DPF multitronic,2011,350000,120,Diesel,8500,10404,13197,de2023-5988
+,Audi,A4,A5,can't tell (similar prices),A5 Sportback 2.0 TFSI S tronic,2019,52580,190,Gasoline,31446,26990,32306,de2023-17931
+,Audi,A4,A6,can't tell (similar prices),A6 Avant 45 TFSI quattro S tronic Business Advanc,2020,90000,245,Electric/Gasoline,28990,26900,35994,dd3544f4-fad9-44da-aac0-b3052e1a5dbe
+,Audi,A5,Q7,can't tell (similar prices),Q7 3.0 TDI DPF quattro tiptronic,2009,261000,190,Diesel,9900,13396,16867,de2023-4466
+,Audi,A5,A3,can't tell (similar prices),A3 1.4 TFSI cylinder on demand Sportback S tronic,2013,164212,143,Diesel,16490,18416,14602,de2023-8245
+,Audi,A5,A6,can't tell (similar prices),A6 Avant 3.0 TDI DPF quattro tiptronic,2013,150000,177,Diesel,17890,18416,18158,de2023-8249
+,Audi,A5,A3,can't tell (similar prices),A3 2.0 TDI Sportback (clean diesel) Ambiente,2016,162000,150,Diesel,17400,22932,18607,de2023-11232
+,Audi,A5,A6,can't tell (similar prices),40 TDI sport A6 Avant (4 ),2019,52000,204,Diesel,41000,32306,38476,de2023-18265
+,Audi,A5,A6,can't tell (similar prices),45 TFSI quattro sport A6 Avant (4 ),2021,37000,265,Gasoline,42250,44418,49209,de2023-19755
+,Audi,A6,A3,can't tell (similar prices),A3 1.6 Ambition,2001,190000,170,Gasoline,3300,2643,2578,de2023-1933
+,Audi,A6,A4,can't tell (similar prices),A4 Avant 2.0 TDI DPF quattro S line Sportpaket,2009,215000,239,Diesel,10500,9426,8945,de2023-4461
+,Audi,A6,A5,can't tell (similar prices),A5 2.0 TDI DPF (clean diesel) quattro S tronic,2015,156170,190,Diesel,19899,24028,21931,de2023-11071
+,Audi,A8,A5,can't tell (similar prices),A5 1.8 TFSI,2009,240000,326,Diesel,10499,11470,13396,de2023-4459
+,Audi,Allroad,A6,can't tell (similar prices),A6  quattro 3.0 TDI S-tronic Bluetooth Navi,2018,56800,218,Diesel,31990,32035,33995,de2023-16357
+,Audi,Cabriolet,A3,can't tell (similar prices),A3 1.4 TFSI Cabrio S line Sportpaket,2016,85900,125,Gasoline,21450,22691,18607,de2023-11410
+,Audi,Cabriolet,A5,can't tell (similar prices),A5 Cab.q. TDI 2.0 R4140  6- GQ,2016,58250,190,Diesel,22990,22691,22932,de2023-11816
+,Audi,Cabriolet,A3,can't tell (similar prices),A3 40 TFSI Cabrio quattro S tronic sport,2019,47000,190,Gasoline,32300,31866,24170,de2023-17121
+,Audi,Cabriolet,A5,can't tell (similar prices),A5 35TDI S-line SHZ LED AHK Kamera,2020,65017,163,Diesel,29990,35092,32990,d7334ed0-7329-48fb-8f51-2e3d7b71eccf
+,Audi,Cabriolet,A5,can't tell (similar prices),A5 Cabrio Advanced 35 TDI S-Tronic,2020,40000,163,Diesel,37400,35092,32990,de2023-19056
+,Audi,Q4 e-tron,Q3,can't tell (similar prices),Q3 35 TFSI S TRONIC OPF S LINE NAVI LED EHECKKLAPP,2022,8999,204,Electric,54880,44780,39280,de2023-21178
+,Audi,Q4 e-tron,Q3,can't tell (similar prices),Q3 35 TDI DPF S-TRONIC ADVANCED NAVI LED KAMERA LM,2022,13,299,Electric,79088,44780,39280,de2023-21289
+,Audi,Q5,A5,can't tell (similar prices),A5 2.0 TDI Sportback DPF S-Line,2011,253421,239,Diesel,12490,14835,14596,de2023-5430
+,Audi,Q5,A7,can't tell (similar prices),"SPB   QTDI2,0  L4150    A7 MY 25",2025,10200,204,Electric/Diesel,66900,70980,79990,db95ce3f-b89a-4c20-8520-5e9da4ef77ee
+,Audi,Q7,A8,can't tell (similar prices),quat.    4.0  V8373    A8 MY 24,2025,0,507,Gasoline,125000,81920,93930,ef5fc830-1391-4f5e-830a-b19c2f495adc
+,Audi,Q8,A8,can't tell (similar prices),SUV RSQ8 quat. 4.0 V8441 A8,2020,120255,600,Gasoline,78690,64169,54925,2d8c90eb-4054-4c70-b56d-cf9f02efcfb6
+,Audi,Quattro,A5,can't tell (similar prices),A5 Coupé 40 TFSI S line quattro S tronic Matrix,2023,4998,204,Gasoline,63555,58671,64575,de2023-22232
+,Audi,unknown,e-tron GT,can't tell (similar prices),e-tron GT LASER LUFT HuD CARBON B&O NACHT,2021,9868,598,Electric,117879,100975,78794,de2023-20027
+,BMW,1 Series,X2,can't tell (similar prices),M SPORT FULL LED NAVY ANDROID AUTO SENS PARK X2,2020,39000,140,Gasoline,21500,20990,23995,101404d5-e99b-4f33-a2a4-c57f6ae3c107
+,BMW,2 Series,X1,can't tell (similar prices),Baureihe X1 sDrive 16d/AHK/Klimaautomatik/,2015,70000,190,Diesel,21499,16912,16034,de2023-34030
+,BMW,3 Series,X1,can't tell (similar prices),Baureihe X1 xDrive 18d,2010,165000,245,Diesel,11000,10908,10468,de2023-28764
+,BMW,3 Series,X3,can't tell (similar prices),Baureihe X3 xDrive30d /2.Hd/SHZ/Head-Up/Cam.,2015,170933,313,Diesel,23000,15991,20499,de2023-33187
+,BMW,3 Series,X1,can't tell (similar prices),X1 sDrive18d M Sport,2017,168000,190,Diesel,20999,18990,19590,de2023-35894
+,BMW,5 Series,X3,can't tell (similar prices),X3 xDrive20d Aut. Beschdigt,2009,148000,177,Diesel,8950,8629,8137,de2023-27496
+,BMW,5 Series,X1,can't tell (similar prices),Baureihe X1 sDrive 18d,2013,205000,258,Diesel,19999,16819,14175,de2023-31558
+,BMW,X4,X3,can't tell (similar prices),"X3 M40d 20"" Navi Leder Ad. LED AHK Mem. ACC",2021,124800,340,Diesel,35950,44090,34290,77b4c577-e567-42ab-be84-db24a1666d61
+,Bentley,Continental,Flying Spur,can't tell (similar prices),Flying Spur 1.Hand/Scheckheft/Massag,2007,112569,560,Gasoline,29990,44056,42485,de2023-22911
+,Bentley,Continental,Flying Spur,can't tell (similar prices),Flying Spur,2007,87950,560,Gasoline,27900,44056,42485,de2023-22919
+,Citroen,Berlingo,Jumpy,can't tell (similar prices),Jumpy HDi 125 FAP 29 Proline L2H1 Kasten *TÜV*+,2013,158000,90,Diesel,5990,8578,8880,de2023-44128
+,Citroen,C3 Aircross,Berlingo,can't tell (similar prices),Berlingo XL BlueHDi 130 LIVE,2020,15125,110,Gasoline,19500,17255,22143,de2023-46173
+,Citroen,C3 Picasso,C4 Picasso,can't tell (similar prices),C4 PICASSO 1.2 PT130  Navi/Klima/MF-Lenkrad/BC/NSW,2017,70952,131,Gasoline,18990,14047,16548,de2023-44752
+,Citroen,C4,Berlingo,can't tell (similar prices),Berlingo L2 1.6 BlueHDi 100 Business,2015,125000,92,Diesel,9400,10007,11716,de2023-44414
+,Citroen,C5 Aircross,Jumpy,can't tell (similar prices),Jumpy M BlueHDi 150 Club Transline Solution,2020,34463,224,Electric/Gasoline,27900,25838,23410,de2023-46177
+,Citroen,E-C4 Electric,Berlingo,can't tell (similar prices),Berlingo M BlueHDi 100 LIVE PACK,2023,20,136,Electric,33880,25354,30339,de2023-47531
+,Citroen,Jumper,Jumpy,can't tell (similar prices),Jumpy Kasten Business M*Automatik*Standhzg.*,2018,23600,163,Diesel,27990,23478,19868,de2023-45232
+,Citroen,Jumpy,C4 Picasso,can't tell (similar prices),C4 PICASSO PURE TECH 130 FEEL,2017,95000,116,Diesel,19995,17464,16548,de2023-44726
+,Dacia,Lodgy,Sandero,can't tell (similar prices),Sandero 1.2 16V LPG 75 Laureate,2014,115000,116,Gasoline,8900,9150,6944,de2023-47924
+,Dacia,Lodgy,Dokker,can't tell (similar prices),Dokker SCe 110 LPG Essential,2018,120000,109,Gasoline,10350,13524,14062,de2023-48999
+,Dacia,Logan,Sandero,can't tell (similar prices),Sandero 1.2 16V 75 Ambiance,2014,138000,90,Gasoline,6490,7566,6944,de2023-47921
+,Dacia,Pick Up,Duster,can't tell (similar prices),Duster Pick Up *4WD*KLIMA*TEMPOMAT*,2017,164600,109,Diesel,13990,14010,12499,de2023-48410
+,Ferrari,430 Scuderia,F430,can't tell (similar prices),F430 F1,2007,54300,489,Gasoline,106000,97901,115847,de2023-52080
+,Ferrari,F8 Spider,F8 Tributo,can't tell (similar prices),F8 Tributo |VOLL*CARBON|AIRLIFT|P.DISPLAY|D-FZG,2021,5000,721,Gasoline,375000,364037,320111,de2023-52461
+,Ferrari,Portofino,Roma,can't tell (similar prices),ROMA TAILORMADE ISPIRAZIONI OF 250LM,2022,467,620,Gasoline,309980,262902,239920,de2023-52527
+,Fiat,500,Panda,can't tell (similar prices),My Panda 5Turen*Klima*Servo*El-Fesnter,2014,69954,69,Gasoline,8350,9428,7335,de2023-53386
+,Fiat,500,Scudo,can't tell (similar prices),Scudo 12 SX L1H1 130 Multijet.75836Km,2016,26000,69,Gasoline,11500,11362,13919,de2023-53704
+,Fiat,500,Tipo,can't tell (similar prices),TIPO 1.6 MULTIJET  LOUNGE NAVI LEDER PDC AHK,2019,55181,69,Gasoline,9999,12815,13811,de2023-54763
+,Fiat,500,Tipo,can't tell (similar prices),Tipo Kombi 1.4 16V Street,2019,45890,86,Gasoline,13890,12815,13811,de2023-54847
+,Fiat,500,Tipo,can't tell (similar prices),Tipo 1.4 16V Pop,2019,48500,69,Gasoline,11500,12815,13811,de2023-55010
+,Fiat,Fiorino,Punto,can't tell (similar prices),Punto 1.2 8V Classic,2009,274000,75,Diesel,3799,3770,3052,de2023-52744
+,Fiat,Grande Punto,Fiorino,can't tell (similar prices),Fiorino Multijet DPF Basis,2009,148600,77,Gasoline,3490,3078,3770,de2023-52743
+,Ford,C-Max,Fiesta,can't tell (similar prices),Fiesta 1.4 Ghia,2005,217000,109,Diesel,1050,1971,1982,de2023-58075
+,Ford,C-Max,Mondeo,can't tell (similar prices),Mondeo Turnier 2.0 TDCi Titanium X,2007,210270,90,Diesel,2100,3879,3855,de2023-58701
+,Ford,C-Max,Focus,can't tell (similar prices),Focus 1.6 16V,2011,139402,125,Gasoline,7990,7356,6514,de2023-60031
+,Ford,C-Max,Focus,can't tell (similar prices),Focus Turnier 2.0 TDCi DPF Aut. SYNC Edition,2013,118000,125,Gasoline,9950,9308,7786,de2023-61246
+,Ford,C-Max,Focus,can't tell (similar prices),Focus Turnier 2.0 TDCi DPF Start-Stopp-System Aut.,2016,47900,101,Gasoline,11300,14479,13368,de2023-64560
+,Ford,EcoSport,B-Max,can't tell (similar prices),B-MAX 1.0 EcoBoost Titanium,2016,20000,111,Gasoline,10000,11852,13025,de2023-64038
+,Ford,EcoSport,Kuga,can't tell (similar prices),Kuga 2.0 TDCi 4x4 Aut. ST-Line Garantie/Pano,2018,17800,101,Gasoline,14690,17508,20744,de2023-68192
+,Ford,EcoSport,Focus,can't tell (similar prices),Focus 1.0 EcoBoost Start-Stopp-System Trend,2018,3700,101,Gasoline,16596,17508,16231,de2023-68198
+,Ford,Fiesta,Galaxy,can't tell (similar prices),Galaxy TDI Ghia,2002,395800,75,Gasoline,2588,1616,1377,de2023-57685
+,Ford,Fiesta,Focus,can't tell (similar prices),Focus,2003,195000,60,Gasoline,1690,1641,2034,de2023-57752
+,Ford,Fiesta,Focus,can't tell (similar prices),Focus Turnier Trend,2004,125000,69,Gasoline,1890,1801,2192,de2023-58013
+,Ford,Fiesta,C-Max,can't tell (similar prices),Ford C-MAX 1.8lt 85kw TDCI Titanium,2009,52200,97,Gasoline,11900,4920,4476,de2023-59491
+,Ford,Fiesta,Focus,can't tell (similar prices),FOCUS TURNIER 1.6 TDCI STYLE,2010,141300,82,Gasoline,4490,5630,4664,de2023-59665
+,Ford,Fiesta,Focus,can't tell (similar prices),Focus Turnier 1.6 TDCi ECOnetic 99g Start-Stopp-Sy,2014,144200,101,Gasoline,6999,8297,9460,de2023-61832
+,Ford,Fiesta,Focus,can't tell (similar prices),Focus 1.0 EcoBoost Trend,2016,84500,101,Gasoline,12650,10216,13368,de2023-64505
+,Ford,Fiesta,EcoSport,can't tell (similar prices),EcoSport Titanium/NAVI/PDC/DAB,2020,47200,200,Gasoline,18950,16762,18402,de2023-71196
+,Ford,Focus,C-Max,can't tell (similar prices),"C-MAX Trend 1,6 *KIEN TÜV*",2004,150229,101,Gasoline,780,2192,2148,a2dd0259-a27c-4f82-942b-1b7cd64e6f91
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend Klima/PDC/Alu,2004,143000,125,Gasoline,2999,2192,2148,de2023-57894
+,Ford,Focus,C-Max,can't tell (similar prices),"1,6 C-MAX *2HAND*KLIMA*TÜV 07-2024*EXPORT",2004,174286,101,Gasoline,1990,2192,2148,de2023-57911
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend TÜV BIS 9.23 MOTOR RAUCHT,2004,147000,125,Gasoline,1300,2192,2148,de2023-57937
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend Klima 8-Fach bereift,2004,250000,101,Gasoline,1290,2192,2148,de2023-57965
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend,2004,153000,125,Gasoline,3990,2192,2148,de2023-57981
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Ghia * 1.HAND * SERVICE NEU*TÜV NEU*,2004,76100,120,Gasoline,5990,2192,2148,de2023-58021
+,Ford,Focus,C-Max,can't tell (similar prices),"C-MAX*17""Wolf Alufelgen*Wolf Umbau*Klima*",2004,152327,120,Gasoline,3999,2192,2148,de2023-58030
+,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta,2005,95000,80,Gasoline,4000,2262,1982,de2023-58063
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Ghia,2005,116000,109,Diesel,3690,2262,1971,de2023-58077
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX 1.6,2006,161466,116,Gasoline,3990,3232,3463,de2023-58282
+,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.4 Connection,2006,211569,109,Diesel,4999,3232,2471,de2023-58406
+,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.3 Fun,2006,245000,116,Gasoline,2300,3232,2471,de2023-58407
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend/TüV &AU 06-2025,2006,151400,101,Gasoline,3200,3232,3463,de2023-58426
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX|LPG|Automatik|Navi|AHK|Klima,2006,100000,125,LPG,5950,3232,3463,de2023-58430
+,Ford,Focus,C-Max,can't tell (similar prices),C-MAX Trend 1.8 Aut. * PDC * SHZ *,2006,163400,125,Gasoline,1990,3232,3463,de2023-58509
+,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.4 Titanium,2012,103000,105,Gasoline,8500,7365,6277,de2023-60852
+,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.5 TDCi Titanium,2015,43000,150,Gasoline,11990,11988,9173,de2023-62641
+,Ford,Focus,Fiesta,can't tell (similar prices),Fiesta 1.25 Ambiente,2015,20000,86,Gasoline,6350,11988,9173,de2023-62916
+,Ford,Galaxy,C-Max,can't tell (similar prices),C-MAX Fun / SHZ / Klima/ Tüv neu,2006,200000,131,Diesel,3300,3634,3463,de2023-58470
+,Ford,Kuga,C-Max,can't tell (similar prices),C-Max 2.0 TDCi Start-Stop-System Business Edition,2015,93600,150,Diesel,15900,14588,11987,de2023-63070
+,Ford,Kuga,C-Max,can't tell (similar prices),C-Max 1.0 EcoBoost Start-Stopp-System Business Edi,2016,49468,150,Gasoline,16899,16518,14479,de2023-63549
+,Ford,Kuga,Transit Connect,can't tell (similar prices),Transit Connect Kasten lang Klima FordScheckheft,2016,98000,150,Diesel,18750,16518,13990,de2023-64866
+,Ford,Mondeo,Fiesta,can't tell (similar prices),Fiesta Courier,2001,186000,110,Gasoline,1700,1708,2212,de2023-57648
+,Ford,Mondeo,Focus,can't tell (similar prices),Focus 1.6 Ti-VCT Titanium,2008,288620,140,Diesel,3450,4955,4155,de2023-59010
+,Ford,Mondeo,Focus,can't tell (similar prices),Focus Coupe-Cabriolet 2.0 16V Black Magic,2008,198000,145,Gasoline,5900,4955,4155,de2023-59015
+,Ford,Ranger,F-150,can't tell (similar prices),F-150 Raptor 6 Wheeler Einzelstück 1x in Europa!,2019,2813,457,Gasoline,240000,32830,43951,de2023-69999
+,Ford,Tourneo,Focus,can't tell (similar prices),FOCUS 1.5 TDCI TITANIUM NAVI KEY-FREE SCHECKHEFT,2016,45500,101,Diesel,15990,17523,13368,de2023-63547
+,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom 310 L1 Doppelklima,2017,50000,131,Diesel,29900,21856,23532,de2023-66398
+,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom BEHINDERTENGER RFK,2017,42800,131,Diesel,36990,21856,23532,de2023-66524
+,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom Bus 320 L 1,2019,68100,105,Diesel,28950,31179,27139,de2023-70455
+,Ford,Tourneo,Transit Custom,can't tell (similar prices),/Transit Custom Kombi #9Sitze #beh. Frontsch,2019,23500,131,Diesel,36370,31179,27139,de2023-70480
+,Ford,Transit,Focus,can't tell (similar prices),Focus Turnier 1.6 16V Concept,2011,66000,86,Diesel,11990,7740,6514,de2023-60023
+,Ford,Transit,Mondeo,can't tell (similar prices),Mondeo,2015,199600,125,Diesel,12300,14908,15021,de2023-62883
+,Ford,Transit Connect,Focus,can't tell (similar prices),Focus 1.6 16V Style,2008,210800,75,Diesel,3980,4383,4155,de2023-58822
+,Ford,Transit Custom,Kuga,can't tell (similar prices),Kuga 2.0 TDCi 4x4 Titanium,2014,221000,101,Diesel,8490,11808,13886,de2023-61826
+,Honda,Civic,Jazz,can't tell (similar prices),Jazz 1.5 i-VTEC Dynamic,2018,57000,182,Gasoline,21797,21782,16622,de2023-76640
+,Hyundai,Santa Fe,Kona,can't tell (similar prices),"KONA Premium Elektro, Leder",2018,61000,188,Gasoline,21990,25736,19754,de2023-80395
+,Hyundai,Tucson,ix35,can't tell (similar prices),ix35 Aut.Premium AWD 4x4 Leder Xenon AHK Kamera,2014,68298,184,Diesel,14990,12024,11450,3d04a730-73e4-44c9-a2d0-9a9be49d7764
+,Hyundai,Tucson,ix35,can't tell (similar prices),1.6i GDI Business Ed ix35,2014,148500,135,Gasoline,11450,12024,11450,cdf397c4-2586-4179-919c-25212b109158
+,Hyundai,Tucson,ix35,can't tell (similar prices),ix35 FIFA World Cup Edition 2WD,2014,64721,135,Gasoline,11449,12024,11450,de2023-77989
+,Hyundai,Tucson,ix35,can't tell (similar prices),ix35,2016,36068,177,Gasoline,18650,18190,13719,de2023-78684
+,Hyundai,Tucson,ix35,can't tell (similar prices),ix35 blue Classic 2WD,2016,74000,132,Gasoline,13999,18190,13719,de2023-78813
+,Hyundai,Tucson,Santa Fe,can't tell (similar prices),"SANTA FE Style blue 2WD 2.2 CRDI Xenon, Sitzheiz",2017,124950,141,Diesel,20700,19379,22776,de2023-79380
+,Hyundai,i30,ix35,can't tell (similar prices),ix35 1.6 2WD 5 Star Edition,2013,74785,99,Gasoline,12990,9470,11740,de2023-77817
+,Hyundai,ix35,Tucson,can't tell (similar prices),TUCSON | 2.0 CRDi 4WD Automatik Trend,2014,108000,184,Diesel,15200,11450,12024,8560f56b-a917-4a88-b02a-79b1bbc15ef4
+,Hyundai,ix35,Tucson,can't tell (similar prices),Tucson 1te Hand FIFA World Cup Edition 2WD,2014,64721,135,Gasoline,10900,11450,12024,de2023-77972
+,Hyundai,ix35,Tucson,can't tell (similar prices),Tucson 4WD Trend,2014,107000,166,Gasoline,14250,11450,12024,de2023-78031
+,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd GT 1.6 T-GDI OPF,2021,9960,204,Gasoline,33680,22681,28285,de2023-91404
+,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd GT 1.6 T-GDI,2021,23760,204,Gasoline,34260,22681,28284,de2023-91633
+,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd 1.6 T-GDI GT Panoramadach,2022,12540,204,Gasoline,30880,22590,30363,de2023-92242
+,Kia,Ceed,Pro cee'd,can't tell (similar prices),Pro Cee'd GT 1.6 T-GDI OPF,2022,10733,204,Gasoline,33980,22590,30363,de2023-92373
+,Kia,Ceed,Stonic,can't tell (similar prices),STONIC 1.0 T-GDI 100 DCT VISION MJ23,2023,5,160,Gasoline,27990,27736,21823,de2023-92691
+,Kia,Pro cee'd,Soul,can't tell (similar prices),Soul 1.6 CVVT,2009,241465,116,Diesel,3800,3771,4841,de2023-87738
+,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 CVVT Spirit,2011,172000,125,Gasoline,4800,6209,6763,de2023-87798
+,Kia,Pro cee'd,Ceed,can't tell (similar prices),Ceed 1.6 TGDI GT-Track Klimaauto Kamera Navi,2013,113000,135,Gasoline,8490,10101,9355,de2023-88006
+,Kia,Pro cee'd,Ceed,can't tell (similar prices),Ceed pro Ceed 1.6 T-GDI GT,2014,170500,204,LPG,10800,12260,11565,de2023-88124
+,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 T-GDI GT-Track,2014,155750,204,Gasoline,12500,12260,11565,de2023-88181
+,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 GDI Spirit,2015,89000,135,Gasoline,10999,11987,12488,de2023-88338
+,Kia,Pro cee'd,Ceed,can't tell (similar prices),pro Ceed 1.6 T-GDI GT,2016,41000,204,Gasoline,16950,16012,13008,de2023-88545
+,Kia,Rio,Ceed,can't tell (similar prices),Ceed 1.5 T-GDI AT AAC Kamera Temp Android/Apple Al,2021,12990,120,Gasoline,19970,19701,22681,de2023-91704
+,Kia,Sportage,Ceed,can't tell (similar prices),pro Ceed 1.6 T-GDI GT-Cup,2014,135000,116,Diesel,12600,13936,11565,de2023-88191
+,Kia,Sportage,Carens,can't tell (similar prices),Carens 1.7 CRDi 141 Edition 7,2016,97950,136,Diesel,17400,18638,14540,de2023-88450
+,Kia,Sportage,Ceed,can't tell (similar prices),Ceed SW 1.4 TGDI 140 DCT Platinum Ed. SchiebeD,2018,69947,177,Gasoline,22750,20796,16668,de2023-89704
+,Kia,Sportage,Ceed,can't tell (similar prices),Ceed 1.6 Spirit*Mildhybrid*Navi*Kamera*,2020,34300,136,Diesel,21950,25136,19721,de2023-90953
+,Kia,Sportage,XCeed,can't tell (similar prices),XCEED 1.6 T-GDI PLATINUM EDITION *PANORAMADACH*,2022,6635,150,Gasoline,28980,30917,27716,de2023-92219
+,Kia,Stonic,Ceed,can't tell (similar prices),CEED Sportswagon SPIRIT,2022,13490,101,Gasoline,18800,20753,22590,de2023-92224
+,Kia,XCeed,Sportage,can't tell (similar prices),SPORTAGE 1.6 T-GDI MILD-HYBRID SPIRIT *LEDER-PA...,2022,10000,204,Gasoline,32890,27716,30917,de2023-92220
+,Lada,Urban,Niva,can't tell (similar prices),Niva 4x4 OFFROAD Legend Klima Sitzhzg. SOFORT!,2021,2280,83,Gasoline,19450,19188,16762,de2023-93525
+,Mazda,6,CX-5,can't tell (similar prices),Mazda CX-5 CX-5 SKYACTIV-G 192 Drive AWD Sp,2015,66735,175,Diesel,18990,15011,17199,de2023-98361
+,Mazda,6,MX-5,can't tell (similar prices),MX-5 SKYACTIV-G 131,2018,83233,194,Gasoline,25985,21520,23757,de2023-99431
+,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 SKYACTIV-D 175 Drive AWD Sports-Line,2018,46500,120,Gasoline,16990,19566,24484,de2023-99080
+,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 165 AT LED Navi SHZ 360°Kam,2023,5,165,Gasoline,36990,35071,34139,de2023-101449
+,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,3,194,Gasoline,37990,35071,34139,de2023-101581
+,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 165 AT LED Navi SHZ 360°Kam,2023,6,165,Gasoline,36990,35071,34139,de2023-101608
+,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,32,194,Gasoline,37990,35071,34139,de2023-101678
+,Mazda,CX-3,CX-5,can't tell (similar prices),CX-5 Skyactiv 194 AT LED Navi SHZ 360°Kam,2023,6,194,Gasoline,37990,35071,34139,de2023-101691
+,Mercedes-Benz,CLA,Sprinter,can't tell (similar prices),Sprinter II Koffer CDI/KAMERA/BLUETOOTH/1.HAND,2016,61687,122,Gasoline,23860,21971,25105,de2023-117487
+,Mercedes-Benz,CLK,VANEO,can't tell (similar prices),Vaneo Trend,2003,150000,170,Gasoline,3500,7380,6057,de2023-103845
+,Mercedes-Benz,E-Class,Sprinter,can't tell (similar prices),313 CDI Sprinter,2014,118500,585,Gasoline,39800,21959,17365,de2023-115135
+,Mercedes-Benz,M-Class,VIANO,can't tell (similar prices),Viano 2.0 CDI kompakt Function DPF,2008,222091,224,Diesel,11000,12664,17070,de2023-108246
+,Mercedes-Benz,T-Class,Citan,can't tell (similar prices),T180 Style Citan Autom Rollstuhlrampe MBUX Kam LED,2023,6800,131,Gasoline,47850,34154,28307,de2023-128671
+,Mercedes-Benz,Vito,Sprinter,can't tell (similar prices),Sprinter II Pritsche/DoKa 310/311/313/314/316 CD,2012,138200,95,Diesel,16500,12304,14239,de2023-111747
+,Mercedes-Benz,Vito,Sprinter,can't tell (similar prices),313 CDI Sprinter 906.635 EEV,2012,302000,136,Diesel,9900,12304,14239,de2023-112421
+,Mercedes-Benz,Vito,Sprinter,can't tell (similar prices),"Sprinter 313 CDI Maxi lang,Klima,TÜV 11/2024",2012,163350,136,Diesel,8650,12304,14239,de2023-112428
+,Mini,Clubman,Hatch,can't tell (similar prices),Hatch Yours H/K Pano HUD ACC Parkass Navi adLED Ko,2022,5354,136,Gasoline,26390,30872,26990,de2023-133347
+,Nissan,Juke,Qashqai+2,can't tell (similar prices),Qashqai+2 1.5 dCi DPF acenta,2012,123900,110,Diesel,10990,9366,11270,de2023-134814
+,Nissan,NP300,Navara,can't tell (similar prices),Tekna Double Cab 4x4 Navara (D23M),2016,269012,190,Diesel,15490,19698,22031,de2023-135465
+,Nissan,NP300,Navara,can't tell (similar prices),Tekna Double Cab 4x4 Navara (D23M),2019,68500,190,Diesel,34980,32821,31892,de2023-136277
+,Nissan,NV250,Townstar,can't tell (similar prices),Townstar Kombi DIG-T  Tekna,2023,1200,131,Gasoline,29990,27686,25378,de2023-137621
+,Nissan,NV300,Primastar,can't tell (similar prices),Primastar L2H1 Tekna 9-Sitzer Automatik Design,2023,250,170,Diesel,49995,43719,43953,de2023-138065
+,Opel,Agila,Corsa,can't tell (similar prices),Corsa GSi,2001,115000,58,Gasoline,2150,1754,1801,de2023-138443
+,Opel,Agila,Tigra,can't tell (similar prices),Opel Tigra Cabrio- HU Aug.2024- Preis VB,2008,120000,65,Gasoline,2998,3800,4152,de2023-140784
+,Opel,Antara,Astra,can't tell (similar prices),Astra 1.6 Edition,2010,125500,140,Gasoline,7990,7882,6261,de2023-141755
+,Opel,Antara,Astra,can't tell (similar prices),ASTRA J 1.4 TURBO SPORTS TOURER EDITION NAVI+Gro,2014,116000,184,Diesel,9990,11658,8940,de2023-144328
+,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.0 12V Comfort,2001,100000,84,Gasoline,3999,2300,1801,de2023-138445
+,Opel,Astra,Tigra,can't tell (similar prices),Tigra Twin Top 1.8 Sport,2004,137000,90,Gasoline,3999,2817,3279,de2023-139026
+,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.2 16V,2007,195000,140,Gasoline,4800,3693,2951,de2023-140157
+,Opel,Astra,Tigra,can't tell (similar prices),Tigra Twin Top 1.4 Edition,2008,203474,90,Gasoline,1900,3676,4152,de2023-140710
+,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.2 16V Energy,2014,76776,116,Gasoline,8980,8940,7288,de2023-144545
+,Opel,Astra,Zafira,can't tell (similar prices),ZAFIRA C BUSINESS EDITION LED CAM NAVI SITZHEIZ.,2018,74710,125,Gasoline,14990,14727,17014,de2023-150016
+,Opel,Astra,Corsa,can't tell (similar prices),Corsa 1.4 Turbo Start/Stop 120 Jahre,2019,32200,136,Diesel,12980,15735,12805,de2023-152200
+,Opel,Campo,Combo,can't tell (similar prices),COMBO LIFE Automatik +7 Sitzer+langer Radstand,2022,4000,131,Gasoline,34990,32301,27686,de2023-156435
+,Opel,Combo,Corsa,can't tell (similar prices),opel Corsa,2004,240000,75,Diesel,700,1561,1940,de2023-139086
+,Opel,Combo,Corsa,can't tell (similar prices),Kasten (Corsa C) CNG Gas LKW,2006,146705,94,CNG,2388,2812,2278,de2023-140096
+,Opel,Combo,Astra,can't tell (similar prices),opel astra,2008,146000,116,Gasoline,3200,4170,3676,de2023-140898
+,Opel,Combo,Corsa,can't tell (similar prices),Kasten (Corsa C) Erdgas CNG,2011,125981,94,CNG,4999,4863,5335,de2023-142577
+,Opel,Combo,Corsa,can't tell (similar prices),Kasten (Corsa C) aus 1.Hand+AHK,2012,190000,75,Diesel,5375,7492,6303,de2023-143181
+,Opel,Combo,Grandland,can't tell (similar prices),Grandland Opel 2020 NAVI+KLIMA+SHZ-HINTEN+PDC+BC,2020,44398,102,Diesel,16990,23416,24377,de2023-153837
+,Opel,Corsa,Omega,can't tell (similar prices),Omega Caravan 2.2 16 V,2001,169900,75,Gasoline,1900,1801,1708,de2023-138467
+,Opel,Corsa,Meriva,can't tell (similar prices),Opel Meriva 1.4 Innovation 110 Jahren ( Neue TÜV,2009,140000,60,Gasoline,2550,3788,4208,de2023-141027
+,Opel,Corsa,Astra,can't tell (similar prices),Astra 1.7 CDTI DPF Sports Tourer Edition,2012,105000,69,Gasoline,5990,6303,7366,de2023-143145
+,Opel,Corsa,Crossland,can't tell (similar prices),INNOVATION Crossland  Innovation Navi LED DAB,2020,20000,75,Gasoline,13790,15908,17748,de2023-153492
+,Opel,Corsa,Crossland,can't tell (similar prices),Crossland 1.2 T  Edition *AHK*Kamera*IntelliLink,2021,36444,101,Gasoline,14180,17255,19608,de2023-155223
+,Opel,Insignia,Meriva,can't tell (similar prices),Meriva 1.4 Automatik Edition,2014,59271,170,Gasoline,12475,10667,10120,de2023-144083
+,Opel,Meriva,Astra,can't tell (similar prices),Astra 1.6 Caravan Njoy,2003,193100,125,Gasoline,950,2355,2078,de2023-138799
+,Opel,Meriva,Corsa,can't tell (similar prices),Corsa D Sport (inkl. integrietem Fahrradträger),2007,150000,101,Diesel,2980,3228,2951,de2023-140154
+,Opel,Meriva,Astra,can't tell (similar prices),"Opel Astra J 1.6, Viele extras, TÜV/Service NEU",2010,102939,140,Gasoline,7999,6350,6261,de2023-141757
+,Opel,Meriva,Insignia,can't tell (similar prices),Insignia 2.0 CDTI Sports Tourer Edition,2012,95000,101,Diesel,9990,7340,7874,de2023-143068
+,Opel,Mokka,Adam,can't tell (similar prices),Opel Adam *NAVI * Sitzheizung,2018,45000,152,Gasoline,18900,17711,13548,de2023-150586
+,Opel,Tigra,Astra,can't tell (similar prices),"Astra 1.7 CDTI, A-H",2007,159715,125,Gasoline,2500,3181,3693,de2023-140135
+,Opel,Tigra,Astra,can't tell (similar prices),Astra GTC,2008,200000,90,Gasoline,4500,4152,3676,de2023-140785
+,Opel,Zafira,Meriva,can't tell (similar prices),Meriva 1.6 16V,2009,171210,150,Gasoline,7590,5582,4208,de2023-141382
+,Opel,Zafira,Corsa,can't tell (similar prices),Corsa GL,2010,293000,150,Diesel,3999,5767,4630,de2023-141764
+,Peugeot,2008,RIFTER,can't tell (similar prices),Rifter PureTech 110 L1 Active,2019,94726,110,Gasoline,14590,16574,22044,de2023-161650
+,Peugeot,207,Partner,can't tell (similar prices),"Partner 1,6 Behindertengerecht-Rampe",2011,89060,156,Gasoline,7850,6209,8329,de2023-159616
+,Peugeot,308,Partner,can't tell (similar prices),Partner Tepee HDi FAP 90 Tendance,2011,108000,120,Gasoline,3990,6303,8329,de2023-159619
+,Peugeot,Expert,Boxer,can't tell (similar prices),BOXER 2.2 HDI L4H2 MAXI LANG KLIMA NAVI KAMERA,2021,42887,150,Diesel,32990,25334,28120,de2023-163181
+,Porsche,Cayenne,Panamera,can't tell (similar prices),PANAMERA GTS *KAMERA*BOSE*SPORTABGAS*LUFT*SSD*20,2012,179600,299,Gasoline,24999,24499,29900,de2023-165024
+,Renault,Clio,Kangoo,can't tell (similar prices),Kangoo 1.5dCi Rapid Klima*Servo*EU4*TÜV NEU*,2006,85000,88,Gasoline,3890,2632,3482,de2023-168746
+,Renault,Grand Scenic,Megane,can't tell (similar prices),Megane 1.6 Grandtour Avantage,2007,332000,131,Diesel,1300,3509,3223,de2023-168883
+,Renault,Kangoo,Modus,can't tell (similar prices),Modus 1.5 dCi Dynamique,2007,178000,86,Diesel,2650,2822,3131,de2023-168877
+,Renault,Megane,Scenic,can't tell (similar prices),Scenic TCe 115 Start .Stop.Navi.Klima.PDC,2013,42920,116,Gasoline,10950,9418,8162,de2023-169867
+,Renault,Megane,Trafic,can't tell (similar prices),TRAFIC 113/1-HAND/NAVI/KLIMA/AHK,2013,142000,110,Diesel,5900,9418,10414,de2023-169982
+,Renault,Megane,Trafic,can't tell (similar prices),TRAFIC 115 2.0 DCI +KETTE+INJEKTOREN NEU L1,2013,106000,131,Gasoline,8999,9418,10414,de2023-169986
+,Renault,Megane,Scenic,can't tell (similar prices),Scenic dCi Bose Automatik+NAV+BiXENON+AHK,2014,143800,150,Diesel,12945,10192,9366,de2023-170047
+,Renault,Megane,Kangoo,can't tell (similar prices),KANGOO MAXI SEHR GEPFLEGT-1HAND,2017,45000,101,Gasoline,12900,14016,12507,de2023-171791
+,Renault,Modus,Megane,can't tell (similar prices),"Megane Scenic II Emotion 1.6 Klima,EFH 2.Hand",2004,121000,75,Gasoline,2300,2163,2444,de2023-168567
+,Renault,Rapid,Kangoo,can't tell (similar prices),/ Kangoo Extra BT|Würth|Einparkhilfe|Euro6,2017,35000,114,Gasoline,12890,13437,12507,de2023-171943
+,Renault,Rapid,Kangoo,can't tell (similar prices),"/ Kangoo Extra 1,5 Holzboden Trenngitter B",2018,35100,90,Diesel,13890,12713,13967,de2023-172996
+,Renault,Scenic,Modus,can't tell (similar prices),Modus 1.2 16V Authentique,2004,127000,113,Gasoline,2150,2678,2163,de2023-168566
+,Renault,Scenic,Megane,can't tell (similar prices),Megane TCe 130 Coupe-Cabriolet Dynamique,2010,195000,110,Diesel,4700,5556,6303,de2023-169377
+,Seat,Altea,Ateca,can't tell (similar prices),Ateca 4Drive*DSG*19-Zoll*Navi*Leder*1.Hand*Mwst.,2019,102000,300,Gasoline,26980,26617,23917,de2023-183218
+,Seat,Leon,Ibiza,can't tell (similar prices),Ibiza SC 1.2 12V,2011,97000,265,Gasoline,15200,6946,6543,de2023-177695
+,Skoda,Rapid,Octavia,can't tell (similar prices),Octavia Combi 1.4 TSI Style,2017,95600,110,Gasoline,12900,13124,17711,de2023-193192
+,Skoda,Superb,Octavia,can't tell (similar prices),Octavia 2.0 TDI DSG *STHZ* *PANO* *AHK* *SCHECKH*,2013,214326,170,Diesel,11990,10667,11037,de2023-190373
+,Suzuki,XL7,Grand Vitara,can't tell (similar prices),Grand Vitara 2.7 V6 Airco 4x4 Automaat NW APK 7 pe,2004,246679,184,Gasoline,6149,6149,4750,02b17148-62d8-474d-857f-ba905d711d1a
+,Toyota,Auris,RAV4,can't tell (similar prices),RAV4 Executive Leder Navi,2012,177000,99,Gasoline,5990,8618,10816,de2023-206229
+,Toyota,Auris,Yaris,can't tell (similar prices),Yaris Hybrid 1.5 VVT-i Team Deutschland Tokio-Rot,2018,47750,136,Electric/Gasoline,22500,17062,15063,de2023-207565
+,Toyota,Avensis,Auris,can't tell (similar prices),"Auris Edition 2,0-l-D-4D*AHK*Navi*Kamera*PDC*",2015,84000,124,Diesel,13990,16478,14090,de2023-206548
+,Toyota,Corolla,C-HR,can't tell (similar prices),C-HR 2.0-l-VVTi Hybrid LED Navi Tempomat PDC,2022,6316,184,Gasoline,28820,27734,26645,de2023-210850
+,Toyota,Corolla,Yaris,can't tell (similar prices),GR Yaris *HighPerformancePaket*KW V3*Milltek*,2022,3268,179,Electric/Gasoline,28890,27734,22198,de2023-211502
+,Toyota,Hilux,Auris,can't tell (similar prices),Auris 1.4 VVT-i,2007,143092,171,Diesel,3200,3524,3855,de2023-205636
+,Toyota,Mirai,RAV4,can't tell (similar prices),RAV4 2.5lHybrid Style Selection JBL Soundsystem,2020,57256,154,Others,23480,26874,34370,de2023-209010
+,Toyota,RAV4,Camry,can't tell (similar prices),Camry Executive,2020,41290,197,Electric/Gasoline,38790,34370,30626,de2023-209096
+,Toyota,Yaris,Aygo,can't tell (similar prices),Aygo AYGO x-play club/Klima/Tempomat/Bluetooth,2019,41600,101,Electric/Gasoline,16900,15282,11360,de2023-208581
+,Toyota,Yaris,Aygo X,can't tell (similar prices),"Aygo X Pulse 1,0L 5-trg -Komfort *8-FachBereift*",2022,1600,116,Electric/Gasoline,24990,22198,17171,de2023-210375
+,Volkswagen,Beetle,Golf,can't tell (similar prices),Golf Cabrio 2.0 Classic Edition,1998,221950,116,Gasoline,3000,2170,1939,de2023-213916
+,Volkswagen,Beetle,Golf,can't tell (similar prices),Golf 1.6 Edition,2000,231000,116,Gasoline,2499,2308,2192,de2023-214233
+,Volkswagen,Beetle,Golf,can't tell (similar prices),Golf VII 1.4 TSI Variant Highline Navi Xenon,2014,106600,105,Gasoline,9960,15364,13396,de2023-229041
+,Volkswagen,Bus,T6 California,can't tell (similar prices),T6 California Ocean 4 Motion,2017,19400,204,Diesel,59999,60083,52472,de2023-235254
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TDI Individual,2009,153000,170,Diesel,9699,8308,6450,de2023-220052
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TSI Individual,2009,170000,200,Gasoline,9800,8308,6450,de2023-220082
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG Individual,2009,222500,160,Gasoline,7900,8308,6449,de2023-220173
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG,2009,85000,160,Gasoline,13000,8308,6449,de2023-220305
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 3.6 V6 4Motion DSG Individual,2009,163000,299,Gasoline,9900,8308,6450,de2023-220444
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC Highline*Kamera*4xSitzheinzung*PDC*,2009,233000,170,Diesel,8990,8308,6450,de2023-220446
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG Individual,2009,206000,160,Gasoline,9100,8308,6450,de2023-220654
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TSI Automatik,2009,180000,200,Gasoline,7500,8308,6450,de2023-220841
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0TDI 4Motion BMT Navi/Klimaaut/6Gang,2011,193000,140,Diesel,8999,11461,9460,de2023-222518
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 1.8 TSI DSG Exclusive,2011,100964,160,Gasoline,10350,11461,9460,de2023-222740
+,Volkswagen,CC,Passat,can't tell (similar prices),"Passat Automatik 155 kW (211 PS), Automatik, Fr...",2011,99500,211,Gasoline,11900,11461,9460,de2023-222827
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat 2.0 TDI 4Motion DSG BlueMotion Technolog Ex,2011,150000,170,Diesel,15000,11461,9460,de2023-223517
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TDI DSG BMT R-Line *Navi*Leder*Alu,2011,200000,170,Diesel,11999,11461,9460,de2023-223591
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TSI DSG Exclusive,2012,246000,211,Gasoline,12000,12628,10502,de2023-224108
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC  Sport BMT Navi Kamera Xenon Assist 18,2012,259000,140,Diesel,11750,12628,10502,de2023-225218
+,Volkswagen,CC,Passat,can't tell (similar prices),"Passat 2.0 TDI BMT, DSG, Navi, Pano, u.v.m.Top!",2013,165500,177,Diesel,12950,14189,11798,de2023-225728
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0TDI *DSG*Bi-Xenon*Navi*Alcantara*,2014,195000,177,Diesel,19948,14636,13495,de2023-228265
+,Volkswagen,CC,Passat,can't tell (similar prices),Passat CC 2.0 TDI BMT EU6,2018,51242,184,Diesel,21995,21966,20674,de2023-237421
+,Volkswagen,Caddy,Passat,can't tell (similar prices),Passat AlltrackDCC HUD AHK STHZ 360°Virtual ACC,2018,81450,102,Diesel,24990,22972,20674,de2023-237324
+,Volkswagen,Eos,Golf,can't tell (similar prices),Golf Plus 1.2 TSI Comfortline,2010,140000,122,Gasoline,8800,9242,7839,de2023-221206
+,Volkswagen,Eos,Golf,can't tell (similar prices),Golf 1.2 TSI Team,2010,214720,122,Gasoline,5980,9242,7839,de2023-221667
+,Volkswagen,Eos,Golf,can't tell (similar prices),Golf 6 TDI Team,2011,102000,160,Gasoline,11900,10910,8886,de2023-223068
+,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 2.3 VR5 Highline,1998,112000,101,Gasoline,4400,1939,1653,de2023-213913
+,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 1.8 5V 4Motion,1999,220000,75,Gasoline,1299,1838,1662,de2023-213985
+,Volkswagen,Golf,Polo,can't tell (similar prices),VW Polo 135000 km -5 Tür -Neue Tüv -Anhä,2001,157500,116,Gasoline,5500,2205,1801,de2023-214446
+,Volkswagen,Golf,Passat,can't tell (similar prices),Passat 2.0i Kombi Family,2002,191000,75,Gasoline,3790,2108,2532,de2023-214709
+,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 Goal,2004,130600,75,Gasoline,4500,3218,3510,de2023-215678
+,Volkswagen,Golf,Caddy,can't tell (similar prices),Life Volks Caddy,2005,244585,105,Diesel,3000,3602,4736,de2023-216195
+,Volkswagen,Golf,Touran,can't tell (similar prices),Touran 2.0 FSI Highline,2005,245000,102,Gasoline,1250,3602,3370,de2023-216197
+,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 2.0 TDI DPF R-Line Edition,2009,70000,160,Gasoline,10800,6936,6450,de2023-219668
+,Volkswagen,Golf,Polo,can't tell (similar prices),Polo 1.2 Black/Silver Edition,2009,93000,102,Gasoline,7999,6936,5156,de2023-220357
+,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 TDI Blue Motion Comfortline,2010,206130,102,Gasoline,4799,7839,10545,de2023-221100
+,Volkswagen,Golf,Caddy,can't tell (similar prices),Caddy 2.0 TDI Life maxi,2011,98700,105,Diesel,11650,8886,10816,de2023-222442
+,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 TSI DSG VOLLAUSSTATTUNG,2011,137500,122,Gasoline,16500,8886,11902,de2023-222868
+,Volkswagen,Golf,Tiguan,can't tell (similar prices),Tiguan 2.0 TDI DPF 4Motion Team,2011,145974,105,Gasoline,7490,8886,11410,de2023-223049
+,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 1.4 TSI DSG BlueMotion Technology Trendline,2011,159000,105,Gasoline,11750,8886,11902,de2023-223216
+,Volkswagen,Golf,Sharan,can't tell (similar prices),Sharan 2.0 TDI Blue Motion Style,2011,98500,160,Gasoline,12500,8886,11902,de2023-223594
+,Volkswagen,Golf,Beetle,can't tell (similar prices),New Beetle Lim.*SHZ*LICHT+SICHT*ISOFIX*TÜV NEU*,2012,265000,105,Diesel,5900,9470,10418,de2023-225115
+,Volkswagen,Golf,Scirocco,can't tell (similar prices),Scirocco 1.4 TSI (BlueMotion Technology),2015,86000,110,Diesel,15300,14826,15615,de2023-230139
+,Volkswagen,Golf,Caddy,can't tell (similar prices),Caddy  Kasten EcoProfi 1-Hand 107640Km Klima,2015,90696,,Others,14400,14827,15020,de2023-230938
+,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 2.0 TDI SCR 4Motion DSG (BMT) Highl,2016,140000,184,Diesel,18600,16158,18547,de2023-231854
+,Volkswagen,Golf,Polo,can't tell (similar prices),Polo 1.0 Blue Motion Technology beats,2017,7022,245,Gasoline,21990,18015,14072,de2023-234533
+,Volkswagen,Golf,Beetle,can't tell (similar prices),"Beetle 1.2 TSI BMT Klima, Alu 19"" Scheckheft",2017,54598,116,Diesel,16490,18015,22926,de2023-234598
+,Volkswagen,Golf,Passat,can't tell (similar prices),Passat Variant 1.4 TSI Plug-In-Hybrid DSG GTE,2017,117000,150,Electric/Gasoline,19980,18015,19577,de2023-235229
+,Volkswagen,Golf,Polo,can't tell (similar prices),Polo 2.0 TSI OPF GTI,2019,78431,290,Gasoline,18890,20112,16367,de2023-239145
+,Volkswagen,Jetta,Passat,can't tell (similar prices),Passat 1.9 Variant Trendline SHZ KLIMAAUTOMATIK,2008,185000,140,Gasoline,3200,4394,5403,de2023-218554
+,Volkswagen,LT,Golf,can't tell (similar prices),golf  4      1.9  TDI,1998,366000,75,Diesel,1450,1597,1939,de2023-213902
+,Volkswagen,Lupo,Polo,can't tell (similar prices),Polo 1.4,2002,49000,50,Gasoline,3990,1847,1846,de2023-214707
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf Cabrio 1.8 Trendline Aktion,2000,444000,131,Diesel,2200,2309,2192,de2023-214239
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf Cabrio 2.0,2001,330885,101,Diesel,1000,2309,2205,de2023-214519
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf Cabrio Automatik Coast,2001,126000,102,Gasoline,3000,2309,2205,de2023-214574
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf 1.4 Special,2002,219000,131,Gasoline,1600,2532,2108,de2023-214698
+,Volkswagen,Passat,Caddy,can't tell (similar prices),Life Familien Caddy 1.9 TDI*KLIMA*8-FACH*,2007,285000,140,Diesel,2500,4185,5474,de2023-217819
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf 1.6 Comfortline,2009,71000,122,Gasoline,11999,6450,6936,de2023-219898
+,Volkswagen,Passat,Polo,can't tell (similar prices),Polo 1.2 TSI,2012,155000,160,Gasoline,13490,10502,8134,de2023-224510
+,Volkswagen,Passat,Polo,can't tell (similar prices),Polo 1.2 TSI Style,2012,94750,160,Gasoline,10500,10502,8134,de2023-225095
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf  Cup 1.6 16V TDI/Navi/PDC/,2014,149000,140,Diesel,13900,13495,13396,de2023-229048
+,Volkswagen,Passat,Beetle,can't tell (similar prices),The Beetle Cabriolet 1.2 TSI BlueMotion Technology,2015,41521,150,Gasoline,16879,17011,16158,de2023-230067
+,Volkswagen,Passat,Golf,can't tell (similar prices),Golf VII GTD DSG BMT PANO Sport and Sound,2016,163530,190,Diesel,15480,18547,16158,de2023-231853
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Function,2001,47000,50,Gasoline,7000,1801,2205,de2023-214604
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.4 Trendline,2002,181200,75,Gasoline,2250,1846,2108,de2023-214708
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.4,2003,221000,75,Gasoline,1699,2147,2402,de2023-215112
+,Volkswagen,Polo,Golf,can't tell (similar prices),VW Golf 4 mit TÜV bis 11/24,2003,83000,75,Gasoline,2900,2147,2402,de2023-215153
+,Volkswagen,Polo,Passat,can't tell (similar prices),Passat 3BG Variant 1.9TDI Highline+AHK,2003,126704,75,Gasoline,4999,2147,2771,de2023-215434
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Variant 1.6 Ocean,2005,125875,54,Gasoline,3490,2725,3602,de2023-216439
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.4 Goal,2006,111407,54,Gasoline,3890,3139,4147,de2023-217439
+,Volkswagen,Polo,Golf,can't tell (similar prices),V Plus Cross Golf,2007,143800,69,Gasoline,3790,3641,4526,de2023-217727
+,Volkswagen,Polo,Passat,can't tell (similar prices),Passat 2.0 TDI DPF DSG Comfortline,2009,159000,80,Gasoline,4000,5156,6450,de2023-219779
+,Volkswagen,Polo,Golf,can't tell (similar prices),"GOLF VI ""GTD"" - KLIMA/8FACH ALU/SITZH/PDC V&H",2010,118500,86,Gasoline,6500,6840,7839,de2023-221120
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf 1.6 TDI DPF Comfortline,2010,184315,105,Diesel,6700,6840,7839,de2023-221358
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Cabrio 1.4 TSI DSG,2011,142700,69,Gasoline,5900,7387,8886,de2023-223045
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf VIPlusMatch/Navi/1. Hand/HU/AU Neu/Garantie,2012,126000,105,Gasoline,10950,8134,9470,de2023-224151
+,Volkswagen,Polo,Golf,can't tell (similar prices),Golf Plus 1.2 TSI Style,2012,94300,60,Gasoline,8880,8134,9470,de2023-224209
+,Volkswagen,Polo,Taigo,can't tell (similar prices),"Taigo R-Line 1,0 l TSI 110 PS DSG Navi, AHK",2023,6000,110,Gasoline,23333,25105,27598,de2023-245842
+,Volkswagen,Scirocco,Golf,can't tell (similar prices),Golf Plus 1.4 TSI Style,2011,91607,211,Gasoline,9499,10785,8886,de2023-222390
+,Volkswagen,Sharan,Passat,can't tell (similar prices),Passat Variant 2.0 TDI DPF Individual Chrom dunkel,2007,233744,140,Diesel,4200,5452,4185,de2023-217818
+,Volkswagen,T-Cross,T-Roc,can't tell (similar prices),T-Roc 1.6 TDI SCR IQ.DRIVE PDC Sitzhzg. Klima,2020,51456,116,Diesel,19390,20274,25222,de2023-240571
+,Volkswagen,Tiguan,Golf,can't tell (similar prices),Golf Variant 1.6 TDI DPF Style,2010,139500,140,Diesel,14900,10522,7839,de2023-221212
+,Volkswagen,Tiguan,Sharan,can't tell (similar prices),Sharan 2.0 TDI DSG BlueMotion Technology Highline,2013,91000,177,Diesel,18990,14106,17365,de2023-226120
+,Volkswagen,Tiguan,Golf,can't tell (similar prices),Golf 1.6 TDI BlueMotion Technology DSG Comfortline,2013,119000,160,Gasoline,13000,14106,11679,de2023-226607
+,Volkswagen,Touran,Polo,can't tell (similar prices),Polo 1.2 Goal,2006,306000,140,Diesel,2950,3764,3140,de2023-216838
+,Volkswagen,Touran,Caddy,can't tell (similar prices),Caddy,2007,114750,170,Gasoline,8999,5832,5474,de2023-218347
+,Volkswagen,Touran,Passat,can't tell (similar prices),Passat Variant 2.0 TDI DPF Comfortline,2009,221000,140,Diesel,7900,7361,6450,de2023-220676
+,Volkswagen,Touran,Phaeton,can't tell (similar prices),Phaeton 3.0 V6 TDI DPF 4MOTION Automatik (5 Sitzer,2011,95000,140,Gasoline,10499,9913,12510,de2023-222874
+,Volkswagen,Touran,Polo,can't tell (similar prices),Polo 1.2 TDI Trendline,2011,211100,105,Diesel,8500,9913,7387,de2023-223524
+,Volkswagen,Touran,Golf,can't tell (similar prices),Golf 1.6 TDI VI Plus Style-PDC-ALU-AHK-,2012,190000,170,Diesel,12990,10776,9470,de2023-224285
+,Volkswagen,Touran,Golf,can't tell (similar prices),Golf VI Style,2012,139898,150,CNG,12900,10776,9470,de2023-225101
+,Volkswagen,Transporter,Tiguan,can't tell (similar prices),Tiguan 1.4 TSI BlueMotion Technology Trend,2012,191727,140,Diesel,15400,14874,12892,de2023-225324
+,Volkswagen,Transporter,Caddy,can't tell (similar prices),Caddy 1.6 TDI,2012,384500,114,Diesel,6000,14874,11203,de2023-225417
+,Volkswagen,Transporter,Golf,can't tell (similar prices),Golf 1.6 TDI BlueMotion Technology Cup,2014,163000,140,Diesel,25000,16867,13396,de2023-227419
+,Volkswagen,up!,Polo,can't tell (similar prices),Cross Polo mit Scheckheft & Automatik,2012,151255,60,Gasoline,2349,6313,8134,de2023-224415
+,Volvo,XC40,XC60,can't tell (similar prices),XC60 D4 A. Momentum Pro LED NAV AHK,2020,28779,163,Gasoline,33000,26500,34544,de2023-250014
+,smart,fortwo,forfour,can't tell (similar prices),forfour Basis*Nur135TKM*Klima*Tüv03/2023,2004,168000,41,Diesel,2100,1981,2217,de2023-203438
+,smart,fortwo,forfour,can't tell (similar prices),smart forfour passion,2019,19500,56,Electric,12750,14812,13309,de2023-204787
+,Alfa Romeo,Junior,Brera,no data for one of them,Rosso Brera con tetto nero,2025,9430,136,Electric/Gasoline,29790,31110,,7da2a4a8-88cb-426a-8f03-8c973125f4c4
+,Alfa Romeo,Junior,Brera,no data for one of them,ROSSO BRERA MET-LED MATRIX-PACK SPECIALE,2025,100,136,Electric/Gasoline,32900,31110,,8e4fa701-13b6-4992-b907-fd467a50fc51
+,BMW,1 Series,X2,no data for one of them,"M SPORT LED 18"" VETRI SCURI SENS PARK X2",2016,72500,184,Gasoline,18100,14499,,7122bc9b-d639-4b84-a55c-afab0933dc07
+,Bentley,Flying Spur,Continental,no data for one of them,Continental,2006,168000,559,Gasoline,33500,35281,,de2023-22906
+,Ford,Focus,C-Max,no data for one of them,C-MAX Trend,2003,152240,120,Gasoline,1990,2034,,de2023-57742
+,Ford,Fusion European,EcoSport,no data for one of them,"Ecosport 1,4L Blau-metallic",2009,75000,80,Gasoline,3900,4209,,de2023-59138
+,Hyundai,Tucson,ix35,no data for one of them,ix35 4WD Aut.*NAVI*TEMP*REAR-CAM*SHZ VO+HI,2019,127400,177,Gasoline,23900,23574,,de2023-81097
+,Mazda,CX-5,CX-3,no data for one of them,"Mazda CX-3, 2.2 SKYACTIV-D AWD Aut. Sports-Line",2013,127000,175,Diesel,14200,13594,,de2023-98168
+,Mercedes-Benz,SLS,AMG GT,no data for one of them,AMG GT Coupe *TOP*,2013,25900,591,Gasoline,309000,275696,,de2023-113593
+,Nissan,NV300,Primastar,no data for one of them,"Primastar Kastenwagen L2H1 2,9t COMFORT",2019,45690,120,Diesel,23850,24372,,de2023-136335
+,Peugeot,Boxer,Traveller,no data for one of them,Globe Traveller Explorer Z,2016,15467,150,Diesel,49950,20018,,de2023-160244
+,Seat,Altea XL,Toledo,no data for one of them,"1.6 Seat Toledo, LPG Gas, Scheckheft, tüv neu",2008,171000,102,Gasoline,4400,3597,,de2023-177486
+,Toyota,RAV4,Aygo X,no data for one of them,AYGO X 1.0 **Klimaanlage*Bluetooth**,2016,98134,155,Electric/Gasoline,21990,21817,,de2023-206721
+,Alfa Romeo,147,Brera,filed model,Brera 2.4 JTDM 20V DPF Sky View,2007,217000,120,Gasoline,1390,2000,7250,de2023-227
+,Audi,A1,A6,filed model,A6 allroad quattro 3.0 TDI DPF tiptronic,2011,147000,86,Gasoline,7999,9050,13197,de2023-5984
+,Audi,A3,Q7,filed model,Q7 3.0 TDI DPF quattro tiptronic,2007,199500,140,Diesel,7299,5837,12390,de2023-3309
+,Audi,A3,Q5,filed model,Q5 3.0 TDI Quattro / Getriebe Neu / TÜV Neu,2012,276306,105,Diesel,8500,11410,16645,de2023-6910
+,Audi,A4,Q7,filed model,Q7 4.2 TDI DPF quattro tiptronic,2007,232000,140,Diesel,4600,6603,12390,de2023-3360
+,Audi,A4,A5,filed model,A5 Cabrio 2.0 TFSI,2009,186000,160,Gasoline,7500,8945,13396,de2023-4546
+,Audi,A5,A6,filed model,A6 2.0 TDI DPF,2007,121000,354,Gasoline,21000,11013,6320,de2023-3354
+,Audi,A5,A1,filed model,A1 1.2 TFSI S line Sportpaket,2011,152000,239,Diesel,17990,14596,9050,de2023-5986
+,Audi,A5,A7,filed model,A7 3.0 TDI quattro tiptronic,2015,171510,245,Diesel,20900,21931,30992,de2023-11068
+,Audi,A6,A3,filed model,A3 1.8 T Ambition,2000,394000,340,Gasoline,4500,2678,1935,de2023-1845
+,Audi,A8,A4,filed model,Audi A4 Allroad 3.0TDi ACC/AHK/B&O/PANO/SIDE/SHZ,2015,132000,385,Diesel,37990,36000,17975,de2023-10750
+,Audi,Allroad,A6,filed model,A6 Allroad Quattro 2.5 TDI,2003,291000,179,Diesel,6250,4736,3233,de2023-2251
+,Audi,Allroad,A6,filed model,A6  AVANT QUATTRO 55 TDI TIPTRONIC (+EURO6),2019,31700,349,Diesel,57100,53576,38476,de2023-17773
+,Audi,Q4 e-tron,Q2,filed model,Q2 35 TFSI S-TRONIC S LINE NAVI LED PDC LM17,2022,8999,204,Electric,55080,44780,29284,de2023-21189
+,Audi,Q5,Q7,filed model,Q7 50TDI S-Line Luft Allradl. AHK HUD STHZ 360°,2019,48758,163,Diesel,34900,37526,56245,de2023-18256
+,Audi,Q7,A5,filed model,A5 1.8 TFSI Sportback multitronic,2015,92191,245,Diesel,37500,34949,21931,de2023-11127
+,Audi,Quattro,A3,filed model,A3 / S3 Quattro Sportback,2006,219000,250,Gasoline,10000,9236,4956,de2023-2984
+,BMW,1 Series,X3,filed model,X3 xDrive20d Aut.,2013,114500,136,Gasoline,10700,11900,17355,de2023-31506
+,BMW,1 Series,X5,filed model,X5 xDrive40d,2017,52136,136,Gasoline,21000,17000,32977,de2023-36003
+,BMW,2 Series,X6,filed model,BMW X6 M50d *ACC - HeadUp - KeylessGo*,2015,138472,190,Diesel,18999,16912,31999,de2023-34259
+,BMW,3 Series,X5,filed model,Baureihe X5 3.0d*M-Paket*Panoramadach*Navi*,2008,162000,143,Gasoline,5399,8774,13205,de2023-27142
+,BMW,3 Series,X5,filed model,X5 xDrive30d Edition 10 Jahre,2009,271000,143,Diesel,3399,9129,13842,de2023-27492
+,BMW,3 Series,X6,filed model,"X6 xDrive50i, Vollausstattung, Head-Up, Soft-Close",2010,143500,184,Diesel,12500,10908,19845,de2023-28127
+,BMW,3 Series,X5,filed model,X5 xDrive40d M Sport Edition HUD*AHK*PANO*FACEL,2013,269000,184,Diesel,8450,14383,24706,de2023-31560
+,BMW,4 Series,X1,filed model,Baureihe X1 sDrive 18d/2. Hand/Euro 5,2014,173000,184,Diesel,25000,21980,13173,de2023-32953
+,BMW,5 Series,X1,filed model,Baureihe X1 sDrive 18 d M  Paket +Led+Head-Up,2017,94000,190,Diesel,28299,28144,19590,de2023-36005
+,BMW,7 Series,X1,filed model,X1 xDrive20d,2010,75030,408,Gasoline,23990,16447,10468,de2023-28368
+,Bentley,Flying Spur,Continental,filed model,Continental 6.0 Unfallfrei,2009,107000,559,Gasoline,36000,42040,68295,de2023-22939
+,Bentley,Flying Spur,Continental,filed model,Continental Unfallfrei,2012,94000,582,Gasoline,50900,68869,103022,de2023-22975
+,Citroen,Berlingo,Jumper,filed model,Jumper 6 Sitze Doka AHK L3H2 HDi 150 FAP Heavy,2013,128700,75,Diesel,8700,8578,11808,de2023-44134
+,Citroen,Berlingo,Jumper,filed model,"Jumper 2.0 HDi 33 L1H1 AHK KLIMA 3SITZ CAM 2,99%",2017,77000,110,Gasoline,10500,13008,18972,de2023-44791
+,Citroen,C3,Grand C4 Picasso,filed model,Grand C4 Picasso/SpaceTourer Aut. 7-Sitzer Pano.,2017,100000,99,Diesel,10999,11650,17071,de2023-44718
+,Citroen,Spacetourer,Jumpy,filed model,JUMPY Feel M XENON-LED KLIMA,2017,100000,179,Diesel,29999,27438,17464,de2023-44874
+,Dacia,Pick Up,Duster,filed model,Duster Pickup dCi 115 4x4 *Klima*AHK*APP,2023,20,116,Diesel,30690,29274,21639,de2023-50368
+,Dacia,Pick Up,Duster,filed model,Duster Pickup dCi 115 4x4 *Klima*AHK*APP,2023,20,116,Diesel,30190,29274,21639,de2023-50878
+,Dacia,Pick Up,Duster,filed model,Duster II 1.5 BLUE dCi 115  Comfort *PDC*,2023,10,116,Diesel,28990,29274,21639,de2023-50930
+,Dacia,Pick Up,Duster,filed model,Duster Pickup dCi 115 4x4 *Klima*AHK*APP,2023,20,116,Diesel,29990,29274,21639,de2023-50968
+,Daihatsu,Sirion,Cuore,filed model,Cuore 1.0 Chili,2007,87713,87,Gasoline,4200,3233,1838,de2023-51236
+,Dodge,Caliber,Charger,filed model,Dodge Charger (Modell wurde nicht angezeigt),2008,104000,204,Gasoline,2600,4147,6003,de2023-51336
+,Ferrari,F8 Spider,Roma,filed model,"ROMA EXKLUSIV IROKO LEDER/KAMERA/20""DIAMOND",2021,8200,721,Gasoline,364900,364037,233615,de2023-52479
+,Fiat,500,Punto,filed model,Punto 75 ELX,2011,55000,69,Gasoline,8499,7882,4683,de2023-53080
+,Fiat,500,Punto,filed model,"Punto MyStyle 1.2 8v, Klima, 17"" LM, Winterräder",2015,117000,69,Gasoline,7850,9851,6150,de2023-53503
+,Fiat,Ducato,Grande Punto,filed model,Grande Punto 1.3 Multijet 16V DPF Dynamic,2011,206000,120,Diesel,11499,9921,3175,de2023-53094
+,Fiat,Ducato,Talento,filed model,Talento 1.6 Multijet 120 Turbo L2H1 Klima PDC,2016,157500,116,Diesel,16590,18015,12510,de2023-53853
+,Fiat,Ducato,Doblo,filed model,Doblo Cargo SX 1.6 JTD Kasten Hochdach Navi PDC,2017,60000,150,Diesel,58700,22176,11010,de2023-53936
+,Fiat,Qubo,Panda,filed model,"Panda 1.2 Dynamic 1. Hd., Garagenwagen",2009,184000,73,Gasoline,4200,4420,2972,de2023-52738
+,Ford,C-Max,Focus,filed model,"FOCUS 1,4 KLIMA SITZHEIZUNG 8*BEREIFT TÜV 07/24",2007,213000,136,Diesel,4499,3879,2753,de2023-58669
+,Ford,C-Max,Mustang,filed model,Mustang GT/Leder/V8/Schalter/2.Ha/TOP/,2007,153615,101,Gasoline,4490,3879,25851,de2023-58692
+,Ford,Fiesta,Focus,filed model,Focus Turnier 1.6 16V Style,2008,245000,75,Gasoline,1200,2862,4155,de2023-59021
+,Ford,Fiesta,Ranger,filed model,"Ranger 2,0 l EcoBlue Autm. Wildtrak 125 kW, 4-türi",2023,100,101,Gasoline,20990,22556,51530,de2023-75608
+,Ford,Focus,C-Max,filed model,C-MAX+Tüv+Au NEU+Klimaautomatik+,2007,195000,125,Gasoline,3300,2753,3879,de2023-58666
+,Ford,Focus,Fiesta,filed model,"FIESTA ""TREND"" - KLIMA/ALU/TÜV NEU/1.HAND/AHK",2008,185000,116,Gasoline,3999,4155,2862,de2023-59011
+,Ford,Focus,Transit Custom,filed model,Transit Custom 320 L1H2 VA Autm. Nugget,2020,43423,150,Gasoline,22980,20905,32080,de2023-71200
+,Ford,Galaxy,Focus,filed model,Focus Turnier 1.6 16V Style,2007,360000,140,Diesel,3650,4956,2753,de2023-58688
+,Ford,Galaxy,Fiesta,filed model,Fiesta 1.6 EcoBoost mit Leder-Sport-Paket ST,2014,130000,140,Diesel,10850,11956,8297,de2023-62025
+,Ford,Ka,Focus,filed model,Focus,2004,120000,69,Gasoline,1375,914,2192,de2023-57950
+,Ford,Ka,S-Max,filed model,S-Max/Aut./BT Frspr/Standh/Shz/PDC/Tempom/Alu/BC,2011,69000,69,Gasoline,5150,4204,9681,de2023-60040
+,Ford,Ka,Focus,filed model,"Focus Turnier Titanium Autom. , Xenon, Leder,  TOP",2017,73000,86,Gasoline,8990,10262,14593,de2023-66620
+,Ford,Kuga,Mustang,filed model,Mustang Cabrio 5.0 Ti-VCT V8 GT,2016,49713,150,Gasoline,17980,16518,35650,de2023-64027
+,Ford,Mustang,Kuga,filed model,Kuga 2.5 Duratec PHEV ST-LINE X,2020,11500,466,Gasoline,41999,49106,28304,de2023-70928
+,Ford,Mustang MACH-E,EcoSport,filed model,"ECOSPORT 1.0 EB TITANIUM, LED, Gjr",2022,9668,269,Electric,58980,48933,20770,de2023-74062
+,Ford,Tourneo,Fiesta,filed model,Fiesta 1.5 EcoBoost S,2018,102000,131,Diesel,24490,24774,14490,de2023-68194
+,Ford,Transit,Fiesta,filed model,Fiesta Futura,2001,205000,101,Diesel,3650,4020,2212,de2023-57646
+,Ford,Transit,Focus,filed model,Focus 1.6,2010,228872,116,Diesel,6300,7442,4664,de2023-59820
+,Ford,Transit Connect,Fiesta,filed model,Fiesta 1.25 Trend,2016,99800,116,Diesel,14880,13990,10216,de2023-64869
+,Hyundai,Tucson,ix35,filed model,ix35 Premium AWD / LEDER / KAMERA / NAVI,2011,225000,184,Diesel,4499,5652,9860,de2023-77477
+,Hyundai,i10,Tucson,filed model,TUCSON 1.7 CRDI AUT 2WD NAVI XENON *SCHECKHEFT*,2016,54700,87,Gasoline,8000,10242,18190,de2023-78636
+,Kia,Ceed,Sportage,filed model,SPORTAGE 1.6 T-GDI MILD HYBRID 2WD GT-LINE *NAV...,2023,15,160,Gasoline,27490,27736,37480,de2023-93090
+,Kia,Picanto,Ceed,filed model,pro Ceed 1.6 GDI Edition 7,2014,112000,69,Gasoline,5190,7650,11565,de2023-88185
+,Kia,Pro cee'd,Ceed,filed model,pro Ceed 1.6 CRDi EX,2009,185000,116,Diesel,2699,3771,5251,de2023-87695
+,Kia,Pro cee'd,Picanto,filed model,Picanto 1.0 Edition 7,2013,71707,204,Gasoline,13950,10101,6303,de2023-88022
+,Kia,Rio,Sorento,filed model,Sorento 2.2 CRDi AWD Aut. Platinum Edition,2015,144000,84,Gasoline,7490,9480,20899,de2023-88365
+,Kia,Rio,Optima,filed model,OPTIMA SW 1.6 CRDI AT SPIRIT FULL-LED EL.SITZE,2018,54300,99,Gasoline,13950,15553,21880,de2023-89666
+,Kia,Sportage,Ceed,filed model,pro Ceed 1.6 CVVT Edition 7,2013,86717,184,Diesel,14999,13882,9355,de2023-88013
+,Kia,Sportage,Ceed,filed model,CEED SW 1.5 T-GDI DCT7 VISION MJ23 KOMFORT NAVI,2023,20,179,Gasoline,47450,37480,27736,de2023-93089
+,Kia,Venga,Sportage,filed model,"Sportage 2,0 CRDI Euro6, TÜV Neu, Scheckheft,",2016,80000,125,Gasoline,12900,13500,18638,de2023-88449
+,Lada,Taiga,Niva,filed model,Niva  4x4,2014,35205,83,Gasoline,14999,15784,3994,de2023-93428
+,Mercedes-Benz,A-Class,Sprinter,filed model,Sprinter 318 CDi VIP 7+2 Sitzer L4H2 135KW Eu4,2007,171000,109,Diesel,3000,4526,13761,de2023-106641
+,Mercedes-Benz,B-Class,VIANO,filed model,VIANO 2.2 CDI MARCO POLO STANDH.|AHK|GSHD|COMAND,2005,212000,116,Gasoline,2200,4609,14262,de2023-105547
+,Mercedes-Benz,B-Class,VIANO,filed model,Viano 2.2 CDI kompakt Automatik Trend Activity,2007,225000,109,Diesel,5950,5541,11288,de2023-107291
+,Mercedes-Benz,M-Class,Sprinter,filed model,Sprinter 313 CDI *MAXI-HOCH-LANG*1-HAND*,2012,102072,204,Diesel,22480,24757,14239,de2023-112106
+,Mercedes-Benz,V-Class,Sprinter,filed model,313 CDI Sprinter 903.612 Sprintshift,2001,323000,122,Diesel,5300,5837,13106,de2023-103009
+,Mercedes-Benz,V-Class,Sprinter,filed model,"Sprinter 316 CDI KASTEN L2H2 XENON,STANDHEIZUNG",2015,63700,163,Diesel,27880,39956,19022,de2023-115618
+,Mercedes-Benz,VIANO,Sprinter,filed model,Sprinter II Kasten 316 CDI,2011,156000,163,Diesel,18990,21160,12800,de2023-111247
+,Mitsubishi,Space Gear,Space Star,filed model,Space Star 1300,2000,167978,113,Gasoline,2990,3690,716,de2023-133547
+,Nissan,Leaf,Navara,filed model,"Navara N-Guard. Standheizung, Rollcover",2021,14321,150,Electric,25480,22246,43616,de2023-136706
+,Nissan,Micra,Qashqai,filed model,Qashqai 2.0 dCi 4 x 4 DPF Aut. I-Way,2011,113048,80,Gasoline,5400,5835,9570,de2023-134785
+,Nissan,Navara,NV300,filed model,NV300 L1H1 Premium (9-Si.) *Rückfahrkamera*NAVI*,2018,85000,190,Diesel,32000,30037,15196,de2023-135901
+,Opel,Ampera,Corsa,filed model,Corsa 1.4 16V 150 Jahre Opel,2012,74510,151,Electric,13560,13259,6303,de2023-143176
+,Opel,Astra,Corsa,filed model,Corsa 1.2 16V Cool,2005,211000,101,Diesel,2850,2762,1940,de2023-139519
+,Opel,Cascada,Astra,filed model,Astra TÜVNEUshzPDCnaviXENONklimaautoCHECKHEFT,2014,125000,170,Gasoline,12300,15353,8940,de2023-144079
+,Opel,Combo,Corsa,filed model,Edition (Corsa C) CNG GAS,2005,176000,97,CNG,4000,3694,1940,de2023-139705
+,Opel,Combo,Corsa,filed model,Basis Combi (Corsa C) (mit Erdgas & Benzin),2007,93281,94,CNG,5900,4240,2951,de2023-140211
+,Opel,Combo,Corsa,filed model,Kasten (Corsa C) HU/AU NEU*Viele Neuteile,2009,117889,90,Gasoline,5499,5761,3788,de2023-141003
+,Opel,Corsa,Meriva,filed model,Meriva 1.4,2004,130000,60,Gasoline,1600,1940,2771,de2023-139013
+,Opel,Corsa,Meriva,filed model,Meriva 1.4,2006,198000,80,Gasoline,2600,2278,3233,de2023-140046
+,Opel,Corsa,Zafira,filed model,Zafira 1.9 CDTI Automatik Cosmo,2007,115400,80,Gasoline,3000,2951,4295,de2023-140158
+,Opel,Corsa,Zafira,filed model,Zafira C Tourer 2.0 CDTI Edition - 1.Hand* AHK*,2012,117378,101,Gasoline,5990,6303,8944,de2023-143163
+,Opel,Corsa,Cascada,filed model,Cascada 1.6 ECOTEC DI Turbo ecotec Start/Stop Edi,2014,146531,75,Diesel,5990,7287,15353,de2023-144078
+,Opel,Corsa,Zafira,filed model,Zafira Tourer 2.0 CDTI Innovation,2014,87300,101,Gasoline,7800,7287,10419,de2023-144443
+,Opel,Corsa,Mokka,filed model,Mokka 1.4 Turbo Automatik Edition,2015,82000,101,Gasoline,7900,9381,12784,de2023-145642
+,Opel,Corsa,Mokka,filed model,Mokka 1.4 Turbo Automatik Edition,2016,116500,75,Diesel,7990,10003,14490,de2023-146473
+,Opel,GT,Corsa,filed model,Corsa 1.7 CDTI Sport,2008,29000,264,Gasoline,20499,15608,3226,de2023-140780
+,Opel,GT,Tigra,filed model,Tigra Twin Top 1.4 Edition,2008,114900,264,Gasoline,16800,15608,4152,de2023-140793
+,Opel,Insignia,Astra,filed model,Astra 1.8 Caravan Innovation 110 Jahre,2009,141450,220,LPG,9700,6450,4408,de2023-140947
+,Opel,Insignia,Astra,filed model,Astra 1.9 CDTI Caravan DPF Automatik Sport,2009,93000,325,Gasoline,15480,6450,4408,de2023-141266
+,Opel,Meriva,Corsa,filed model,Corsa 1.4 16V Edition 111 Jahre,2010,136000,101,Gasoline,5200,6350,4630,de2023-142012
+,Opel,Meriva,Mokka,filed model,"MOKKA SELECTION~ 1,6 116PS~ AHK",2012,153000,131,Diesel,7999,7339,10055,de2023-143152
+,Opel,Movano,Corsa,filed model,Corsa 1.4 16V Edition,2012,170000,125,Diesel,8900,11610,6303,de2023-142747
+,Opel,Tigra,Corsa,filed model,Corsa 1.2  80Ps,2005,137311,90,Gasoline,3400,2771,1940,de2023-139622
+,Opel,Vectra,Corsa,filed model,Corsa 1.4 16V Elegance,2000,83000,101,Gasoline,3000,2494,1653,de2023-138400
+,Opel,Zafira,Vectra,filed model,Vectra 1.8 Selection,2001,173451,101,Gasoline,2990,2309,1062,de2023-138439
+,Opel,Zafira,Corsa,filed model,Corsa Edition 100 Cool,2012,120854,165,Diesel,11980,8944,6303,de2023-142745
+,Peugeot,206,Partner,filed model,Partner L1 1.6 Kasten Komfort Klima/82Tkm/MwSt.,2010,132000,60,Gasoline,2499,3446,8408,de2023-159377
+,Peugeot,207,Partner,filed model,Peugeot Partner OD. Ranch *Klima*Nichtraucher*,2008,147600,120,Gasoline,4500,3685,6927,de2023-159035
+,Peugeot,308,Partner,filed model,Partner L1 Komfort,2010,127000,156,Gasoline,5499,5870,8408,de2023-159376
+,Peugeot,Traveller,Expert,filed model,Expert Kombi L3,2018,124000,150,Diesel,25900,30041,19027,de2023-160988
+,Porsche,718 Boxster/Cayman,Cayenne,filed model,Cayenne Tiptronic S,2011,138000,256,Gasoline,30999,39990,21495,de2023-164948
+,Porsche,911,Cayenne,filed model,Cayenne S Tiptronic S,2018,78593,581,Gasoline,167900,145840,55998,de2023-167051
+,Porsche,911,Taycan,filed model,Taycan 1.Hand dt.Fzg.,2021,8680,581,Gasoline,229980,169900,68178,de2023-167824
+,Porsche,911,Taycan,filed model,TAYCAN TURBO S CROSS TURISMO*360°*SPORTCHRONO*,2021,3199,450,Gasoline,238911,169900,68178,de2023-167876
+,Renault,Clio,Modus,filed model,Modus 1.2 16V Cite,2005,342000,86,Diesel,1100,1755,2494,de2023-168658
+,Renault,Clio,Twingo,filed model,Renault Twingo 2013 Neue Reifen/Kupplung,2013,184000,75,Diesel,8950,7945,5777,de2023-169990
+,Renault,Clio,Master,filed model,"Master Kipper dCi 165 L3H1 4,5t",2019,31879,101,Gasoline,15365,12824,23302,de2023-173983
+,Renault,Kadjar,Twingo,filed model,TWINGO Limited Red Edition*KLIMA+DAB+PDC*,2019,44485,140,Gasoline,18486,19065,11434,de2023-173545
+,Renault,Master,Twingo,filed model,Twingo 1.2 LEV 16V 75 Paris,2014,116000,101,Diesel,25000,12701,6840,de2023-170063
+,Renault,Megane,Trafic,filed model,Trafic Kasten L1H1 AHK TüvServiceNeu 1JGarantie,2004,200000,113,Gasoline,2000,2444,8535,de2023-168617
+,Renault,Megane,Modus,filed model,Modus 1.5 dCi FAP Dynamique,2010,60000,131,Gasoline,8900,6303,4520,de2023-169378
+,Renault,Megane,Kangoo,filed model,Grand Kangoo 1.5 dCi **7-Sitze*PDC*Klima***,2016,72000,110,Diesel,15490,12818,9428,de2023-170906
+,Renault,Scenic,Master,filed model,Master dCi 150 FAP L2H2 Quickshift,2014,89500,116,Gasoline,9500,9366,12701,de2023-170073
+,Renault,Twingo,Megane,filed model,Megane Grandtour ENERGY dCi 110 Start,2013,152830,75,Gasoline,3400,5777,9418,de2023-169981
+,Skoda,Superb,Citigo,filed model,Citigo 1.0 MPI Ambition,2013,181000,160,Gasoline,9500,10667,7156,de2023-190383
+,SsangYong,Korando,Rexton,filed model,Rexton Sapphire 2.2 D 8AT 4WD,2022,4990,163,Gasoline,29890,29090,47380,de2023-205310
+,SsangYong,Korando,Rexton,filed model,"Rexton Sapphire 2.2 E-XDI Elegance+7 Sitze+20""",2022,350,190,Electric,38900,29090,47380,de2023-205314
+,SsangYong,XLV,Tivoli,filed model,"e-XGi 160 2WD Tivoli Sondermodell, nur 1460 km!",2018,1460,128,Gasoline,17450,16104,10680,de2023-205167
+,Toyota,Auris,Aygo,filed model,Aygo AYGO x-play touch -Tempomat-Kamera,2017,49580,136,Electric/Gasoline,17950,15563,10408,de2023-207096
+,Toyota,Avensis,RAV4,filed model,RAV4 2.0 Sol Aut. 4x4 Klima AHK Navi Tempomat,2007,180000,177,Diesel,2999,3303,7086,de2023-205633
+,Toyota,Aygo,Yaris,filed model,Yaris 1.0 VVT-i Cool,2009,29252,68,Gasoline,2990,3366,4835,de2023-205794
+,Toyota,Aygo,Yaris,filed model,Yaris Hybrid 1.5 VVT-i Comfort mit Design Paket,2018,33151,69,Gasoline,9995,10925,15063,de2023-207575
+,Toyota,C-HR,Aygo,filed model,Aygo AYGO x-play ERSTE HAND KLIMA,2018,63308,122,Electric/Gasoline,20750,19997,10925,de2023-207570
+,Toyota,C-HR,Aygo,filed model,Aygo AYGO x-play club*KAMERA*BLUETOOTH*LED*KLIMA,2019,95619,122,Electric/Gasoline,19990,21254,11360,de2023-208498
+,Toyota,C-HR,Aygo,filed model,Aygo 1.0 Spurhalteass.SafeySens Klimaaut.DAB Alu,2020,30250,122,Electric/Gasoline,24900,25370,12312,de2023-209217
+,Toyota,Corolla,RAV4,filed model,Sol RAV4 (A3)   AWD - TOP Auto,2006,260000,116,Diesel,2650,4599,8249,de2023-205597
+,Toyota,Corolla,RAV4,filed model,RAV4 2.5 VVT-i Hybrid Lounge *schnell verfügbar*,2019,68563,179,Electric/Gasoline,21980,22872,31493,de2023-207912
+,Toyota,Corolla,RAV4,filed model,RAV4 RAV 4 2.5 4x2 Hybrid Team Deutschland,2020,5800,184,Electric/Gasoline,25950,23839,34370,de2023-209151
+,Toyota,Corolla,Aygo,filed model,"Aygo x-cite*Kamera,Alu,Klima,Teilleder",2021,5,116,Gasoline,23990,25361,11839,de2023-209659
+,Toyota,Hilux,Auris,filed model,Auris 1.8 VVT-i Hybrid Automatik Touring Sports Ed,2016,138968,150,Diesel,24900,26882,14907,de2023-206726
+,Toyota,Mirai,Aygo,filed model,Aygo AYGO x-play club KAMERA~KLIMA~TEMPOMAT~USB,2019,5443,154,Others,27840,24826,11360,de2023-208461
+,Toyota,RAV4,Aygo,filed model,"Aygo 1,0",2012,210101,150,Diesel,8999,10816,4840,de2023-206230
+,Toyota,RAV4,Yaris Cross,filed model,Yaris Cross Hybrid 1.5 VVT-i Elegant,2022,18000,306,Electric/Gasoline,47200,46178,26146,de2023-211509
+,Toyota,Verso,Aygo,filed model,"Aygo AYGO x-play touch,5-TÜRIG,KLIMA,GARANTIE,BL",2017,43000,147,Gasoline,18390,17951,10408,de2023-207271
+,Toyota,Yaris,Aygo,filed model,Aygo AYGO x-play touch Klima SHZ Tempomat,2017,22558,111,Gasoline,14990,14510,10408,de2023-207273
+,Toyota,Yaris,Aygo,filed model,Aygo AYGO x-play Team D,2018,40959,75,Electric/Gasoline,15500,15063,10925,de2023-207576
+,Toyota,Yaris,Aygo,filed model,"Aygo AYGO x-play, Klima,Tel,Efh,Led,Allwetter",2018,45000,75,Electric/Gasoline,15250,15063,10925,de2023-207796
+,Volkswagen,Arteon,Golf,filed model,Golf Sportsvan 1.5 TSI ACT DSG Join,2018,79000,190,Diesel,31980,27936,19269,de2023-236683
+,Volkswagen,Beetle,Polo,filed model,Polo 1.2,2005,155000,102,Gasoline,3900,4341,2725,de2023-216246
+,Volkswagen,Beetle,Golf,filed model,Golf V 1.4 TSI Tour *Standheizung*Schiebedach*KA,2007,35598,150,Gasoline,13990,6271,4526,de2023-218338
+,Volkswagen,CC,Passat,filed model,Passat CC 1.8 TSI,2008,150000,160,Gasoline,7900,7841,5403,de2023-218566
+,Volkswagen,CC,Passat,filed model,Passat CC 2.0 TDI,2010,159472,140,Diesel,8000,9429,6577,de2023-221110
+,Volkswagen,Caddy,Crafter,filed model,Crafter 35 TDI DPF,2007,258570,69,Diesel,2500,5474,11012,de2023-218362
+,Volkswagen,Caddy,Crafter,filed model,Crafter 35 TDI,2012,219200,102,Diesel,8490,11203,15355,de2023-225423
+,Volkswagen,Caddy,Polo,filed model,Polo 1.0 TSI DSG Highline,2017,112000,150,Diesel,19200,22016,14072,de2023-234613
+,Volkswagen,Crafter,Caddy,filed model,Caddy 2.0 SDI,2010,116000,88,Diesel,10000,11807,8086,de2023-221084
+,Volkswagen,Golf,Passat,filed model,Passat 1.8 5V Comfortline,1997,92356,75,Gasoline,1985,1932,1385,de2023-213726
+,Volkswagen,Golf,Lupo,filed model,Lupo 1.7 SDI,2000,186647,101,Gasoline,3500,2192,1385,de2023-214241
+,Volkswagen,Golf,Sharan,filed model,Vw Sharan 1.9TDI   (Sitze 7),2005,233300,105,Diesel,2990,3602,5264,de2023-216607
+,Volkswagen,Golf,Tiguan,filed model,Tiguan 2.0 TDI DPF 4Motion Trend,2012,105115,105,Gasoline,9850,9470,12892,de2023-224206
+,Volkswagen,Golf,Polo,filed model,Polo 1.2 TSI Life,2013,97650,184,Diesel,18490,11679,8576,de2023-227036
+,Volkswagen,Golf,Sharan,filed model,Sharan 1.4 TSI BMT Comfortline+1HAND+SPORTPAKET+,2018,153000,150,Diesel,14000,19269,28144,de2023-236686
+,Volkswagen,Jetta,Golf,filed model,VW Bora Variant Sport 1.9 TDI Pumpe-Düse Golf 4,2002,100000,101,Diesel,9900,3256,2108,de2023-214859
+,Volkswagen,Lupo,Golf,filed model,Golf Cabrio 1.8,1998,235300,75,Gasoline,650,1178,1939,de2023-213922
+,Volkswagen,Lupo,Golf,filed model,Golf Variant 2.0 Special,2001,176726,50,Gasoline,2000,1616,2205,de2023-214562
+,Volkswagen,Multivan,Golf,filed model,Golf 1.4,1998,400000,102,Diesel,6500,9462,1939,de2023-213837
+,Volkswagen,Multivan,Golf,filed model,Golf 1.6 Highline,1999,288000,140,Gasoline,15500,13767,1838,de2023-213987
+,Volkswagen,Multivan,Golf,filed model,Golf 2.0 TDI Edition,2008,260000,131,Diesel,16999,17071,4943,de2023-218514
+,Volkswagen,Multivan,Tiguan,filed model,Tiguan 1.4 TSI BlueMotion Technology Trend,2012,210060,140,Diesel,34500,25799,12892,de2023-225161
+,Volkswagen,Multivan,Passat,filed model,Passat Var. 1.4TSI DSG GTE NAVI+KAM+LED+MEMO+ACC,2017,92606,204,Diesel,48450,42960,19577,de2023-234604
+,Volkswagen,Multivan,Golf,filed model,Golf Variant 1.6 TDI (BlueMotion Technology) Trend,2017,104000,204,Diesel,39999,42960,18015,de2023-234607
+,Volkswagen,Passat,Golf,filed model,Golf 1.4 Joker,1997,221500,101,Gasoline,1650,1385,1932,de2023-213736
+,Volkswagen,Passat,Polo,filed model,Polo 1.2 United,2008,300100,105,Diesel,5550,5403,3550,de2023-218541
+,Volkswagen,Polo,Golf,filed model,Golf 1.4 Europe,1996,140000,75,Gasoline,1550,1362,2193,de2023-213692
+,Volkswagen,Polo,Golf,filed model,Golf 1.9 TDI Trendline,2004,190000,54,Gasoline,1490,2078,3218,de2023-215666
+,Volkswagen,Polo,Golf,filed model,Golf 2.0 TDI DPF MATCH,2013,61700,69,Gasoline,8700,8576,11679,de2023-226346
+,Volkswagen,Polo,Golf,filed model,Golf 1.4 TSI BlueMotion Technology Highline,2013,125000,69,Gasoline,7990,8576,11679,de2023-226933
+,Volkswagen,Polo,Passat,filed model,Passat  Comfortline Navi LED Pano Virtual ACC,2015,38000,60,Gasoline,9500,11602,17011,de2023-230065
+,Volkswagen,Sharan,Golf,filed model,Golf IV 1.6,1998,198000,110,Diesel,1199,1321,1939,de2023-213931
+,Volkswagen,Sharan,Polo,filed model,POLO V HIGHLINE / AUTOMATIK,2013,86450,140,Diesel,16940,17365,8576,de2023-226604
+,Volkswagen,T5 California,Golf,filed model,Golf 1.6 FSI Individual,2005,213000,174,Diesel,25000,29626,3602,de2023-216253
+,Volkswagen,T5 California,Touran,filed model,"Touran 2.0 TDI, Cup BlueMotion, AHK, Glasdach",2014,198000,116,Diesel,26500,40632,13643,de2023-229035
+,Volkswagen,Tiguan,Golf,filed model,Golf Variant 1.6 TDI DPF Trendline (2009 - 2013),2012,187000,140,Diesel,12490,12892,9470,de2023-225113
+,Volkswagen,Touareg,Golf,filed model,Golf VI Plus Style PDC SH BT ALU TÜV Euro 5,2011,176748,204,Diesel,19100,14883,8886,de2023-223048
+,Volkswagen,Touareg,Passat,filed model,Volkswagen Passat BlueMotion*EURO5*2.HAND*NAVI*,2012,200000,245,Diesel,15300,19200,10502,de2023-224287
+,Volkswagen,Touran,Lupo,filed model,Lupo 1.0 Cambridge,2003,206410,116,Gasoline,3890,2771,1592,de2023-215318
+,Volkswagen,Touran,Polo,filed model,Polo 1.4 Comfortline,2007,221081,105,Diesel,5850,5832,3641,de2023-218287
+,Volkswagen,Transporter,Sharan,filed model,Sharan 1.9 TDI Comfortline,1998,420000,102,Diesel,8200,8800,1321,de2023-213930
+,Volkswagen,Transporter,Golf,filed model,Golf 1.4 Champ,2002,320000,102,Diesel,6500,8701,2108,de2023-214934
+,Volkswagen,Transporter,Golf,filed model,Golf 1.6 Champ,2002,190320,102,Diesel,21950,8701,2108,de2023-215038
+,Volkswagen,Transporter,Touran,filed model,Touran 1.6 FSI Trendline,2004,300000,131,Diesel,8900,7709,3161,de2023-215676
+,Volkswagen,Transporter,Touran,filed model,Touran 1.6 TDI DPF Trendline,2011,230000,102,Diesel,18500,15827,9913,de2023-223534
+,Volkswagen,up!,Sharan,filed model,Sharan 2.0 TDI DSG BlueMotion Comfortline,2015,58800,60,Gasoline,9690,7975,21354,de2023-229513

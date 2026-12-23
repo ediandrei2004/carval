@@ -84,6 +84,10 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
     rules = cfg.taxonomy_rules
     df = load_training_frame(cfg.sources, rules=rules) if cfg.sources else load_eu_enriched(rules=rules)
     prep = {"rows_loaded": int(len(df))}
+    if cfg.model_fixes:
+        from .model_fixes import apply as apply_model_fixes
+        df = apply_model_fixes(df, rules)
+        prep["model_fixes"] = df.attrs["model_fixes"]
     if rules >= 2:
         df = demote_implausible_tiers(df, rules=rules)
         prep["tiers_demoted"] = int(df["tier_demoted"].sum())

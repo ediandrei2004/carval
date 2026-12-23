@@ -69,6 +69,8 @@ class TrainingConfig:
     size_features: bool = False
     # src/cleaning.py "price over twice similar cars", the other side of cheap_outliers
     pricey_outliers: bool = False
+    # src/model_fixes.py: hand-checked listings filed under the wrong model
+    model_fixes: bool = False
 
 
 # EU model — AutoScout24 dataset. Structured columns (no engine/mpg text parsing),
@@ -276,9 +278,10 @@ EU_V10_CONFIG = replace(
     numeric_features=EU_V9_NOYEAR_CONFIG.numeric_features
                      + ["length_mm", "width_mm", "height_mm", "curb_weight_kg", "hp_per_ton"],
     size_features=True,
-    taxonomy_rules=3,          # 2 + the A1 quattro as a halo version
+    taxonomy_rules=3,          # 2 + the A1 quattro, the S e-tron GT and the Mercedes CL (was a CLA)
     country_index=True,
     pricey_outliers=True,
+    model_fixes=True,
     version_tag="eu_v10",
 )
 
