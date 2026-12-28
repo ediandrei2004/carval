@@ -61,6 +61,8 @@ def _as_trained(tag: str, test: pd.DataFrame) -> pd.DataFrame:
     model), its own generation table."""
     cfg = CONFIGS[tag]
     part = test.copy()
+    if tag == test.attrs["config"]:
+        return test.copy()             # its own frame already has everything as trained
     if cfg.taxonomy_rules != CONFIGS[test.attrs["config"]].taxonomy_rules:
         mv = part["model_version"].where(part["model_version"].notna(), None)
         part["variant_tier"] = [line_and_variant(a, b, c, cfg.taxonomy_rules)[1]
@@ -80,8 +82,8 @@ def _predict(tag: str, test: pd.DataFrame) -> dict:
     out = {}
     for scen, keep in [("full form", True), ("minimal form", False)]:
         q = R.sort_quantiles(np.asarray(model.predict(mask_to_form(X, keep))))
-        Q80 = np.array([ranges["calibration"][f"80|{scen}|{b}"] for b in buckets])
-        Q50 = np.array([ranges["calibration"][f"50|{scen}|{b}"] for b in buckets])
+        Q80 = np.array([R.widening(ranges["calibration"], "80", scen, b, a) for b, a in zip(buckets, part["car_age"])])
+        Q50 = np.array([R.widening(ranges["calibration"], "50", scen, b, a) for b, a in zip(buckets, part["car_age"])])
         out[scen] = R.widen(q, Q80, Q50)
     return out
 

@@ -72,6 +72,8 @@ class TrainingConfig:
     # src/model_fixes.py: hand-checked listings filed under the wrong model
     # parts of the 2026-12-28 audit to apply: "labels", "generations", "engines", "indexes" (src/label_fixes.py)
     audit_fixes: tuple = ()
+    # price ranges calibrated by age as well as support (src/ranges.py)
+    range_by_age: bool = False
     model_fixes: bool = False
 
 
@@ -279,11 +281,13 @@ EU_V10_CONFIG = replace(
     EU_V9_NOYEAR_CONFIG,
     numeric_features=EU_V9_NOYEAR_CONFIG.numeric_features
                      + ["length_mm", "width_mm", "height_mm", "curb_weight_kg", "hp_per_ton"],
+    categorical_features=EU_V9_NOYEAR_CONFIG.categorical_features + ["shape"],
     size_features=True,
     taxonomy_rules=3,          # 2 + the A1 quattro, the S e-tron GT and the Mercedes CL (was a CLA)
     country_index=True,
     pricey_outliers=True,
     model_fixes=True,
+    range_by_age=True,
     audit_fixes=("labels", "generations", "engines", "indexes"),
     version_tag="eu_v10",
 )

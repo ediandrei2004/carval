@@ -18,6 +18,7 @@ export type CarFields = {
   fuel_type: string
   exterior_color: string
   interior_color: string
+  shape: string
 }
 
 /** The seller's words and price. */
@@ -75,6 +76,7 @@ export type Listing = {
   body_type: string | null
   exterior_color: string | null
   interior_color: string | null
+  shape: string | null
   previous_owners: number | null
   title_line: string | null
   description: string | null
@@ -100,7 +102,7 @@ export type ListingPage = { items: ListingCard[]; total: number; page: number; p
 
 export const EMPTY_CAR: CarFields = {
   manufacturer: "", model: "", variant: "", variant_tier: "", generation: "", year: "", mileage: "", engine: "",
-  transmission: "", drivetrain: "", fuel_type: "", exterior_color: "", interior_color: "",
+  transmission: "", drivetrain: "", fuel_type: "", exterior_color: "", interior_color: "", shape: "",
 }
 
 export const EMPTY_SELLER: SellerFields = {
@@ -138,6 +140,7 @@ export function toPayload(car: CarFields, seller: SellerFields) {
     drivetrain: text(car.drivetrain),
     exterior_color: text(car.exterior_color),
     interior_color: text(car.interior_color),
+    shape: text(car.shape),
     body_type: text(seller.body_type),
     previous_owners: number(seller.previous_owners),
     title_line: text(seller.title_line),
@@ -161,7 +164,7 @@ export function fromListing(l: Listing): { car: CarFields; seller: SellerFields 
       manufacturer: l.manufacturer, model: l.model, variant: s(l.variant), variant_tier: s(l.variant_tier),
       generation: s(l.generation), year: s(l.year), mileage: s(l.mileage), engine: s(l.engine),
       transmission: s(l.transmission), drivetrain: s(l.drivetrain), fuel_type: s(l.fuel_type),
-      exterior_color: s(l.exterior_color), interior_color: s(l.interior_color),
+      exterior_color: s(l.exterior_color), interior_color: s(l.interior_color), shape: s(l.shape),
     },
     seller: {
       title_line: s(l.title_line), asking_price: s(Math.round(l.asking_price)), city: s(l.city),

@@ -168,12 +168,15 @@ def _build_row(car_data, mileage: int | None = None) -> dict:
         "exterior_color": car_data.exterior_color or np.nan,
         "interior_color": car_data.interior_color or np.nan,
         "country_code": np.nan,
+        "shape": getattr(car_data, "shape", None) or "unknown",     # eu_v10+
     }
     if _CFG.size_features:
         row = add_size(pd.DataFrame([row]), _SIZE).iloc[0].to_dict()
     return row
 
 
+_SHAPE_NAMES = {"saloon": "saloon", "estate": "estate", "coupe": "coupé", "sportback": "Sportback / Gran Coupé",
+                "cabrio": "convertible", "hatch": "hatchback", "suv": "regular SUV", "van": "van"}
 _SUPPORT_NOTES = {
     "200+": "Many comparable cars in our data, so this range is tight.",
     "50-199": "Plenty of comparable cars in our data.",
@@ -198,7 +201,7 @@ def _calibrated(rows: list[dict], car_data) -> tuple[np.ndarray, str, int]:
                               car_data.manufacturer, r["model_line"], r["variant_tier"], car_data.year)
     n = R.support_count(_SUPPORT, car_data.manufacturer, r["model_line"], r["variant_tier"], car_data.year)
     scen = "minimal form" if np.isnan(r["engine_hp"]) else "full form"
-    cal = R.widen(q, _CALIB[f"80|{scen}|{bucket}"], _CALIB[f"50|{scen}|{bucket}"])
+    cal = R.widen(q, *(R.widening(_CALIB, band, scen, bucket, r["car_age"]) for band in ("80", "50")))
     return cal, bucket, n
 
 
@@ -225,6 +228,9 @@ def _driver_detail(factor: str, row: dict, car_data) -> str:
     if factor == "Version":
         v = getattr(car_data, "variant", None)
         return v if v and v != row["model_line"] else f"standard {row['model_line']}"
+    if factor == "Shape":
+        s = getattr(car_data, "shape", None)
+        return _SHAPE_NAMES.get(s, s) if has(s) else blank
     if factor == "Generation":
         if row["gen_code"] == "unknown":
             return "generation not known"
@@ -280,6 +286,8 @@ def predict_car_price(car_data):
         explanations.append(
             f"{engine_liters}L engine with {int(engine_hp)} hp factored into the estimate."
         )
+    elif not np.isnan(engine_hp):              # electric cars, and a power the owner typed in
+        explanations.append(f"{int(engine_hp)} hp factored into the estimate.")
     elif not np.isnan(engine_liters):
         explanations.append(f"{engine_liters}L engine displacement factored in.")
     else:

@@ -28,6 +28,7 @@ GROUPS = {
     "Model": ["manufacturer", "model_family", "model_line", "brand_tier", "segment",
               "length_mm", "width_mm", "height_mm", "curb_weight_kg"],      # eu_v10+: the car's size
     "Version": ["variant_tier"],
+    "Shape": ["shape"],                  # eu_v10+: saloon, estate, coupe ...
     "Generation": ["gen_code", "gen_index", "gen_start", "design_age", "facelift"],
     "Age": ["year", "car_age"],
     "Mileage": ["mileage", "km_per_year"],

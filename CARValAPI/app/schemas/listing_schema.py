@@ -24,6 +24,7 @@ class ListingFields(BaseModel):
     body_type: Optional[str] = Field(None, max_length=30)
     exterior_color: Optional[str] = Field(None, max_length=40)
     interior_color: Optional[str] = Field(None, max_length=40)
+    shape: Optional[str] = Field(None, max_length=20)
     previous_owners: Optional[int] = Field(None, ge=0, le=50)
     # the seller's words
     title_line: Optional[str] = Field(None, max_length=160)
@@ -60,6 +61,7 @@ class ListingUpdate(BaseModel):
     body_type: Optional[str] = Field(None, max_length=30)
     exterior_color: Optional[str] = Field(None, max_length=40)
     interior_color: Optional[str] = Field(None, max_length=40)
+    shape: Optional[str] = Field(None, max_length=20)
     previous_owners: Optional[int] = Field(None, ge=0, le=50)
     title_line: Optional[str] = Field(None, max_length=160)
     description: Optional[str] = Field(None, max_length=20_000)

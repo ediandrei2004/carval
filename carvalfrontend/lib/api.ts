@@ -14,6 +14,7 @@ export type PredictionRequest = {
   fuel_type?: string
   exterior_color?: string
   interior_color?: string
+  shape?: string // "sportback": only asked for models sold in several shapes
   asking_price?: number // deal check
 }
 

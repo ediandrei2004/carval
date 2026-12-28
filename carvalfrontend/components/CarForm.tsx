@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react"
 import { num } from "../lib/format"
-import { engineYearsText, enginesForYear, generationsForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine } from "../lib/lookup"
+import { engineYearsText, enginesForYear, generationsForYear, loadLines, loadMakes, MakeIndexEntry, ModelLine, SHAPE, shapesFor, typedPower } from "../lib/lookup"
 import CarSilhouette, { kindForSegment } from "./CarSilhouette"
 import Collapse from "./Collapse"
 import FormSelect from "./FormSelect"
@@ -27,6 +27,7 @@ type FormData = {
   fuel_type: string
   exterior_color: string
   interior_color: string
+  shape: string
 }
 
 type Props = {
@@ -132,7 +133,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
     if (!selectedVariant) return
     if (formData.year && !selectedVariant.years.includes(Number(formData.year))) onCustomChange("year", "")
     else if (formData.generation && !yearGenerations.some((g) => g.code === formData.generation)) onCustomChange("generation", "")
-    else if (formData.engine && !engines.some((e) => e.label === formData.engine)) onCustomChange("engine", "")
+    else if (formData.engine && !typedPower(formData.engine) && !engines.some((e) => e.label === formData.engine)) onCustomChange("engine", "")
   }, [selectedVariant, formData.year, formData.generation, formData.engine, yearGenerations, engines, onCustomChange])
 
   // engines seldom sold in the EU (the A5's 1.4 petrol) wait behind "Other engine", so the list stays short;
@@ -148,15 +149,27 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
   const commonLabels = engineLabels.slice(0, commonEngines.length)
   const rareLabels = engineLabels.slice(commonEngines.length)
   const MORE_ENGINES = "__more__"
-  const engineOptions =
-    commonLabels.length === 0 ? engineLabels : showRare || rareEngines.length === 0 ? commonLabels : [...commonLabels, MORE_ENGINES]
+  // not every engine is in the catalog: the owner can type the power instead
+  const TYPE_POWER = "__type__"
+  const engineOptions = [
+    ...(commonLabels.length === 0 ? engineLabels : commonLabels),
+    ...(commonLabels.length && !showRare && rareEngines.length ? [MORE_ENGINES] : []),
+    TYPE_POWER,
+  ]
+  const typed = typedPower(formData.engine)
+  const [powerFor, setPowerFor] = useState("")
+  const [powerText, setPowerText] = useState("")
+  const typingPower = Boolean(typed) || powerFor === engineKey
 
-  const engineValue = engineLabels[shownEngines.findIndex((e) => e.label === formData.engine)] ?? ""
+  const engineValue = typingPower
+    ? TYPE_POWER
+    : engineLabels[shownEngines.findIndex((e) => e.label === formData.engine)] ?? ""
 
   const yearOutsideData =
     selectedVariant && formData.year && !selectedVariant.data_years.includes(Number(formData.year))
 
   const shownModel = formData.variant && formData.variant !== formData.model ? formData.variant : formData.model
+  const shapes = shapesFor(selectedLine, formData.year)
   const missing = [
     !formData.manufacturer && "brand",
     !formData.variant && "model",
@@ -167,6 +180,7 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
     ["Brand", formData.manufacturer],
     ["Model", shownModel],
     ["First registered", [formData.year, formData.generation].filter(Boolean).join(" · ")],
+    ["Shape", shapes.includes(formData.shape) ? SHAPE[formData.shape] : ""],
     ["Kilometres", formData.mileage ? `${num(Number(formData.mileage))} km` : ""],
     ["Engine", formData.engine],
     ["Gearbox", formData.transmission],
@@ -266,6 +280,28 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
               </div>
             ) : null}
 
+            {shapes.length ? (
+              <div className="mt-4">
+                <p className="text-sm font-medium text-ink2">Which shape is it?</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {shapes.map((s) => {
+                    const active = formData.shape === s
+                    return (
+                      <button
+                        key={s}
+                        type="button"
+                        aria-pressed={active}
+                        onClick={() => onCustomChange("shape", active ? "" : s)}
+                        className={chip(active)}
+                      >
+                        {SHAPE[s]}
+                      </button>
+                    )
+                  })}
+                </div>
+              </div>
+            ) : null}
+
             {yearOutsideData ? (
               <p className="mt-3 text-xs leading-5 text-ink3">
                 Our data has no listings of this version from {formData.year}, so this estimate leans on similar cars
@@ -285,15 +321,19 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
           optional
         >
           <div className="grid gap-4 md:grid-cols-2">
+            <div>
             <FormSelect
               label="Engine"
               name="engine"
               value={engineValue}
               options={engineOptions}
-              labels={{ [MORE_ENGINES]: `Other engine (${rareEngines.length} less common)…` }}
+              labels={{
+                [MORE_ENGINES]: `Other engine (${rareEngines.length} less common)…`,
+                [TYPE_POWER]: "Not listed: I'll type the horsepower",
+              }}
               group={showRare && commonLabels.length ? { label: "Less common engines", options: rareLabels } : undefined}
               placeholder={
-                !formData.variant ? "Choose a model first" : engines.length ? "Select engine" : "No engine data for this year"
+                !formData.variant ? "Choose a model first" : engines.length ? "Select engine" : "Not in our list"
               }
               onChange={(name, label) => {
                 if (label === MORE_ENGINES) {
@@ -306,6 +346,14 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
                   }, 0)
                   return
                 }
+                if (label === TYPE_POWER) {
+                  setPowerFor(engineKey)
+                  setPowerText("")
+                  onCustomChange(name, "")
+                  setShowMore(true) // the list can't fill in the fuel this time
+                  return
+                }
+                setPowerFor("")
                 // the label may carry a year range suffix when no year is picked yet
                 const engine = shownEngines[engineLabels.indexOf(label)]
                 onCustomChange(name, engine ? engine.label : "")
@@ -316,8 +364,33 @@ export default function CarForm({ formData, onCustomChange, onSubmit, loading, e
                   onCustomChange("generation", owners[0])
                 }
               }}
-              disabled={!formData.variant || engines.length === 0}
+              disabled={!formData.variant}
             />
+            {typingPower ? (
+              <div className="mt-3">
+                <label htmlFor="engine-power" className="text-sm font-medium text-ink2">
+                  Horsepower
+                </label>
+                <input
+                  id="engine-power"
+                  inputMode="numeric"
+                  maxLength={4}
+                  placeholder="e.g. 170"
+                  value={powerText || typed}
+                  onChange={(e) => {
+                    const hp = e.target.value.replace(/\D/g, "")
+                    setPowerText(hp)
+                    setPowerFor(engineKey)
+                    onCustomChange("engine", Number(hp) >= 30 && Number(hp) <= 1500 ? `${Number(hp)} HP` : "")
+                  }}
+                  className="field mt-1 w-full"
+                />
+                <p className="mt-1.5 text-xs leading-5 text-ink3">
+                  {powerText && !typed ? "Enter a number from 30 to 1500." : "Pick the fuel below too, for a better price."}
+                </p>
+              </div>
+            ) : null}
+            </div>
 
             <FormSelect
               label="Gearbox"

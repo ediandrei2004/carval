@@ -13,6 +13,23 @@ export type EngineOption = {
   rare?: boolean // seldom sold in the EU (registrations): listed behind the form's "Other engine" option
 }
 
+export const SHAPE: Record<string, string> = {
+  saloon: "Saloon", estate: "Estate", hatch: "Hatchback", sportback: "Sportback / Gran Coupé", coupe: "Coupé",
+  cabrio: "Convertible", suv: "Regular SUV", van: "Van",
+}
+
+/** The shapes to choose from for this model and year; [] when there's nothing to choose. */
+export function shapesFor(line: ModelLine | null, year: string): string[] {
+  const y = Number(year)
+  const shapes = Object.keys(SHAPE).filter((s) => line?.shapes?.[s]?.includes(y))
+  return year && shapes.length > 1 ? shapes : []
+}
+
+/** The power of an engine the owner typed in because the list doesn't have it ("170 HP"), or "" for a listed one. */
+export function typedPower(engine: string): string {
+  return /^(\d+) HP$/.exec(engine)?.[1] ?? ""
+}
+
 /** Was this engine offered in that year? Uses the exact years, never the span from first to last. */
 export function engineOfferedIn(engine: EngineOption, year: number): boolean {
   return engine.years ? engine.years.includes(year) : engine.from <= year && year <= engine.to
@@ -58,6 +75,7 @@ export type ModelLine = {
   has_data: boolean
   exterior_colors: string[]
   interior_colors: string[]
+  shapes?: Record<string, number[]> // shape → registration years it was sold in; empty for one-shape models
   variants: Variant[]
   generations?: Generation[]
 }

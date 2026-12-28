@@ -145,14 +145,14 @@ def _unseen_scores(cfg, df, train, feature_cols) -> dict:
     return out
 
 
-def _range_report(q_by_scen, y, buckets, calib) -> list:
+def _range_report(q_by_scen, y, buckets, calib, ages) -> list:
     rows = []
     for scen in R.SCENARIOS:
-        Q80 = np.array([calib[f"80|{scen}|{b}"] for b in buckets])
-        Q50 = np.array([calib[f"50|{scen}|{b}"] for b in buckets])
+        Q80, Q50 = [np.array([R.widening(calib, band, scen, b, a) for b, a in zip(buckets, ages)]) for band in ("80", "50")]
         cal = R.widen(q_by_scen[scen], Q80, Q50)
-        for bk in ["ALL"] + R.BUCKETS:
-            m = np.ones(len(y), bool) if bk == "ALL" else buckets == bk
+        labels = np.array([R.age_label(a) for a in ages])
+        for bk in ["ALL"] + R.BUCKETS + list(dict.fromkeys(R.age_label(e[0]) for e in R.AGE_EDGES)):
+            m = np.ones(len(y), bool) if bk == "ALL" else labels == bk if bk.startswith("age") else buckets == bk
             row = {"scenario": scen, "bucket": bk}
             for band in R.BANDS:
                 st = R.band_coverage(cal[m], y[m], band)
@@ -202,6 +202,13 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
         print(f"[{version_tag}] Unseen-car widening (leave-one-line-out / leave-one-brand-out) ...")
         unseen = _unseen_scores(cfg, df, train, feature_cols)
         calib = R.calibrate(val_q, val["price"].to_numpy(), {s: val_b for s in R.SCENARIOS}, unseen)
+        if cfg.range_by_age:
+            calib = R.calibrate_ages(calib, val_q, val["price"].to_numpy(), val_b, val["car_age"].to_numpy())
+        # the train-only predictions on val: the ranges can be recalibrated later without another training run
+        MODELS_DIR.mkdir(parents=True, exist_ok=True)
+        joblib.dump({"id": val["id"].to_numpy(), "price": val["price"].to_numpy(), "quantiles": val_q, "bucket": val_b,
+                     "car_age": val["car_age"].to_numpy(), "unseen_scores": unseen},
+                    MODELS_DIR / f"model_{version_tag}.val_quantiles.pkl")
 
     print(f"[{version_tag}] Refitting on train+val for the final model ...")
     train_val = pd.concat([train, val])
@@ -221,7 +228,8 @@ def train_eu(config_name: str = DEFAULT_CONFIG):
     if cfg.quantiles:
         table_tv = R.support_table(train_val)
         test_q = _quantiles_by_scenario(model, test, feature_cols)
-        range_rows = _range_report(test_q, test["price"].to_numpy(), _buckets(table_tv, test), calib)
+        range_rows = _range_report(test_q, test["price"].to_numpy(), _buckets(table_tv, test), calib,
+                                   test["car_age"].to_numpy())
         print("\n  TEST price ranges (target: 80% band covers 80%, 50% band covers 50%)")
         print(pd.DataFrame(range_rows).round(1).to_string(index=False))
         ranges_path = MODELS_DIR / f"model_{version_tag}.ranges.json"

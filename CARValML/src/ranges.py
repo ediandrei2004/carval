@@ -24,6 +24,21 @@ BANDS = {"80": (0, 4, 0.8), "50": (1, 3, 0.5)}        # name → (lo column, hi 
 BUCKETS = ["200+", "50-199", "10-49", "1-9", "0", "unseen line", "unseen brand"]
 SCENARIOS = ["full form", "minimal form"]
 MIN_CALIB_ROWS = 30
+# eu_v10 also calibrates by the car's age: with one widening per support bucket, the 80% band held about
+# 7 in 10 cars over 16 years old and 83% of nearly new ones (audit of 2026-12-28)
+AGE_EDGES = [(0, 2), (3, 5), (6, 10), (11, 15), (16, 20), (21, 200)]
+MIN_AGE_ROWS = 200
+
+
+def age_label(age) -> str:
+    age = max(float(age), 0) if age == age else 0
+    return next(f"age {a}-{b}" if b < 200 else f"age {a}+" for a, b in AGE_EDGES if age <= b)
+
+
+def widening(calib: dict, band: str, scen: str, bucket: str, age=None) -> float:
+    """The Q of one car: by support and age where the model has it (eu_v10), else by support alone."""
+    key = f"{band}|{scen}|{bucket}"
+    return calib.get(f"{key}|{age_label(age)}", calib[key]) if age is not None else calib[key]
 
 
 def support_table(frame) -> dict:
@@ -71,8 +86,9 @@ def conformal_q(s: np.ndarray, target: float) -> float:
     n = len(s)
     if n == 0:
         return float("nan")
-    level = min(math.ceil((n + 1) * target) / n, 1.0)
-    return float(np.quantile(s, level, method="higher"))
+    # the ceil((n+1)·target)-th smallest score (np.quantile's "higher" picked one rank above it until eu_v9)
+    k = min(math.ceil((n + 1) * target), n)
+    return float(np.sort(np.asarray(s, dtype=float))[k - 1])
 
 
 def enforce_monotone(calib: dict, band: str, scen: str) -> None:
@@ -103,6 +119,28 @@ def calibrate(val_q: dict, val_y: np.ndarray, val_buckets: dict, unseen_scores: 
                 sel = s[val_buckets[scen] == bk]
                 calib[f"{band}|{scen}|{bk}"] = conformal_q(sel, target) if len(sel) >= MIN_CALIB_ROWS else overall
             enforce_monotone(calib, band, scen)
+    return calib
+
+
+def calibrate_ages(calib: dict, val_q: dict, val_y: np.ndarray, buckets: np.ndarray, ages: np.ndarray) -> dict:
+    """Adds 'band|scenario|bucket|age' keys to `calib`. A cell with MIN_AGE_ROWS val cars gets its own Q; a
+    thinner one gets the larger of its bucket's Q and its age's Q. Cars of unseen lines and brands keep their
+    leave-one-out widening, or their age's if that is larger. Thinner support never gets a narrower band."""
+    lab = np.array([age_label(a) for a in ages])
+    for band, (_, _, target) in BANDS.items():
+        for scen in SCENARIOS:
+            s = band_scores(val_q[scen], val_y, band)
+            for a in dict.fromkeys(age_label(e[0]) for e in AGE_EDGES):
+                of_age = lab == a
+                if of_age.sum() < MIN_AGE_ROWS:
+                    continue
+                age_q, floor = conformal_q(s[of_age], target), -np.inf
+                for bk in BUCKETS:
+                    cell = s[of_age & (buckets == bk)]
+                    base = calib[f"{band}|{scen}|{bk}"]
+                    q = conformal_q(cell, target) if len(cell) >= MIN_AGE_ROWS else max(base, age_q)
+                    floor = max(floor, q)
+                    calib[f"{band}|{scen}|{bk}|{a}"] = floor
     return calib
 
 

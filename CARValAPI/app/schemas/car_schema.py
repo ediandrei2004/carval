@@ -22,6 +22,8 @@ class CarInput(BaseModel):
     fuel_type: Optional[str] = Field(None, example="Gasoline")
     exterior_color: Optional[str] = Field(None, example="Black")
     interior_color: Optional[str] = Field(None, example="Beige")
+    # saloon · estate · coupe · sportback · cabrio · hatch · suv · van (read from eu_v10 on)
+    shape: Optional[str] = Field(None, max_length=20, example="sportback")
 
     # deal check: the price a seller is asking for this car
     asking_price: Optional[float] = Field(None, gt=0, example=42500)

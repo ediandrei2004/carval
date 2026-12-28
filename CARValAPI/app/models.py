@@ -49,6 +49,7 @@ class Listing(Base):
     body_type: Mapped[str | None] = mapped_column(String(30))
     exterior_color: Mapped[str | None] = mapped_column(String(40))
     interior_color: Mapped[str | None] = mapped_column(String(40))
+    shape: Mapped[str | None] = mapped_column(String(20))        # the form's shape answer ("sportback")
     previous_owners: Mapped[int | None] = mapped_column(Integer)
 
     # the seller's words

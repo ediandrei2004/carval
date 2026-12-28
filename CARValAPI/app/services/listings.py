@@ -12,7 +12,7 @@ from app.schemas.listing_schema import ListingCard, ListingOut, PhotoOut, Valuat
 
 # changing any of these re-runs the valuation; the seller's words don't affect the price
 PRICED_FIELDS = {"manufacturer", "model", "variant", "variant_tier", "generation", "year", "mileage", "engine",
-                 "fuel_type", "transmission", "drivetrain", "exterior_color", "interior_color", "asking_price"}
+                 "fuel_type", "transmission", "drivetrain", "exterior_color", "interior_color", "shape", "asking_price"}
 MAX_SIDE = 2400  # longest side kept for uploads; plenty for a full-width gallery
 
 
@@ -25,7 +25,7 @@ def value_listing(listing: Listing) -> None:
                    mileage=listing.mileage, engine=listing.engine, fuel_type=listing.fuel_type,
                    transmission=listing.transmission, drivetrain=listing.drivetrain,
                    exterior_color=listing.exterior_color, interior_color=listing.interior_color,
-                   asking_price=listing.asking_price)
+                   shape=listing.shape, asking_price=listing.asking_price)
     try:
         r = predict_car_price(car)
     except Exception:  # noqa: BLE001  (a listing must still save when the model can't price it)

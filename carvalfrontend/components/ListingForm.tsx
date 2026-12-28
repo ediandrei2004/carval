@@ -266,6 +266,7 @@ function PricePreview({ car, asking }: { car: CarFields; asking: number }) {
         year: Number(car.year), mileage: Number(car.mileage), engine: car.engine || undefined,
         transmission: car.transmission || undefined, drivetrain: car.drivetrain || undefined, fuel_type: car.fuel_type || undefined,
         exterior_color: car.exterior_color || undefined, interior_color: car.interior_color || undefined,
+        shape: car.shape || undefined,
         asking_price: asking > 0 ? asking : undefined,
       })
         .then((r) => {

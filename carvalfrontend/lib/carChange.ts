@@ -14,20 +14,21 @@ type Car = {
   drivetrain: string
   exterior_color: string
   interior_color: string
+  shape: string
 }
 
 export function applyCarChange<T extends Car>(prev: T, name: string, value: string): T {
   if (name === "manufacturer") {
     return { ...prev, manufacturer: value, model: "", variant: "", variant_tier: "", generation: "", year: "", engine: "",
-      transmission: "", drivetrain: "", exterior_color: "", interior_color: "" }
+      transmission: "", drivetrain: "", exterior_color: "", interior_color: "", shape: "" }
   }
   if (name === "model") {
     return { ...prev, model: value, variant: "", variant_tier: "", generation: "", year: "", engine: "", transmission: "",
-      drivetrain: "", exterior_color: "", interior_color: "" }
+      drivetrain: "", exterior_color: "", interior_color: "", shape: "" }
   }
   if (name === "year" && value !== prev.year) {
     // engine options depend on the year, and a new year may have one generation or a different pair to choose from
-    return { ...prev, year: value, engine: "", generation: "" }
+    return { ...prev, year: value, engine: "", generation: "", shape: "" }
   }
   if (name === "variant" && value !== prev.variant) {
     // years, engines, gearboxes and drivetrains differ per version

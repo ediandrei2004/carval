@@ -412,6 +412,25 @@ def _apply_eea(variants: list[dict], eea: pd.DataFrame, line_engines: pd.DataFra
     return stats
 
 
+def _shapes(ld: pd.DataFrame) -> dict:
+    """{"estate": [2012, 2013, ...]}: the shapes this line was sold in, by registration year (eu_v10+). A shape counts
+    in a year with 3+ ads and 3% of that year's known shapes, or right next to such a year. {} for one-shape lines."""
+    if "shape" not in ld.columns:
+        return {}
+    known = ld[ld["shape"] != "unknown"]
+    n = known.groupby(["year", "shape"]).size().unstack(fill_value=0)
+    if n.empty:
+        return {}
+    real = (n >= 3) & n.div(n.sum(axis=1), axis=0).ge(0.03)
+    out = {}
+    for shape in real.columns:
+        years = {int(y) + d for y in real.index[real[shape]] for d in (-1, 0, 1)}
+        years &= set(int(y) for y in ld["year"].unique())
+        if years:
+            out[shape] = sorted(years)
+    return out if len(out) > 1 else {}
+
+
 def main(config_name: str = "eu_v7") -> None:
     cfg = CONFIGS[config_name]
     print(f"[LOOKUP] loading the {config_name} training listings + taxonomy (takes a minute) ...")
@@ -496,6 +515,7 @@ def main(config_name: str = "eu_v7") -> None:
                 "listings": int(len(ld)), "has_data": bool(len(ld) >= MIN_LISTINGS_FOR_DATA),
                 "exterior_colors": _values(ld["exterior_color"], MAX_COLORS) or common_ext,
                 "interior_colors": _values(ld["interior_color"], MAX_COLORS) or common_int,
+                "shapes": _shapes(ld),
                 "variants": variants,
                 "generations": gens_by_line.get(key, []),
             })

@@ -21,6 +21,7 @@ type FormData = {
   fuel_type: string
   exterior_color: string
   interior_color: string
+  shape: string
 }
 
 // the fixed lists a link may fill in; brand, model, version, year and engine are checked against the
@@ -49,6 +50,7 @@ function fromLink(params: URLSearchParams): FormData {
     fuel_type: oneOf("fuel", FUELS),
     exterior_color: "",
     interior_color: "",
+    shape: "",
   }
 }
 
@@ -93,6 +95,7 @@ function Valuation({ params }: { params: URLSearchParams }) {
         mileage: Number(formData.mileage),
         variant_tier: formData.variant_tier === "" ? undefined : Number(formData.variant_tier),
         generation: formData.generation || undefined,
+        shape: formData.shape || undefined,
       }
 
       const prediction = await predictCar(payload)
