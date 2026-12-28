@@ -126,10 +126,18 @@ def fix_engine_specs(e: pd.DataFrame) -> pd.DataFrame:
     return e.drop(columns=["hp_r", "vote_era"])
 
 
-def load_fixed_engines() -> pd.DataFrame:
-    """The catalog's engines with phase end dates and repaired specs (engines between 30 and 2,000 HP)."""
+# the source keeps the ordinary European Focus under "Focus US" and only the ST / RS under "Focus"
+LINE_MERGE = {("Ford", "Focus US"): "Focus"}
+
+
+def load_fixed_engines(merge_lines: bool = False) -> pd.DataFrame:
+    """The catalog's engines with phase end dates and repaired specs (engines between 30 and 2,000 HP).
+    `merge_lines` (eu_v10) puts lines the source split in two back together."""
     e = pd.read_csv(CAT_DIR / "engines.csv")
     ph = pd.read_csv(CAT_DIR / "phases.csv", usecols=["make", "model_line", "phase_start", "phase_end"])
     e = e.merge(ph, on=["make", "model_line", "phase_start"], how="left")
     e = e[e["power_hp"].between(30, 2000)].copy()
+    if merge_lines:
+        for (make, line), into in LINE_MERGE.items():
+            e.loc[(e["make"] == make) & (e["model_line"] == line), "model_line"] = into
     return fix_engine_specs(e)

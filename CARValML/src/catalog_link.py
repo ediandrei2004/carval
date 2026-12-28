@@ -42,11 +42,11 @@ FUEL_FAMILY = {
 }
 
 
-def load_catalog_engines() -> pd.DataFrame:
+def load_catalog_engines(merge_lines: bool = False) -> pd.DataFrame:
     # the same repaired engines the form offers (src/engine_specs.py): the source stores the RS 5's 2.9 as 2,984 cc,
     # and before 2026-11-11 that filled "3.0 L" into Germany 2023 RS 5 listings, which have no engine size
     from .engine_specs import load_fixed_engines
-    e = load_fixed_engines()
+    e = load_fixed_engines(merge_lines)
     e.loc[e["size_contested"], "liters"] = np.nan  # label and stored size disagree; better no size than a guess
     e["fuel"] = e["fuel_type"].map(CATALOG_FUEL)
     e["family"] = e["fuel"].map(FUEL_FAMILY)
@@ -121,7 +121,7 @@ def resolve_lines(df: pd.DataFrame) -> pd.DataFrame:
     return out
 
 
-def link_listings(df: pd.DataFrame) -> pd.DataFrame:
+def link_listings(df: pd.DataFrame, merge_lines: bool = False) -> pd.DataFrame:
     """Adds cat_line, cat_phase (bool), engine_link ("matched" / "ambiguous" /
     "no match" / "no power" / "electric") and cat_liters. Needs manufacturer,
     model_line, year, engine_hp, fuel_type."""
@@ -137,7 +137,7 @@ def link_listings(df: pd.DataFrame) -> pd.DataFrame:
     out["cat_phase"] = [any(s - YEAR_GRACE <= y <= e + YEAR_GRACE for s, e in spans.get(k, ()))
                         for k, y in zip(key, out["year"])]
 
-    eng = load_catalog_engines()
+    eng = load_catalog_engines(merge_lines)
     eng["key"] = _line_key(eng["make"], eng["model_line"])
     by_line = {k: g[["year_from", "year_to", "power_hp", "fuel", "family", "liters"]].to_numpy()
                for k, g in eng.groupby("key")}

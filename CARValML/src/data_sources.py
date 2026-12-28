@@ -88,6 +88,26 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
         from .model_fixes import apply as apply_model_fixes
         df = apply_model_fixes(df, rules)
         prep["model_fixes"] = df.attrs["model_fixes"]
+    # the audit of 2026-12-28 (src/label_fixes.py); each part by name, so it can be tested alone
+    fixes = set(cfg.audit_fixes)
+    if "labels" in fixes:
+        from .label_fixes import fix_labels
+        df = fix_labels(df, rules)
+        prep["label_fixes"] = df.attrs["label_fixes"]
+    if "generations" in fixes:
+        from .label_fixes import fix_generations
+        df = fix_generations(df)
+        prep["generation_from_code"] = df.attrs["generation_from_code"]
+    if "engines" in fixes:
+        from .label_fixes import fix_drivetrain, fix_engine_sizes
+        relinked = link_listings(df, merge_lines=True)             # with the ordinary Focus engines back
+        focus = relinked["cat_liters"].notna() & df["engine_liters"].isna()
+        df.loc[focus, "engine_liters"] = relinked.loc[focus, "cat_liters"]
+        df = fix_engine_sizes(fix_drivetrain(df))
+        prep["engine_sizes"] = df.attrs["engine_sizes"]
+    if "shape" in cfg.categorical_features:
+        from .label_fixes import add_shape
+        df = add_shape(df)
     if rules >= 2:
         df = demote_implausible_tiers(df, rules=rules)
         prep["tiers_demoted"] = int(df["tier_demoted"].sum())
@@ -99,18 +119,28 @@ def load_frame(cfg, log_dir: Path | None = PROCESSED_DIR) -> pd.DataFrame:
     if cfg.drop_unused_stock:
         df, new = split_unused_stock(df, (log_dir / "new_prices.csv") if log_dir else None)
         prep["new_price_ads_removed"] = int(len(new))
-    if cfg.price_index and cfg.sources:
+    countries = {} if cfg.country_index in (True, False) else {"countries": tuple(cfg.country_index)}
+    if "indexes" in fixes:
+        # countries first (against AutoScout24 Germany alone), so the 2023 prices are compared with 2025 prices
+        # at German level; the other way round, the Dutch and Austrian taxes hid half of the price fall
+        from .country_index import apply as apply_country_index
+        from .price_index import apply as apply_price_index
+        log = lambda name: (log_dir / f"{cfg.version_tag}_{name}_index.csv") if log_dir else None
+        df = apply_country_index(df, log("country"), same_market=True, **countries)
+        prep["country_index"] = {"rows_adjusted": df.attrs["country_index"].get("rows_adjusted", 0)}
+        df = apply_price_index(df, latest_market_year(cfg.sources), log("price"), matched_power=True)
+        prep["price_index"] = df.attrs["price_index"]
+    elif cfg.price_index and cfg.sources:
         # before the cleaning, so its comparable-car medians compare prices on one market level
         from .price_index import apply as apply_price_index
         df = apply_price_index(df, latest_market_year(cfg.sources),
                                (log_dir / f"{cfg.version_tag}_price_index.csv") if log_dir else None)
         prep["price_index"] = df.attrs["price_index"]
-    if getattr(cfg, "country_index", False):
+    if cfg.country_index and "indexes" not in fixes:
         # after the year index (Germany 2023 is then on 2025 level, so it can serve as the
         # German reference) and before the cleaning (its peer medians then compare one market)
         from .country_index import apply as apply_country_index
-        only = {} if cfg.country_index is True else {"countries": tuple(cfg.country_index)}
-        df = apply_country_index(df, (log_dir / f"{cfg.version_tag}_country_index.csv") if log_dir else None, **only)
+        df = apply_country_index(df, (log_dir / f"{cfg.version_tag}_country_index.csv") if log_dir else None, **countries)
         prep["country_index"] = {"rows_adjusted": df.attrs["country_index"].get("rows_adjusted", 0)}
     if cfg.clean_rows:
         df = clean_frame(df, (log_dir / f"{cfg.version_tag}_dropped_rows.csv") if log_dir else None,

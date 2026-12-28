@@ -152,6 +152,7 @@ DROPOUT_GROUPS = [
     ["drivetrain"],
     ["fuel_type"],
     ["exterior_color", "interior_color"],
+    ["shape"],
 ]
 
 

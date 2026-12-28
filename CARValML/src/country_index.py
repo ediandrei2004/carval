@@ -50,12 +50,14 @@ def _hp_band(hp: pd.Series) -> pd.Series:
     return pd.cut(hp, HP_BANDS, labels=HP_LABELS, right=False).astype(object).fillna("?")
 
 
-def measure(df: pd.DataFrame, countries=COUNTRIES) -> pd.DataFrame:
+def measure(df: pd.DataFrame, countries=COUNTRIES, same_market: bool = False) -> pd.DataFrame:
     """One row per (country, fuel group, power band) plus the (country, fuel group, '*') and
     (country, '*', '*') parents: the factor = how much higher that country asks than Germany."""
     d = df.assign(cc=_country(df), km_band=(df["mileage"] // 25_000).clip(upper=12),
                   fuel_group=df["fuel_type"].map(FUEL_GROUP).fillna("petrol"))
-    ref = d[d["cc"] == "DE"].groupby(CELL)["price"].agg(med_de="median", n_de="size")
+    # `same_market`: only AutoScout24 Germany as the reference, so this can run before the 2023 prices are indexed
+    german = (d["cc"] == "DE") & (d["source"] != "de2023") if same_market else d["cc"] == "DE"
+    ref = d[german].groupby(CELL)["price"].agg(med_de="median", n_de="size")
     rows = []
     for c in countries:
         g = (d[d["cc"] == c].groupby(CELL)
@@ -87,11 +89,11 @@ def measure(df: pd.DataFrame, countries=COUNTRIES) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def apply(df: pd.DataFrame, log_path: Path | None = None, countries=COUNTRIES) -> pd.DataFrame:
+def apply(df: pd.DataFrame, log_path: Path | None = None, countries=COUNTRIES, same_market: bool = False) -> pd.DataFrame:
     """Measure on the train rows and divide those countries' prices by their group's factor (the
     country x fuel factor without a power, the country's overall factor for a fuel never matched)."""
     fit_on = df[df["split"] == "train"] if "split" in df.columns else df
-    table = measure(fit_on, countries)
+    table = measure(fit_on, countries, same_market)
     if log_path is not None and not table.empty:
         log_path.parent.mkdir(parents=True, exist_ok=True)
         table.round(4).to_csv(log_path, index=False, encoding="utf-8-sig")

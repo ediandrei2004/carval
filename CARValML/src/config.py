@@ -70,6 +70,8 @@ class TrainingConfig:
     # src/cleaning.py "price over twice similar cars", the other side of cheap_outliers
     pricey_outliers: bool = False
     # src/model_fixes.py: hand-checked listings filed under the wrong model
+    # parts of the 2026-12-28 audit to apply: "labels", "generations", "engines", "indexes" (src/label_fixes.py)
+    audit_fixes: tuple = ()
     model_fixes: bool = False
 
 
@@ -183,7 +185,7 @@ IDENTITY_FEATURES = [
 ]
 # the car's size comes from its identity (eu_v10); power per tonne comes and goes with the engine
 IDENTITY_FEATURES += ["length_mm", "width_mm", "height_mm", "curb_weight_kg"]
-FORM_OPTIONAL_FEATURES += ["hp_per_ton"]
+FORM_OPTIONAL_FEATURES += ["hp_per_ton", "shape"]   # shape: saloon / estate / coupe ... (tested for eu_v10)
 FORM_REQUIRED_FEATURES += IDENTITY_FEATURES
 FORM_FEATURES = FORM_REQUIRED_FEATURES + FORM_OPTIONAL_FEATURES
 
@@ -282,6 +284,7 @@ EU_V10_CONFIG = replace(
     country_index=True,
     pricey_outliers=True,
     model_fixes=True,
+    audit_fixes=("labels", "generations", "engines", "indexes"),
     version_tag="eu_v10",
 )
 

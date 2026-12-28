@@ -25,6 +25,7 @@ import pandas as pd
 
 MIN_PER_SIDE = 3
 SHRINK = 200
+SHRINK_POWER = 60      # with matched_power: weights are the smaller evidence, so the pull is smaller too
 FUEL_GROUP = {"Gasoline": "petrol", "LPG": "petrol", "CNG": "petrol", "Ethanol": "petrol", "Others": "petrol",
               "Diesel": "diesel", "Electric/Gasoline": "plug-in hybrid", "Electric/Diesel": "plug-in hybrid",
               "Electric": "electric"}
@@ -43,26 +44,33 @@ def _groups(df: pd.DataFrame) -> pd.DataFrame:
                          "age_band": _age_band(df["car_age"])}, index=df.index)
 
 
-def measure(df: pd.DataFrame, target_year: int) -> pd.DataFrame:
+def measure(df: pd.DataFrame, target_year: int, matched_power: bool = False) -> pd.DataFrame:
     """One row per (older listing year, fuel group, age band): the factor that brings that year's prices to
-    `target_year`, with the evidence behind it (matched cells and listings)."""
+    `target_year`, with the evidence behind it (matched cells and listings).
+    `matched_power` (eu_v10): cells also match on power (8% steps) and weigh by the evidence of both sides
+    (300 old ads against 3 new ones are about 3 ads' worth). Without it, matched 2025 diesels had 10% less
+    power than the 2023 ones, which read as a price fall."""
     rows = []
     d = df.assign(km_band=(df["mileage"] // 25_000).clip(upper=12), **_groups(df))
     cell = ["manufacturer", "model_line", "variant_tier", "car_age", "fuel_type", "km_band"]
+    min_side, shrink = MIN_PER_SIDE, SHRINK
+    if matched_power:
+        d["power_step"] = (np.log(d["engine_hp"].clip(lower=30)) / np.log(1.08)).round()
+        cell, min_side, shrink = cell + ["power_step"], 1, SHRINK_POWER
     g = d.groupby(cell + ["listing_year"])["price"].agg(["median", "size"]).reset_index()
     new = g[g["listing_year"] == target_year]
     for year in sorted(set(d["listing_year"]) - {target_year}):
         old = g[g["listing_year"] == year]
         m = old.merge(new, on=cell, suffixes=("_old", "_new"))
-        m = m[(m["size_old"] >= MIN_PER_SIDE) & (m["size_new"] >= MIN_PER_SIDE)].copy()
+        m = m[(m["size_old"] >= min_side) & (m["size_new"] >= min_side)].copy()
         if m.empty:
             continue
         m["lr"] = np.log(m["median_new"] / m["median_old"])
-        m["w"] = m["size_old"] + m["size_new"]
+        m["w"] = 1 / (1 / m["size_old"] + 1 / m["size_new"]) if matched_power else m["size_old"] + m["size_new"]
         m = m.join(_groups(m))
         overall = np.average(m["lr"], weights=m["w"])
         for (fg, ab), s in m.groupby(["fuel_group", "age_band"]):
-            lr = (np.sum(s["w"] * s["lr"]) + SHRINK * overall) / (s["w"].sum() + SHRINK)
+            lr = (np.sum(s["w"] * s["lr"]) + shrink * overall) / (s["w"].sum() + shrink)
             rows.append({"listing_year": year, "fuel_group": fg, "age_band": ab, "factor": float(np.exp(lr)),
                          "raw_shift_pct": float(np.expm1(np.average(s["lr"], weights=s["w"])) * 100),
                          "cells": int(len(s)), "listings": int(s["w"].sum())})
@@ -72,16 +80,17 @@ def measure(df: pd.DataFrame, target_year: int) -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
-def apply(df: pd.DataFrame, target_year: int, log_path: Path | None = None) -> pd.DataFrame:
+def apply(df: pd.DataFrame, target_year: int, log_path: Path | None = None, matched_power: bool = False) -> pd.DataFrame:
     """Measure the factors on the train rows and multiply every older listing's price by its group's factor
     (the year's overall factor where a group had no matched cells)."""
     fit_on = df[df["split"] == "train"] if "split" in df.columns else df
-    table = measure(fit_on, target_year)
+    table = measure(fit_on, target_year, matched_power)
     if log_path is not None and not table.empty:
         log_path.parent.mkdir(parents=True, exist_ok=True)
         table.round(4).to_csv(log_path, index=False, encoding="utf-8-sig")
     out = df.copy()
-    out["price_listed"] = out["price"]
+    if "price_listed" not in out.columns:              # the country index may have run first
+        out["price_listed"] = out["price"]
     if table.empty:
         out.attrs["price_index"] = {}
         return out
