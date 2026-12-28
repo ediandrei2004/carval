@@ -15,7 +15,7 @@ class ListingFields(BaseModel):
     variant_tier: Optional[int] = Field(None, ge=0, le=3)
     generation: Optional[str] = Field(None, max_length=20)
     # up to the model's market year, like the form (lib/lookup.ts LAST_YEAR): newer cars have no price data
-    year: int = Field(..., ge=1950, le=2025)
+    year: int = Field(..., ge=1980, le=2025)
     mileage: int = Field(..., ge=0, le=2_000_000)
     engine: Optional[str] = Field(None, max_length=80)
     fuel_type: Optional[str] = Field(None, max_length=30)
@@ -52,7 +52,7 @@ class ListingUpdate(BaseModel):
     variant: Optional[str] = Field(None, max_length=80)
     variant_tier: Optional[int] = Field(None, ge=0, le=3)
     generation: Optional[str] = Field(None, max_length=20)
-    year: Optional[int] = Field(None, ge=1950, le=2025)
+    year: Optional[int] = Field(None, ge=1980, le=2025)
     mileage: Optional[int] = Field(None, ge=0, le=2_000_000)
     engine: Optional[str] = Field(None, max_length=80)
     fuel_type: Optional[str] = Field(None, max_length=30)

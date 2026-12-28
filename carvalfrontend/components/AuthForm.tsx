@@ -10,7 +10,15 @@ type Props = { mode: "login" | "register" }
 
 /** Only paths on this site, so a crafted ?next= can't send someone to another website after logging in. */
 function safeNext(next: string | null): string {
-  return next && next.startsWith("/") && !next.startsWith("//") ? next : "/"
+  // read it the way the browser will: "/\evil.com" and "//evil.com" both mean another site
+  if (!next || !next.startsWith("/")) return "/"
+  try {
+    const url = new URL(next, "http://carval.invalid")
+    const ours = url.origin === "http://carval.invalid" && !url.pathname.startsWith("//")
+    return ours ? url.pathname + url.search + url.hash : "/"
+  } catch {
+    return "/"
+  }
 }
 
 // The login and sign-up forms: same layout, one extra field for sign-up.
