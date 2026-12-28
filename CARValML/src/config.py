@@ -32,6 +32,8 @@ class TrainingConfig:
     # train on an extra copy of the training rows with optional form fields
     # blanked, each group independently with this probability (None = off)
     field_dropout: Optional[float] = None
+    # training weight of the 2025 German ads, the market the app prices in (None = every ad counts the same)
+    german_2025_weight: Optional[float] = None
     # price-range model: XGBoost learns these quantiles of the log price at once
     # (src/ranges.py calibrates the bands); None = ordinary single-value model
     quantiles: Optional[List[float]] = None
@@ -289,6 +291,11 @@ EU_V10_CONFIG = replace(
     model_fixes=True,
     range_by_age=True,
     audit_fixes=("labels", "generations", "engines", "indexes"),
+    # slower learning, more trees, half the columns per tree, 2025 German ads counted double:
+    # val MAE -0.8% overall, -2.5% on 2025 German cars (2 seeds, 2026-12-28; ~55 settings runs)
+    model_params={**EU_V9_NOYEAR_CONFIG.model_params, "n_estimators": 5000, "learning_rate": 0.03,
+                  "colsample_bytree": 0.5},
+    german_2025_weight=2.0,
     version_tag="eu_v10",
 )
 

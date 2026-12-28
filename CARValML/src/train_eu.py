@@ -77,7 +77,11 @@ def fit_eu_model(cfg, frame: pd.DataFrame):
     if cfg.field_dropout:
         frame = field_dropout(frame, cfg.field_dropout, seed=cfg.random_state)
     feature_cols = cfg.numeric_features + cfg.categorical_features
-    return _build_eu_model(cfg).fit(frame[feature_cols], frame["price"])
+    fit_params = {}
+    if cfg.german_2025_weight:
+        german = (frame["source"] == "as24") & (frame["country_code"].astype(str) == "DE")
+        fit_params["regressor__sample_weight"] = np.where(german, cfg.german_2025_weight, 1.0)
+    return _build_eu_model(cfg).fit(frame[feature_cols], frame["price"], **fit_params)
 
 
 def predict_point(model, X) -> np.ndarray:
